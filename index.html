@@ -1386,18 +1386,18 @@
       <svg class="diagram breed alleen-breed" viewBox="0 0 640 300" role="img" aria-label="De route door een transformer: tekst wordt tokens, tokens worden embeddings, daarna volgen vele lagen van attention en een rekenlaag, en aan het eind staan kansen voor het volgende token, dat weer achter de tekst wordt geplakt.">
         <defs><marker id="pijl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-ink"/></marker></defs>
         <g class="f-surface s-ink" stroke-width="1.5">
-          <rect x="10" y="100" width="92" height="64" rx="6"/><rect x="128" y="100" width="92" height="64" rx="6"/>
+          <rect x="10" y="100" width="92" height="64" rx="6"/><rect x="118" y="100" width="114" height="64" rx="6"/>
           <rect x="246" y="70" width="210" height="124" rx="8" stroke-dasharray="5 4" class="f-none"/>
           <rect x="258" y="100" width="88" height="64" rx="6"/><rect x="358" y="100" width="88" height="64" rx="6"/>
           <rect x="482" y="100" width="148" height="64" rx="6"/>
         </g>
-        <g stroke-width="1.5" class="s-ink f-none"><path d="M102 132 H126" marker-end="url(#pijl)"/><path d="M220 132 H256" marker-end="url(#pijl)"/><path d="M346 132 H356" marker-end="url(#pijl)"/><path d="M446 132 H480" marker-end="url(#pijl)"/>
+        <g stroke-width="1.5" class="s-ink f-none"><path d="M102 132 H116" marker-end="url(#pijl)"/><path d="M232 132 H256" marker-end="url(#pijl)"/><path d="M346 132 H356" marker-end="url(#pijl)"/><path d="M446 132 H480" marker-end="url(#pijl)"/>
           <path d="M556 164 V250 H56 V166" marker-end="url(#pijl)" stroke-dasharray="4 4"/></g>
         <text x="56" y="128" text-anchor="middle" class="big">Tokens</text><text x="56" y="146" text-anchor="middle">hoofdstuk 8</text>
-        <text x="174" y="128" text-anchor="middle" class="big">Embeddings</text><text x="174" y="146" text-anchor="middle">hoofdstuk 9</text>
+        <text x="175" y="128" text-anchor="middle" class="big">Embeddings</text><text x="175" y="146" text-anchor="middle">hoofdstuk 9</text>
         <text x="302" y="128" text-anchor="middle" class="big">Attention</text><text x="302" y="146" text-anchor="middle">uitwisselen</text>
         <text x="402" y="128" text-anchor="middle" class="big">Rekenlaag</text><text x="402" y="146" text-anchor="middle">verwerken</text>
-        <text x="351" y="90" text-anchor="middle">één laag · tientallen keren herhaald</text>
+        <text x="351" y="90" text-anchor="middle">één laag, tientallen keren</text>
         <text x="556" y="128" text-anchor="middle" class="big">Kansen</text><text x="556" y="146" text-anchor="middle">voor volgend token</text>
         <text x="306" y="268" text-anchor="middle">het gekozen token wordt achter de tekst geplakt, en alles begint opnieuw</text>
         <text x="56" y="56" text-anchor="middle" class="lbl">«De kat zit»</text><path d="M56 64 V98" class="s-ink" stroke-width="1.5" marker-end="url(#pijl)"/>
@@ -1658,7 +1658,7 @@
   <p><b>Een kennisgrens.</b> De trainingsdata worden op een bepaald moment verzameld. Wat daarna gebeurde, staat er niet in. Vraag je naar iets van na die datum, dan weet het model het niet, en zonder hulp merkt het dat niet eens. Het antwoordt dan met wat vóór die datum waarschijnlijk was. Dat is een van de redenen voor RAG en voor tools zoals een zoekfunctie (hoofdstuk 14 en 15).</p>
   <figure class="lab" style="box-shadow:none">
     <div class="lab-body">
-      <svg class="diagram breed alleen-breed" viewBox="0 0 640 150" role="img" aria-label="Een tijdlijn. Eerst wordt tekst verzameld tot de kennisgrens. Daarna volgen maanden van trainen en afstemmen. Dan is het model een jaar of langer in gebruik. Vanaf de kennisgrens groeit elke dag wat het model niet weet.">
+      <svg class="diagram breed alleen-breed" viewBox="0 0 640 156" role="img" aria-label="Een tijdlijn. Eerst wordt tekst verzameld tot de kennisgrens. Daarna volgen maanden van trainen en afstemmen. Dan is het model een jaar of langer in gebruik. Vanaf de kennisgrens groeit elke dag wat het model niet weet.">
         <polygon points="300,92 634,34 634,92" style="fill:var(--loss-soft)"/>
         <text x="628" y="28" text-anchor="end" style="fill:var(--loss)">wat het model niet weet, groeit elke dag</text>
         <rect x="6" y="92" width="294" height="22" rx="4" class="s-ink" stroke-width="1.2" style="fill:var(--accent-soft)"/>
@@ -2019,7 +2019,7 @@
       <path d="M154 67 C184 67 190 130 200 162" class="s-ink f-none" stroke-width="1.6" marker-end="url(#tl-pijl)"/>
       <path d="M310 197 H324" class="s-ink f-none" stroke-width="1.6" marker-end="url(#tl-pijl)"/>
       <path d="M466 197 C506 197 472 100 480 70" class="s-ink f-none" stroke-width="1.6" marker-end="url(#tl-pijl)"/>
-      <text x="494" y="119" class="lbl" style="fill:var(--good)">46.213 terug</text><text x="494" y="133" class="lbl" style="fill:var(--good)">in de context</text>
+      <text x="524" y="168" class="lbl" style="fill:var(--good)">46.213 terug</text><text x="524" y="184" class="lbl" style="fill:var(--good)">in de context</text>
       </svg>
       <svg class="diagram alleen-smal" viewBox="0 0 340 404" role="img" aria-label="Twee banen. Boven het model, onder de software. Stap 1: het model schrijft rekenmachine: 1.249 maal 37. Stap 2: de software herkent dat en rekent het echt uit. Stap 3: de software zet 46.213 terug in de context. Stap 4: het model leest verder en schrijft het antwoord.">
       <defs><marker id="tl-pijl-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-ink"/></marker></defs>
@@ -2126,13 +2126,13 @@
         </g>
         <g text-anchor="middle">
           <text x="93" y="363" class="lbl">Parameters en loss</text><text x="93" y="381">model met knoppen</text>
-          <text x="239" y="363" class="lbl">Gradient descent</text><text x="239" y="381">stap voor stap omlaag</text>
+          <text x="239" y="363" class="lbl">Gradient descent</text><text x="239" y="381">stapjes omlaag</text>
           <text x="385" y="363" class="lbl">Neuronen in lagen</text><text x="385" y="381">het netwerk</text>
           <text x="539" y="363" class="lbl">Backpropagation</text><text x="539" y="381">schuld terugsturen</text>
           <text x="93" y="225" class="lbl">Tokens</text><text x="93" y="243">tekst wordt nummers</text>
-          <text x="239" y="225" class="lbl">Embeddings</text><text x="239" y="243">nummers met betekenis</text>
+          <text x="239" y="225" class="lbl">Embeddings</text><text x="239" y="243">betekenis als plek</text>
           <text x="385" y="225" class="lbl">Attention</text><text x="385" y="243">woorden zien elkaar</text>
-          <text x="539" y="225" class="lbl">Volgend token</text><text x="539" y="243">voortrainen, fine-tunen</text>
+          <text x="539" y="225" class="lbl">Volgend token</text><text x="539" y="243">trainen en afstemmen</text>
           <text x="117" y="87" class="lbl">Context en prompt</text><text x="117" y="105">wat het model leest</text>
           <text x="319" y="87" class="lbl">RAG</text><text x="319" y="105">eerst opzoeken</text>
           <text x="522" y="87" class="lbl">Tools en agents</text><text x="522" y="105">denken, doen, kijken</text>
@@ -2140,8 +2140,8 @@
       </svg>
       <svg class="diagram alleen-smal" viewBox="0 0 360 558" role="img" aria-label="Gestapeld overzicht in drie lagen. Onderaan het fundament: parameters, loss, gradient descent, neuronen, netwerken, backpropagation. Daarboven het taalmodel: tokens, embeddings, attention, voorspellen van het volgende token, voortraining en fine-tuning. Bovenaan wat eromheen gebouwd wordt: context en prompt, RAG, tools en agents.">
         <rect x="6" y="6" width="348" height="174" rx="8" class="f-surface s-ink" stroke-width="1.5"/><text x="20" y="30" class="big">Deel 3 · Eromheen bouwen</text><text x="20" y="48">zelfde model, andere invoer en een lus</text><rect x="14" y="62" width="164" height="50" rx="5" class="s-ink" stroke-width="1.2" style="fill:var(--accent-soft)"/><text x="96" y="83" text-anchor="middle" class="lbl">Context en prompt</text><text x="96" y="100" text-anchor="middle">wat het model leest</text><rect x="182" y="62" width="164" height="50" rx="5" class="s-ink" stroke-width="1.2" style="fill:var(--accent-soft)"/><text x="264" y="83" text-anchor="middle" class="lbl">RAG</text><text x="264" y="100" text-anchor="middle">eerst opzoeken</text><rect x="14" y="120" width="332" height="50" rx="5" class="s-ink" stroke-width="1.2" style="fill:var(--accent-soft)"/><text x="180" y="141" text-anchor="middle" class="lbl">Tools en agents</text><text x="180" y="158" text-anchor="middle">denken, doen, kijken</text>
-        <rect x="6" y="192" width="348" height="174" rx="8" class="f-surface s-ink" stroke-width="1.5"/><text x="20" y="216" class="big">Deel 2 · Het taalmodel</text><text x="20" y="234">een heel groot netwerk dat tekst voorspelt</text><rect x="14" y="248" width="164" height="50" rx="5" class="s-ink" stroke-width="1.2" style="fill:var(--accent-soft)"/><text x="96" y="269" text-anchor="middle" class="lbl">Tokens</text><text x="96" y="286" text-anchor="middle">tekst wordt nummers</text><rect x="182" y="248" width="164" height="50" rx="5" class="s-ink" stroke-width="1.2" style="fill:var(--accent-soft)"/><text x="264" y="269" text-anchor="middle" class="lbl">Embeddings</text><text x="264" y="286" text-anchor="middle">nummers met betekenis</text><rect x="14" y="306" width="164" height="50" rx="5" class="s-ink" stroke-width="1.2" style="fill:var(--accent-soft)"/><text x="96" y="327" text-anchor="middle" class="lbl">Attention</text><text x="96" y="344" text-anchor="middle">woorden zien elkaar</text><rect x="182" y="306" width="164" height="50" rx="5" class="s-ink" stroke-width="1.2" style="fill:var(--accent-soft)"/><text x="264" y="327" text-anchor="middle" class="lbl">Volgend token</text><text x="264" y="344" text-anchor="middle">voortrainen, fine-tunen</text>
-        <rect x="6" y="378" width="348" height="174" rx="8" class="f-surface s-ink" stroke-width="1.5"/><text x="20" y="402" class="big">Deel 1 · Het fundament</text><text x="20" y="420">hoe een machine leert</text><rect x="14" y="434" width="164" height="50" rx="5" class="s-ink" stroke-width="1.2" style="fill:var(--accent-soft)"/><text x="96" y="455" text-anchor="middle" class="lbl">Parameters en loss</text><text x="96" y="472" text-anchor="middle">model met knoppen</text><rect x="182" y="434" width="164" height="50" rx="5" class="s-ink" stroke-width="1.2" style="fill:var(--accent-soft)"/><text x="264" y="455" text-anchor="middle" class="lbl">Gradient descent</text><text x="264" y="472" text-anchor="middle">stap voor stap omlaag</text><rect x="14" y="492" width="164" height="50" rx="5" class="s-ink" stroke-width="1.2" style="fill:var(--accent-soft)"/><text x="96" y="513" text-anchor="middle" class="lbl">Neuronen in lagen</text><text x="96" y="530" text-anchor="middle">het netwerk</text><rect x="182" y="492" width="164" height="50" rx="5" class="s-ink" stroke-width="1.2" style="fill:var(--accent-soft)"/><text x="264" y="513" text-anchor="middle" class="lbl">Backpropagation</text><text x="264" y="530" text-anchor="middle">schuld terugsturen</text>
+        <rect x="6" y="192" width="348" height="174" rx="8" class="f-surface s-ink" stroke-width="1.5"/><text x="20" y="216" class="big">Deel 2 · Het taalmodel</text><text x="20" y="234">een heel groot netwerk dat tekst voorspelt</text><rect x="14" y="248" width="164" height="50" rx="5" class="s-ink" stroke-width="1.2" style="fill:var(--accent-soft)"/><text x="96" y="269" text-anchor="middle" class="lbl">Tokens</text><text x="96" y="286" text-anchor="middle">tekst wordt nummers</text><rect x="182" y="248" width="164" height="50" rx="5" class="s-ink" stroke-width="1.2" style="fill:var(--accent-soft)"/><text x="264" y="269" text-anchor="middle" class="lbl">Embeddings</text><text x="264" y="286" text-anchor="middle">betekenis als plek</text><rect x="14" y="306" width="164" height="50" rx="5" class="s-ink" stroke-width="1.2" style="fill:var(--accent-soft)"/><text x="96" y="327" text-anchor="middle" class="lbl">Attention</text><text x="96" y="344" text-anchor="middle">woorden zien elkaar</text><rect x="182" y="306" width="164" height="50" rx="5" class="s-ink" stroke-width="1.2" style="fill:var(--accent-soft)"/><text x="264" y="327" text-anchor="middle" class="lbl">Volgend token</text><text x="264" y="344" text-anchor="middle">trainen en afstemmen</text>
+        <rect x="6" y="378" width="348" height="174" rx="8" class="f-surface s-ink" stroke-width="1.5"/><text x="20" y="402" class="big">Deel 1 · Het fundament</text><text x="20" y="420">hoe een machine leert</text><rect x="14" y="434" width="164" height="50" rx="5" class="s-ink" stroke-width="1.2" style="fill:var(--accent-soft)"/><text x="96" y="455" text-anchor="middle" class="lbl">Parameters en loss</text><text x="96" y="472" text-anchor="middle">model met knoppen</text><rect x="182" y="434" width="164" height="50" rx="5" class="s-ink" stroke-width="1.2" style="fill:var(--accent-soft)"/><text x="264" y="455" text-anchor="middle" class="lbl">Gradient descent</text><text x="264" y="472" text-anchor="middle">stapjes omlaag</text><rect x="14" y="492" width="164" height="50" rx="5" class="s-ink" stroke-width="1.2" style="fill:var(--accent-soft)"/><text x="96" y="513" text-anchor="middle" class="lbl">Neuronen in lagen</text><text x="96" y="530" text-anchor="middle">het netwerk</text><rect x="182" y="492" width="164" height="50" rx="5" class="s-ink" stroke-width="1.2" style="fill:var(--accent-soft)"/><text x="264" y="513" text-anchor="middle" class="lbl">Backpropagation</text><text x="264" y="530" text-anchor="middle">schuld terugsturen</text>
       </svg>
     </div>
     <figcaption>Lees van onder naar boven. Elke laag steunt op de laag eronder: een agent gebruikt een taalmodel, en een taalmodel is een neuraal netwerk dat met gradient descent is getraind.</figcaption>
@@ -2188,7 +2188,8 @@
 
   <h2>Prompt, RAG, fine-tuning of een agent?</h2>
   <p>Vier manieren om een model te laten doen wat jij nodig hebt. Ze lossen verschillende problemen op. Begin altijd met de eenvoudigste.</p>
-  <div class="tabel-wrap">
+  <p class="schuif-hint" aria-hidden="true">Schuif de tabel opzij om alle kolommen te zien →</p>
+  <div class="tabel-wrap" tabindex="0" role="region" aria-label="Tabel: prompt, RAG, fine-tuning of een agent">
   <table class="keuze">
     <thead><tr><th scope="col">Techniek</th><th scope="col">Voor welk probleem</th><th scope="col">Wat verandert er</th><th scope="col">Let op</th></tr></thead>
     <tbody>

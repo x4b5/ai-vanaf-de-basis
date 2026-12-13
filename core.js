@@ -557,10 +557,27 @@
             const m = re.exec(rest.nodeValue);
             if (!m) continue;
             gehad.add(i);
-            const na = rest.splitText(m.index), daarna = na.splitText(m[1].length);
+            const na = rest.splitText(m.index); let daarna = na.splitText(m[1].length);
             const knop = h('button', { type: 'button', class: 'term', 'aria-expanded': 'false', 'aria-controls': 'term-uitleg', text: m[1] });
             knop.addEventListener('click', e => { e.stopPropagation(); toonUitleg(knop, w); });
             na.parentNode.replaceChild(knop, na);
+            // een knop mag niet los van een openingshaakje of leesteken erna op een nieuwe regel belanden
+            const voor = knop.previousSibling, haakje = voor && voor.nodeType === 3 && /[(«]$/.test(voor.nodeValue);
+            const leesteken = /^[,.;:)!?»]+/.exec(daarna.nodeValue);
+            if (haakje || leesteken) {
+              const bijeen = h('span', { class: 'bijeen' });
+              knop.parentNode.insertBefore(bijeen, knop);
+              if (haakje) {
+                bijeen.appendChild(document.createTextNode(voor.nodeValue.slice(-1)));
+                voor.nodeValue = voor.nodeValue.slice(0, -1);
+              }
+              bijeen.appendChild(knop);
+              if (leesteken) {
+                const na2 = daarna.splitText(leesteken[0].length);
+                bijeen.appendChild(daarna);
+                daarna = na2;
+              }
+            }
             // verder zoeken in de tekst na deze term (het stuk ervoor is al doorzocht op deze termen)
             rest = daarna.nodeValue ? daarna : null;
             k = -1;

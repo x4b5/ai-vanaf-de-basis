@@ -278,7 +278,7 @@
   /* ---------- 3b: hoogtekaart met twee knoppen ---------- */
   lab('leren', () => {
     const cv = $('#kaart-canvas'), ctx = cv.getContext('2d'), CW = cv.width, CH = cv.height;
-    const M = { l: 78, r: 16, t: 14, b: 64 }, W0 = -0.5, W1 = 5, B0 = -1.5, B1 = 4;
+    const M = { l: 100, r: 16, t: 14, b: 64 }, W0 = -0.5, W1 = 5, B0 = -1.5, B1 = 4;
     const px = w => M.l + (w - W0) / (W1 - W0) * (CW - M.l - M.r), py = b => CH - M.b - (b - B0) / (B1 - B0) * (CH - M.t - M.b);
     const vw = x => W0 + (x - M.l) / (CW - M.l - M.r) * (W1 - W0), vb = y => B0 + (CH - M.b - y) / (CH - M.t - M.b) * (B1 - B0);
     const mx = X.reduce((a, c) => a + c, 0) / N, my = Y.reduce((a, c) => a + c, 0) / N;
@@ -320,7 +320,7 @@
       ctx.fillStyle = I; ctx.fillText('helling (€ per m²)', (M.l + CW - M.r) / 2, CH - 28);
       ctx.fillStyle = Mu; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
       [-1, 0, 1, 2, 3].forEach(t => ctx.fillText(t === 0 ? '0' : (t * 100) + 'k', M.l - 8, py(t)));
-      ctx.save(); ctx.translate(18, (M.t + CH - M.b) / 2); ctx.rotate(-Math.PI / 2); ctx.textAlign = 'center'; ctx.fillStyle = I; ctx.fillText('startpunt (€)', 0, 0); ctx.restore();
+      ctx.save(); ctx.translate(15, (M.t + CH - M.b) / 2); ctx.rotate(-Math.PI / 2); ctx.textAlign = 'center'; ctx.fillStyle = I; ctx.fillText('startpunt (€)', 0, 0); ctx.restore();
       // optimum
       ctx.strokeStyle = I; ctx.lineWidth = 3; const ox = px(WOPT), oy = py(BOPT);
       ctx.beginPath(); ctx.moveTo(ox - 8, oy - 8); ctx.lineTo(ox + 8, oy + 8); ctx.moveTo(ox + 8, oy - 8); ctx.lineTo(ox - 8, oy + 8); ctx.stroke();
@@ -421,6 +421,10 @@
         r.setAttribute('stroke-width', 1 + Math.abs(w[i]) * 2.4);
         r.setAttribute('opacity', w[i] === 0 ? 0.3 : 0.9);
         wl[i].textContent = '× ' + nl(w[i], 1);
+        // label boven de lijn houden, ook als die dik is of schuin loopt
+        const helling = Math.abs((cy - ys[i]) / (ex1 - ex0));
+        const opLijn = ys[i] + 0.42 * (cy - ys[i]), dik = (1 + Math.abs(w[i]) * 2.4) / 2;
+        wl[i].setAttribute('y', (ys[i] > cy ? opLijn + 18 + dik + helling * 22 : opLijn - 8 - dik - helling * 22).toFixed(1));
         xv[i].textContent = i === 2 ? x[i] : nl(x[i], 2);
       });
       bl.textContent = 'bias ' + nl(b, 1);
