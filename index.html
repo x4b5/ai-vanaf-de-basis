@@ -473,6 +473,27 @@
     <figcaption>Een vereenvoudigde tokenizer met een kleine, met de hand samengestelde lijst van Nederlandse woorddelen. Echte tokenizers werken volgens hetzelfde principe met een veel grotere, automatisch geleerde lijst, en knippen daardoor op andere plekken.</figcaption>
   </figure>
 
+  <h2>Hoe ontstaat de woordenlijst?</h2>
+  <p>De bekendste methode heet <b>Byte Pair Encoding</b>, kortweg BPE. Het recept is verrassend eenvoudig. Begin met losse letters. Tel in een grote berg tekst welke twee stukjes het vaakst naast elkaar staan. Voeg dat paar samen tot één nieuw stukje en zet het in de woordenlijst. Tel opnieuw en herhaal, tot de lijst groot genoeg is.</p>
+  <p>Wat vaak voorkomt, wordt zo vanzelf één token: eerst klankjes als «en» en «er», later hele woorddelen als «werk» en «ge». Niemand vertelt het algoritme wat een woorddeel is. Het komt <span class="mark">alleen uit tellen</span>.</p>
+
+  <figure class="lab">
+    <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>Bouw zelf een woordenlijst</h2></div>
+    <div class="lab-body">
+      <div class="row"><button class="btn primair" type="button" id="bpe-stap">Voeg het vaakste paar samen</button><button class="btn" type="button" id="bpe-vijf">Nog 5 stappen</button><button class="btn" type="button" id="bpe-reset">Opnieuw</button>
+        <span class="bpe-stand">Stap <b class="num" id="bpe-n">0</b> · woordenlijst <b class="num" id="bpe-v"></b> tokens · oefentekst <b class="num" id="bpe-t"></b> tokens lang</span></div>
+      <div class="cols">
+        <div class="stack"><span class="sub">De oefentekst, in de huidige stukjes</span><div class="bpe-woorden" id="bpe-woorden"></div></div>
+        <div class="stack"><span class="sub">Paren die het vaakst naast elkaar staan</span><div class="kansen" id="bpe-paren"></div></div>
+      </div>
+      <div class="stack"><span class="sub">Samengevoegd, in volgorde</span><div class="chips" id="bpe-merges"></div></div>
+      <label class="ctl" for="bpe-test"><span class="ctl-l">Knip een nieuw woord met de geleerde lijst</span><input type="text" id="bpe-test" value="verwerken" autocomplete="off" spellcheck="false"></label>
+      <div class="chips" id="bpe-test-uit"></div>
+    </div>
+    <p class="opdracht"><b>Opdracht.</b> Druk een paar keer op de knop. Het gemarkeerde paar in de oefentekst wordt samengevoegd. Na hoeveel stappen is «werk» één token? Kijk ook hoe de oefentekst steeds minder tokens lang wordt, en knip daarna een woord dat er niet in staat, zoals «verwerken» of «werkend».</p>
+    <figcaption>Een echte BPE-tokenizer die hier traint op vijftien werkwoordsvormen. Het getal achter elk woord is hoe vaak het in de oefentekst staat; paren in veelvoorkomende woorden tellen dus zwaarder. Echte tokenizers trainen op miljarden woorden en maken tienduizenden van zulke stappen.</figcaption>
+  </figure>
+
   <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
     <li>Een token is een stukje tekst met een vast nummer: een woord, een deel van een woord of een leesteken.</li>
     <li>Door woorddelen te gebruiken kan een model elk woord aan, ook onbekende.</li>

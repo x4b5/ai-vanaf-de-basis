@@ -235,6 +235,15 @@ canvas.veld { width: 100%; max-width: 380px; aspect-ratio: 1; border: 2px solid 
 .chip.t0 b { background: var(--accent-soft); } .chip.t1 b { background: var(--marker); color: var(--on-marker); }
 .chip.t2 b { background: var(--good-soft); } .chip.t3 b { background: var(--loss-soft); }
 .chip.nieuw-woord { margin-left: 10px; }
+.bpe-stand { font-size: 0.95rem; flex: 1 1 260px; }
+.bpe-woorden { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.bpe-woord { display: inline-flex; align-items: baseline; gap: 2px; }
+.bpe-woord b { font-family: var(--mono); font-weight: 500; font-size: 0.95rem; padding: 2px 5px; border: 1.5px solid var(--line); border-radius: 3px; background: var(--paper); }
+.bpe-woord b.paar { background: var(--marker); color: var(--on-marker); border-color: var(--ink); }
+.bpe-woord small { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); margin-left: 3px; }
+.kans.eerste span:first-child { background: var(--marker); color: var(--on-marker); border-radius: 3px; padding: 0 4px; }
+div.kans { cursor: default; }
+div.kans:hover { background: none; }
 .zin { display: flex; flex-wrap: wrap; gap: 6px; font-family: var(--mono); font-size: 1.05rem; min-height: 44px; align-items: center; padding: 10px 12px; background: var(--paper); border: 1.5px solid var(--line); border-radius: 6px; }
 .zin .laatste { background: var(--marker); color: var(--on-marker); padding: 0 5px; border-radius: 3px; }
 .kansen { display: flex; flex-direction: column; gap: 5px; }

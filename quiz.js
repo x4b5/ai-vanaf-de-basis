@@ -75,6 +75,9 @@ window.QUIZ = {
     { q: 'Waarom knippen taalmodellen tekst in woorddelen en niet in hele woorden?',
       a: ['Woorddelen zijn makkelijker te lezen voor mensen.', 'Met een beperkte lijst woorddelen kun je elk woord opbouwen, ook woorden die nieuw of zeldzaam zijn.', 'Hele woorden nemen te veel schijfruimte in.'], c: 1,
       why: 'Juist. Een vaste lijst hele woorden zou altijd tekortschieten; met stukjes kan het model alles aan.' },
+    { q: 'Hoe ontstaat de woordenlijst van een tokenizer zoals BPE?',
+      a: ['Taalkundigen schrijven alle woorddelen op.', 'Een algoritme telt welke twee stukjes het vaakst naast elkaar staan, voegt die samen en herhaalt dat.', 'Elk woord uit het woordenboek krijgt een nummer.'], c: 1,
+      why: 'Klopt. Door steeds het vaakste paar samen te voegen worden veelvoorkomende woorddelen vanzelf één token.' },
     { q: 'Wat krijgt het model uiteindelijk binnen?',
       a: ['De letters van de tekst.', 'Een rij nummers: voor elk token het nummer uit de woordenlijst.', 'Een plaatje van de tekst.'], c: 1,
       why: 'Klopt. Het model ziet geen letters en weet dus ook niet vanzelf hoe een woord gespeld is.' }

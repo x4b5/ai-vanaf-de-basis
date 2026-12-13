@@ -43,6 +43,69 @@
     render();
   });
 
+  /* ---------- 8b: Byte Pair Encoding ---------- */
+  lab('tokens', () => {
+    const OEFEN = [['werken', 6], ['werkt', 5], ['gewerkt', 2], ['spelen', 5], ['speelt', 4], ['gespeeld', 2], ['maken', 6], ['maakt', 4], ['gemaakt', 3],
+      ['lopen', 4], ['loopt', 3], ['gelopen', 2], ['kopen', 3], ['koopt', 2], ['verkopen', 2]];
+    let woorden, merges;
+    function paren() {
+      const tel = new Map();
+      woorden.forEach(w => { for (let i = 0; i < w.st.length - 1; i++) { const k = w.st[i] + '\u0001' + w.st[i + 1]; tel.set(k, (tel.get(k) || 0) + w.n); } });
+      return Array.from(tel, ([k, n]) => { const d = k.split('\u0001'); return { a: d[0], b: d[1], n }; })
+        .sort((x, y) => y.n - x.n || (x.a + x.b).length - (y.a + y.b).length || (x.a + x.b < y.a + y.b ? -1 : 1));
+    }
+    function voegSamen(st, a, b) {
+      const uit = [];
+      for (let i = 0; i < st.length; i++) { if (i < st.length - 1 && st[i] === a && st[i + 1] === b) { uit.push(a + b); i++; } else uit.push(st[i]); }
+      return uit;
+    }
+    function knip(woord) { let st = woord.toLowerCase().split(''); merges.forEach(m => { st = voegSamen(st, m.a, m.b); }); return st; }
+    function stap() { const p = paren()[0]; if (!p) return; merges.push(p); woorden.forEach(w => { w.st = voegSamen(w.st, p.a, p.b); }); }
+    function render() {
+      const ps = paren(), top = ps[0], vocab = new Set();
+      woorden.forEach(w => w.st.forEach(t => vocab.add(t)));
+      merges.forEach(m => vocab.add(m.a + m.b));
+      const letters = new Set(OEFEN.map(o => o[0]).join('').split(''));
+      $('#bpe-n').textContent = merges.length;
+      $('#bpe-v').textContent = letters.size + merges.length;
+      $('#bpe-t').textContent = woorden.reduce((s, w) => s + w.st.length * w.n, 0);
+      const wb = $('#bpe-woorden'); wb.textContent = '';
+      woorden.forEach(w => {
+        const rij = h('span', { class: 'bpe-woord' });
+        w.st.forEach((t, i) => {
+          const isPaar = top && ((t === top.a && w.st[i + 1] === top.b) || (i > 0 && w.st[i - 1] === top.a && t === top.b));
+          rij.appendChild(h('b', { class: isPaar ? 'paar' : '', text: t }));
+        });
+        rij.appendChild(h('small', { text: '×' + w.n }));
+        wb.appendChild(rij);
+      });
+      const pb = $('#bpe-paren'); pb.textContent = '';
+      const max = top ? top.n : 1;
+      ps.slice(0, 6).forEach((p, i) => {
+        const balk = document.createElement('i'); balk.style.width = (p.n / max * 100) + '%';
+        pb.appendChild(h('div', { class: 'kans' + (i === 0 ? ' eerste' : '') }, [h('span', { text: p.a + ' + ' + p.b }), h('span', null, [balk]), h('span', { text: p.n + '×' })]));
+      });
+      if (!top) pb.appendChild(h('p', { class: 'melding', text: 'Elk woord is één token geworden. Er valt niets meer samen te voegen.' }));
+      const mb = $('#bpe-merges'); mb.textContent = '';
+      if (!merges.length) mb.appendChild(h('span', { class: 'sub', text: 'Nog niets. De woordenlijst bestaat alleen uit losse letters.' }));
+      merges.forEach((m, i) => mb.appendChild(h('span', { class: 'chip t' + (i % 4) }, [h('b', { text: m.a + m.b }), h('small', { text: i + 1 })])));
+      toets();
+      $('#bpe-stap').disabled = $('#bpe-vijf').disabled = !top;
+    }
+    function toets() {
+      const tb = $('#bpe-test-uit'); tb.textContent = '';
+      const st = knip($('#bpe-test').value.replace(/[^A-Za-zÀ-ÿ]/g, ''));
+      st.forEach((t, i) => tb.appendChild(h('span', { class: 'chip t' + (i % 4) }, [h('b', { text: t })])));
+      if (st.length) tb.appendChild(h('span', { class: 'sub', text: st.length + (st.length === 1 ? ' token' : ' tokens') }));
+    }
+    function reset() { woorden = OEFEN.map(o => ({ st: o[0].split(''), n: o[1] })); merges = []; render(); }
+    $('#bpe-stap').addEventListener('click', () => { stap(); render(); });
+    $('#bpe-vijf').addEventListener('click', () => { for (let i = 0; i < 5; i++) stap(); render(); });
+    $('#bpe-reset').addEventListener('click', reset);
+    $('#bpe-test').addEventListener('input', toets);
+    reset();
+  });
+
   /* ---------- 9: embeddings ---------- */
   lab('embeddings', () => {
     const WOORDEN = {
