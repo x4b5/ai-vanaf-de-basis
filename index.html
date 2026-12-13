@@ -545,7 +545,10 @@
   <figure class="lab">
     <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>Een taalmodel van veertig zinnetjes</h2></div>
     <div class="lab-body">
-      <div class="zin" id="vw-zin"></div>
+      <div class="row"><span class="sub">Het model kijkt terug</span>
+        <div class="seg" id="vw-terug"><button type="button" data-v="1" aria-pressed="true">1 woord</button><button type="button" data-v="2" aria-pressed="false">2 woorden</button></div></div>
+      <div class="zin" id="vw-zin" aria-live="polite"></div>
+      <div id="vw-stand"></div>
       <div class="cols">
         <div class="stack"><span class="sub">Kansen voor het volgende woord <span id="vw-na"></span></span><div class="kansen" id="vw-kansen"></div></div>
         <div class="stack">
@@ -556,9 +559,11 @@
         </div>
       </div>
     </div>
-    <p class="opdracht"><b>Opdracht.</b> Laat het model een paar zinnen afschrijven. Zet de temperatuur op 0,2 en kijk hoe eentonig het wordt; zet hem daarna op 2,0. Je kunt ook zelf een woord kiezen door op een balk te klikken.</p>
-    <figcaption>Dit model is echt getraind, hier in je browser, door te tellen welk woord op welk woord volgt in veertig korte zinnen over een kat, een hond en een tuin. Het kijkt maar één woord terug. Daardoor ontsporen de zinnen snel: het model weet aan het eind niet meer hoe de zin begon.</figcaption>
+    <p class="opdracht"><b>Opdracht.</b> Laat het model een paar zinnen afschrijven met 1 woord terugkijken. Kloppen ze? Zet het daarna op 2 woorden. De zinnen lopen beter, maar let op het label onder de zin: hoe vaak schrijft het model letterlijk een zin uit zijn trainingsdata over? Speel ook met de temperatuur: 0,2 is eentonig, 2,0 wordt rommelig. Je kunt zelf een woord kiezen door op een balk te klikken.</p>
+    <figcaption>Dit model is echt getraind, hier in je browser, door te tellen welk woord volgt op welk woord (of welk paar woorden) in veertig korte zinnen over een kat, een hond en een tuin. Met één woord terug ontsporen de zinnen snel, omdat het model niet meer weet hoe de zin begon. Met twee woorden gaat het beter, maar met zo weinig voorbeelden kan het model weinig anders dan zinnen naschrijven. Dat is overfitting uit hoofdstuk 7.</figcaption>
   </figure>
+
+  <p>Het lab laat een dilemma zien. Meer woorden terugkijken geeft betere zinnen, maar elke combinatie van woorden moet dan in de trainingsdata voorkomen. Bij tien woorden terug heb je voor bijna elke combinatie nul voorbeelden. Tellen werkt dan niet meer. Het model moet kunnen <i>generaliseren</i>: begrijpen dat «de kat» en «de poes» op elkaar lijken (embeddings, hoofdstuk 9) en zelf bepalen welke eerdere woorden ertoe doen. Dat laatste is precies wat attention doet, in het volgende hoofdstuk.</p>
 
   <p>Let op wat het model <i>niet</i> doet. Het zoekt geen feiten op en controleert niets. Het kiest wat waarschijnlijk klinkt. Meestal valt dat samen met wat waar is, omdat ware zinnen vaker geschreven zijn. Soms niet. Dan krijg je een vlot geformuleerde, zelfverzekerde onwaarheid: een <b>hallucinatie</b>. Dat is geen storing, maar een gevolg van hoe het model werkt.</p>
 

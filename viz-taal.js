@@ -106,26 +106,41 @@
       'de krant ligt op de mat', 'de man zit op de bank', 'de vrouw zit in de tuin', 'het kind slaapt in het huis', 'de hond slaapt op de bank',
       'de vogel ziet de zon', 'de kat drinkt melk', 'het kind drinkt melk in de tuin', 'de man ziet de vrouw', 'de vrouw ziet het kind',
       'de fiets staat in de tuin', 'de man fietst door de stad', 'de hond rent naar de boom', 'het kind speelt met de hond', 'de kat speelt met het kind'];
-    const telling = {};
-    const alles = CORPUS.join(' . ').split(' ').concat(['.']);
-    alles.forEach((w, i) => { const v = alles[(i + 1) % alles.length]; (telling[w] = telling[w] || {})[v] = (telling[w][v] || 0) + 1; });
+    const alles = ['.'].concat(CORPUS.join(' . ').split(' '), ['.']);
+    const een = {}, twee = {}, ZINNEN = new Set(CORPUS);
+    const tel = (tab, k, v) => { (tab[k] = tab[k] || {})[v] = (tab[k][v] || 0) + 1; };
+    for (let i = 1; i < alles.length - 1; i++) { tel(een, alles[i], alles[i + 1]); tel(twee, alles[i - 1] + ' ' + alles[i], alles[i + 1]); }
+    tel(een, '.', alles[1]);
     const r = rng(Date.now() % 100000);
     const temp = $('#vw-temp');
-    let zin, timer = null;
-    function kansen(woord) {
-      const t = telling[woord], T = +temp.value, ks = Object.keys(t);
-      const ruw = ks.map(k => Math.pow(t[k], 1 / T)), tot = ruw.reduce((a, b) => a + b, 0);
+    let zin, terug = 1, timer = null, terugval = false;
+    const metBegin = () => ['.'].concat(zin);
+    function kansen() {
+      const z = metBegin(), w1 = z[z.length - 1], T = +temp.value;
+      let t = een[w1];
+      terugval = false;
+      if (terug === 2) { const k = z[z.length - 2] + ' ' + w1; if (twee[k]) t = twee[k]; else terugval = true; }
+      const ks = Object.keys(t), ruw = ks.map(k => Math.pow(t[k], 1 / T)), tot = ruw.reduce((a, b) => a + b, 0);
       return ks.map((k, i) => ({ w: k, p: ruw[i] / tot })).sort((a, b) => b.p - a.p);
     }
     function trek(ks) { let x = r(), i = 0; while (i < ks.length - 1 && x > ks[i].p) { x -= ks[i].p; i++; } return ks[i].w; }
     function voegToe(w) { zin.push(w); if (zin.length > 44) { const i = zin.indexOf('.'); zin = zin.slice(i >= 0 ? i + 1 : 10); } render(); }
     function stop() { if (timer) { clearInterval(timer); timer = null; } $('#vw-af').textContent = 'Schrijf de zin af'; }
+    function laatsteZin() {
+      // de laatst afgemaakte zin: woorden tussen de voorlaatste en de laatste punt
+      if (zin[zin.length - 1] !== '.') return null;
+      const z = metBegin(), eind = z.length - 1; let b = eind - 1;
+      while (b >= 0 && z[b] !== '.') b--;
+      return b >= 0 ? z.slice(b + 1, eind).join(' ') : null;
+    }
     function render() {
-      const laatste = zin[zin.length - 1], T = +temp.value, ks = kansen(laatste);
+      const ks = kansen(), T = +temp.value, z = metBegin();
+      const ctx = terugval ? 1 : terug;
       const zb = $('#vw-zin'); zb.textContent = '';
-      zin.forEach((w, i) => zb.appendChild(h('span', { class: i === zin.length - 1 ? 'laatste' : '', text: w })));
+      zin.forEach((w, i) => zb.appendChild(h('span', { class: i >= zin.length - ctx ? 'laatste' : '', text: w })));
       zb.appendChild(h('span', { text: '▁', 'aria-hidden': 'true' }));
-      $('#vw-na').textContent = 'na «' + laatste + '»';
+      const ctxWoorden = z.slice(-ctx).join(' ');
+      $('#vw-na').textContent = 'na «' + ctxWoorden + '»';
       $('#vw-temp-out').textContent = nl(T, 1);
       $('#vw-temp-woord').textContent = T < 0.6 ? 'voorspelbaar' : T <= 1.3 ? 'gebalanceerd' : 'avontuurlijk';
       const kb = $('#vw-kansen'); kb.textContent = '';
@@ -135,18 +150,31 @@
         b.addEventListener('click', () => { stop(); voegToe(k.w); });
         kb.appendChild(b);
       });
-      $('#vw-info').textContent = 'Het model kijkt alleen naar het gemarkeerde woord, «' + laatste + '». Wat daarvoor stond, telt niet mee. Geleerd uit ' + CORPUS.length + ' zinnen met ' + (Object.keys(telling).length - 1) + ' verschillende woorden.';
+      if (ks.length > 7) kb.appendChild(h('span', { class: 'sub', text: '+ ' + (ks.length - 7) + ' woorden met een kleine kans' }));
+      let info = terug === 1
+        ? 'Het model kijkt alleen naar het gemarkeerde woord. Wat daarvoor stond, telt niet mee.'
+        : terugval
+          ? 'Het model kijkt naar de laatste twee woorden, maar deze combinatie kwam in de trainingsdata nooit voor. Het valt terug op alleen het laatste woord.'
+          : 'Het model kijkt naar de twee gemarkeerde woorden. Daardoor heeft het minder keus en lopen de zinnen beter.';
+      const af = laatsteZin();
+      const stand = $('#vw-stand'); stand.textContent = '';
+      if (af) stand.appendChild(ZINNEN.has(af)
+        ? h('span', { class: 'pil fout', text: 'Letterlijk uit de trainingsdata' })
+        : h('span', { class: 'pil goed', text: 'Nieuwe zin: staat niet in de trainingsdata' }));
+      $('#vw-info').textContent = info + ' Geleerd uit ' + CORPUS.length + ' zinnen met ' + (Object.keys(een).length - 1) + ' verschillende woorden.';
     }
-    $('#vw-kies').addEventListener('click', () => { stop(); voegToe(trek(kansen(zin[zin.length - 1]))); });
+    const volgend = () => trek(kansen());
+    $('#vw-kies').addEventListener('click', () => { stop(); voegToe(volgend()); });
     $('#vw-af').addEventListener('click', () => {
       if (timer) { stop(); return; }
       let n = 0; $('#vw-af').textContent = 'Stop';
-      const tik = () => { const w = trek(kansen(zin[zin.length - 1])); voegToe(w); n++; if (w === '.' || n >= 20) stop(); };
-      if (reduced()) { while (true) { const w = trek(kansen(zin[zin.length - 1])); voegToe(w); n++; if (w === '.' || n >= 20) break; } stop(); return; }
+      const tik = () => { const w = volgend(); voegToe(w); n++; if (w === '.' || n >= 20) stop(); };
+      if (reduced()) { while (true) { const w = volgend(); voegToe(w); n++; if (w === '.' || n >= 20) break; } stop(); return; }
       timer = setInterval(tik, 240);
     });
-    $('#vw-nieuw').addEventListener('click', () => { stop(); zin = ['de']; render(); });
+    $('#vw-nieuw').addEventListener('click', () => { stop(); zin = [r() < 0.7 ? 'de' : 'het']; render(); });
     temp.addEventListener('input', render);
+    terug = +seg($('#vw-terug'), v => { terug = +v; render(); });
     zin = ['de', 'kat', 'ziet', 'de']; render();
     return { stop };
   });
