@@ -36,7 +36,7 @@ window.QUIZ = {
       a: ['Alles proberen geeft juist een slechter model, omdat het dan de voorbeelden uit het hoofd leert.', 'Met veel knoppen zijn er onvoorstelbaar veel combinaties; dat is niet door te rekenen.', 'Knoppen mogen alleen in kleine stapjes bewegen, dus een model mag niet ver van zijn startstand af.'], c: 1,
       why: 'Klopt. Het aantal combinaties groeit explosief met elke extra knop. Gradient descent hoeft alleen lokaal de helling te kennen.' },
     { q: 'Waarom schat een trainer de helling op een batch in plaats van op alle voorbeelden?',
-      a: ['Omdat een schatting op een klein groepje veel sneller is, en goed genoeg.', 'Omdat de helling over alle voorbeelden samen verkeerd uitkomt.', 'Omdat het model maar een paar voorbeelden tegelijk kan onthouden.'], c: 0,
+      a: ['Omdat een klein groepje veel sneller is, en goed genoeg.', 'Omdat de helling over alle voorbeelden samen verkeerd uitkomt.', 'Omdat het model maar een paar voorbeelden tegelijk kan onthouden.'], c: 0,
       why: 'Precies. Zoals één lepel soep proeven: niet perfect, maar genoeg om te weten welke kant je op moet.' },
   ],
   'neuron': [
