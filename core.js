@@ -414,6 +414,7 @@
     termen();
     herhaaltoets();
     keten();
+    kopieerKnoppen();
     zoeken();
     bouwNav();
     $('#nav-toggle').addEventListener('click', () => {
@@ -448,6 +449,22 @@
     new MutationObserver(herteken).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     themaKnop();
     toon();
+  }
+
+  /* opdrachten voor een echte chatbot: kopieerknop bij elke prompt (alleen als het klembord beschikbaar is) */
+  function kopieerKnoppen() {
+    if (!navigator.clipboard || !navigator.clipboard.writeText) return;
+    $$('.echt-vraag').forEach(box => {
+      const tekst = $('p', box).textContent;
+      const knop = h('button', { class: 'kopieer', type: 'button', text: 'Kopieer', 'aria-label': 'Kopieer deze vraag' });
+      knop.addEventListener('click', () => {
+        navigator.clipboard.writeText(tekst).then(() => {
+          knop.textContent = 'Gekopieerd';
+          setTimeout(() => { knop.textContent = 'Kopieer'; }, 1600);
+        }, () => { knop.textContent = 'Lukt niet'; });
+      });
+      box.appendChild(knop);
+    });
   }
 
   /* licht of donker: volgt het systeem tot je zelf kiest; de keuze wordt onthouden */

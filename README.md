@@ -20,6 +20,9 @@ Wie de wiskunde wil zien, klapt het blok *De formule erachter* open.
 Het slothoofdstuk zet alle vijftien problemen en oplossingen onder elkaar en heeft een herhaaltoets
 die vragen die je eerder fout had vaker terug laat komen.
 
+De hoofdstukken 8 tot en met 15 sluiten af met een vraag die je aan een echte chatbot kunt stellen,
+zodat je het principe terugziet in een model dat je zelf gebruikt.
+
 Alle modellen rekenen echt in de browser: er wordt niets naar een server gestuurd.
 De voortgang van de toetsen wordt alleen in de browser zelf bewaard.
 

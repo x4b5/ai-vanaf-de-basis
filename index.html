@@ -74,6 +74,7 @@
   </ol>
   <p>Wie de wiskunde wil zien, klapt per hoofdstuk het blok <b>De formule erachter</b> open. Je kunt alles volgen zonder dat te doen.</p>
   <p>Vaktermen die al eerder voorkwamen of later uitgelegd worden, zijn <span class="term-voorbeeld">gestippeld onderstreept</span>. Klik erop voor een korte uitleg en een link naar het hoofdstuk waar ze thuishoren.</p>
+  <p>In de hoofdstukken 8 tot en met 15 staat ook een vraag die je aan een echte chatbot kunt stellen. Zo zie je het principe terug in een model dat je zelf gebruikt.</p>
 
   <h2>Het leerpad</h2>
   <div class="route" id="route"></div>
@@ -739,6 +740,11 @@
     <figcaption>Een echte BPE-tokenizer die hier traint op vijftien werkwoordsvormen. Het getal achter elk woord is hoe vaak het in de oefentekst staat; paren in veelvoorkomende woorden tellen dus zwaarder. Echte tokenizers trainen op miljarden woorden en maken tienduizenden van zulke stappen.</figcaption>
   </figure>
 
+  <aside class="block echt"><h2>Probeer het bij een echte chatbot</h2>
+    <p>Vraag een chatbot om letters te tellen in een lang woord.</p>
+    <div class="echt-vraag"><p>Hoe vaak komt de letter e voor in het woord «verkeersveiligheidsbeleid»?</p></div>
+    <p>Het goede antwoord is 7. Het model ziet geen letters maar tokens, stukjes van een paar letters tegelijk, en daardoor gaat tellen soms mis. Nieuwere modellen schrijven het woord vaak eerst letter voor letter uit. Dan wordt elke letter een eigen token en lukt het wel.</p></aside>
+
   <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
     <li>Een token is een stukje tekst met een vast nummer: een woord, een deel van een woord of een leesteken.</li>
     <li>Door woorddelen te gebruiken kan een model elk woord aan, ook onbekende.</li>
@@ -871,6 +877,11 @@
 
   <p>Onthoud dit hoofdstuk goed. Embeddings komen terug bij attention (hoofdstuk 11), en ze zijn de motor achter het zoeken in documenten bij RAG (hoofdstuk 14).</p>
 
+  <aside class="block echt"><h2>Probeer het bij een echte chatbot</h2>
+    <p>Laat een chatbot een verband doortrekken, net als de pijlen in het lab.</p>
+    <div class="echt-vraag"><p>Koning staat tot koningin als oom staat tot …? En Parijs staat tot croissant als Amsterdam staat tot …?</p></div>
+    <p>Niemand heeft het model deze verbanden als regel verteld. Ze zitten in wat het tijdens het trainen leerde, te beginnen bij de plekken die woorden in de betekenisruimte kregen. Bedenk er zelf een paar, ook vreemde, en kijk hoe ver het verband reikt.</p></aside>
+
   <details class="formule"><summary>De formule erachter</summary><div class="f-body">
     <p>Hoe dicht twee embeddings bij elkaar liggen, meet je meestal met de <b>cosinusgelijkenis</b>, gebaseerd op de hoek tussen de twee pijlen vanuit het nulpunt. Wijzen ze dezelfde kant op, dan is de uitkomst 1. Staan ze haaks, dan is die 0. Wijzen ze precies tegengesteld, dan is die −1.</p>
     <div class="f">gelijkenis(a, b) = (a · b) / (lengte van a × lengte van b)</div>
@@ -1001,6 +1012,11 @@
 
   <p>Let op wat het model <i>niet</i> doet. Het zoekt geen feiten op en controleert niets. Het kiest wat waarschijnlijk klinkt. Meestal valt dat samen met wat waar is, omdat ware zinnen vaker geschreven zijn. Soms niet. Dan krijg je een vlot geformuleerde, zelfverzekerde onwaarheid: een <b>hallucinatie</b>. Dat is geen storing, maar een gevolg van hoe het model werkt.</p>
 
+  <aside class="block echt"><h2>Probeer het bij een echte chatbot</h2>
+    <p>Stel dezelfde vraag een paar keer.</p>
+    <div class="echt-vraag"><p>Verzin één openingszin voor een spannend verhaal.</p></div>
+    <p>Laat het antwoord opnieuw genereren, of stel de vraag in een nieuw gesprek. Je krijgt steeds een andere zin. Het model kiest bij elk woord uit een kansverdeling, en met een temperatuur boven nul valt die keuze elke keer anders uit.</p></aside>
+
   <details class="formule"><summary>De formule erachter</summary><div class="f-body">
     <p>Het model geeft voor elk token een score. De functie <b>softmax</b> maakt daar kansen van die samen 100% zijn. De temperatuur <code>T</code> deelt de scores eerst:</p>
     <div class="f">kans(token) = e<sup>score / T</sup> ÷ (som van e<sup>score / T</sup> over alle tokens)</div>
@@ -1088,6 +1104,11 @@
   </figure>
 
   <p>Attention loste ook het snelheidsprobleem op. Tijdens het trainen staat de hele tekst al vast. Elk token kijkt alleen terug, maar hoeft niet te wachten tot zijn voorganger klaar is: alle posities worden tegelijk uitgerekend. Dat is precies waar moderne rekenchips goed in zijn. Daardoor werd het mogelijk om op veel meer tekst te trainen dan voorheen.</p>
+
+  <aside class="block echt"><h2>Probeer het bij een echte chatbot</h2>
+    <p>Leg een chatbot het voorbeeld uit dit hoofdstuk voor.</p>
+    <div class="echt-vraag"><p>In de zin «Het paard sprong niet over het hek omdat het te hoog was»: naar wat verwijst «het»? En als je «hoog» vervangt door «moe»?</p></div>
+    <p>Een goed model wisselt zonder moeite van hek naar paard. Eén woord verderop verandert waar «het» naar verwijst. Attention is het mechanisme dat die verbinding legt.</p></aside>
 
   <details class="formule"><summary>De formule erachter</summary><div class="f-body">
     <p>Elk token maakt van zijn embedding drie nieuwe vectoren: een <b>vraag</b> (query: waar zoek ik naar?), een <b>sleutel</b> (key: wat heb ik te bieden?) en een <b>waarde</b> (value: wat geef ik door?). De aandacht van token A voor token B volgt uit hoe goed de vraag van A past bij de sleutel van B, gemeten met het inproduct uit hoofdstuk 9:</p>
@@ -1197,6 +1218,11 @@
   <p>Een model kan niet beter zijn dan de tekst waarop het oefende. Daar volgen twee dingen uit die je bij elk taalmodel tegenkomt.</p>
   <p><b>Een kennisgrens.</b> De trainingsdata worden op een bepaald moment verzameld. Wat daarna gebeurde, staat er niet in. Vraag je naar iets van na die datum, dan weet het model het niet, en zonder hulp merkt het dat niet eens. Het antwoordt dan met wat vóór die datum waarschijnlijk was. Dat is een van de redenen voor RAG en voor tools zoals een zoekfunctie (hoofdstuk 14 en 15).</p>
   <p><b>De scheefheid van de data.</b> Het model leert patronen, ook de scheve. Staat in de data «de ingenieur … hij» veel vaker dan «de ingenieur … zij», dan vindt het model «hij» waarschijnlijker. Niemand heeft dat zo bedoeld; het zit in de tekst. Fine-tuning en menselijke voorkeuren dempen zulke patronen, maar halen ze er niet volledig uit. Kijk dus kritisch naar wat een model als vanzelfsprekend presenteert.</p>
+
+  <aside class="block echt"><h2>Probeer het bij een echte chatbot</h2>
+    <p>Vraag naar iets wat net gebeurd is. Zet de zoekfunctie uit als dat kan.</p>
+    <div class="echt-vraag"><p>Wat was gisteren het belangrijkste nieuws?</p></div>
+    <p>Zonder zoekfunctie kan het model dit niet weten: zijn kennis stopt bij de datum waarop de trainingsdata werd verzameld. Een goed afgesteld model zegt dat eerlijk. Krijg je toch een stellig antwoord, kijk dan of het een zoekactie deed (hoofdstuk 15) of iets verzon.</p></aside>
 
 <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
     <li>Voortraining op enorme hoeveelheden tekst levert kennis en taalgevoel op.</li>
@@ -1312,6 +1338,13 @@
     <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Met alleen de vraag weet het model niets over de bestelling. Het schrijft «morgen bezorgd», omdat zo’n zin in antwoorden van klantenservices vaak voorkomt. De laag Context voorkomt dat: met de echte verzenddatum en trackcode hoeft het niets te verzinnen. Rol en Vorm veranderen de toon en de lengte, niet de feiten.</p></details>
     <figcaption>Nagespeelde antwoorden die het typische effect van elke laag laten zien. De webwinkel, de klant en het pakket zijn verzonnen.</figcaption>
   </figure>
+
+  <aside class="block echt"><h2>Probeer het bij een echte chatbot</h2>
+    <p>Test of een chatbot iets onthoudt tussen twee gesprekken.</p>
+    <div class="echt-vraag"><p>Mijn lievelingskleur is groen. Onthoud dat.</p></div>
+    <p>Open daarna een nieuw gesprek en vraag:</p>
+    <div class="echt-vraag"><p>Wat is mijn lievelingskleur?</p></div>
+    <p>In een nieuw gesprek begint de context leeg, dus het model weet het niet. Sommige chatbots hebben een geheugenfunctie. Die schrijft zulke feiten op en zet ze in elk nieuw gesprek ongemerkt terug in de context. Het model zelf onthoudt nog steeds niets.</p></aside>
 
   <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
     <li>Een taalmodel onthoudt niets tussen berichten. De app stuurt het hele gesprek steeds opnieuw mee.</li>
@@ -1461,6 +1494,11 @@
     <figcaption>Het handboek van de verzonnen bakkerij De Korenaar. Beide manieren van zoeken rekenen hier echt. Op betekenis: elke tekst krijgt een embedding van 8 getallen, één per thema, en de score is hoe dicht de embeddings van vraag en fragment bij elkaar liggen (de cosinusgelijkenis uit hoofdstuk 9). Die 8 thema's zijn met de hand gekozen; een echt embeddingmodel leert er honderden zelf. Op woorden: overeenkomende woorden tellen, zeldzame zwaarder.</figcaption>
   </figure>
 
+  <aside class="block echt"><h2>Probeer het bij een echte chatbot</h2>
+    <p>Geef een chatbot een eigen tekst, bijvoorbeeld een pdf of een lang artikel, en stel er een vraag over.</p>
+    <div class="echt-vraag"><p>Beantwoord mijn vraag alleen met deze tekst. Citeer de zin waarop je je baseert, en zeg het eerlijk als het antwoord er niet in staat.</p></div>
+    <p>Zoek het citaat op in de tekst: zo controleer je een RAG-antwoord. Vraag daarna iets wat er niet in staat en kijk of het model dat toegeeft. Een korte tekst past overigens helemaal in de context. Het opzoeken van passende stukken is pas nodig bij grote verzamelingen documenten.</p></aside>
+
   <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
     <li>RAG haalt bij elke vraag relevante fragmenten op en zet ze in de context.</li>
     <li>Het zoeken gebeurt met embeddings: fragmenten waarvan de betekenis dicht bij de vraag ligt. Vaak combineren systemen dat met gewoon zoeken op woorden.</li>
@@ -1510,6 +1548,11 @@
     <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Het model schrijft alleen tekst; de software voert de tools uit en geeft het resultaat terug. Bij een fout leest de agent de foutmelding als nieuwe informatie, past zijn plan aan en vraagt jou wat hij nodig heeft. Toestemming vraagt hij omdat een uitnodiging versturen iets in de echte wereld doet dat je niet ongedaan kunt maken.</p></details>
     <figcaption>Nagespeelde voorbeelden met verzonnen prijzen en agenda's. Het hele logboek hieronder is de context van het model: bij elke stap leest het alles opnieuw, precies zoals in hoofdstuk 13.</figcaption>
   </figure>
+
+  <aside class="block echt"><h2>Probeer het bij een echte chatbot</h2>
+    <p>Laat een chatbot een lastige som maken.</p>
+    <div class="echt-vraag"><p>Wat is 48.271 × 9.316? Gebruik een rekentool of code als je die hebt.</p></div>
+    <p>Het goede antwoord is 449.692.636. Veel chatbots laten zien dat ze code draaien. Dat is een tool-aanroep: het model schrijft de opdracht, de software voert hem uit en het resultaat komt terug in de context. Zonder tool zit een model er bij zulke getallen vaak een beetje naast.</p></aside>
 
   <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
     <li>Een tool is een functie die het model mag aanvragen. De omringende software voert hem uit.</li>

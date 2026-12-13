@@ -108,6 +108,12 @@ main { min-width: 0; padding: 44px clamp(16px, 5vw, 64px) 80px; }
 .analogie h2 { font-size: 0.8rem; font-family: var(--mono); letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; }
 .analogie a { color: inherit; }
 .onthoud { border: 2px dashed var(--line); background: transparent; }
+.echt { border: 2px solid var(--accent); }
+.echt h2 { font-size: 0.8rem; font-family: var(--mono); letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; color: var(--accent); }
+.echt-vraag { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 4px; }
+.echt-vraag p { flex: 1; margin: 0; font-style: italic; }
+.echt .kopieer { flex: none; font: inherit; font-size: 0.78rem; padding: 3px 9px; border: 1.5px solid var(--ink); border-radius: 4px; background: var(--surface); color: var(--ink); cursor: pointer; }
+.echt .kopieer:hover { background: var(--marker); color: var(--on-marker); }
 .mark { background: var(--marker); color: var(--on-marker); padding: 0 .2em; border-radius: 2px; }
 
 details.formule { border: 1.5px solid var(--line); border-radius: 6px; background: var(--surface); }
