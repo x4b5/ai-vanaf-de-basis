@@ -495,3 +495,4 @@ details.mythe[open] { box-shadow: 3px 3px 0 var(--good); }
 details.mythe p { margin: 0; padding: 0 14px 10px; font-size: 0.95rem; line-height: 1.5; }
 details.mythe p.mythe-link { padding-bottom: 14px; font-size: 0.85rem; color: var(--muted); }
 @media (max-width: 640px) { .view > .mythes { grid-template-columns: 1fr; } }
+h1[tabindex="-1"]:focus { outline: none; }

@@ -388,7 +388,11 @@
     // terug in de geschiedenis: naar de plek waar je was; een nieuwe link: naar boven
     const st = history.state, y = st && typeof st.y === 'number' ? st.y : 0;
     window.scrollTo(0, y);
+    // voor schermlezers: na het wisselen van hoofdstuk staat de focus op de nieuwe titel
+    if (eerderGetoond && !y) { const kop = $('h1', views[v]); if (kop) { kop.setAttribute('tabindex', '-1'); kop.focus({ preventScroll: true }); } }
+    eerderGetoond = true;
   }
+  let eerderGetoond = false;
 
   /* leesplek per geschiedenisstap bewaren, zodat 'terug' na een link naar een ander hoofdstuk weer op dezelfde plek uitkomt */
   function onthoudPlek() {
