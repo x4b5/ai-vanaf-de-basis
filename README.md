@@ -17,8 +17,9 @@ Wie de wiskunde wil zien, klapt het blok *De formule erachter* open.
 | 2 · Taalmodellen | tokens tellen, zelf een woordenlijst laten ontstaan (BPE), een woordkaart met embeddings, betekenis uit buurwoorden, een mini-taalmodel dat één of twee woorden terugkijkt, attention als tabel, zelf beoordelaar zijn voor een beloningsmodel |
 | 3 · Erbovenop bouwen | het contextvenster dat volloopt, een prompt in lagen opbouwen, zoeken op woorden tegenover zoeken op betekenis (RAG), een agent die denkt, doet, kijkt en een fout herstelt, en een oefening: welke techniek past bij welk probleem? |
 
-Het slothoofdstuk zet alle vijftien problemen en oplossingen onder elkaar en heeft een herhaaltoets
-die vragen die je eerder fout had vaker terug laat komen.
+Het slothoofdstuk zet alle vijftien problemen en oplossingen onder elkaar, ontkracht zes veelgehoorde
+misverstanden over AI, wijst bronnen aan om verder te leren en heeft een herhaaltoets die vragen die je
+eerder fout had vaker terug laat komen.
 
 De hoofdstukken 8 tot en met 15 sluiten af met een vraag die je aan een echte chatbot kunt stellen,
 zodat je het principe terugziet in een model dat je zelf gebruikt.
