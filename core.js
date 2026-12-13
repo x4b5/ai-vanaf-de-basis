@@ -231,7 +231,7 @@
     'tokens': 'Knip tekst in tokens en geef elk token een nummer.',
     'embeddings': 'Geef elk token een plek op een kaart van betekenis: een embedding.',
     'volgend-woord': 'Voorspel steeds het volgende token. De tekst zelf bevat het goede antwoord.',
-    'attention': 'Attention: elk woord kijkt terug naar de andere en weegt hoe relevant ze zijn.',
+    'attention': 'Attention: elk woord kijkt terug naar de woorden ervoor, weegt hoe relevant ze zijn en haalt bij de belangrijkste informatie op.',
     'training': 'Fine-tuning op voorbeelden van goed gedrag en op de voorkeuren van mensen.',
     'context': 'Het model onthoudt niets; zet in het contextvenster alles wat het nodig heeft.',
     'rag': 'RAG: zoek eerst de relevante fragmenten op en zet die in de context.',
@@ -247,10 +247,10 @@
   const BEELD = {
     'regels-of-leren': 'een kind dat leert wat een hond is door er veel te zien',
     'model': 'een mengpaneel: dezelfde techniek, het gaat om de stand van de schuiven',
-    'leren': 'in dichte mist de berg af, op gevoel van je voeten',
-    'neuron': 'twijfelen over het terras: warmte, regen en vrienden wegen',
+    'leren': 'in dichte mist de berg af, voelend met je voeten',
+    'neuron': 'twijfelen over het terras: je weegt warmte, regen en vrienden af tegen je drempel',
     'netwerk': 'een lopende band: elke werkplek bouwt voort op de vorige',
-    'backpropagation': 'soep die terugkomt: de kritiek gaat terug naar wie het meest bijdroeg',
+    'backpropagation': 'soep die terugkomt: de klacht reist terug, en wie het meest aan de fout bijdroeg, past het meest aan',
     'generaliseren': 'twee studenten: de een stampt antwoorden, de ander snapt de methode',
     'tokens': 'LEGO: met een vaste doos stenen bouw je alles',
     'embeddings': 'een supermarkt: de plek vertelt waar iets bij hoort',
@@ -259,7 +259,7 @@
     'training': 'een loopbaan: brede opleiding, vakopleiding, briefje op de eerste werkdag',
     'context': 'een collega zonder geheugen die elke ochtend het hele dossier leest',
     'rag': 'een openboektentamen: de goede bladzijde vinden is het halve werk',
-    'agents': 'een collega in een kamer zonder ramen die een telefoon krijgt'
+    'agents': 'een opgesloten collega die een telefoon krijgt: nu kan hij ook iets doen'
   };
 
   /* spiekbriefje: alle «Dit weet je nu»-lijsten per hoofdstuk, opgehaald uit de hoofdstukken zelf */
@@ -276,7 +276,7 @@
         BEELD[c.id] ? h('p', { class: 'spiek-beeld' }, [h('span', { class: 'k-l', text: 'Het beeld' }), document.createTextNode(BEELD[c.id].charAt(0).toUpperCase() + BEELD[c.id].slice(1) + '.')]) : null,
         h('span', { class: 'k-l spiek-ul-l', text: 'Dit weet je nu' }),
         ul.cloneNode(true),
-        eigenInSpiek[c.id] = h('p', { class: 'spiek-eigen', hidden: '' }, [h('span', { class: 'k-l', text: 'In jouw woorden' }), h('span')]),
+        eigenInSpiek[c.id] = h('p', { class: 'spiek-eigen', hidden: '' }, [h('span', { class: 'k-l', text: 'In je eigen woorden' }), h('span')]),
         h('a', { class: 'spiek-link', href: '#' + c.id, text: 'Naar hoofdstuk ' + c.nr + ' →' })]);
       items.push(det);
       vulEigenInSpiek(c.id);
@@ -302,7 +302,9 @@
       const ta = h('textarea', { id, rows: '3', placeholder: 'Het probleem was … De oplossing is …' });
       ta.value = state.eigen[c.id] || '';
       const status = h('span', { class: 'eigen-status', 'aria-live': 'polite' });
-      const kern = h('p', { class: 'eigen-kern', hidden: '' }, [h('span', { class: 'k-l', text: 'De kern volgens dit hoofdstuk' }), h('span', { text: OPLOSSING[c.id] })]);
+      const kern = h('div', { class: 'eigen-kern', hidden: '' }, [h('span', { class: 'k-l', text: 'De kern volgens dit hoofdstuk' }),
+        h('p', {}, [h('b', { text: 'Probleem: ' }), document.createTextNode(c.vraag)]),
+        h('p', {}, [h('b', { text: 'Oplossing: ' }), document.createTextNode(OPLOSSING[c.id])])]);
       const knop = h('button', { type: 'button', class: 'btn', 'aria-expanded': 'false', text: 'Vergelijk met de kern' });
       knop.addEventListener('click', () => {
         const open = kern.hidden;
@@ -323,7 +325,7 @@
       });
       ont.parentNode.insertBefore(h('aside', { class: 'block eigen' }, [
         h('h2', {}, [h('label', { for: id, text: 'In je eigen woorden' })]),
-        h('p', { text: 'Leg in één of twee zinnen uit welk probleem dit hoofdstuk oplost en hoe, alsof je het aan een vriend vertelt. Wat je zelf onder woorden brengt, onthoud je beter. Vergelijk het daarna met de kern.' }),
+        h('p', { text: 'Leg in één of twee zinnen uit welk probleem de techniek uit dit hoofdstuk oplost, en hoe. Doe alsof je het aan een vriend vertelt: wat je zelf onder woorden brengt, onthoud je beter. Klik daarna op «Vergelijk met de kern» en kijk wat je mist.' }),
         ta,
         h('div', { class: 'row' }, [knop, status]),
         kern]), ont);
@@ -522,12 +524,12 @@
   /* ------- vaktermen: eerste vermelding per hoofdstuk is aanklikbaar ------- */
   // [patroon, plek in de woordenlijst (dl.woorden in het laatste hoofdstuk)]
   const TERMEN = [
-    [/\b(parameters?|gewichten|gewicht)\b/i, 0], [/\b(loss)\b/i, 1], [/\b(gradient descent)\b/i, 2], [/\b(leertempo)\b/i, 3],
-    [/\b(neuronen|neuron)\b/i, 4], [/\b(activatiefuncties?)\b/i, 5], [/\b(bias)\b/i, 6], [/\b(deep learning)\b/i, 7], [/\b(backpropagation)\b/i, 8],
-    [/\b(overfitting)\b/i, 9], [/\b(trainingsdata|testdata|validatiedata)\b/i, 10], [/\b(tokens?)\b/i, 11], [/\b(embeddings?|vectoren|vector)\b/i, 12], [/\b(temperatuur)\b/i, 13],
-    [/\b(hallucinaties|hallucinatie|hallucineren|hallucineert)\b/i, 14], [/\b(attention)\b/i, 15], [/\b(transformers?)\b/i, 18],
-    [/\b(LLM's|LLM)\b/, 19], [/\b(voortraining|fine-tuning)\b/i, 20], [/\b(contextvenster)\b/i, 21], [/\b(systeemprompt|prompts?)\b/i, 22],
-    [/\b(RAG)\b/, 23], [/\b(agents?|tools?)\b/i, 24], [/\b(MCP)\b/, 25]
+    [/\b(parameters?|gewichten|gewicht)\b/i, 0], [/\b(loss)\b/i, 1], [/\b(gradient descent)\b/i, 2], [/\b(leertempo)\b/i, 3], [/\b(batch|batches|epochs?)\b/i, 4],
+    [/\b(neuronen|neuron)\b/i, 5], [/\b(activatiefuncties?)\b/i, 6], [/\b(bias)\b/i, 7], [/\b(deep learning)\b/i, 8], [/\b(backpropagation)\b/i, 9],
+    [/\b(overfitting)\b/i, 10], [/\b(trainingsdata|testdata|validatiedata)\b/i, 11], [/\b(tokens?)\b/i, 12], [/\b(embeddings?|vectoren|vector)\b/i, 13], [/\b(temperatuur)\b/i, 14],
+    [/\b(hallucinaties|hallucinatie|hallucineren|hallucineert)\b/i, 15], [/\b(attention)\b/i, 16], [/\b(transformers?)\b/i, 19],
+    [/\b(LLM's|LLM)\b/, 20], [/\b(voortraining|fine-tuning)\b/i, 21], [/\b(contextvenster)\b/i, 22], [/\b(systeemprompt|prompts?)\b/i, 23],
+    [/\b(RAG)\b/, 24], [/\b(agents?|tools?)\b/i, 25], [/\b(MCP)\b/, 26]
   ];
   let uitlegBox = null, uitlegKnop = null;
   function sluitUitleg() {

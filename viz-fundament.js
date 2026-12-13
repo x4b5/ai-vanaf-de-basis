@@ -413,7 +413,7 @@
       paden[2].filter(q => q[0] <= t).forEach(q => svg('circle', { cx: p.sx(q[0]), cy: p.sy(q[1]), r: 4.5 }, stippen));
       let tekst, soort = '';
       if (t === 0) tekst = 'Alle drie beginnen met dezelfde, veel te vlakke helling en mogen 480 keer een voorbeeld bekijken. Wie komt het dichtst bij de beste helling?';
-      else if (t < BUDGET) tekst = 'Alle 240 voorbeelden per stap kost veel rekenwerk: na 240 keer kijken heeft die training pas één stap gezet. Kleine batches zetten in dezelfde tijd tientallen stappen.';
+      else if (t < BUDGET) tekst = 'Alle 240 voorbeelden per stap kost veel rekenwerk: na 240 keer kijken heeft die training pas één stap gezet. Kleine batches zetten met hetzelfde rekenwerk tientallen tot honderden stappen.';
       else { tekst = 'Rekenwerk op. Met alle 240 per stap zijn er maar 2 nauwkeurige stappen gezet, en die helling is nog veel te vlak. Een batch van 8 zit netjes bij de beste helling. Een batch van 1 komt er ook, maar blijft zenuwachtig heen en weer springen: één voorbeeld is een grove schatting.'; soort = ' goed'; }
       msg.className = 'melding' + soort; msg.textContent = tekst;
     }

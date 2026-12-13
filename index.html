@@ -407,12 +407,12 @@
 
   <p>Het smalle dal is geen toeval van dit voorbeeld. Echte landschappen zitten vol met zulke ravijnen. Daarom gebruiken echte trainers slimmere varianten van gradient descent, die per knop de stapgrootte aanpassen en vaart houden in de goede richting. Het netwerk in hoofdstuk 5 traint met zo'n variant, Adam geheten. Het principe blijft gelijk: voel de helling, zet een stap omlaag.</p>
   <p>Bij een echt model gebeurt dit in miljoenen richtingen tegelijk. Dat landschap kun je niet meer tekenen, maar de wiskunde werkt er precies hetzelfde.</p>
-  <p>Nog één praktische truc. Om de helling precies te kennen, zou je de loss over álle voorbeelden moeten uitrekenen. Bij miljoenen voorbeelden duurt dat veel te lang voor één stapje. Daarom kijkt een trainer telkens naar een klein, willekeurig groepje voorbeelden: een <b>batch</b>. Dat geeft een schatting van de helling. Die is niet perfect, maar goed genoeg om een stap te zetten. Zoals een kok die één lepel soep proeft in plaats van de hele pan. Is elk voorbeeld één keer aan de beurt geweest, dan heet dat een <b>epoch</b>. Kleine modellen gaan vaak vele epochs door dezelfde data; grote taalmodellen zien de meeste tekst maar één of een paar keer.</p>
+  <p>Nog één praktische truc. Om precies te weten welke kant het omlaag gaat, zou je de loss over álle voorbeelden moeten uitrekenen. Bij miljoenen voorbeelden duurt dat veel te lang voor één stapje. Daarom kijkt een trainer telkens naar een klein, willekeurig groepje voorbeelden: een <b>batch</b>. Dat geeft een schatting van die richting. Die is niet perfect, maar goed genoeg om een stap te zetten. Zoals een kok die één lepel soep proeft in plaats van de hele pan. Eén ronde waarin elk voorbeeld één keer aan de beurt is geweest, heet een <b>epoch</b>. In het lab hieronder is 480 keer kijken dus twee epochs. Kleine modellen doorlopen dezelfde data vaak tientallen keren; grote taalmodellen zien de meeste tekst maar één of een paar keer.</p>
 
   <figure class="lab">
     <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>Lepel of hele pan?</h2></div>
     <div class="lab-body">
-      <p class="batch-intro">Drie trainingen leren de helling uit 240 huizen. Ze krijgen hetzelfde rekenwerk: 480 keer een huis bekijken. Het enige verschil is hoeveel huizen ze per stap bekijken.</p>
+      <p class="batch-intro">Drie trainingen zoeken de beste helling van de lijn door 240 huizen. Ze krijgen hetzelfde rekenwerk: 480 keer een huis bekijken. Het enige verschil is hoeveel huizen ze per stap bekijken.</p>
       <div id="batch-plot"></div>
       <div class="legenda batch-leg">
         <span><i class="streep b"></i>batch van 1: <b class="num" id="batch-1"></b></span>
@@ -424,7 +424,7 @@
       <div class="melding" id="batch-msg" aria-live="polite"></div>
     </div>
     <p class="opdracht"><b>Opdracht.</b> Start de race en kijk naar de rode lijn: waarom zet die training maar twee stappen? Vergelijk daarna de oranje en de blauwe lijn aan het eind. Welke zou je kiezen, en waarom niet de kleinste batch?</p>
-    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Wie per stap alle 240 huizen bekijkt, heeft na 480 keer kijken maar twee stappen gezet. Die stappen zijn nauwkeurig, maar het zijn er te weinig. Met één huis per stap zet je 480 stappen, maar elke stap is op één voorbeeld gebaseerd en dus grillig: de lijn blijft rond de beste helling heen en weer springen. Een batch van 8 is het compromis: genoeg stappen, en elke stap redelijk betrouwbaar. Echte trainers kiezen batches van honderden tot duizenden voorbeelden, omdat rekenchips zo'n groepje tegelijk kunnen verwerken.</p></details>
+    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Wie per stap alle 240 huizen bekijkt, heeft na 480 keer kijken maar twee stappen gezet. Die stappen zijn nauwkeurig, maar het zijn er te weinig. Met één huis per stap zet je 480 stappen, maar elke stap is op één voorbeeld gebaseerd en dus grillig: de lijn blijft rond de beste helling heen en weer springen. Een batch van 8 is het compromis: genoeg stappen, en elke stap redelijk betrouwbaar. In het lab telt alleen het rekenwerk. Op een echte rekenchip kost een groepje van honderden voorbeelden nauwelijks meer tijd dan één, omdat de chip ze tegelijk verwerkt. Daarom kiezen trainers batches van honderden tot duizenden voorbeelden.</p></details>
     <figcaption>Verzonnen huizen. Het leertempo is voor alle drie gelijk (0,1) en het startpunt van de lijn staat vast, zodat alleen de helling leert. Bij «Nog een keer» kiest het toeval andere batches.</figcaption>
   </figure>
 
@@ -1398,7 +1398,7 @@
   <h2>Het idee</h2>
   <p>Laat elk token <span class="mark">rechtstreeks terugkijken naar alle tokens ervoor</span> en voor elk bepalen: hoe relevant ben jij voor mij? Dat levert per token een verdeling van aandacht op, in procenten. Daarna haalt het token informatie op bij de anderen, naar rato van die aandacht. Zijn embedding wordt bijgewerkt. In hoofdstuk 9 had elk woord één vaste plek op de kaart; attention schuift die plek per zin een stukje op. «Moe» draagt na deze stap ook iets van «paard» in zich. Het antwoord op de vraag van hierboven komt dus bij «moe» terecht, en elk woord dat daarna komt kan het daar terugvinden.</p>
   <p>Waarom alleen terug? Een taalmodel schrijft van links naar rechts. Op het moment dat het «het» verwerkt, bestaat «moe» nog niet. Daarom mag het ook tijdens het trainen niet vooruit kijken. Dat heet <b>causale</b> attention. Er bestaan ook modellen die in beide richtingen kijken, bijvoorbeeld om teksten te doorzoeken, maar de taalmodellen achter ChatGPT en Claude kijken alleen terug.</p>
-  <p>Hoe de aandacht verdeeld wordt, is niet geprogrammeerd. Het zijn weer gewichten, geleerd met backpropagation. Een model heeft bovendien veel van deze mechanismen naast elkaar, die elk op iets anders letten: de een op grammatica, de ander op naar wie een woord verwijst.</p>
+  <p>Hoe de aandacht verdeeld wordt, is niet geprogrammeerd. Het zijn weer gewichten, geleerd met backpropagation. Verderop zie je dat een model er meerdere tegelijk heeft: attention-koppen.</p>
   <p>Een <b>transformer</b> is het netwerk dat hieromheen gebouwd is. Het stapelt tientallen lagen. Elke laag doet twee dingen: eerst attention, zodat tokens informatie uitwisselen, dan een gewoon stukje neuraal netwerk dat elk token apart verder verwerkt. Laag na laag worden de embeddings rijker, tot de laatste laag er kansen voor het volgende token van maakt.</p>
   <p>Eén ding ziet attention niet vanzelf: de volgorde. Voor attention zelf is «hond bijt man» dezelfde verzameling woorden als «man bijt hond». Daarom krijgt elk token ook informatie over zijn <b>positie</b> mee. Daar bestaan verschillende rekentrucs voor, maar het resultaat is hetzelfde: het model weet niet alleen welke woorden er staan, maar ook waar.</p>
 
@@ -1507,7 +1507,7 @@
     <figcaption>Een geschetst voorbeeld: in een echt model zijn vraag, sleutel en waarde lijsten getallen, en kijkt «moe» naar alle eerdere woorden tegelijk. Alleen drie van de eerdere woorden staan erin, en de percentages zijn verzonnen om het idee te laten zien.</figcaption>
   </figure>
 
-  <p><b>Meerdere koppen tegelijk.</b> Eén ronde van vragen en sleutels kan maar op één ding tegelijk letten. Daarom doet een transformer het in elke laag een aantal keren naast elkaar, telkens met eigen vragen en sleutels. Zo'n parallelle ronde heet een <b>attention-kop</b> (Engels: <i>head</i>). De ene kop leert bijvoorbeeld uitzoeken waar «het» naar verwijst, een andere wie wat doet, een derde let gewoon op het woord ervoor. Niemand deelt die taken uit; ze ontstaan tijdens het trainen. Op de borrel ben je dan niet alleen, maar met een groepje dat zich verspreidt, elk met een eigen vraag. Grote modellen hebben tientallen koppen per laag.</p>
+  <p><b>Meerdere koppen tegelijk.</b> Eén ronde geeft elk woord maar één verdeling van aandacht. Daarom doet een transformer het in elke laag een aantal keren naast elkaar, telkens met eigen vragen, sleutels en waarden. Zo'n parallelle ronde heet een <b>attention-kop</b> (Engels: <i>head</i>). De ene kop leert bijvoorbeeld uitzoeken waar «het» naar verwijst, een andere wie wat doet, een derde let gewoon op het woord ervoor. Niemand deelt die taken uit; ze ontstaan tijdens het trainen. Daarna worden de uitkomsten van alle koppen samengevoegd tot één nieuwe embedding. Op de borrel loop je dan niet met één vraag rond: je stuurt een paar collega's op pad, elk met een eigen vraag, en daarna leggen jullie samen wat jullie hoorden. Grote modellen hebben tientallen koppen per laag.</p>
   <figure class="lab" style="box-shadow:none">
     <div class="lab-body">
       <svg class="diagram breed alleen-breed" viewBox="0 0 640 190" role="img" aria-label="De zin: het paard stopte, want het was moe. Twee attention-koppen kijken naar dezelfde zin en letten op iets anders. Kop 1, boven, zoekt waar woorden naar verwijzen: het tweede «het» kijkt naar «paard». Kop 2, onder, zoekt wie wat doet of is: «stopte» kijkt naar «paard» en «moe» kijkt naar «het».">
@@ -1572,6 +1572,7 @@
     <div class="f">aandacht = softmax( vraag<sub>A</sub> · sleutel<sub>B</sub> / √d )</div>
     <p>De softmax (hoofdstuk 10) maakt er percentages van. De nieuwe embedding van A is de gewogen som van alle waarden. Het getal <code>d</code> is het aantal dimensies; delen door de wortel ervan houdt de getallen hanteerbaar.</p>
     <p>Bij causale attention krijgen alle tokens ná A vooraf een score van min oneindig. Na de softmax wordt hun aandacht daardoor precies nul. Dat is de lege rechterbovenhelft van de tabel in het lab.</p>
+    <p>Bij meerdere koppen doet elke kop dit apart, met eigen vragen, sleutels en waarden. Hun uitkomsten worden aan elkaar geplakt en samen omgerekend tot de nieuwe embedding.</p>
   </div></details>
 
   <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
@@ -2015,14 +2016,14 @@
   <p>Het model schrijft bijvoorbeeld: «rekenmachine: 1.249 × 37». De software ziet dat, rekent het echt uit en zet «46.213» terug in de context. Daarna leest het model verder alsof het die uitkomst zelf had opgezocht.</p>
 <figure class="lab" style="box-shadow:none">
 <div class="lab-body">
-      <svg class="diagram breed alleen-breed" viewBox="0 0 640 250" role="img" aria-label="Twee banen. Boven het model, onder de software. Stap 1: het model schrijft rekenmachine: 1.249 maal 37. Stap 2: de software herkent dat en rekent het echt uit. Stap 3: de software zet 46.213 terug in de context. Stap 4: het model leest verder en schrijft het antwoord.">
+      <svg class="diagram breed alleen-breed" viewBox="0 0 640 250" role="img" aria-label="Twee banen. Boven het model, onder de software. Stap 1: het model schrijft een tool-verzoek: rekenmachine: 1.249 maal 37. Stap 2: de software herkent dat verzoek. Stap 3: de software rekent het echt uit en zet 46.213 terug in de context. Stap 4: het model leest dat resultaat en schrijft het antwoord.">
       <defs><marker id="tl-pijl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-ink"/></marker></defs>
       <rect x="0" y="4" width="640" height="104" rx="10" style="fill:var(--accent-soft)"/>
       <rect x="0" y="134" width="640" height="104" rx="10" style="fill:var(--surface);stroke:var(--line)"/>
       <text x="12" y="24" class="axl">MODEL: schrijft alleen tekst</text>
       <text x="12" y="154" class="axl">SOFTWARE: voert echt uit</text>
       <rect x="14" y="34" width="140" height="66" rx="8" class="s-ink" stroke-width="1.2" style="fill:var(--surface)"/>
-      <text x="84" y="54" text-anchor="middle" class="lbl" style="font-weight:700">1 · Vraagt aan</text>
+      <text x="84" y="54" text-anchor="middle" class="lbl" style="font-weight:700">1 · Tool-verzoek</text>
       <text x="84" y="74" text-anchor="middle" style="font-family:var(--mono, monospace)">rekenmachine:</text>
       <text x="84" y="90" text-anchor="middle">1.249 × 37</text>
       <rect x="170" y="164" width="140" height="66" rx="8" class="s-ink" stroke-width="1.2" style="fill:var(--paper)"/>
@@ -2034,7 +2035,7 @@
       <text x="396" y="204" text-anchor="middle">1.249 × 37</text>
       <text x="396" y="220" text-anchor="middle">= 46.213</text>
       <rect x="482" y="34" width="140" height="66" rx="8" class="s-ink" stroke-width="1.2" style="fill:var(--surface)"/>
-      <text x="552" y="54" text-anchor="middle" class="lbl" style="font-weight:700">4 · Leest verder</text>
+      <text x="552" y="54" text-anchor="middle" class="lbl" style="font-weight:700">4 · Antwoordt</text>
       <text x="552" y="74" text-anchor="middle">«Het antwoord</text>
       <text x="552" y="90" text-anchor="middle">is 46.213.»</text>
       <path d="M154 67 C184 67 190 130 200 162" class="s-ink f-none" stroke-width="1.6" marker-end="url(#tl-pijl)"/>
@@ -2042,7 +2043,7 @@
       <path d="M466 197 C506 197 472 100 480 70" class="s-ink f-none" stroke-width="1.6" marker-end="url(#tl-pijl)"/>
       <text x="524" y="168" class="lbl" style="fill:var(--good)">46.213 terug</text><text x="524" y="184" class="lbl" style="fill:var(--good)">in de context</text>
       </svg>
-      <svg class="diagram alleen-smal" viewBox="0 0 340 404" role="img" aria-label="Twee banen. Boven het model, onder de software. Stap 1: het model schrijft rekenmachine: 1.249 maal 37. Stap 2: de software herkent dat en rekent het echt uit. Stap 3: de software zet 46.213 terug in de context. Stap 4: het model leest verder en schrijft het antwoord.">
+      <svg class="diagram alleen-smal" viewBox="0 0 340 404" role="img" aria-label="Twee banen. Boven het model, onder de software. Stap 1: het model schrijft een tool-verzoek: rekenmachine: 1.249 maal 37. Stap 2: de software herkent dat verzoek. Stap 3: de software rekent het echt uit en zet 46.213 terug in de context. Stap 4: het model leest dat resultaat en schrijft het antwoord.">
       <defs><marker id="tl-pijl-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-ink"/></marker></defs>
       <rect x="0" y="4" width="166" height="396" rx="10" style="fill:var(--accent-soft)"/>
       <rect x="174" y="4" width="166" height="396" rx="10" style="fill:var(--surface);stroke:var(--line)"/>
@@ -2051,7 +2052,7 @@
       <text x="83" y="40" text-anchor="middle" class="axl">schrijft tekst</text>
       <text x="257" y="40" text-anchor="middle" class="axl">voert uit</text>
       <rect x="10" y="54" width="146" height="66" rx="8" class="s-ink" stroke-width="1.2" style="fill:var(--surface)"/>
-      <text x="83" y="74" text-anchor="middle" class="lbl" style="font-weight:700">1 · Vraagt aan</text>
+      <text x="83" y="74" text-anchor="middle" class="lbl" style="font-weight:700">1 · Tool-verzoek</text>
       <text x="83" y="94" text-anchor="middle" style="font-family:var(--mono, monospace)">rekenmachine:</text>
       <text x="83" y="110" text-anchor="middle">1.249 × 37</text>
       <rect x="184" y="134" width="146" height="66" rx="8" class="s-ink" stroke-width="1.2" style="fill:var(--paper)"/>
@@ -2063,7 +2064,7 @@
       <text x="257" y="262" text-anchor="middle">1.249 × 37</text>
       <text x="257" y="278" text-anchor="middle">= 46.213</text>
       <rect x="10" y="318" width="146" height="66" rx="8" class="s-ink" stroke-width="1.2" style="fill:var(--surface)"/>
-      <text x="83" y="338" text-anchor="middle" class="lbl" style="font-weight:700">4 · Leest verder</text>
+      <text x="83" y="338" text-anchor="middle" class="lbl" style="font-weight:700">4 · Antwoordt</text>
       <text x="83" y="358" text-anchor="middle">«Het antwoord</text>
       <text x="83" y="374" text-anchor="middle">is 46.213.»</text>
       <path d="M156 87 C200 87 257 100 257 132" class="s-ink f-none" stroke-width="1.6" marker-end="url(#tl-pijl-s)"/>
@@ -2254,6 +2255,7 @@
     <dt>Loss</dt><dd>Eén getal dat zegt hoe ver het model ernaast zit. <a href="#model">Hoofdstuk 2</a></dd>
     <dt>Gradient descent</dt><dd>Leren door kleine stappen te zetten in de richting waarin de loss daalt. <a href="#leren">Hoofdstuk 3</a></dd>
     <dt>Leertempo</dt><dd>De grootte van die stappen. <a href="#leren">Hoofdstuk 3</a></dd>
+    <dt>Batch, epoch</dt><dd>Een batch is een klein, willekeurig groepje voorbeelden waarop de richting omlaag geschat wordt. Een epoch is één ronde waarin elk voorbeeld één keer aan de beurt is geweest. <a href="#leren">Hoofdstuk 3</a></dd>
     <dt>Neuron</dt><dd>Rekeneenheid die invoeren weegt, optelt en door een activatiefunctie haalt. <a href="#neuron">Hoofdstuk 4</a></dd>
     <dt>Activatiefunctie</dt><dd>De bocht in een neuron: zet de gewogen som om in een uitkomst, zoals de sigmoïde of ReLU. Zonder die bocht leert een netwerk alleen rechte verbanden. <a href="#neuron">Hoofdstuk 4</a></dd>
     <dt>Bias</dt><dd>Eigen getal in een neuron dat bij de som wordt opgeteld en de drempel bepaalt. Wordt ook geleerd. <a href="#neuron">Hoofdstuk 4</a></dd>
@@ -2267,7 +2269,7 @@
     <dt>Hallucinatie</dt><dd>Een antwoord dat aannemelijk klinkt maar niet klopt. <a href="#volgend-woord">Hoofdstuk 10</a></dd>
     <dt>Attention</dt><dd>Mechanisme waarmee tokens bepalen welke andere tokens ertoe doen. <a href="#attention">Hoofdstuk 11</a></dd>
     <dt>Vraag, sleutel, waarde</dt><dd>De drie rollen van een token bij attention (query, key, value): waar zoek ik naar, wat heb ik te bieden, wat geef ik door. <a href="#attention">Hoofdstuk 11</a></dd>
-    <dt>Attention-kop</dt><dd>Eén van de attention-rondes die in een laag naast elkaar draaien (Engels: head), elk met eigen vragen en sleutels. Elke kop leert op iets anders te letten. <a href="#attention">Hoofdstuk 11</a></dd>
+    <dt>Attention-kop</dt><dd>Eén van de attention-rondes die in een laag naast elkaar draaien (Engels: head), elk met eigen vragen, sleutels en waarden. Elke kop leert op iets anders te letten. <a href="#attention">Hoofdstuk 11</a></dd>
     <dt>Transformer</dt><dd>Netwerkontwerp rond attention; de basis van moderne taalmodellen. <a href="#attention">Hoofdstuk 11</a></dd>
     <dt>LLM</dt><dd>Large language model: een groot taalmodel zoals de modellen achter ChatGPT en Claude. <a href="#training">Hoofdstuk 12</a></dd>
     <dt>Voortraining, fine-tuning</dt><dd>Eerst breed leren op veel tekst, daarna gericht bijschaven. <a href="#training">Hoofdstuk 12</a></dd>

@@ -35,8 +35,8 @@ window.QUIZ = {
     { q: 'Waarom probeert een model niet gewoon alle mogelijke standen van de knoppen?',
       a: ['Alles proberen geeft juist een slechter model, omdat het dan de voorbeelden uit het hoofd leert.', 'Met veel knoppen zijn er onvoorstelbaar veel combinaties; dat is niet door te rekenen.', 'Knoppen mogen alleen in kleine stapjes bewegen, dus een model mag niet ver van zijn startstand af.'], c: 1,
       why: 'Klopt. Het aantal combinaties groeit explosief met elke extra knop. Gradient descent hoeft alleen lokaal de helling te kennen.' },
-    { q: 'Waarom schat een trainer de helling op een batch in plaats van op alle voorbeelden?',
-      a: ['Omdat een klein groepje veel sneller is, en goed genoeg.', 'Omdat de helling over alle voorbeelden samen verkeerd uitkomt.', 'Omdat het model maar een paar voorbeelden tegelijk kan onthouden.'], c: 0,
+    { q: 'Waarom bepaalt een trainer de richting omlaag op een batch in plaats van op alle voorbeelden?',
+      a: ['Omdat een klein groepje veel sneller door te rekenen is, en toch goed genoeg.', 'Omdat de helling over alle voorbeelden samen altijd verkeerd uitkomt.', 'Omdat het model maar een paar voorbeelden tegelijk in zijn geheugen houdt.'], c: 0,
       why: 'Precies. Zoals één lepel soep proeven: niet perfect, maar genoeg om te weten welke kant je op moet.' },
   ],
   'neuron': [
@@ -154,8 +154,8 @@ window.QUIZ = {
       a: ['Als het in de zin direct naast dat andere token staat.', 'Als de vraag van het andere token goed past bij zijn sleutel.', 'Als het vaker in de trainingsdata voorkwam dan het andere token.'], c: 1,
       why: 'Precies. Elk token stelt een vraag en draagt een sleutel. Hoe beter vraag en sleutel passen, hoe meer aandacht en hoe meer van de waarde wordt opgehaald.' },
     { q: 'Waarom heeft een transformer in elke laag meerdere attention-koppen?',
-      a: ['Zodat het sneller rekent: elke kop slaat een deel van de zin over.', 'Zodat elke kop een eigen taal verwerkt, zoals Nederlands of Engels.', 'Zodat het tegelijk op verschillende dingen let, zoals verwijzingen.'], c: 2,
-      why: 'Precies. Elke kop heeft eigen vragen en sleutels en leert tijdens het trainen op iets anders te letten.' },
+      a: ['Zodat het sneller rekent: elke kop slaat een deel van de zin gewoon over.', 'Zodat elke kop een eigen taal verwerkt, bijvoorbeeld Nederlands of Engels.', 'Zodat de transformer tegelijk op verschillende dingen let, zoals verwijzingen.'], c: 2,
+      why: 'Precies. Elke kop heeft eigen vragen, sleutels en waarden en leert tijdens het trainen op iets anders te letten.' },
   ],
   'training': [
     { q: 'Wat levert de voortraining op?',
