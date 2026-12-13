@@ -235,11 +235,11 @@
   // [patroon, plek in de woordenlijst (dl.woorden in het laatste hoofdstuk)]
   const TERMEN = [
     [/\b(parameters?|gewichten|gewicht)\b/i, 0], [/\b(loss)\b/i, 1], [/\b(gradient descent)\b/i, 2], [/\b(leertempo)\b/i, 3],
-    [/\b(neuronen|neuron)\b/i, 4], [/\b(bias)\b/i, 5], [/\b(deep learning)\b/i, 6], [/\b(backpropagation)\b/i, 7],
-    [/\b(overfitting)\b/i, 8], [/\b(tokens?)\b/i, 9], [/\b(embeddings?|vectoren|vector)\b/i, 10], [/\b(temperatuur)\b/i, 11],
-    [/\b(hallucinaties|hallucinatie|hallucineren|hallucineert)\b/i, 12], [/\b(attention)\b/i, 13], [/\b(transformers?)\b/i, 14],
-    [/\b(LLM's|LLM)\b/, 15], [/\b(voortraining|fine-tuning)\b/i, 16], [/\b(contextvenster)\b/i, 17], [/\b(systeemprompt|prompts?)\b/i, 18],
-    [/\b(RAG)\b/, 19], [/\b(agents?|tools?)\b/i, 20]
+    [/\b(neuronen|neuron)\b/i, 4], [/\b(activatiefuncties?)\b/i, 5], [/\b(bias)\b/i, 6], [/\b(deep learning)\b/i, 7], [/\b(backpropagation)\b/i, 8],
+    [/\b(overfitting)\b/i, 9], [/\b(trainingsdata|testdata|validatiedata)\b/i, 10], [/\b(tokens?)\b/i, 11], [/\b(embeddings?|vectoren|vector)\b/i, 12], [/\b(temperatuur)\b/i, 13],
+    [/\b(hallucinaties|hallucinatie|hallucineren|hallucineert)\b/i, 14], [/\b(attention)\b/i, 15], [/\b(transformers?)\b/i, 16],
+    [/\b(LLM's|LLM)\b/, 17], [/\b(voortraining|fine-tuning)\b/i, 18], [/\b(contextvenster)\b/i, 19], [/\b(systeemprompt|prompts?)\b/i, 20],
+    [/\b(RAG)\b/, 21], [/\b(agents?|tools?)\b/i, 22]
   ];
   let uitlegBox = null, uitlegKnop = null;
   function sluitUitleg() {
