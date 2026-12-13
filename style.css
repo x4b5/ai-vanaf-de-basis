@@ -366,3 +366,30 @@ main:focus { outline: none; }
   h1, h2 { break-after: avoid; }
   a { color: inherit; }
 }
+
+/* voorkeuren-lab */
+.row.tussen { justify-content: space-between; }
+.keus { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.keus-knop { font: inherit; text-align: left; display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border: 2px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); cursor: pointer; line-height: 1.45; }
+.keus-knop:hover, .keus-knop:focus-visible { border-color: var(--accent); background: var(--accent-soft); }
+.keus-knop .sub { font-family: var(--mono); font-size: 0.72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.beloning { display: flex; flex-direction: column; gap: 6px; padding: 12px; border: 1.5px dashed var(--line); border-radius: 8px; }
+.beloning > .sub { margin: 0 0 4px; font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
+.b-rij { display: grid; grid-template-columns: minmax(0, 11rem) 1fr 3.2rem; gap: 10px; align-items: center; font-size: 0.88rem; }
+.b-balk { position: relative; height: 14px; background: linear-gradient(90deg, transparent calc(50% - 1px), var(--ink) calc(50% - 1px), var(--ink) calc(50% + 1px), transparent calc(50% + 1px)); }
+.b-balk i { position: absolute; top: 1px; bottom: 1px; border-radius: 2px; transition: width .3s, left .3s; }
+.b-balk i.plus { background: var(--good); }
+.b-balk i.min { background: var(--loss); }
+.b-getal { font-family: var(--mono); font-size: 0.8rem; text-align: right; font-variant-numeric: tabular-nums; }
+.rangorde { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.rangorde li { display: grid; grid-template-columns: 6.5rem 1fr; gap: 4px 12px; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--paper); font-size: 0.92rem; line-height: 1.45; }
+.rangorde li.winnaar { border: 2px solid var(--good); background: var(--good-soft); }
+.rangorde li .pil { grid-column: 2; justify-self: start; }
+.r-score { font-family: var(--mono); font-size: 0.8rem; font-weight: 600; }
+@media (max-width: 640px) {
+  .keus { grid-template-columns: 1fr; }
+  .b-rij { grid-template-columns: 8.5rem 1fr 2.8rem; font-size: 0.8rem; }
+  .rangorde li { grid-template-columns: 1fr; }
+  .rangorde li .pil { grid-column: 1; }
+}
+.log li.kijk.fout { border-left-color: var(--loss); background: var(--loss-soft); }

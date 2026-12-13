@@ -757,6 +757,32 @@
     <figcaption>Nagespeelde voorbeelden van het typische gedrag per stadium, geen uitvoer van een echt model.</figcaption>
   </figure>
 
+  <h2>Hoe leert een model wat mensen beter vinden?</h2>
+  <p>Voorbeelden van goed gedrag uitschrijven is duur. Kiezen is makkelijker: lees twee antwoorden en wijs het betere aan. Daar is een slimme omweg op gebouwd.</p>
+  <ol>
+    <li><b>Mensen vergelijken.</b> Beoordelaars zien steeds twee antwoorden op dezelfde vraag en kiezen het betere. Dat gebeurt tienduizenden keren.</li>
+    <li><b>Een beloningsmodel leert de smaak.</b> Een apart model leert uit al die keuzes een score te geven: hoe hoger, hoe meer mensen dit antwoord zouden kiezen. Het is gewoon weer gradient descent; de loss is hoe vaak het de keuze van de mens verkeerd voorspelt.</li>
+    <li><b>Het taalmodel oefent tegen die score.</b> Het schrijft antwoorden op nieuwe vragen, het beloningsmodel deelt punten uit, en de gewichten schuiven richting antwoorden met veel punten.</li>
+  </ol>
+  <p>Dit heet <b>RLHF</b>: <i>reinforcement learning from human feedback</i>, leren van menselijke feedback. Het heeft een keerzijde. Het model leert niet wat goed ís, maar wat beoordelaars belonen. Belonen ze stellige antwoorden, dan leert het stellig klinken, ook als het iets niet weet. Belonen ze instemming, dan leert het je naar de mond praten.</p>
+
+  <figure class="lab">
+    <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>Jij bent de beoordelaar</h2></div>
+    <div class="lab-body">
+      <div class="row tussen"><span class="pil" id="vk-stand">Paar 1 van 6</span><button class="btn" type="button" id="vk-reset">Opnieuw</button></div>
+      <div class="readout"><span class="sub">Vraag</span><span class="mono" id="vk-vraag"></span></div>
+      <div class="keus" id="vk-keus"></div>
+      <div class="beloning" id="vk-gewichten" aria-live="polite"></div>
+      <div id="vk-test" hidden>
+        <div class="readout"><span class="sub">Nieuwe vraag, nooit beoordeeld</span><span class="mono">Hoeveel inwoners heeft Maastricht?</span></div>
+        <ol class="rangorde" id="vk-rang"></ol>
+      </div>
+      <p class="melding" id="vk-msg" aria-live="polite"></p>
+    </div>
+    <p class="opdracht"><b>Opdracht.</b> Kies zes keer het antwoord dat jij het beste vindt en kijk wat het beloningsmodel leert. Druk daarna op Opnieuw en kies nu steeds het <i>langste</i> antwoord. Welk antwoord over Maastricht wint dan, en waarom is dat een probleem?</p>
+    <figcaption>Een sterk vereenvoudigd beloningsmodel: elk antwoord is hier met de hand beschreven met zes kenmerken, en het model leert per kenmerk een gewicht. Bij elke keuze schuiven de gewichten richting het gekozen antwoord en weg van het andere. Een echt beloningsmodel is zelf een taalmodel en vindt zijn kenmerken zelf.</figcaption>
+  </figure>
+
   <h2>Hoe groot is groot?</h2>
   <p>Het netwerk dat je in hoofdstuk 5 trainde, had met 4 verborgen neuronen 17 parameters. Taalmodellen zijn hetzelfde soort bouwwerk op een andere schaal.</p>
   <figure class="lab" style="box-shadow:none">
@@ -792,6 +818,7 @@
   <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
     <li>Voortraining op enorme hoeveelheden tekst levert kennis en taalgevoel op.</li>
     <li>Fine-tuning op gekozen voorbeelden maakt van de tekstvoorspeller een assistent.</li>
+    <li>Met RLHF leert een model van menselijke voorkeuren. Het leert dan wat beoordelaars belonen, ook hun blinde vlekken.</li>
     <li>Na de training liggen de gewichten vast. Een model leert niet van jouw gesprek.</li></ul></div>
   <div class="quiz" data-quiz="training"></div>
 </section>
@@ -915,24 +942,27 @@
   <figure class="lab">
     <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>Kijk mee in de lus van een agent</h2></div>
     <div class="lab-body">
+      <div class="row"><span class="sub">Taak</span>
+        <div class="seg" id="ag-scenario"><button type="button" data-v="trein" aria-pressed="true">Treinkaartjes</button><button type="button" data-v="afspraak" aria-pressed="false">Afspraak plannen</button></div></div>
       <div class="cols">
         <div id="ag-diagram"></div>
         <div class="stack">
-          <div class="readout"><span class="sub">Beschikbare tools</span><span class="mono">zoek_prijs(van, naar)<br>rekenmachine(som)</span></div>
+          <div class="readout"><span class="sub">Beschikbare tools</span><span class="mono" id="ag-tools"></span></div>
           <div class="row"><button class="btn primair" type="button" id="ag-volgende">Volgende stap</button><button class="btn" type="button" id="ag-reset">Opnieuw</button></div>
-          <span>Stap <b class="num" id="ag-n">1</b> van 8</span>
+          <span>Stap <b class="num" id="ag-n">1</b> van <span id="ag-max">8</span></span>
         </div>
       </div>
       <ol class="log" id="ag-log"></ol>
     </div>
-    <p class="opdracht"><b>Opdracht.</b> Loop de stappen door. Let op wie wat doet: het model schrijft alleen tekst (denken en een tool aanvragen); de software voert de tool uit en geeft het resultaat terug.</p>
-    <figcaption>Een nagespeeld voorbeeld met een verzonnen treinprijs. Het hele logboek hieronder is de context van het model: bij elke stap leest het alles opnieuw, precies zoals in hoofdstuk 13.</figcaption>
+    <p class="opdracht"><b>Opdracht.</b> Loop de stappen door. Let op wie wat doet: het model schrijft alleen tekst (denken en een tool aanvragen); de software voert de tool uit en geeft het resultaat terug. Kies daarna <i>Afspraak plannen</i>. Wat doet de agent als een tool een fout teruggeeft? En waarom vraagt hij toestemming vóórdat hij de uitnodiging verstuurt?</p>
+    <figcaption>Nagespeelde voorbeelden met verzonnen prijzen en agenda's. Het hele logboek hieronder is de context van het model: bij elke stap leest het alles opnieuw, precies zoals in hoofdstuk 13.</figcaption>
   </figure>
 
   <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
     <li>Een tool is een functie die het model mag aanvragen. De omringende software voert hem uit.</li>
     <li>Een agent is een taalmodel in een lus: denken, doen, kijken, tot de taak af is.</li>
-    <li>Het model zelf blijft een tokenvoorspeller. De mogelijkheden komen van wat eromheen gebouwd is.</li></ul></div>
+    <li>Het model zelf blijft een tokenvoorspeller. De mogelijkheden komen van wat eromheen gebouwd is.</li>
+    <li>Een goede agent leest foutmeldingen, vraagt na wat onduidelijk is en vraagt toestemming vóór onomkeerbare stappen.</li></ul></div>
   <div class="quiz" data-quiz="agents"></div>
 </section>
 

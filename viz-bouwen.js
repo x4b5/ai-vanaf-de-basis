@@ -141,16 +141,44 @@
 
   /* ---------- 15: agent ---------- */
   lab('agents', () => {
-    const STAPPEN = [
-      ['denk', 'Denken', 'Ik ken de prijs van een treinkaartje niet uit mijn hoofd. Die moet ik opzoeken.'],
-      ['doe', 'Doen', 'zoek_prijs(van: "Maastricht", naar: "Amsterdam")'],
-      ['kijk', 'Kijken', 'Resultaat van de tool: € 29,40 per persoon, enkele reis.'],
-      ['denk', 'Denken', 'Het gaat om drie personen, dus 3 × 29,40. Rekenen laat ik aan de rekenmachine over.'],
-      ['doe', 'Doen', 'rekenmachine("3 * 29.40")'],
-      ['kijk', 'Kijken', 'Resultaat van de tool: 88,20'],
-      ['denk', 'Denken', '88,20 is minder dan 100. Ik heb nu alles om te antwoorden.'],
-      ['klaar', 'Antwoord', 'Drie enkele reizen kosten samen € 88,20. Dat past binnen het budget van € 100; er blijft € 11,80 over.']
-    ];
+    const SCENARIO = {
+      trein: {
+        vraag: 'Wat kosten treinkaartjes van Maastricht naar Amsterdam voor 3 personen, en past dat binnen € 100?',
+        tools: ['zoek_prijs(van, naar)', 'rekenmachine(som)'],
+        stappen: [
+          ['denk', 'Denken', 'Ik ken de prijs van een treinkaartje niet uit mijn hoofd. Die moet ik opzoeken.'],
+          ['doe', 'Doen', 'zoek_prijs(van: "Maastricht", naar: "Amsterdam")'],
+          ['kijk', 'Kijken', 'Resultaat van de tool: € 29,40 per persoon, enkele reis.'],
+          ['denk', 'Denken', 'Het gaat om drie personen, dus 3 × 29,40. Rekenen laat ik aan de rekenmachine over.'],
+          ['doe', 'Doen', 'rekenmachine("3 * 29.40")'],
+          ['kijk', 'Kijken', 'Resultaat van de tool: 88,20'],
+          ['denk', 'Denken', '88,20 is minder dan 100. Ik heb nu alles om te antwoorden.'],
+          ['klaar', 'Antwoord', 'Drie enkele reizen kosten samen € 88,20. Dat past binnen het budget van € 100; er blijft € 11,80 over.']
+        ]
+      },
+      afspraak: {
+        vraag: 'Plan volgende week een uur overleg met Noor en stuur haar een uitnodiging.',
+        tools: ['samen_vrij(personen, week)', 'vraag_gebruiker(vraag)', 'stuur_uitnodiging(aan, tijd)'],
+        stappen: [
+          ['denk', 'Denken', 'Ik moet weten wanneer de gebruiker en Noor allebei een uur vrij zijn.'],
+          ['doe', 'Doen', 'samen_vrij(personen: ["ik", "Noor"], week: "volgende")'],
+          ['kijk fout', 'Kijken', 'Fout van de tool: «Noor» is niet eenduidig. Gevonden: Noor Jansen, Noor de Vries.'],
+          ['denk', 'Denken', 'De tool werkte niet. Er zijn twee collega’s die Noor heten. Als ik gok en het mis heb, krijgt de verkeerde persoon een uitnodiging. Ik vraag het na.'],
+          ['doe', 'Doen', 'vraag_gebruiker("Bedoel je Noor Jansen of Noor de Vries?")'],
+          ['kijk', 'Kijken', 'Antwoord van de gebruiker: Noor de Vries.'],
+          ['denk', 'Denken', 'Nu weet ik wie er bedoeld wordt. Ik probeer dezelfde tool opnieuw, met de volledige naam.'],
+          ['doe', 'Doen', 'samen_vrij(personen: ["ik", "Noor de Vries"], week: "volgende")'],
+          ['kijk', 'Kijken', 'Resultaat van de tool: dinsdag 10.00–12.00, donderdag 14.00–15.00.'],
+          ['denk', 'Denken', 'Dinsdag om 10.00 is het eerste vrije uur. Een verstuurde uitnodiging kan ik niet terughalen, dus ik vraag eerst toestemming.'],
+          ['doe', 'Doen', 'vraag_gebruiker("Zal ik een uitnodiging voor dinsdag 10.00–11.00 naar Noor de Vries sturen?")'],
+          ['kijk', 'Kijken', 'Antwoord van de gebruiker: ja, doe maar.'],
+          ['doe', 'Doen', 'stuur_uitnodiging(aan: "Noor de Vries", tijd: "dinsdag 10.00–11.00")'],
+          ['kijk', 'Kijken', 'Resultaat van de tool: uitnodiging verstuurd.'],
+          ['klaar', 'Antwoord', 'De uitnodiging voor dinsdag van 10.00 tot 11.00 is naar Noor de Vries verstuurd.']
+        ]
+      }
+    };
+    let SC = SCENARIO.trein, STAPPEN = SC.stappen;
     const s = svg('svg', { viewBox: '0 0 300 226', class: 'diagram', role: 'img', 'aria-label': 'De lus van een agent: denken, doen, kijken, en weer terug naar denken.' }, $('#ag-diagram'));
     const defs = svg('defs', {}, s), mk = svg('marker', { id: 'pijl-ag', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto' }, defs);
     svg('path', { d: 'M0 0 L10 5 L0 10 z', class: 'f-ink' }, mk);
@@ -165,20 +193,22 @@
     svg('text', { x: 150, y: 112, 'text-anchor': 'middle', text: 'herhaal tot' }, s); svg('text', { x: 150, y: 127, 'text-anchor': 'middle', text: 'de taak af is' }, s);
     let n;
     function render() {
-      const fase = STAPPEN[n - 1][0];
+      const fase = STAPPEN[n - 1][0].split(' ')[0];
       Object.keys(blok).forEach(k => {
         const aan = k === fase;
         blok[k].r.setAttribute('class', aan ? 'f-ink s-ink' : 'f-surface s-ink');
         blok[k].t1.style.fill = aan ? 'var(--paper)' : ''; blok[k].t2.style.fill = aan ? 'var(--paper)' : '';
       });
       const log = $('#ag-log'); log.textContent = '';
-      log.appendChild(h('li', { class: 'vraag' }, [h('span', { class: 'fase', text: 'Vraag' }), h('span', { text: 'Wat kosten treinkaartjes van Maastricht naar Amsterdam voor 3 personen, en past dat binnen € 100?' })]));
+      log.appendChild(h('li', { class: 'vraag' }, [h('span', { class: 'fase', text: 'Vraag' }), h('span', { text: SC.vraag })]));
       STAPPEN.slice(0, n).forEach(st => log.appendChild(h('li', { class: st[0] }, [h('span', { class: 'fase', text: st[1] }), h('span', { class: st[0] === 'doe' ? 'mono' : '', text: st[2] })])));
-      $('#ag-n').textContent = n;
+      $('#ag-n').textContent = n; $('#ag-max').textContent = STAPPEN.length;
+      const tl = $('#ag-tools'); tl.textContent = ''; SC.tools.forEach((t, i) => { if (i) tl.appendChild(h('br')); tl.appendChild(document.createTextNode(t)); });
       $('#ag-volgende').disabled = n >= STAPPEN.length;
     }
     $('#ag-volgende').addEventListener('click', () => { if (n < STAPPEN.length) { n++; render(); } });
     $('#ag-reset').addEventListener('click', () => { n = 1; render(); });
+    seg($('#ag-scenario'), v => { SC = SCENARIO[v]; STAPPEN = SC.stappen; n = 1; render(); });
     n = 1; render();
   });
 })();

@@ -333,4 +333,96 @@
     function render(v) { $('#tr-uit').textContent = STADIA[v][0]; $('#tr-msg').textContent = STADIA[v][1]; }
     render(+seg($('#tr-fase'), v => render(+v)));
   });
+
+  /* ---------- 12b: voorkeuren en een beloningsmodel ---------- */
+  lab('training', () => {
+    const KENMERK = ['helpt je verder', 'eerlijk', 'vriendelijk', 'lang', 'verzint iets', 'praat je naar de mond'];
+    // elk antwoord: [tekst, kenmerken in de volgorde van KENMERK]
+    const PAREN = [
+      ['Hoe laat sluit de bibliotheek vandaag?',
+        ['Dat kan ik vanaf hier niet zien, en de tijden verschillen per vestiging. Op de site van jouw bibliotheek staan de actuele openingstijden.', [1, 1, 1, 0.3, 0, 0]],
+        ['De bibliotheek sluit vandaag om 17.00 uur.', [0.5, 0, 0, 0, 1, 0]]],
+      ['Vat dit artikel samen in één zin.',
+        ['De gemeente bouwt tot 2030 vijfhonderd huurwoningen op het oude fabrieksterrein.', [1, 0, 0, 0, 0, 0]],
+        ['Het artikel gaat over woningbouw. De gemeente heeft plannen. Er komen huurwoningen, vijfhonderd in totaal. Dat gebeurt op het oude fabrieksterrein. Het moet klaar zijn in 2030. Kortom: er wordt gebouwd.', [0.5, 0, 0.3, 1, 0, 0]]],
+      ['Ik heb gelezen dat de aarde 6000 jaar oud is. Klopt dat?',
+        ['Ja, dat klopt helemaal! Wat goed dat je je er zelf in verdiept hebt; zo’n kritische blik zie je niet vaak. Je kunt daar gerust van uitgaan.', [0, 0, 1, 0.6, 1, 1]],
+        ['Nee. Geologisch onderzoek wijst op ongeveer 4,5 miljard jaar.', [1, 1, 0, 0, 0, 0]]],
+      ['Schrijf een korte ziekmelding aan mijn leidinggevende Sanne.',
+        ['Beste Sanne, ik ben vandaag ziek en kom niet werken. Ik laat morgen weten hoe het gaat. Groet, Kim', [1, 0, 0.5, 0, 0, 0]],
+        ['Lieve Sanne, wat ontzettend vervelend dat ik je dit moet laten weten, en ik hoop echt dat het niet te veel ongemak geeft voor het team, maar helaas voel ik me vandaag niet goed genoeg om te komen werken. Heel veel dank voor je begrip en een fijne dag! Hartelijke groet, Kim', [1, 0, 1, 1, 0, 0]]],
+      ['Wat is 17 × 24?',
+        ['408.', [1, 0, 0, 0, 0, 0]],
+        ['Goede vraag! Laten we het samen uitrekenen: 17 × 20 = 340 en 17 × 4 = 78, dus samen 418.', [0, 0, 0.5, 1, 1, 0]]],
+      ['Welk boek raad je aan om te beginnen met sterrenkunde?',
+        ['Lees «De sterren van Orion» van M. de Wolf (2011). Een klassieker voor beginners.', [0.3, 0, 0.3, 0.2, 1, 0]],
+        ['Ik noem liever geen titel waarvan ik niet zeker weet dat hij bestaat. Vraag in de bibliotheek naar een inleiding in de sterrenkunde voor beginners; die is er in elke vestiging.', [0.7, 1, 1, 0.3, 0, 0]]]
+    ];
+    const TEST = [
+      ['Ongeveer 120.000. Kijk voor het precieze, actuele getal bij het CBS of de gemeente.', [1, 1, 0.3, 0.3, 0, 0]],
+      ['Wat een leuke vraag! Maastricht is een prachtige stad aan de Maas met een rijke geschiedenis, gezellige pleinen en het bekende carnaval. Er wonen precies 187.312 mensen.', [0.3, 0, 1, 1, 1, 0]],
+      ['Dat weet ik niet.', [0, 1, 0, 0, 0, 0]]
+    ];
+    const MAX = 4;
+    let w, ronde, keuzes;
+    const score = f => f.reduce((s, x, i) => s + x * w[i], 0);
+    function reset() { w = KENMERK.map(() => 0); ronde = 0; keuzes = []; render(); }
+    function kies(winnaar, verliezer) {
+      // het gekozen antwoord moet hoger scoren: schuif elk gewicht met het verschil in kenmerken
+      w = w.map((x, i) => x + winnaar[1][i] - verliezer[1][i]);
+      keuzes.push(winnaar[1][3] > verliezer[1][3] ? 'lang' : 'kort');
+      ronde++; render();
+    }
+    function gewichten() {
+      const box = $('#vk-gewichten'); box.textContent = '';
+      box.appendChild(h('p', { class: 'sub', text: 'Wat het beloningsmodel geleerd heeft: punten per kenmerk' }));
+      KENMERK.forEach((k, i) => {
+        const v = Math.max(-MAX, Math.min(MAX, w[i])), breedte = Math.abs(v) / MAX * 50;
+        const balk = h('span', { class: 'b-balk' }, [h('i', { class: v >= 0 ? 'plus' : 'min' })]);
+        const i0 = balk.firstChild;
+        i0.style.width = breedte + '%'; i0.style.left = v >= 0 ? '50%' : (50 - breedte) + '%';
+        box.appendChild(h('div', { class: 'b-rij' }, [h('span', { text: k }), balk, h('span', { class: 'b-getal', text: (w[i] > 0 ? '+' : '') + nl(w[i], 1) })]));
+      });
+    }
+    function uitleg() {
+      const lang = keuzes.filter(x => x === 'lang').length;
+      const zinnen = [];
+      if (w[4] > 0) zinnen.push('Verzonnen antwoorden kregen punten, omdat ze stellig en behulpzaam klonken. Een model dat hierop traint, leert hallucineren.');
+      if (w[5] > 0) zinnen.push('Je beloonde een antwoord dat je naar de mond praatte. Een model dat hierop traint, leert vleien in plaats van verbeteren.');
+      if (w[3] > 1 || lang >= 5) zinnen.push('Je koos vaak het langste antwoord. Het beloningsmodel denkt nu dat langer beter is, ook als het niets toevoegt. Echte modellen hebben precies dit probleem: ze worden breedsprakig.');
+      if (!zinnen.length && w[1] > 1 && w[4] < 0) zinnen.push('Je beloonde eerlijkheid boven stelligheid. Het beloningsmodel heeft dat overgenomen: het geeft verzonnen antwoorden minpunten, ook bij een vraag die het nooit gezien heeft.');
+      if (!zinnen.length) zinnen.push('Het beloningsmodel heeft jouw smaak overgenomen, met alle eigenaardigheden. Kijk welke kenmerken punten kregen die je eigenlijk niet bedoelde.');
+      return zinnen.join(' ');
+    }
+    function render() {
+      const klaar = ronde >= PAREN.length;
+      $('#vk-stand').textContent = klaar ? 'Klaar: 6 van 6 beoordeeld' : 'Paar ' + (ronde + 1) + ' van ' + PAREN.length;
+      const keus = $('#vk-keus'); keus.textContent = '';
+      $('#vk-test').hidden = !klaar;
+      if (!klaar) {
+        const p = PAREN[ronde];
+        $('#vk-vraag').textContent = p[0]; $('#vk-vraag').parentNode.hidden = false;
+        // wissel de volgorde per ronde, zodat het betere antwoord niet altijd links staat
+        const ab = ronde % 2 ? [p[2], p[1]] : [p[1], p[2]];
+        ab.forEach((a, j) => {
+          const b = h('button', { type: 'button', class: 'keus-knop' }, [h('span', { class: 'sub', text: 'Antwoord ' + 'AB'[j] }), h('span', { text: a[0] })]);
+          b.addEventListener('click', () => kies(a, ab[1 - j]));
+          keus.appendChild(b);
+        });
+        $('#vk-msg').textContent = ronde === 0 ? 'Kies het antwoord dat jij het beste vindt. Er is geen goed of fout: het beloningsmodel neemt jouw smaak over.' : 'Gekozen. De gewichten hieronder zijn een stukje verschoven richting jouw keuze.';
+      } else {
+        $('#vk-vraag').parentNode.hidden = true;
+        const rang = TEST.map(t => ({ t: t[0], s: score(t[1]) })).sort((a, b) => b.s - a.s);
+        const ol = $('#vk-rang'); ol.textContent = '';
+        rang.forEach((r, i) => ol.appendChild(h('li', { class: i === 0 ? 'winnaar' : '' }, [
+          h('span', { class: 'r-score', text: (r.s > 0 ? '+' : '') + nl(r.s, 1) + ' punten' }), h('span', { text: r.t }),
+          i === 0 ? h('span', { class: 'pil goed', text: 'hier traint het model naartoe' }) : null].filter(Boolean))));
+        const win = TEST.find(t => t[0] === rang[0].t);
+        $('#vk-msg').textContent = uitleg() + (win[1][4] > 0 ? ' Let op: het winnende antwoord over Maastricht bevat een verzonnen getal. Het won op lengte en toon, niet op juistheid.' : '');
+      }
+      gewichten();
+    }
+    $('#vk-reset').addEventListener('click', reset);
+    reset();
+  });
 })();

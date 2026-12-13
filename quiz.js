@@ -130,7 +130,10 @@ window.QUIZ = {
       why: 'Ja. Het is dezelfde manier van leren, maar op andere voorbeelden en veel korter.' },
     { q: 'Je corrigeert een chatbot in een gesprek. Wat gebeurt er met de gewichten van het model?',
       a: ['Die worden direct bijgewerkt.', 'Niets; tijdens gebruik liggen de gewichten vast.', 'Die worden gewist en opnieuw getraind.'], c: 1,
-      why: 'Klopt. Je correctie staat alleen in de tekst van dit gesprek. Hoe dat werkt, lees je in het volgende hoofdstuk.' }
+      why: 'Klopt. Je correctie staat alleen in de tekst van dit gesprek. Hoe dat werkt, lees je in het volgende hoofdstuk.' },
+    { q: 'Beoordelaars kiezen bij RLHF vaak het langere antwoord, ook als het niets toevoegt. Wat leert het model daarvan?',
+      a: ['Niets; het model begrijpt zelf wel wat een goed antwoord is.', 'Dat lange antwoorden beter zijn, want het leert wat beloond wordt, niet wat goed is.', 'Dat het korter moet schrijven.'], c: 1,
+      why: 'Juist. Het beloningsmodel neemt de smaak van de beoordelaars over, inclusief hun blinde vlekken, en het taalmodel volgt die punten.' }
   ],
   'context': [
     { q: 'Hoe «onthoudt» een chatbot wat je eerder in het gesprek zei?',
@@ -166,7 +169,10 @@ window.QUIZ = {
       why: 'Klopt. Denken, doen, kijken, en dat herhalen tot de taak af is.' },
     { q: 'Waarom zijn agents riskanter dan een gewone chatbot?',
       a: ['Ze kunnen handelingen uitvoeren met echte gevolgen, en een vroege fout werkt door in latere stappen.', 'Ze hallucineren nooit, waardoor je te veel vertrouwt.', 'Ze gebruiken meer stroom.'], c: 0,
-      why: 'Ja. Daarom horen onomkeerbare acties, zoals betalen of versturen, een bevestiging te vragen.' }
+      why: 'Ja. Daarom horen onomkeerbare acties, zoals betalen of versturen, een bevestiging te vragen.' },
+    { q: 'In het afspraak-scenario gaf de tool een fout: er zijn twee collega’s die Noor heten. Wat is het beste vervolg?',
+      a: ['De eerste Noor kiezen en doorgaan.', 'Stoppen en melden dat het niet lukt.', 'Navragen welke Noor bedoeld wordt, omdat een verkeerde gok tot een onomkeerbare fout leidt.'], c: 2,
+      why: 'Juist. De agent leest de foutmelding als nieuwe informatie en vraagt na wat hij niet zeker weet, in plaats van te gokken.' }
   ],
   'overzicht': [
     { q: 'Een model moet vragen beantwoorden over handleidingen die elke week veranderen. Wat ligt het meest voor de hand?',
