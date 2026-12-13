@@ -1,0 +1,201 @@
+/* Kern: hulpfuncties, navigatie op de hash, voortgang en toetsen. */
+(function () {
+  'use strict';
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const NS = 'http://www.w3.org/2000/svg';
+
+  function svg(tag, attrs, parent) {
+    const e = document.createElementNS(NS, tag);
+    if (attrs) for (const k in attrs) { if (k === 'text') e.textContent = attrs[k]; else e.setAttribute(k, attrs[k]); }
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function h(tag, attrs, kids) {
+    const e = document.createElement(tag);
+    if (attrs) for (const k in attrs) {
+      if (k === 'text') e.textContent = attrs[k];
+      else if (k === 'html') e.innerHTML = attrs[k];
+      else e.setAttribute(k, attrs[k]);
+    }
+    if (kids) kids.forEach(c => c && e.appendChild(c));
+    return e;
+  }
+  function rng(seed) {
+    return function () {
+      seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+      let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  const nl = (x, d) => Number(x).toLocaleString('nl-NL', { minimumFractionDigits: d == null ? 1 : d, maximumFractionDigits: d == null ? 1 : d });
+  const euro = x => '€ ' + Math.round(x).toLocaleString('nl-NL');
+  const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const reduced = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* assenstelsel voor grafieken */
+  function plot(root, o) {
+    const m = Object.assign({ l: 54, r: 14, t: 12, b: 42 }, o.m || {});
+    const s = svg('svg', { viewBox: '0 0 ' + o.W + ' ' + o.H, class: 'plot', role: 'img', 'aria-label': o.label || '' }, root);
+    const sx = x => m.l + (x - o.xmin) / (o.xmax - o.xmin) * (o.W - m.l - m.r);
+    const sy = y => o.H - m.b - (y - o.ymin) / (o.ymax - o.ymin) * (o.H - m.t - m.b);
+    (o.xt || []).forEach(t => {
+      svg('line', { x1: sx(t), x2: sx(t), y1: m.t, y2: o.H - m.b, class: 'gr' }, s);
+      svg('text', { x: sx(t), y: o.H - m.b + 15, 'text-anchor': 'middle', text: o.fx ? o.fx(t) : t }, s);
+    });
+    (o.yt || []).forEach(t => {
+      svg('line', { x1: m.l, x2: o.W - m.r, y1: sy(t), y2: sy(t), class: 'gr' }, s);
+      svg('text', { x: m.l - 7, y: sy(t) + 4, 'text-anchor': 'end', text: o.fy ? o.fy(t) : t }, s);
+    });
+    svg('path', { d: 'M' + m.l + ' ' + m.t + ' V' + (o.H - m.b) + ' H' + (o.W - m.r), class: 'ax f-none' }, s);
+    if (o.xl) svg('text', { x: (m.l + o.W - m.r) / 2, y: o.H - 6, 'text-anchor': 'middle', class: 'axl', text: o.xl }, s);
+    if (o.yl) { const my = (m.t + o.H - m.b) / 2; svg('text', { x: 12, y: my, class: 'axl', 'text-anchor': 'middle', transform: 'rotate(-90 12 ' + my + ')', text: o.yl }, s); }
+    return { s, sx, sy, m };
+  }
+
+  /* ------- voortgang ------- */
+  const KEY = 'ai-vanaf-de-basis-v1';
+  let state = { quiz: {} };
+  try { const raw = JSON.parse(localStorage.getItem(KEY)); if (raw && raw.quiz) state = raw; } catch (e) { /* geen opslag beschikbaar */ }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* idem */ } };
+  const klaar = v => { const qs = (window.QUIZ || {})[v] || []; return qs.length > 0 && qs.every((q, i) => state.quiz[v + ':' + i]); };
+
+  /* ------- labs ------- */
+  const labs = {};      // view -> [initfuncties]
+  const actief = {};    // view -> [{redraw, stop}]
+  function lab(view, fn) { (labs[view] = labs[view] || []).push(fn); }
+
+  /* ------- opbouw ------- */
+  const DELEN = {
+    1: ['Het fundament', 'Hoe leert een machine? Van één knop tot een netwerk dat zichzelf traint.'],
+    2: ['Taalmodellen', 'Hoe wordt zo’n netwerk een model dat tekst begrijpt en schrijft, zoals ChatGPT en Claude?'],
+    3: ['Erbovenop bouwen', 'Het model is af. Wat kun je eromheen bouwen om het nuttiger te maken?']
+  };
+  let hoofdstukken = [];
+  let views = {};
+
+  function bouwNav() {
+    const nav = $('#nav'), route = $('#route');
+    nav.textContent = ''; route.textContent = '';
+    [1, 2, 3].forEach(d => {
+      const lijst = hoofdstukken.filter(c => c.deel === d);
+      const ol = h('ol');
+      const kaarten = h('div', { class: 'kaarten' });
+      lijst.forEach(c => {
+        const af = klaar(c.id);
+        ol.appendChild(h('li', null, [h('a', { href: '#' + c.id, 'data-nav': c.id }, [
+          h('span', { class: 'nr', text: String(c.nr).padStart(2, '0') }), h('span', { text: c.titel }),
+          h('span', { class: 'vink', text: af ? '✓' : '', 'aria-label': af ? 'afgerond' : '' })])]));
+        kaarten.appendChild(h('a', { class: 'kaart', href: '#' + c.id }, [
+          h('span', { class: 'k-top' }, [h('span', { text: 'Hoofdstuk ' + c.nr }), h('span', { class: af ? 'k-klaar' : '', text: af ? '✓ afgerond' : '' })]),
+          h('span', { class: 'k-vraag', text: c.vraag }), h('span', { class: 'k-titel', text: c.titel })]));
+      });
+      nav.appendChild(h('div', { class: 'nav-part' }, [h('h2', { text: 'Deel ' + d + ' · ' + DELEN[d][0] }), ol]));
+      route.appendChild(h('div', { class: 'route-deel' }, [
+        h('h3', null, [h('span', { text: 'Deel ' + d }), document.createTextNode(DELEN[d][0])]), h('p', { text: DELEN[d][1] }), kaarten]));
+    });
+    const n = hoofdstukken.filter(c => klaar(c.id)).length;
+    $('#voortgang-tekst').textContent = n + ' van ' + hoofdstukken.length + ' hoofdstukken afgerond';
+    $('#voortgang-bar').style.width = (n / hoofdstukken.length * 100) + '%';
+    const eerste = hoofdstukken.find(c => !klaar(c.id));
+    const knop = $('#start-knop');
+    if (eerste && n > 0) { knop.href = '#' + eerste.id; knop.textContent = 'Ga verder bij hoofdstuk ' + eerste.nr; }
+    markeerNav();
+  }
+  function markeerNav() {
+    const v = huidige();
+    $$('[data-nav]').forEach(a => { if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  }
+  const huidige = () => { const v = location.hash.slice(1); return views[v] ? v : 'start'; };
+
+  function bouwQuiz(el) {
+    const v = el.getAttribute('data-quiz');
+    const qs = window.QUIZ[v] || [];
+    el.textContent = '';
+    el.appendChild(h('h2', { text: 'Toets jezelf' }));
+    const slot = h('div');
+    qs.forEach((q, i) => {
+      const fb = h('p', { class: 'q-fb', 'aria-live': 'polite' });
+      const opts = h('div', { class: 'q-opts' });
+      const knoppen = q.a.map((t, j) => {
+        const b = h('button', { class: 'opt', type: 'button', text: t });
+        b.addEventListener('click', () => {
+          if (j === q.c) { goed(); state.quiz[v + ':' + i] = true; save(); bouwNav(); eind(); }
+          else { b.classList.add('fout'); b.disabled = true; fb.className = 'q-fb fout'; fb.textContent = 'Nog niet. Kijk nog eens naar de uitleg hierboven en probeer een ander antwoord.'; }
+        });
+        opts.appendChild(b); return b;
+      });
+      function goed() {
+        knoppen.forEach((b, j) => { b.disabled = true; if (j === q.c) b.classList.add('goed'); });
+        fb.className = 'q-fb goed'; fb.textContent = q.why;
+      }
+      el.appendChild(h('div', { class: 'q' }, [h('p', { class: 'q-t' }, [h('span', { class: 'q-n', text: (i + 1) + '.' }), h('span', { text: q.q })]), opts, fb]));
+      if (state.quiz[v + ':' + i]) goed();
+    });
+    el.appendChild(slot);
+    function eind() {
+      slot.textContent = '';
+      if (klaar(v)) {
+        const idx = hoofdstukken.findIndex(c => c.id === v), nx = hoofdstukken[idx + 1];
+        slot.appendChild(h('p', { class: 'klaar', text: nx ? 'Hoofdstuk afgerond. Je bent klaar voor hoofdstuk ' + nx.nr + '.' : 'Hoofdstuk afgerond. Je hebt het hele leerpad doorlopen.' }));
+      }
+    }
+    eind();
+  }
+
+  function toon() {
+    const v = huidige();
+    Object.keys(actief).forEach(k => { if (k !== v) actief[k].forEach(l => l && l.stop && l.stop()); });
+    Object.keys(views).forEach(k => { views[k].hidden = k !== v; });
+    if (labs[v] && !actief[v]) {
+      actief[v] = labs[v].map(fn => { try { return fn(views[v]) || {}; } catch (e) { console.error('Lab ' + v + ' kon niet starten', e); return {}; } });
+    } else if (actief[v]) actief[v].forEach(l => l && l.start && l.start());
+    markeerNav();
+    $('#rail').classList.remove('open');
+    $('#nav-toggle').setAttribute('aria-expanded', 'false');
+    window.scrollTo(0, 0);
+  }
+
+  function start() {
+    $$('.view').forEach(s => { views[s.getAttribute('data-view')] = s; });
+    hoofdstukken = $$('.view.chapter').map((s, i) => ({
+      id: s.getAttribute('data-view'), nr: i + 1, deel: +s.getAttribute('data-part'),
+      titel: s.getAttribute('data-title'), vraag: s.getAttribute('data-vraag'), el: s
+    }));
+    hoofdstukken.forEach((c, i) => {
+      $('.kicker', c.el).textContent = 'Deel ' + c.deel + ' · ' + DELEN[c.deel][0] + ' · Hoofdstuk ' + c.nr + ' van ' + hoofdstukken.length;
+      const vorige = hoofdstukken[i - 1], volgende = hoofdstukken[i + 1];
+      c.el.appendChild(h('div', { class: 'pager' }, [
+        h('a', { class: 'btn', href: '#' + (vorige ? vorige.id : 'start'), text: vorige ? '← ' + vorige.nr + '. ' + vorige.titel : '← Naar het leerpad' }),
+        h('a', { class: 'btn primair', href: '#' + (volgende ? volgende.id : 'start'), text: volgende ? volgende.nr + '. ' + volgende.titel + ' →' : 'Terug naar het leerpad' })]));
+    });
+    $$('.quiz').forEach(bouwQuiz);
+    bouwNav();
+    $('#nav-toggle').addEventListener('click', () => {
+      const open = $('#rail').classList.toggle('open');
+      $('#nav-toggle').setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    window.addEventListener('hashchange', toon);
+    const herteken = () => { const a = actief[huidige()]; if (a) a.forEach(l => l && l.redraw && l.redraw()); };
+    if (window.matchMedia) {
+      const mq = window.matchMedia('(prefers-color-scheme: dark)');
+      if (mq.addEventListener) mq.addEventListener('change', herteken);
+    }
+    new MutationObserver(herteken).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    toon();
+  }
+
+  /* segmentknoppen: geeft gekozen waarde door */
+  function seg(el, cb) {
+    const knoppen = $$('button', el);
+    knoppen.forEach(b => b.addEventListener('click', () => {
+      knoppen.forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+      cb(b.getAttribute('data-v'));
+    }));
+    const p = knoppen.find(b => b.getAttribute('aria-pressed') === 'true');
+    return p ? p.getAttribute('data-v') : null;
+  }
+
+  window.AI = { $, $$, svg, h, rng, nl, euro, cssv, reduced, plot, lab, seg, start };
+})();

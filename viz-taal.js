@@ -1,0 +1,206 @@
+/* Labs van deel 2: tokens, embeddings, volgend woord, attention, training. */
+(function () {
+  'use strict';
+  const { $, $$, svg, h, rng, nl, reduced, lab, seg } = AI;
+
+  /* ---------- 8: tokenizer ---------- */
+  lab('tokens', () => {
+    const VOCAB = ('de het een en van is in op te dat die voor met niet zijn er aan om ook als maar bij of uit nog naar dan wat hoe wel kan ik je we ze hij zij dit ' +
+      'wordt heeft worden door over tot meer veel geen al nu zo zit ligt loopt gaat komt ziet doet maakt zegt weet ' +
+      'woord woorden volgende model modellen taal tekst zin kunst matig intelligent intelligentie voorspel voorspelt leren leert neur aal netwerk computer reken ' +
+      'getal getallen token tokens mens mensen kat hond huis fiets water dag nacht jaar tijd werk school stad land nederland amsterdam maastricht mat tuin boek ' +
+      'ge ver be ont on her heid lijk lijke ing ingen ste tje isch ische aar ig ige loos baar schap achtig ie atie iteit eer eren eerd ' +
+      'af mee toe weg lang kort groot klein nieuw oud goed vraag antwoord machine data kennis').split(' ');
+    const IDX = new Map(); VOCAB.forEach((t, i) => { if (!IDX.has(t)) IDX.set(t, 200 + i * 37 % 9000 + i); });
+    const letterId = ch => { const c = ch.toLowerCase().charCodeAt(0); return c >= 97 && c <= 122 ? 30 + c - 97 : 60 + c % 120; };
+    function tokenize(tekst) {
+      const delen = tekst.match(/[A-Za-zÀ-ÿ]+|\d|[^\sA-Za-zÀ-ÿ\d]/g) || [], uit = [];
+      delen.forEach(deel => {
+        if (!/[A-Za-zÀ-ÿ]/.test(deel)) { uit.push({ t: deel, id: letterId(deel), eerste: true }); return; }
+        const laag = deel.toLowerCase(); let i = 0;
+        while (i < laag.length) {
+          let len = Math.min(14, laag.length - i), gevonden = false;
+          for (; len >= 2; len--) if (IDX.has(laag.substr(i, len))) { gevonden = true; break; }
+          if (!gevonden) len = 1;
+          uit.push({ t: deel.substr(i, len), id: gevonden ? IDX.get(laag.substr(i, len)) : letterId(laag[i]), eerste: i === 0 });
+          i += len;
+        }
+      });
+      return uit;
+    }
+    const inp = $('#tok-in');
+    function render() {
+      const toks = tokenize(inp.value), box = $('#tok-uit');
+      box.textContent = '';
+      toks.forEach((t, i) => box.appendChild(h('span', { class: 'chip t' + (i % 4) + (t.eerste && i ? ' nieuw-woord' : '') }, [h('b', { text: t.t }), h('small', { text: t.id })])));
+      if (!toks.length) box.appendChild(h('span', { class: 'melding', text: 'Typ iets om het in tokens te knippen.' }));
+      $('#tok-tekens').textContent = inp.value.length;
+      $('#tok-aantal').textContent = toks.length;
+      $('#tok-ids').textContent = toks.length ? '[' + toks.map(t => t.id).join(', ') + ']' : '[ ]';
+    }
+    inp.addEventListener('input', render);
+    $$('[data-tok]').forEach(b => b.addEventListener('click', () => { inp.value = b.getAttribute('data-tok'); render(); }));
+    render();
+  });
+
+  /* ---------- 9: embeddings ---------- */
+  lab('embeddings', () => {
+    const WOORDEN = {
+      hond: [12, 58], kat: [20, 62], poes: [26, 66], paard: [22, 52], koe: [12, 49], vis: [31, 57],
+      brood: [72, 60], kaas: [80, 64], appel: [87, 56], soep: [77, 52], pizza: [67, 54],
+      fiets: [72, 17], auto: [81, 12], trein: [88, 20], bus: [76, 7], boot: [65, 10],
+      man: [12, 10], vrouw: [27, 10], koning: [12, 26], koningin: [28, 27],
+      Frankrijk: [42, 30], Parijs: [42, 43], Nederland: [58, 30], Amsterdam: [59, 44]
+    };
+    const SOMMEN = { koning: ['koning', 'man', 'vrouw'], parijs: ['Parijs', 'Frankrijk', 'Nederland'] };
+    const W = 620, H = 420, sx = x => 30 + x / 100 * (W - 60), sy = y => H - 34 - y / 70 * (H - 64);
+    const s = svg('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'diagram', role: 'img', 'aria-label': 'Kaart met woorden als punten. Dieren, eten, vervoer, mensen en plaatsen liggen elk in een eigen groep.' }, $('#emb-kaart'));
+    const defs = svg('defs', {}, s);
+    [['pijl-emb-a', 'f-accent'], ['pijl-emb-i', 'f-ink']].forEach(m => { const mk = svg('marker', { id: m[0], viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 6, markerHeight: 6, orient: 'auto' }, defs); svg('path', { d: 'M0 0 L10 5 L0 10 z', class: m[1] }, mk); });
+    svg('rect', { x: 1, y: 1, width: W - 2, height: H - 2, rx: 6, class: 'f-none s-muted', 'stroke-dasharray': '2 5' }, s);
+    const laag = svg('g', {}, s);
+    const knopen = {};
+    Object.keys(WOORDEN).forEach(w => {
+      const p = WOORDEN[w], g = svg('g', { class: 'klik', tabindex: 0, role: 'button', 'aria-label': w }, s);
+      const ring = svg('circle', { cx: sx(p[0]), cy: sy(p[1]), r: 12, class: 'f-marker', visibility: 'hidden' }, g);
+      svg('circle', { cx: sx(p[0]), cy: sy(p[1]), r: 5.5, class: 'f-a' }, g);
+      svg('text', { x: sx(p[0]), y: sy(p[1]) + 20, 'text-anchor': 'middle', class: 'lbl halo', text: w }, g);
+      svg('rect', { x: sx(p[0]) - 30, y: sy(p[1]) - 12, width: 60, height: 38, fill: 'transparent' }, g);
+      g.addEventListener('click', () => kies(w));
+      g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); kies(w); } });
+      knopen[w] = ring;
+    });
+    const afstand = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+    const dichtbij = (punt, sla) => Object.keys(WOORDEN).filter(w => sla.indexOf(w) < 0).sort((a, b) => afstand(WOORDEN[a], punt) - afstand(WOORDEN[b], punt));
+    const wis = () => { laag.textContent = ''; Object.keys(knopen).forEach(k => knopen[k].setAttribute('visibility', 'hidden')); };
+    const msg = $('#emb-msg');
+    function kies(w) {
+      wis();
+      const buren = dichtbij(WOORDEN[w], [w]).slice(0, 3), p = WOORDEN[w];
+      knopen[w].setAttribute('visibility', 'visible');
+      buren.forEach(b => svg('line', { x1: sx(p[0]), y1: sy(p[1]), x2: sx(WOORDEN[b][0]), y2: sy(WOORDEN[b][1]), class: 's-accent', 'stroke-width': 2, 'stroke-dasharray': '5 4' }, laag));
+      msg.innerHTML = '';
+      msg.appendChild(document.createTextNode('Dichtst bij «' + w + '» liggen: ' + buren.join(', ') + '. Een model dat iets leert over «' + w + '», leert daardoor ook iets over zijn buren.'));
+    }
+    function som(k) {
+      wis();
+      const [a, b, c] = SOMMEN[k], A = WOORDEN[a], B = WOORDEN[b], C = WOORDEN[c], R = [A[0] - B[0] + C[0], A[1] - B[1] + C[1]];
+      const uit = dichtbij(R, [a, b, c])[0];
+      svg('line', { x1: sx(B[0]), y1: sy(B[1]), x2: sx(C[0]), y2: sy(C[1]), class: 's-ink', 'stroke-width': 2, 'stroke-dasharray': '6 4', 'marker-end': 'url(#pijl-emb-i)' }, laag);
+      svg('line', { x1: sx(A[0]), y1: sy(A[1]), x2: sx(R[0]), y2: sy(R[1]), class: 's-accent', 'stroke-width': 3, 'marker-end': 'url(#pijl-emb-a)' }, laag);
+      knopen[uit].setAttribute('visibility', 'visible');
+      msg.textContent = 'De gestreepte pijl is de stap van «' + b + '» naar «' + c + '». Dezelfde stap, gezet vanaf «' + a + '» (blauwe pijl), komt uit vlak bij: ' + uit + '. De richting van de pijl draagt de betekenis.';
+    }
+    $$('[data-som]').forEach(b => b.addEventListener('click', () => som(b.getAttribute('data-som'))));
+    $('#emb-wis').addEventListener('click', () => { wis(); msg.textContent = 'Klik op een woord om zijn buren te zien.'; });
+    kies('kat');
+  });
+
+  /* ---------- 10: volgend woord ---------- */
+  lab('volgend-woord', () => {
+    const CORPUS = ['de kat zit op de mat', 'de kat slaapt op de bank', 'de hond ligt op de mat', 'de hond rent door de tuin', 'de kat rent door het huis',
+      'het kind speelt in de tuin', 'het kind leest een boek', 'de vrouw leest een boek op de bank', 'de man drinkt koffie in de tuin', 'de vrouw drinkt thee in het huis',
+      'de hond ziet de kat', 'de kat ziet de vogel', 'de vogel zit in de boom', 'de vogel zingt in de tuin', 'het kind ziet de hond',
+      'de man fietst naar het werk', 'de vrouw fietst naar de stad', 'het kind loopt naar school', 'de hond loopt naar de man', 'de kat loopt naar het kind',
+      'de man leest de krant', 'de zon schijnt in de tuin', 'de zon schijnt op het huis', 'de boom staat in de tuin', 'het boek ligt op de bank',
+      'de krant ligt op de mat', 'de man zit op de bank', 'de vrouw zit in de tuin', 'het kind slaapt in het huis', 'de hond slaapt op de bank',
+      'de vogel ziet de zon', 'de kat drinkt melk', 'het kind drinkt melk in de tuin', 'de man ziet de vrouw', 'de vrouw ziet het kind',
+      'de fiets staat in de tuin', 'de man fietst door de stad', 'de hond rent naar de boom', 'het kind speelt met de hond', 'de kat speelt met het kind'];
+    const telling = {};
+    const alles = CORPUS.join(' . ').split(' ').concat(['.']);
+    alles.forEach((w, i) => { const v = alles[(i + 1) % alles.length]; (telling[w] = telling[w] || {})[v] = (telling[w][v] || 0) + 1; });
+    const r = rng(Date.now() % 100000);
+    const temp = $('#vw-temp');
+    let zin, timer = null;
+    function kansen(woord) {
+      const t = telling[woord], T = +temp.value, ks = Object.keys(t);
+      const ruw = ks.map(k => Math.pow(t[k], 1 / T)), tot = ruw.reduce((a, b) => a + b, 0);
+      return ks.map((k, i) => ({ w: k, p: ruw[i] / tot })).sort((a, b) => b.p - a.p);
+    }
+    function trek(ks) { let x = r(), i = 0; while (i < ks.length - 1 && x > ks[i].p) { x -= ks[i].p; i++; } return ks[i].w; }
+    function voegToe(w) { zin.push(w); if (zin.length > 44) { const i = zin.indexOf('.'); zin = zin.slice(i >= 0 ? i + 1 : 10); } render(); }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } $('#vw-af').textContent = 'Schrijf de zin af'; }
+    function render() {
+      const laatste = zin[zin.length - 1], T = +temp.value, ks = kansen(laatste);
+      const zb = $('#vw-zin'); zb.textContent = '';
+      zin.forEach((w, i) => zb.appendChild(h('span', { class: i === zin.length - 1 ? 'laatste' : '', text: w })));
+      zb.appendChild(h('span', { text: '▁', 'aria-hidden': 'true' }));
+      $('#vw-na').textContent = 'na «' + laatste + '»';
+      $('#vw-temp-out').textContent = nl(T, 1);
+      $('#vw-temp-woord').textContent = T < 0.6 ? 'voorspelbaar' : T <= 1.3 ? 'gebalanceerd' : 'avontuurlijk';
+      const kb = $('#vw-kansen'); kb.textContent = '';
+      ks.slice(0, 7).forEach(k => {
+        const balk = document.createElement('i'); balk.style.width = Math.max(1, k.p * 100) + '%';
+        const b = h('button', { class: 'kans', type: 'button', 'aria-label': 'Kies ' + k.w + ', kans ' + Math.round(k.p * 100) + ' procent' }, [h('span', { text: k.w }), h('span', null, [balk]), h('span', { text: Math.round(k.p * 100) + '%' })]);
+        b.addEventListener('click', () => { stop(); voegToe(k.w); });
+        kb.appendChild(b);
+      });
+      $('#vw-info').textContent = 'Het model kijkt alleen naar het gemarkeerde woord, «' + laatste + '». Wat daarvoor stond, telt niet mee. Geleerd uit ' + CORPUS.length + ' zinnen met ' + (Object.keys(telling).length - 1) + ' verschillende woorden.';
+    }
+    $('#vw-kies').addEventListener('click', () => { stop(); voegToe(trek(kansen(zin[zin.length - 1]))); });
+    $('#vw-af').addEventListener('click', () => {
+      if (timer) { stop(); return; }
+      let n = 0; $('#vw-af').textContent = 'Stop';
+      const tik = () => { const w = trek(kansen(zin[zin.length - 1])); voegToe(w); n++; if (w === '.' || n >= 20) stop(); };
+      if (reduced()) { while (true) { const w = trek(kansen(zin[zin.length - 1])); voegToe(w); n++; if (w === '.' || n >= 20) break; } stop(); return; }
+      timer = setInterval(tik, 240);
+    });
+    $('#vw-nieuw').addEventListener('click', () => { stop(); zin = ['de']; render(); });
+    temp.addEventListener('input', render);
+    zin = ['de', 'kat', 'ziet', 'de']; render();
+    return { stop };
+  });
+
+  /* ---------- 11: attention ---------- */
+  lab('attention', () => {
+    const BASIS = ['Het', 'dier', 'stak', 'de', 'straat', 'niet', 'over', 'omdat', 'het', 'te', null, 'was'];
+    const SPEC = {
+      moe: { 8: { 1: 0.58, 10: 0.14, 4: 0.07, 8: 0.06, 2: 0.05 }, 10: { 1: 0.42, 8: 0.22, 9: 0.1, 10: 0.1, 11: 0.06 } },
+      breed: { 8: { 4: 0.58, 10: 0.14, 1: 0.08, 8: 0.06, 2: 0.05 }, 10: { 4: 0.44, 8: 0.22, 9: 0.1, 10: 0.1, 11: 0.06 } },
+      alle: {
+        0: { 1: 0.55, 0: 0.2, 2: 0.1 }, 1: { 0: 0.28, 1: 0.24, 2: 0.24, 10: 0.1 }, 2: { 1: 0.3, 4: 0.28, 6: 0.2, 5: 0.1, 2: 0.06 }, 3: { 4: 0.6, 3: 0.15, 2: 0.1 },
+        4: { 3: 0.26, 4: 0.24, 2: 0.22, 6: 0.16 }, 5: { 2: 0.45, 6: 0.25, 5: 0.12 }, 6: { 2: 0.46, 4: 0.24, 5: 0.12, 6: 0.1 },
+        7: { 2: 0.3, 11: 0.25, 7: 0.15, 10: 0.12 }, 9: { 10: 0.6, 9: 0.15, 11: 0.1 }, 11: { 10: 0.4, 8: 0.3, 11: 0.12, 9: 0.08 }
+      }
+    };
+    const WAAROM = {
+      'moe:8': 'Een dier kan moe zijn, een straat niet. Daarom haalt «het» zijn betekenis vooral bij «dier».',
+      'breed:8': 'Een straat kan breed zijn, een dier is dat zelden. Eén ander woord aan het eind, en «het» kijkt naar «straat».',
+      'moe:10': '«moe» zoekt uit wie er moe is en komt via «het» bij «dier» uit.',
+      'breed:10': '«breed» zoekt uit wat er breed is en komt bij «straat» uit.'
+    };
+    let variant = 'moe', focus = 8;
+    function gewichten() {
+      const spec = (SPEC[variant][focus] || SPEC.alle[focus] || {}), n = BASIS.length, uit = new Array(n).fill(null);
+      let som = 0, vrij = 0;
+      for (let i = 0; i < n; i++) if (spec[i] != null) { uit[i] = spec[i]; som += spec[i]; } else vrij++;
+      for (let i = 0; i < n; i++) if (uit[i] == null) uit[i] = (1 - som) / vrij;
+      return uit;
+    }
+    function render() {
+      const woorden = BASIS.map(w => w == null ? variant : w), g = gewichten(), box = $('#att-zin');
+      box.textContent = '';
+      woorden.forEach((w, i) => {
+        const sterk = g[i] > 0.3, b = h('button', { type: 'button', 'aria-pressed': i === focus ? 'true' : 'false', class: sterk ? 'sterk' : '' }, [h('span', { text: w }), h('small', { text: Math.round(g[i] * 100) + '%' })]);
+        b.style.setProperty('--w', sterk ? Math.max(0.78, Math.min(1, g[i] * 1.6)) : g[i] * 1.5);
+        b.addEventListener('click', () => { focus = i; render(); });
+        box.appendChild(b);
+      });
+      const top = g.map((v, i) => ({ v, i })).filter(o => o.i !== focus).sort((a, b) => b.v - a.v).slice(0, 2);
+      $('#att-msg').textContent = 'Geselecteerd: «' + woorden[focus] + '». Het kijkt vooral naar «' + woorden[top[0].i] + '» (' + Math.round(top[0].v * 100) + '%) en «' + woorden[top[1].i] + '» (' + Math.round(top[1].v * 100) + '%). ' + (WAAROM[variant + ':' + focus] || 'De percentages tellen samen op tot 100: aandacht is een verdeling.');
+    }
+    seg($('#att-variant'), v => { variant = v; render(); });
+    render();
+  });
+
+  /* ---------- 12: training in drie stadia ---------- */
+  lab('training', () => {
+    const STADIA = [
+      ['fiets ; de de waarom blauw 7 Parijs zzt het het van , rent', 'Alle gewichten zijn willekeurig. Elk token krijgt ongeveer evenveel kans, dus er komt ruis uit. Zo begint elk taalmodel.'],
+      ['Wat is de hoofdstad van Spanje? Wat is de hoofdstad van Italië? Wat is de hoofdstad van', 'Het basismodel zet tekst voort op de waarschijnlijkste manier. Een losse quizvraag wordt in zijn trainingsdata vaak gevolgd door nog meer quizvragen, dus dat schrijft het. De kennis zit erin; het gedrag van een assistent nog niet.'],
+      ['De hoofdstad van Frankrijk is Parijs.', 'Na fine-tuning op voorbeelden van vraag en antwoord is het waarschijnlijkste vervolg op een vraag: een antwoord. Dezelfde kennis, ander gedrag.']
+    ];
+    function render(v) { $('#tr-uit').textContent = STADIA[v][0]; $('#tr-msg').textContent = STADIA[v][1]; }
+    render(+seg($('#tr-fase'), v => render(+v)));
+  });
+})();

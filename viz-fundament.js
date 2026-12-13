@@ -1,0 +1,508 @@
+/* Labs van deel 1: spamfilter, lijn, gradient descent, neuron, netwerk, backpropagation, generaliseren. */
+(function () {
+  'use strict';
+  const { $, $$, svg, h, rng, nl, euro, cssv, reduced, plot, lab, seg } = AI;
+
+  /* Twaalf verzonnen huizen: [m², prijs in € 1.000] */
+  const HUIZEN = [[45, 170], [55, 215], [62, 190], [70, 245], [78, 230], [85, 290], [95, 275], [104, 330], [112, 300], [120, 365], [135, 370], [148, 430]];
+  const X = HUIZEN.map(d => d[0] / 100), Y = HUIZEN.map(d => d[1] / 100); // eenheden: 100 m² en € 100.000
+  const N = X.length;
+  const loss = (w, b) => X.reduce((s, x, i) => s + Math.pow(w * x + b - Y[i], 2), 0) / N;
+  const mae = (w, b) => X.reduce((s, x, i) => s + Math.abs(w * x + b - Y[i]), 0) / N;
+  const sig = z => 1 / (1 + Math.exp(-z));
+  let clipNr = 0;
+
+  function huisPlot(root, o) {
+    const p = plot(root, {
+      W: o.W || 560, H: o.H || 340, xmin: 30, xmax: 160, ymin: 100, ymax: 500,
+      xt: [40, 60, 80, 100, 120, 140, 160], yt: [100, 200, 300, 400, 500],
+      xl: 'oppervlakte (m²)', yl: 'prijs (× € 1.000)', label: o.label, m: { l: 58 }
+    });
+    const id = 'clip-h' + (++clipNr);
+    const cp = svg('clipPath', { id }, p.s);
+    svg('rect', { x: p.sx(30), y: p.sy(500), width: p.sx(160) - p.sx(30), height: p.sy(100) - p.sy(500) }, cp);
+    const g = svg('g', { 'clip-path': 'url(#' + id + ')' }, p.s);
+    const res = svg('g', { class: 's-loss', 'stroke-width': 2.5 }, g);
+    const lijn = svg('line', { class: 's-ink', 'stroke-width': 3, 'stroke-linecap': 'round' }, g);
+    HUIZEN.forEach(d => svg('circle', { cx: p.sx(d[0]), cy: p.sy(d[1]), r: 5.5, class: 'f-a' }, p.s));
+    const pred = (w, b, m2) => (w * m2 / 100 + b) * 100;
+    return {
+      update(w, b, toonMissers) {
+        lijn.setAttribute('x1', p.sx(30)); lijn.setAttribute('y1', p.sy(pred(w, b, 30)));
+        lijn.setAttribute('x2', p.sx(160)); lijn.setAttribute('y2', p.sy(pred(w, b, 160)));
+        res.textContent = '';
+        if (toonMissers) HUIZEN.forEach(d => svg('line', { x1: p.sx(d[0]), x2: p.sx(d[0]), y1: p.sy(d[1]), y2: p.sy(pred(w, b, d[0])) }, res));
+      }
+    };
+  }
+
+  /* ---------- start: lijn die zichzelf legt ---------- */
+  lab('start', () => {
+    const hp = huisPlot($('#hero-viz'), { W: 440, H: 300, label: 'Twaalf huizen als stippen; een lijn draait stap voor stap naar de best passende stand.' });
+    const mx = X.reduce((a, b) => a + b, 0) / N;
+    const starts = [[0.2, 3.9], [4.6, 2.2], [0.6, 1.7], [3.9, 4.1]];
+    let k = 0, w, c, stap, timer = null;
+    const teken = () => hp.update(w, c - w * mx, true);
+    function begin() { w = starts[k % starts.length][0]; c = starts[k % starts.length][1]; k++; stap = 0; teken(); }
+    function tik() {
+      if (stap > 26) { begin(); return; }
+      if (stap < 18) {
+        let gw = 0, gc = 0;
+        X.forEach((x, i) => { const e = w * (x - mx) + c - Y[i]; gw += 2 * e * (x - mx) / N; gc += 2 * e / N; });
+        w -= 2.0 * gw; c -= 0.2 * gc; teken();
+      }
+      stap++;
+    }
+    function start() { if (reduced()) { for (let i = 0; i < 40; i++) tik(), stap = 1; teken(); return; } if (!timer) timer = setInterval(tik, 260); }
+    function stop() { clearInterval(timer); timer = null; }
+    begin(); start();
+    return { start, stop };
+  });
+
+  /* ---------- 1: spamfilter ---------- */
+  lab('regels-of-leren', () => {
+    const GEWOON = [0, 0, 1, 1, 1, 2, 2, 3, 4, 6], SPAM = [2, 4, 5, 5, 6, 7, 7, 8, 9, 10];
+    const W = 560, H = 262, x0 = 96, x1 = 536;
+    const sx = v => x0 + v / 10 * (x1 - x0);
+    const s = svg('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'plot', role: 'img', 'aria-label': 'Twintig mails op een getallenlijn van 0 tot 10 uitroeptekens, met een verschuifbare drempel.' }, $('#spam-plot'));
+    const zone = svg('rect', { y: 12, height: 152, class: 'f-b', opacity: 0.12 }, s);
+    svg('line', { x1: x0 - 22, x2: x1 + 22, y1: 164, y2: 164, class: 'ax' }, s);
+    for (let v = 0; v <= 10; v++) svg('text', { x: sx(v), y: 180, 'text-anchor': 'middle', text: v }, s);
+    svg('text', { x: (x0 + x1) / 2, y: 198, 'text-anchor': 'middle', class: 'axl', text: 'aantal uitroeptekens in de mail' }, s);
+    svg('text', { x: 6, y: 72, class: 'axl', text: 'gewoon' }, s);
+    svg('text', { x: 6, y: 146, class: 'axl', text: 'spam' }, s);
+    const zoneTekst = svg('text', { y: 26, class: 'axl', text: 'model zegt: spam' }, s);
+    const drempel = svg('line', { y1: 8, y2: 164, class: 's-ink', 'stroke-width': 2.5, 'stroke-dasharray': '6 4' }, s);
+    const punten = [];
+    function leg(lijst, spam, basis) {
+      const teller = {};
+      lijst.forEach(v => {
+        const k = teller[v] = (teller[v] || 0) + 1, cx = sx(v), cy = basis - (k - 1) * 16;
+        if (spam) svg('rect', { x: cx - 6, y: cy - 6, width: 12, height: 12, rx: 1.5, class: 'f-b' }, s);
+        else svg('circle', { cx, cy, r: 6.5, class: 'f-a' }, s);
+        const kruis = svg('g', { class: 's-ink', 'stroke-width': 2.2, 'stroke-linecap': 'round' }, s);
+        svg('circle', { cx, cy, r: 10.5, class: 'f-none' }, kruis);
+        svg('path', { d: 'M' + (cx - 5) + ' ' + (cy - 5) + ' L' + (cx + 5) + ' ' + (cy + 5) + ' M' + (cx + 5) + ' ' + (cy - 5) + ' L' + (cx - 5) + ' ' + (cy + 5), class: 'f-none', stroke: 'var(--surface)' }, kruis);
+        punten.push({ v, spam, kruis });
+      });
+    }
+    leg(GEWOON, false, 84); leg(SPAM, true, 150);
+    svg('text', { x: 6, y: 232, class: 'axl', text: 'score per' }, s); svg('text', { x: 6, y: 246, class: 'axl', text: 'stand' }, s);
+    svg('line', { x1: x0 - 22, x2: x1 + 22, y1: 252, y2: 252, class: 'gr' }, s);
+    const staven = [];
+    for (let v = 0; v <= 10; v++) {
+      const g = svg('g', { visibility: 'hidden' }, s);
+      const r = svg('rect', { x: sx(v) - 11, width: 22, class: 'f-muted' }, g);
+      const t = svg('text', { x: sx(v), 'text-anchor': 'middle', class: 'axl' }, g);
+      staven.push({ g, r, t });
+    }
+    const score = t => GEWOON.filter(v => v <= t).length + SPAM.filter(v => v > t).length;
+    const slider = $('#spam-t'), knop = $('#spam-zoek');
+    const gezien = {};
+    let timer = null;
+    function render() {
+      const t = +slider.value, sc = score(t), xd = sx(t + 0.5);
+      gezien[t] = true;
+      $('#spam-t-out').textContent = t;
+      $('#spam-score').textContent = sc + ' van 20';
+      drempel.setAttribute('x1', xd); drempel.setAttribute('x2', xd);
+      zone.setAttribute('x', xd); zone.setAttribute('width', Math.max(0, x1 + 22 - xd));
+      zoneTekst.setAttribute('x', Math.min(xd + 8, x1 - 90));
+      zoneTekst.setAttribute('visibility', t >= 10 ? 'hidden' : 'visible');
+      punten.forEach(p => p.kruis.setAttribute('visibility', ((p.v > t) !== p.spam) ? 'visible' : 'hidden'));
+      const best = Math.max.apply(null, Object.keys(gezien).map(k => score(+k)));
+      staven.forEach((b, v) => {
+        if (!gezien[v]) return;
+        const sc2 = score(v), hgt = 6 + (sc2 - 9) * 3.6;
+        b.g.setAttribute('visibility', 'visible');
+        b.r.setAttribute('y', 252 - hgt); b.r.setAttribute('height', hgt);
+        b.r.setAttribute('class', sc2 === best ? 'f-good' : 'f-muted');
+        b.r.setAttribute('opacity', v === t ? 1 : 0.6);
+        b.t.setAttribute('y', 252 - hgt - 4); b.t.textContent = sc2;
+      });
+    }
+    slider.addEventListener('input', render);
+    function klaarZoeken() {
+      let best = 0; for (let v = 1; v <= 10; v++) if (score(v) > score(best)) best = v;
+      slider.value = best; render(); knop.disabled = false; knop.textContent = 'Laat de computer zoeken';
+    }
+    knop.addEventListener('click', () => {
+      if (reduced()) { for (let v = 0; v <= 10; v++) gezien[v] = true; klaarZoeken(); return; }
+      knop.disabled = true; knop.textContent = 'Bezig met proberen…';
+      let v = 0; slider.value = 0; render();
+      timer = setInterval(() => { v++; if (v > 10) { clearInterval(timer); timer = null; klaarZoeken(); return; } slider.value = v; render(); }, 300);
+    });
+    render();
+    return { stop() { if (timer) { clearInterval(timer); timer = null; klaarZoeken(); } } };
+  });
+
+  /* ---------- 2: lijn leggen ---------- */
+  lab('model', () => {
+    const hp = huisPlot($('#model-plot'), { label: 'Huizen als stippen met een instelbare lijn en de afstanden tot die lijn.' });
+    const sw = $('#model-w'), sb = $('#model-b');
+    function render() {
+      const w = +sw.value / 1000, b = +sb.value / 100000;
+      hp.update(w, b, true);
+      $('#model-w-out').textContent = euro(+sw.value) + ' per m²';
+      $('#model-b-out').textContent = euro(+sb.value);
+      const L = loss(w, b), m = mae(w, b) * 100000;
+      $('#model-meter span').style.width = Math.min(100, Math.sqrt(L) / 2 * 100) + '%';
+      $('#model-mae').textContent = euro(m);
+      $('#model-pred').textContent = euro((w + b) * 100000);
+      const ok = $('#model-ok'); ok.textContent = '';
+      if (m < 20000) ok.appendChild(h('span', { class: 'pil goed', text: 'Gelukt: onder de € 20.000' }));
+    }
+    sw.addEventListener('input', render); sb.addEventListener('input', render);
+    render();
+  });
+
+  /* ---------- 3: gradient descent ---------- */
+  lab('leren', () => {
+    const B = 0.65;
+    const L = w => loss(w, B);
+    const grad = w => 2 * X.reduce((s, x, i) => s + (w * x + B - Y[i]) * x, 0) / N;
+    const p = plot($('#leren-curve'), { W: 380, H: 300, xmin: 0, xmax: 5, ymin: 0, ymax: 7, xt: [0, 1, 2, 3, 4, 5], yt: [0, 2, 4, 6], fx: t => (t * 1000).toLocaleString('nl-NL'), xl: 'helling (€ per m²)', yl: 'loss', label: 'De loss als dalvormige kromme met een bal op de huidige helling.', m: { l: 44, r: 24 } });
+    const cp = svg('clipPath', { id: 'clip-leren' }, p.s);
+    svg('rect', { x: p.sx(0), y: p.sy(7), width: p.sx(5) - p.sx(0), height: p.sy(0) - p.sy(7) }, cp);
+    const g = svg('g', { 'clip-path': 'url(#clip-leren)' }, p.s);
+    let d = '';
+    for (let i = 0; i <= 100; i++) { const w = i / 20; d += (i ? 'L' : 'M') + p.sx(w).toFixed(1) + ' ' + p.sy(L(w)).toFixed(1); }
+    svg('path', { d, class: 's-ink f-none', 'stroke-width': 2.5 }, g);
+    const spoor = svg('polyline', { class: 's-loss f-none', 'stroke-width': 1.5, 'stroke-dasharray': '4 3' }, g);
+    const raak = svg('line', { class: 's-ink', 'stroke-width': 1.5 }, g);
+    const bal = svg('circle', { r: 8, class: 'f-loss s-ink', 'stroke-width': 1.5 }, g);
+    const hp = huisPlot($('#leren-plot'), { W: 380, H: 300, label: 'De lijn door de huizen bij de huidige helling.' });
+    const slr = $('#leren-lr'), run = $('#leren-run'), msg = $('#leren-msg');
+    let w, n, hist, timer = null;
+    const ontspoord = () => w < -1 || w > 6;
+    function reset() { stop(); w = 0.4; n = 0; hist = [w]; render(); }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } run.textContent = 'Laat leren'; }
+    function stap() { if (ontspoord()) return; w -= +slr.value * grad(w); n++; hist.push(w); render(); }
+    function render() {
+      const lr = +slr.value, wc = Math.max(-0.1, Math.min(5.1, w)), gr = grad(w);
+      $('#leren-lr-out').textContent = nl(lr, 2);
+      $('#leren-lr-woord').textContent = lr < 0.15 ? 'voorzichtig' : lr < 0.7 ? 'vlot' : lr <= 1.05 ? 'wild' : 'te groot';
+      bal.setAttribute('cx', p.sx(wc)); bal.setAttribute('cy', p.sy(Math.min(L(wc), 7)));
+      raak.setAttribute('x1', p.sx(w - 0.6)); raak.setAttribute('y1', p.sy(L(w) - 0.6 * gr));
+      raak.setAttribute('x2', p.sx(w + 0.6)); raak.setAttribute('y2', p.sy(L(w) + 0.6 * gr));
+      spoor.setAttribute('points', hist.map(v => p.sx(v).toFixed(1) + ',' + p.sy(Math.min(L(v), 9)).toFixed(1)).join(' '));
+      hp.update(wc, B, true);
+      $('#leren-n').textContent = n;
+      $('#leren-w').textContent = euro(w * 1000) + ' per m²';
+      $('#leren-l').textContent = nl(L(w), 2);
+      let tekst, soort = '';
+      if (ontspoord()) { tekst = 'Ontspoord. De stappen zijn zo groot dat het model steeds verder over het dal heen springt en de loss stijgt. Verlaag het leertempo en druk op Opnieuw.'; soort = ' fout'; }
+      else if (n > 0 && Math.abs(gr) < 0.02) { tekst = 'Aangekomen in het dal na ' + n + ' stappen. De grond is hier vlak, dus de stappen zijn bijna nul geworden. Kleiner wordt de loss met deze ene knop niet.'; soort = ' goed'; }
+      else if (n > 1 && (hist[n] - hist[n - 1]) * (hist[n - 1] - hist[n - 2]) < 0) tekst = 'De bal springt over het laagste punt heen en weer terug. De richting klopt steeds, maar de stappen zijn aan de grote kant.';
+      else if (n === 0) tekst = 'De bal ligt hoog op de linkerhelling: de lijn is veel te vlak. De grond loopt naar rechts af, dus daar gaat de eerste stap heen.';
+      else tekst = 'Elke stap is het leertempo maal de steilheid. Op een steil stuk zijn de stappen groot, bij het dal worden ze vanzelf kleiner.';
+      msg.className = 'melding' + soort; msg.textContent = tekst;
+    }
+    $('#leren-stap').addEventListener('click', () => { stop(); stap(); });
+    $('#leren-reset').addEventListener('click', reset);
+    slr.addEventListener('input', render);
+    run.addEventListener('click', () => {
+      if (timer) { stop(); return; }
+      run.textContent = 'Pauze';
+      timer = setInterval(() => { stap(); if (ontspoord() || Math.abs(grad(w)) < 0.02 || n >= 80) stop(); }, reduced() ? 60 : 330);
+    });
+    reset();
+    return { stop };
+  });
+
+  /* ---------- 4: neuron ---------- */
+  lab('neuron', () => {
+    const s = svg('svg', { viewBox: '0 0 640 280', class: 'diagram', role: 'img', 'aria-label': 'Een neuron met drie invoeren, een optelknoop, een activatiefunctie en een uitvoer.' }, $('#neuron-diagram'));
+    const ys = [50, 140, 230], namen = ['warmte', 'regen', 'vrienden'];
+    const randen = ys.map(y => svg('line', { x1: 136, y1: y, x2: 302, y2: 140, 'stroke-linecap': 'round' }, s));
+    const wl = ys.map((y, i) => svg('text', { x: 136 + 0.42 * 166, y: y + 0.42 * (140 - y) - 7, 'text-anchor': 'middle', class: 'lbl halo' }, s));
+    const xv = ys.map((y, i) => {
+      svg('circle', { cx: 110, cy: y, r: 26, class: 'f-surface s-ink', 'stroke-width': 2 }, s);
+      svg('text', { x: 76, y: y + 4, 'text-anchor': 'end', class: 'lbl', text: namen[i] }, s);
+      return svg('text', { x: 110, y: y + 5, 'text-anchor': 'middle', class: 'big' }, s);
+    });
+    svg('line', { x1: 332, y1: 78, x2: 332, y2: 108, class: 's-ink', 'stroke-width': 2 }, s);
+    const bl = svg('text', { x: 332, y: 70, 'text-anchor': 'middle', class: 'lbl' }, s);
+    svg('circle', { cx: 332, cy: 140, r: 32, class: 'f-surface s-ink', 'stroke-width': 2 }, s);
+    svg('text', { x: 332, y: 134, 'text-anchor': 'middle', text: 'som' }, s);
+    const zl = svg('text', { x: 332, y: 153, 'text-anchor': 'middle', class: 'big' }, s);
+    svg('line', { x1: 364, y1: 140, x2: 410, y2: 140, class: 's-ink', 'stroke-width': 2 }, s);
+    svg('rect', { x: 410, y: 92, width: 120, height: 96, rx: 5, class: 'f-surface s-ink', 'stroke-width': 2 }, s);
+    svg('text', { x: 470, y: 84, 'text-anchor': 'middle', text: 'activatie' }, s);
+    svg('line', { x1: 470, y1: 98, x2: 470, y2: 182, class: 'gr' }, s);
+    let d = '';
+    for (let i = 0; i <= 48; i++) { const z = -6 + i / 4; d += (i ? 'L' : 'M') + (418 + (z + 6) / 12 * 104).toFixed(1) + ' ' + (180 - sig(z) * 80).toFixed(1); }
+    svg('path', { d, class: 's-ink f-none', 'stroke-width': 2 }, s);
+    const stip = svg('circle', { r: 6, class: 'f-loss' }, s);
+    svg('line', { x1: 530, y1: 140, x2: 566, y2: 140, class: 's-ink', 'stroke-width': 2 }, s);
+    svg('circle', { cx: 598, cy: 140, r: 31, class: 'f-surface' }, s);
+    const uit = svg('circle', { cx: 598, cy: 140, r: 31, class: 'f-accent' }, s);
+    svg('circle', { cx: 598, cy: 140, r: 31, class: 'f-none s-ink', 'stroke-width': 2 }, s);
+    const ul = svg('text', { x: 598, y: 145, 'text-anchor': 'middle', class: 'big halo' }, s);
+    svg('text', { x: 598, y: 98, 'text-anchor': 'middle', text: 'zin om te gaan' }, s);
+    const ids = ['x1', 'x2', 'x3', 'w1', 'w2', 'w3', 'b'].map(k => $('#neuron-' + k));
+    const haak = v => v < 0 ? '(' + nl(v, 1) + ')' : nl(v, 1);
+    function render() {
+      const v = ids.map(e => +e.value), x = v.slice(0, 3), w = v.slice(3, 6), b = v[6];
+      const z = x[0] * w[0] + x[1] * w[1] + x[2] * w[2] + b, o = sig(z);
+      $('#neuron-x1-out').textContent = nl(x[0], 2); $('#neuron-x2-out').textContent = nl(x[1], 2); $('#neuron-x3-out').textContent = x[2] ? 'ja (1)' : 'nee (0)';
+      ['w1', 'w2', 'w3'].forEach((k, i) => { $('#neuron-' + k + '-out').textContent = nl(w[i], 1); });
+      $('#neuron-b-out').textContent = nl(b, 1);
+      randen.forEach((r, i) => {
+        r.setAttribute('class', w[i] >= 0 ? 's-a' : 's-b');
+        r.setAttribute('stroke-width', 1 + Math.abs(w[i]) * 2.4);
+        r.setAttribute('opacity', w[i] === 0 ? 0.3 : 0.9);
+        wl[i].textContent = '× ' + nl(w[i], 1);
+        xv[i].textContent = i === 2 ? x[i] : nl(x[i], 2);
+      });
+      bl.textContent = 'bias ' + nl(b, 1);
+      zl.textContent = nl(z, 2);
+      const zc = Math.max(-6, Math.min(6, z));
+      stip.setAttribute('cx', 418 + (zc + 6) / 12 * 104); stip.setAttribute('cy', 180 - sig(zc) * 80);
+      uit.setAttribute('opacity', o); ul.textContent = Math.round(o * 100) + '%';
+      $('#neuron-som').textContent = nl(x[0], 2) + ' × ' + haak(w[0]) + '  +  ' + nl(x[1], 2) + ' × ' + haak(w[1]) + '  +  ' + x[2] + ' × ' + haak(w[2]) + '  +  ' + haak(b) + '  =  ' + nl(z, 2) + '   →   ' + Math.round(o * 100) + '% zin om te gaan';
+    }
+    ids.forEach(e => e.addEventListener('input', render));
+    render();
+  });
+
+  /* ---------- 5: netwerk trainen ---------- */
+  function Net(H, r) {
+    this.H = H; this.n = H ? 4 * H + 1 : 3;
+    this.p = new Float64Array(this.n); this.m = new Float64Array(this.n); this.v = new Float64Array(this.n); this.t = 0;
+    for (let i = 0; i < this.n; i++) this.p[i] = (r() * 2 - 1) * (H ? 1.2 : 0.4);
+    this.hid = new Float64Array(Math.max(1, H));
+  }
+  Net.prototype.fwd = function (x, y) {
+    const p = this.p, H = this.H;
+    if (!H) return sig(p[0] * x + p[1] * y + p[2]);
+    let z = p[4 * H];
+    for (let j = 0; j < H; j++) { const a = Math.tanh(p[2 * j] * x + p[2 * j + 1] * y + p[2 * H + j]); this.hid[j] = a; z += p[3 * H + j] * a; }
+    return sig(z);
+  };
+  Net.prototype.meet = function (data) {
+    let l = 0, ok = 0;
+    data.forEach(d => { const o = this.fwd(d.x, d.y); l -= d.c ? Math.log(o + 1e-9) : Math.log(1 - o + 1e-9); if ((o > 0.5) === (d.c === 1)) ok++; });
+    return { loss: l / data.length, acc: ok / data.length };
+  };
+  Net.prototype.stap = function (data, lr) {
+    const p = this.p, H = this.H, g = new Float64Array(this.n), M = data.length;
+    data.forEach(d => {
+      const dz = this.fwd(d.x, d.y) - d.c;
+      if (!H) { g[0] += dz * d.x; g[1] += dz * d.y; g[2] += dz; return; }
+      g[4 * H] += dz;
+      for (let j = 0; j < H; j++) {
+        const a = this.hid[j]; g[3 * H + j] += dz * a;
+        const dh = dz * p[3 * H + j] * (1 - a * a);
+        g[2 * j] += dh * d.x; g[2 * j + 1] += dh * d.y; g[2 * H + j] += dh;
+      }
+    });
+    this.t++;
+    const b1 = 0.9, b2 = 0.999;
+    for (let i = 0; i < this.n; i++) {
+      const gi = g[i] / M;
+      this.m[i] = b1 * this.m[i] + (1 - b1) * gi; this.v[i] = b2 * this.v[i] + (1 - b2) * gi * gi;
+      p[i] -= lr * (this.m[i] / (1 - Math.pow(b1, this.t))) / (Math.sqrt(this.v[i] / (1 - Math.pow(b2, this.t))) + 1e-8);
+    }
+  };
+  function maakData(soort) {
+    const r = rng(soort === 'cirkel' ? 5 : soort === 'vlakken' ? 9 : 3), uit = [];
+    const gauss = () => Math.sqrt(-2 * Math.log(r() + 1e-12)) * Math.cos(2 * Math.PI * r());
+    let pog = 0;
+    while (uit.length < 140 && pog++ < 5000) {
+      if (soort === 'groepen') {
+        const c = uit.length % 2, x = (c ? 0.42 : -0.42) + gauss() * 0.24, y = (c ? 0.38 : -0.38) + gauss() * 0.24;
+        if (Math.abs(x) < 0.95 && Math.abs(y) < 0.95) uit.push({ x, y, c });
+      } else {
+        const x = r() * 1.9 - 0.95, y = r() * 1.9 - 0.95;
+        if (soort === 'cirkel') { const d = Math.hypot(x, y); if (d < 0.5 || d > 0.64) uit.push({ x, y, c: d < 0.5 ? 1 : 0 }); }
+        else if (Math.abs(x) > 0.09 && Math.abs(y) > 0.09) uit.push({ x, y, c: x * y > 0 ? 1 : 0 });
+      }
+    }
+    return uit;
+  }
+  const hex = c => { c = c.replace('#', ''); if (c.length === 3) c = c.split('').map(x => x + x).join(''); return [0, 2, 4].map(i => parseInt(c.substr(i, 2), 16)); };
+
+  lab('netwerk', () => {
+    const cv = $('#net-canvas'), ctx = cv.getContext('2d'), S = cv.width;
+    const run = $('#net-run');
+    let soort, H, data, net, n = 0, max = 1200, raf = null, zaad = 21, randen = [];
+    function diagram() {
+      const box = $('#net-diagram'); box.textContent = ''; randen = [];
+      const s = svg('svg', { viewBox: '0 0 320 150', class: 'diagram', role: 'img', 'aria-label': 'Schema van het netwerk: twee invoeren, ' + (H || 'geen') + ' verborgen neuronen, één uitvoer.' }, box);
+      const iy = [50, 100], hy = []; for (let j = 0; j < H; j++) hy.push(H === 1 ? 75 : 12 + j * (126 / (H - 1)));
+      const rand = (x1, y1, x2, y2, idx) => randen.push({ e: svg('line', { x1, y1, x2, y2, 'stroke-linecap': 'round' }, s), idx });
+      if (!H) { rand(52, 50, 258, 75, 0); rand(52, 100, 258, 75, 1); }
+      else hy.forEach((y, j) => { rand(52, 50, 152, y, 2 * j); rand(52, 100, 152, y, 2 * j + 1); rand(168, y, 258, 75, 3 * H + j); });
+      iy.forEach((y, i) => { svg('circle', { cx: 40, cy: y, r: 12, class: 'f-surface s-ink', 'stroke-width': 1.5 }, s); svg('text', { x: 40, y: y + 4, 'text-anchor': 'middle', text: i ? 'y' : 'x' }, s); });
+      hy.forEach(y => svg('circle', { cx: 160, cy: y, r: H > 4 ? 7 : 10, class: 'f-surface s-ink', 'stroke-width': 1.5 }, s));
+      svg('circle', { cx: 270, cy: 75, r: 12, class: 'f-ink' }, s);
+      svg('text', { x: 40, y: 146, 'text-anchor': 'middle', text: 'invoer' }, s);
+      svg('text', { x: 296, y: 79, text: 'uit' }, s);
+    }
+    function teken() {
+      const A = hex(cssv('--a')), Bk = hex(cssv('--b')), P = hex(cssv('--surface')), G = 48, cel = S / G;
+      for (let i = 0; i < G; i++) for (let j = 0; j < G; j++) {
+        const o = net.fwd(-1 + (i + 0.5) * 2 / G, 1 - (j + 0.5) * 2 / G), C = o > 0.5 ? A : Bk, mix = 0.1 + 0.55 * Math.abs(o - 0.5) * 2;
+        ctx.fillStyle = 'rgb(' + P.map((v, k) => Math.round(v + (C[k] - v) * mix)).join(',') + ')';
+        ctx.fillRect(i * cel, j * cel, cel + 1, cel + 1);
+      }
+      ctx.lineWidth = 3; ctx.strokeStyle = 'rgb(' + P.join(',') + ')';
+      data.forEach(d => {
+        const px = (d.x + 1) / 2 * S, py = (1 - d.y) / 2 * S;
+        ctx.fillStyle = 'rgb(' + (d.c ? A : Bk).join(',') + ')';
+        ctx.beginPath(); if (d.c) ctx.arc(px, py, 10, 0, 7); else ctx.rect(px - 9, py - 9, 18, 18);
+        ctx.fill(); ctx.stroke();
+      });
+      randen.forEach(r => { const w = net.p[r.idx]; r.e.setAttribute('class', w >= 0 ? 's-a' : 's-b'); r.e.setAttribute('stroke-width', Math.min(7, 0.6 + Math.abs(w) * 1.1)); });
+      const m = net.meet(data);
+      $('#net-acc').textContent = Math.round(m.acc * 100) + '%';
+      $('#net-n').textContent = n; $('#net-l').textContent = nl(m.loss, 2); $('#net-p').textContent = net.n;
+      return m;
+    }
+    function stop() { if (raf) { cancelAnimationFrame(raf); raf = null; } run.textContent = n ? 'Train verder' : 'Start training'; }
+    function reset(nieuw) {
+      stop(); if (nieuw) zaad += 7;
+      net = new Net(H, rng(zaad)); n = 0; max = 1200; diagram(); teken(); run.textContent = 'Start training';
+    }
+    function lus() {
+      for (let k = 0; k < 4; k++) { net.stap(data, 0.05); n++; }
+      const m = teken();
+      if (n >= max || (m.acc === 1 && m.loss < 0.04)) { max = n + 1200; raf = null; stop(); return; }
+      raf = requestAnimationFrame(lus);
+    }
+    soort = seg($('#net-data'), v => { soort = v; data = maakData(v); reset(false); });
+    H = +seg($('#net-h'), v => { H = +v; reset(false); });
+    data = maakData(soort);
+    run.addEventListener('click', () => { if (raf) { stop(); return; } run.textContent = 'Pauze'; raf = requestAnimationFrame(lus); });
+    $('#net-reset').addEventListener('click', () => reset(true));
+    reset(false);
+    return { stop, redraw: teken };
+  });
+
+  /* ---------- 6: backpropagation ---------- */
+  lab('backpropagation', () => {
+    const X0 = [1, 0.5], DOEL = 1, LR = 2;
+    const BEGIN = [0.4, -0.6, 0.7, 0.2, -0.5, 0.3]; // x1→h1, x2→h1, x1→h2, x2→h2, h1→o, h2→o
+    const s = svg('svg', { viewBox: '0 0 640 300', class: 'diagram', role: 'img', 'aria-label': 'Netwerk met twee invoeren, twee verborgen neuronen en één uitvoer; op de lijnen staan de gewichten.' }, $('#bp-diagram'));
+    const K = { x1: [90, 80], x2: [90, 220], h1: [290, 80], h2: [290, 220], o: [480, 150] };
+    const E = [['x1', 'h1', 0.5, -9, 0], ['x2', 'h1', 0.3, 14, 34], ['x1', 'h2', 0.3, -4, 34], ['x2', 'h2', 0.5, 19, 0], ['h1', 'o', 0.5, -9, 0], ['h2', 'o', 0.5, 19, 0]];
+    const lijnen = E.map(e => svg('line', { x1: K[e[0]][0], y1: K[e[0]][1], x2: K[e[1]][0], y2: K[e[1]][1], 'stroke-linecap': 'round' }, s));
+    const labels = E.map(e => { const a = K[e[0]], b = K[e[1]]; return svg('text', { x: a[0] + (b[0] - a[0]) * e[2] + e[4], y: a[1] + (b[1] - a[1]) * e[2] + e[3], 'text-anchor': 'middle', class: 'lbl halo' }, s); });
+    const knoop = {};
+    Object.keys(K).forEach(k => {
+      svg('circle', { cx: K[k][0], cy: K[k][1], r: 27, class: 'f-surface s-ink', 'stroke-width': 2 }, s);
+      knoop[k] = svg('text', { x: K[k][0], y: K[k][1] + 5, 'text-anchor': 'middle', class: 'big' }, s);
+    });
+    svg('text', { x: 90, y: 38, 'text-anchor': 'middle', text: 'invoer' }, s); svg('text', { x: 290, y: 38, 'text-anchor': 'middle', text: 'verborgen laag' }, s); svg('text', { x: 480, y: 108, 'text-anchor': 'middle', text: 'uitvoer' }, s);
+    const fout = svg('g', {}, s);
+    svg('line', { x1: 512, y1: 150, x2: 560, y2: 150, class: 's-loss', 'stroke-width': 3, 'stroke-dasharray': '4 3' }, fout);
+    const foutTekst = svg('text', { x: 536, y: 138, 'text-anchor': 'middle', class: 'lbl', style: 'fill:var(--loss);font-weight:600' }, fout);
+    svg('circle', { cx: 596, cy: 150, r: 27, class: 'f-none s-good', 'stroke-width': 2, 'stroke-dasharray': '5 4' }, s);
+    svg('text', { x: 596, y: 155, 'text-anchor': 'middle', class: 'big', text: '1,00' }, s); svg('text', { x: 596, y: 108, 'text-anchor': 'middle', text: 'gewenst' }, s);
+    const richting = svg('text', { x: 290, y: 284, 'text-anchor': 'middle', class: 'lbl' }, s);
+
+    let W, fase, ronde, hist, R, oud;
+    function reken() {
+      const h1 = sig(W[0] * X0[0] + W[1] * X0[1]), h2 = sig(W[2] * X0[0] + W[3] * X0[1]), o = sig(W[4] * h1 + W[5] * h2);
+      const dO = (o - DOEL) * o * (1 - o), d1 = dO * W[4] * h1 * (1 - h1), d2 = dO * W[5] * h2 * (1 - h2);
+      return { h1, h2, o, g: [d1 * X0[0], d1 * X0[1], d2 * X0[0], d2 * X0[1], dO * h1, dO * h2] };
+    }
+    const UITLEG = [
+      'Het netwerk begint met willekeurige gewichten. We stoppen er één voorbeeld in: invoer 1 en 0,5. Het gewenste antwoord is 1.',
+      'Vooruit: elk neuron weegt zijn invoeren, telt op en geeft een waarde door. De waarden stromen van links naar rechts tot er een uitvoer is.',
+      'Fout meten: de uitvoer wordt vergeleken met het gewenste antwoord. Het verschil is de fout die verdeeld moet worden.',
+      'Terug: de fout reist van rechts naar links. Elke verbinding krijgt schuld naar rato van haar bijdrage. Dikke roze lijnen dragen de meeste schuld. De twee verbindingen naar de uitvoer krijgen het meest; die zitten er het dichtst op.',
+      'Bijstellen: elk gewicht schuift een stukje in de richting die de fout verkleint. Gewichten met veel schuld veranderen het meest. De waarden in de bolletjes zijn opnieuw uitgerekend: de uitvoer is al iets naar 1 opgeschoven.'
+    ];
+    const KNOP = ['Stap 1: vooruit rekenen', 'Stap 2: fout meten', 'Stap 3: schuld terugsturen', 'Stap 4: gewichten bijstellen', 'Volgende ronde: weer vooruit'];
+    function render() {
+      R = reken();
+      const gmax = Math.max.apply(null, R.g.map(Math.abs));
+      knoop.x1.textContent = '1,00'; knoop.x2.textContent = '0,50';
+      knoop.h1.textContent = fase >= 1 ? nl(R.h1, 2) : '?'; knoop.h2.textContent = fase >= 1 ? nl(R.h2, 2) : '?'; knoop.o.textContent = fase >= 1 ? nl(R.o, 2) : '?';
+      fout.setAttribute('visibility', fase >= 2 ? 'visible' : 'hidden');
+      foutTekst.textContent = 'fout ' + nl(DOEL - R.o, 2);
+      lijnen.forEach((l, i) => {
+        if (fase === 3) { l.setAttribute('class', 's-loss'); l.setAttribute('stroke-width', 1.5 + Math.abs(R.g[i]) / gmax * 9); labels[i].textContent = 'schuld ' + nl(Math.abs(R.g[i]), 3); }
+        else { l.setAttribute('class', W[i] >= 0 ? 's-a' : 's-b'); l.setAttribute('stroke-width', 1 + Math.abs(W[i]) * 4); labels[i].textContent = fase === 4 && oud ? nl(oud[i], 2) + ' → ' + nl(W[i], 2) : nl(W[i], 2); }
+      });
+      richting.textContent = fase === 1 ? 'rekenrichting: van links naar rechts →' : fase === 3 ? '← de schuld reist van rechts naar links' : '';
+      $$('#bp-stappen li').forEach((li, i) => { li.className = fase === i + 1 ? 'actief' : fase > i + 1 ? 'gedaan' : ''; });
+      $('#bp-uitleg').textContent = UITLEG[fase];
+      $('#bp-volgende').textContent = KNOP[fase];
+      $('#bp-ronde').textContent = ronde;
+      $('#bp-o').textContent = fase >= 1 ? nl(R.o, 2) : '–';
+      const box = $('#bp-rondes'); box.textContent = '';
+      hist.slice(-40).forEach(e => { const b = document.createElement('i'); b.style.height = Math.max(3, e / 0.55 * 100) + '%'; b.title = 'fout ' + nl(e, 2); box.appendChild(b); });
+    }
+    const werkBij = () => { const g = reken().g; oud = W.slice(); W = W.map((w, i) => w - LR * g[i]); };
+    function reset() { W = BEGIN.slice(); fase = 0; ronde = 1; hist = []; oud = null; render(); }
+    $('#bp-volgende').addEventListener('click', () => {
+      if (fase === 4) { ronde++; fase = 1; }
+      else { fase++; if (fase === 2) hist.push(DOEL - reken().o); if (fase === 4) werkBij(); }
+      render();
+    });
+    $('#bp-snel').addEventListener('click', () => {
+      if (fase < 2) hist.push(DOEL - reken().o);
+      if (fase < 4) werkBij();
+      for (let i = 0; i < 20; i++) { ronde++; hist.push(DOEL - reken().o); werkBij(); }
+      fase = 4; render();
+    });
+    $('#bp-reset').addEventListener('click', reset);
+    reset();
+  });
+
+  /* ---------- 7: generaliseren ---------- */
+  lab('generaliseren', () => {
+    const r = rng(194), f = x => 0.55 * Math.sin(2.8 * x) + 0.25 * x;
+    const gauss = () => Math.sqrt(-2 * Math.log(r() + 1e-12)) * Math.cos(2 * Math.PI * r());
+    const train = [], test = [];
+    for (let i = 0; i < 10; i++) { const x = -0.92 + i * 1.84 / 9 + (r() - 0.5) * 0.08; train.push([x, f(x) + 0.13 * gauss()]); }
+    for (let i = 0; i < 10; i++) { const x = -0.86 + r() * 1.72; test.push([x, f(x) + 0.13 * gauss()]); }
+    function fit(d) {
+      const n = d + 1, A = [];
+      for (let j = 0; j < n; j++) { A.push(new Array(n + 1).fill(0)); for (let k = 0; k < n; k++) A[j][k] = train.reduce((s, p) => s + Math.pow(p[0], j + k), 0); A[j][n] = train.reduce((s, p) => s + p[1] * Math.pow(p[0], j), 0); }
+      for (let c = 0; c < n; c++) {
+        let piv = c; for (let i = c + 1; i < n; i++) if (Math.abs(A[i][c]) > Math.abs(A[piv][c])) piv = i;
+        const tmp = A[c]; A[c] = A[piv]; A[piv] = tmp;
+        for (let i = c + 1; i < n; i++) { const m = A[i][c] / A[c][c]; for (let k = c; k <= n; k++) A[i][k] -= m * A[c][k]; }
+      }
+      const co = new Array(n).fill(0);
+      for (let i = n - 1; i >= 0; i--) { let v = A[i][n]; for (let k = i + 1; k < n; k++) v -= A[i][k] * co[k]; co[i] = v / A[i][i]; }
+      return co;
+    }
+    const evalp = (co, x) => co.reduce((s, c, i) => s + c * Math.pow(x, i), 0);
+    const rmse = (co, set) => Math.sqrt(set.reduce((s, p) => s + Math.pow(evalp(co, p[0]) - p[1], 2), 0) / set.length);
+    const alle = []; for (let d = 1; d <= 9; d++) { const co = fit(d); alle[d] = { co, tr: rmse(co, train), te: rmse(co, test) }; }
+    let best = 1; for (let d = 2; d <= 9; d++) if (alle[d].te < alle[best].te) best = d;
+
+    const p = plot($('#gen-plot'), { W: 560, H: 320, xmin: -1.05, xmax: 1.05, ymin: -1.3, ymax: 1.3, xt: [-1, -0.5, 0, 0.5, 1], yt: [-1, -0.5, 0, 0.5, 1], fx: t => nl(t, 1), fy: t => nl(t, 1), xl: 'invoer', yl: 'uitkomst', label: 'Tien oefenpunten, tien tentamenpunten en de kromme van het model.', m: { l: 50 } });
+    const cp = svg('clipPath', { id: 'clip-gen' }, p.s);
+    svg('rect', { x: p.sx(-1.05), y: p.sy(1.3), width: p.sx(1.05) - p.sx(-1.05), height: p.sy(-1.3) - p.sy(1.3) }, cp);
+    const kromme = svg('path', { class: 's-ink f-none', 'stroke-width': 2.5, 'clip-path': 'url(#clip-gen)' }, p.s);
+    const gTest = svg('g', {}, p.s);
+    test.forEach(q => svg('rect', { x: p.sx(q[0]) - 5.5, y: p.sy(q[1]) - 5.5, width: 11, height: 11, rx: 1.5, class: 'f-b' }, gTest));
+    train.forEach(q => svg('circle', { cx: p.sx(q[0]), cy: p.sy(q[1]), r: 6, class: 'f-a' }, p.s));
+    const sd = $('#gen-d'), cb = $('#gen-test');
+    function render() {
+      const d = +sd.value, a = alle[d];
+      $('#gen-d-out').textContent = d + (d === 1 ? ' · rechte lijn' : ' · tot ' + (d - 1) + (d === 2 ? ' bocht' : ' bochten'));
+      let pad = '';
+      for (let i = 0; i <= 200; i++) { const x = -1.05 + i * 2.1 / 200, y = Math.max(-4, Math.min(4, evalp(a.co, x))); pad += (i ? 'L' : 'M') + p.sx(x).toFixed(1) + ' ' + p.sy(y).toFixed(1); }
+      kromme.setAttribute('d', pad);
+      gTest.setAttribute('visibility', cb.checked ? 'visible' : 'hidden');
+      $('#gen-tr').textContent = nl(a.tr, 2); $('#gen-tr-m span').style.width = Math.min(100, a.tr / 0.5 * 100) + '%';
+      $('#gen-te').textContent = cb.checked ? nl(a.te, 2) : 'verborgen'; $('#gen-te-m span').style.width = cb.checked ? Math.min(100, a.te / 0.5 * 100) + '%' : '0%';
+      const msg = $('#gen-msg'); let t, soort = '';
+      if (!cb.checked) t = 'Zonder tentamen zie je alleen de oefenfout. Die daalt bij elke stap, dus het lijkt alsof buigzamer altijd beter is.';
+      else if (d === best) { t = 'Hier is de fout op het tentamen het kleinst. Het model volgt het patroon en negeert de toevallige afwijkingen.'; soort = ' goed'; }
+      else if (d < best) t = 'Underfitting: het model is te stijf en mist de golf in de data. Het scoort matig op oefenvragen én tentamen.';
+      else if (a.te > alle[best].te * 1.4) { t = 'Overfitting: de kromme raakt bijna elk oefenpunt, maar slingert ertussen alle kanten op. Op het tentamen gaat het mis.'; soort = ' fout'; }
+      else t = 'De oefenfout daalt nog, maar de tentamenfout begint op te lopen. Het model gaat toevalligheden volgen.';
+      msg.className = 'melding' + soort; msg.textContent = t;
+    }
+    sd.addEventListener('input', render); cb.addEventListener('change', render);
+    render();
+  });
+})();
