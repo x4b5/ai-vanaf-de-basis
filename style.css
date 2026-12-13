@@ -606,3 +606,4 @@ details.spiek-hfst[open] summary::after { transform: rotate(180deg); }
 .naar-boven:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .naar-boven[hidden] { display: none; }
 @media print { .naar-boven { display: none; } }
+@media print { details.spiek-hfst[open] { box-shadow: none; } details.spiek-hfst summary::after { content: none; } }
