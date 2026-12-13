@@ -656,13 +656,23 @@
     const balk = h('div', { class: 'leesbalk', 'aria-hidden': 'true' });
     document.body.appendChild(balk);
     let wacht = false;
-    const zet = () => {
+    let zet = () => {
       wacht = false;
       const v = views[huidige()];
       const max = document.documentElement.scrollHeight - window.innerHeight;
       const f = v && v.classList.contains('chapter') && max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
       balk.style.transform = 'scaleX(' + f.toFixed(4) + ')';
     };
+    // knop «naar boven» verschijnt pas als je een flink stuk gelezen hebt
+    const boven = h('button', { type: 'button', class: 'naar-boven', 'aria-label': 'Naar het begin van dit hoofdstuk', text: '↑' });
+    boven.hidden = true;
+    boven.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' });
+      const t = $('h1', views[huidige()]); if (t) { t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); }
+    });
+    document.body.appendChild(boven);
+    const zetBalk = zet;
+    zet = () => { zetBalk(); boven.hidden = window.scrollY < 1600; };
     const plan = () => { if (!wacht) { wacht = true; requestAnimationFrame(zet); } };
     window.addEventListener('scroll', plan, { passive: true });
     window.addEventListener('resize', plan);
@@ -782,7 +792,7 @@
     if (keuze === 'light' || keuze === 'dark') root.setAttribute('data-theme', keuze);
     const donker = () => root.getAttribute('data-theme') ? root.getAttribute('data-theme') === 'dark' : systeemDonker();
     const knop = h('button', { class: 'thema-knop', type: 'button' });
-    const zet = () => {
+    let zet = () => {
       const d = donker();
       knop.setAttribute('aria-pressed', d ? 'true' : 'false');
       knop.setAttribute('aria-label', 'Donkere weergave');
