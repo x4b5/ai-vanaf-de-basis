@@ -2,7 +2,7 @@
 window.QUIZ = {
   'regels-of-leren': [
     { q: 'Met alleen uitroeptekens kwam het spamfilter niet verder dan 17 van de 20. Met uitroeptekens plus links lukte 20 van de 20. Wat laat dat zien?',
-      a: ['Met meer kenmerken kunnen gevallen die eerst door elkaar lagen, uit elkaar komen te liggen.', 'Links zijn altijd een betere aanwijzing voor spam dan uitroeptekens.', 'De computer zocht de tweede keer langer en vond daardoor een betere drempel.'], c: 0,
+      a: ['Meer kenmerken kunnen gevallen uit elkaar trekken die eerst door elkaar lagen.', 'Links zijn altijd een betere aanwijzing voor spam dan uitroeptekens.', 'De computer zocht de tweede keer langer en vond daardoor een betere drempel.'], c: 0,
       why: 'Precies. In één dimensie lagen spam en gewone mail door elkaar; met een tweede dimensie past er een rechte lijn tussen.' },
     { q: 'Wat is het wezenlijke verschil tussen klassieke software en machine learning?',
       a: ['Machine learning is klassieke software op veel snellere computers, zodat er meer regels tegelijk kunnen draaien.', 'Bij klassieke software schrijft een mens de regels; bij machine learning vindt de computer ze in voorbeelden.', 'Machine learning werkt zonder programmacode: de computer leert alles door zelf mee te lezen op internet.'], c: 1,
