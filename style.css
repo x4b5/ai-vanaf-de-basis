@@ -545,3 +545,5 @@ details.spiek-hfst summary::-webkit-details-marker { display: none; }
 details.spiek-hfst summary::after { content: '▾'; margin-left: auto; color: var(--muted); font-family: var(--body); transition: transform .15s; }
 details.spiek-hfst[open] summary::after { transform: rotate(180deg); }
 @media (prefers-reduced-motion: reduce) { details.spiek-hfst summary::after { transition: none; } }
+.spiek-vraag { margin: 0 16px 8px 42px; font-style: italic; color: var(--muted); font-size: 0.95rem; }
+.spiek-vraag .k-l { display: block; font-style: normal; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--loss); margin-bottom: 2px; }

@@ -253,6 +253,7 @@
       if (!ul || c.id === 'overzicht') return;
       const det = h('details', { class: 'spiek-hfst' }, [
         h('summary', {}, [h('span', { class: 'nr', text: c.nr }), document.createTextNode(c.titel)]),
+        h('p', { class: 'spiek-vraag' }, [h('span', { class: 'k-l', text: 'Het probleem' }), document.createTextNode(c.vraag)]),
         ul.cloneNode(true),
         h('a', { class: 'spiek-link', href: '#' + c.id, text: 'Naar hoofdstuk ' + c.nr + ' →' })]);
       items.push(det);
