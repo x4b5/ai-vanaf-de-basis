@@ -680,6 +680,14 @@
       $$('.quiz').forEach(bouwQuiz); bouwNav();
     });
     // bladeren met de pijltjestoetsen, behalve in invoervelden, schuiven en knoppengroepen
+    // «/» springt naar het zoekveld, zoals op veel sites
+    document.addEventListener('keydown', e => {
+      if (e.key !== '/' || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return;
+      const zi = $('#zoek-in');
+      if (!zi || !zi.offsetParent) return;
+      e.preventDefault(); zi.focus();
+    });
     document.addEventListener('keydown', e => {
       if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
       const t = e.target;
