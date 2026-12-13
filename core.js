@@ -385,7 +385,22 @@
     markeerNav();
     $('#rail').classList.remove('open');
     $('#nav-toggle').setAttribute('aria-expanded', 'false');
-    window.scrollTo(0, 0);
+    // terug in de geschiedenis: naar de plek waar je was; een nieuwe link: naar boven
+    const st = history.state, y = st && typeof st.y === 'number' ? st.y : 0;
+    window.scrollTo(0, y);
+  }
+
+  /* leesplek per geschiedenisstap bewaren, zodat 'terug' na een link naar een ander hoofdstuk weer op dezelfde plek uitkomt */
+  function onthoudPlek() {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    let tik = null;
+    window.addEventListener('scroll', () => {
+      if (tik) return;
+      tik = setTimeout(() => {
+        tik = null;
+        try { history.replaceState({ y: Math.round(window.scrollY) }, '', location.href); } catch (e) { /* geen geschiedenis */ }
+      }, 250);
+    }, { passive: true });
   }
 
   function start() {
@@ -421,6 +436,7 @@
       const open = $('#rail').classList.toggle('open');
       $('#nav-toggle').setAttribute('aria-expanded', open ? 'true' : 'false');
     });
+    onthoudPlek();
     window.addEventListener('hashchange', toon);
     // overslaan-link: springt naar de inhoud zonder de hash (en dus het hoofdstuk) te veranderen
     $('#overslaan').addEventListener('click', e => { e.preventDefault(); $('#main').focus(); });
