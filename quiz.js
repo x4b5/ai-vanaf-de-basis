@@ -53,7 +53,10 @@ window.QUIZ = {
       why: 'Precies. Daardoor kan elke laag voortbouwen op wat de vorige al heeft herkend.' },
     { q: 'Wat is het belangrijkste verschil tussen het netwerk uit dit lab en een groot taalmodel?',
       a: ['Een taalmodel werkt met een totaal ander principe.', 'Vooral de schaal: miljarden parameters in plaats van enkele tientallen.', 'Een taalmodel heeft geen gewichten.'], c: 1,
-      why: 'Klopt. De bouwstenen en de manier van trainen zijn dezelfde. Een taalmodel heeft daarnaast een slimme opbouw (hoofdstuk 11).' }
+      why: 'Klopt. De bouwstenen en de manier van trainen zijn dezelfde. Een taalmodel heeft daarnaast een slimme opbouw (hoofdstuk 11).' },
+    { q: 'Zonder activatiefunctie leerde het netwerk met 8 neuronen de cirkel niet. Waarom?',
+      a: ['Acht neuronen zijn te weinig voor een cirkel.', 'Zonder knik zijn alle neuronen samen één gewogen som, dus weer maar één rechte grens.', 'De training was te kort.'], c: 1,
+      why: 'Juist. De knik in de activatiefunctie maakt dat lagen meer kunnen dan één neuron. Zonder knik voegt een extra laag niets toe.' }
   ],
   'backpropagation': [
     { q: 'Welk probleem lost backpropagation op?',
