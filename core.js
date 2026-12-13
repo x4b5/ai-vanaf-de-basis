@@ -113,7 +113,7 @@
       });
       nav.appendChild(h('div', { class: 'nav-part' }, [h('h2', { text: 'Deel ' + d + ' · ' + DELEN[d][0] }), ol]));
       route.appendChild(h('div', { class: 'route-deel' }, [
-        h('h3', null, [h('span', { text: 'Deel ' + d }), document.createTextNode(DELEN[d][0])]), h('p', { text: DELEN[d][1] }), kaarten]));
+        h('h3', null, [h('span', { text: 'Deel ' + d }), document.createTextNode(DELEN[d][0])]), h('p', { text: DELEN[d][1] + ' Samen ' + duur(hoofdstukken.filter(c => c.deel === d).reduce((t, c) => t + (c.min || 0), 0)) + '.' }), kaarten]));
     });
     const n = hoofdstukken.filter(c => klaar(c.id)).length;
     $('#voortgang-tekst').textContent = n + ' van ' + hoofdstukken.length + ' hoofdstukken afgerond';
@@ -392,6 +392,9 @@
       ]));
     });
   }
+
+  // leestijd in woorden: «ongeveer 50 minuten» of «ongeveer 1,5 uur»
+  const duur = m => m < 90 ? 'ongeveer ' + (Math.round(m / 5) * 5) + ' minuten' : 'ongeveer ' + nl(Math.round(m / 30) / 2, Math.round(m / 30) % 2 ? 1 : 0) + ' uur';
 
   /* tussenstop aan het eind van deel 1 en 2: wat je in dit deel hebt opgebouwd, als één keten */
   function tussenstops() {
@@ -679,6 +682,7 @@
       $$('.lab-body, .quiz, details', kopie).forEach(x => x.parentNode.removeChild(x));
       const aantal = kopie.textContent.split(/\s+/).filter(Boolean).length;
       const min = Math.max(5, Math.round(aantal / 180 + $$('.opdracht', c.el).length * 3 + ((window.QUIZ || {})[c.id] || []).length));
+      c.min = min;
       const kicker = $('.kicker', c.el);
       kicker.textContent = 'Deel ' + c.deel + ' · ' + DELEN[c.deel][0] + ' · Hoofdstuk ' + c.nr + ' van ' + hoofdstukken.length + ' · ± ' + min + ' minuten';
       const ik = icoon(c.id);
@@ -692,6 +696,8 @@
         h('a', { class: 'btn', href: '#' + (vorige ? vorige.id : 'start'), text: vorige ? '← ' + vorige.nr + '. ' + vorige.titel : '← Naar het leerpad' }),
         h('a', { class: 'btn primair', href: '#' + (volgende ? volgende.id : 'start'), text: volgende ? volgende.nr + '. ' + volgende.titel + ' →' : 'Terug naar het leerpad' })]));
     });
+    const totaal = hoofdstukken.reduce((t, c) => t + (c.min || 0), 0), sk = $('[data-view="start"] .kicker');
+    if (sk) sk.textContent = 'Zestien hoofdstukken · samen ' + duur(totaal) + ' · geen voorkennis nodig';
     $$('.quiz').forEach(bouwQuiz);
     spiekbriefje();
     termen();
