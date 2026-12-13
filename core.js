@@ -130,7 +130,7 @@
         b.dataset.j = j;
         b.addEventListener('click', () => {
           if (j === q.c) { goed(); state.quiz[v + ':' + i] = true; save(); bouwNav(); eind(); }
-          else { b.classList.add('fout'); b.disabled = true; fb.className = 'q-fb fout'; fb.textContent = 'Nog niet. Kijk nog eens naar de uitleg hierboven en probeer een ander antwoord.'; }
+          else { state.zwak = state.zwak || {}; state.zwak[v + ':' + i] = Math.min(3, (state.zwak[v + ':' + i] || 0) + 1); save(); b.classList.add('fout'); b.disabled = true; fb.className = 'q-fb fout'; fb.textContent = 'Nog niet. Kijk nog eens naar de uitleg hierboven en probeer een ander antwoord.'; }
         });
         opts.appendChild(b); knoppen.push(b);
       });
@@ -190,14 +190,22 @@
     const schud = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
     let reeks, nr, goed, fouten;
     function begin() {
-      const alle = [];
-      hoofdstukken.forEach(c => ((window.QUIZ || {})[c.id] || []).forEach(q => alle.push({ q, c })));
-      reeks = schud(alle).slice(0, 10); nr = 0; goed = 0; fouten = [];
+      // gewogen trekken zonder teruglegging: een vraag die je eerder fout had, telt zwaarder mee
+      const zwak = state.zwak || {};
+      let pot = [];
+      hoofdstukken.forEach(c => ((window.QUIZ || {})[c.id] || []).forEach((q, i) => pot.push({ q, c, k: c.id + ':' + i, w: 1 + 3 * (zwak[c.id + ':' + i] || 0) })));
+      reeks = [];
+      while (reeks.length < 10 && pot.length) {
+        let r = Math.random() * pot.reduce((a, x) => a + x.w, 0), j = 0;
+        while (j < pot.length - 1 && (r -= pot[j].w) > 0) j++;
+        reeks.push(pot[j]); pot = pot.filter((x, k) => k !== j);
+      }
+      nr = 0; goed = 0; fouten = [];
       vraag();
     }
     function vraag() {
       box.textContent = '';
-      const { q, c } = reeks[nr];
+      const { q, c, k } = reeks[nr];
       const fb = h('p', { class: 'q-fb', 'aria-live': 'polite' }), opts = h('div', { class: 'q-opts' });
       const volgorde = schud(q.a.map((t, j) => j));
       const verder = h('button', { class: 'btn primair', type: 'button', text: nr + 1 < reeks.length ? 'Volgende vraag' : 'Bekijk je score', hidden: true });
@@ -205,6 +213,10 @@
         const b = h('button', { class: 'opt', type: 'button', text: q.a[j] });
         b.addEventListener('click', () => {
           knoppen.forEach((x, k) => { x.disabled = true; if (volgorde[k] === q.c) x.classList.add('goed'); });
+          state.zwak = state.zwak || {};
+          if (j === q.c) { state.zwak[k] = Math.max(0, (state.zwak[k] || 0) - 1); if (!state.zwak[k]) delete state.zwak[k]; }
+          else state.zwak[k] = Math.min(3, (state.zwak[k] || 0) + 1);
+          save(); toonZwak();
           if (j === q.c) { goed++; fb.className = 'q-fb goed'; fb.textContent = q.why; }
           else { b.classList.add('fout'); fouten.push(c); fb.className = 'q-fb fout'; fb.textContent = 'Niet goed; het juiste antwoord is groen. ' + q.why.replace(/^(Ja|Precies|Klopt|Juist|Goed|Inderdaad|Exact|Correct|Mooi|Zeker)[.!,:]?\s+/, ''); }
           verder.hidden = false; verder.focus();
@@ -228,6 +240,11 @@
       kids.push(opnieuw);
       kids.forEach(k => box.appendChild(k));
     }
+    function toonZwak() {
+      const n = Object.keys(state.zwak || {}).length, el = $('#herhaal-zwak');
+      if (el) el.textContent = n ? 'Je hebt nu ' + n + (n === 1 ? ' vraag' : ' vragen') + ' die je eerder fout had. ' + (n === 1 ? 'Die komt vaker terug, tot je hem een paar keer goed hebt.' : 'Die komen vaker terug, tot je ze een paar keer goed hebt.') : '';
+    }
+    toonZwak();
     $('#herhaal-start').addEventListener('click', begin);
   }
 

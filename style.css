@@ -438,6 +438,8 @@ main:focus { outline: none; }
   .keten .k-nr { padding-top: 0; }
   .keten .k-pijl { transform: rotate(90deg); line-height: 1; }
 }
+.zwak-melding { color: var(--muted); font-size: 0.95rem; }
+.zwak-melding:empty { display: none; }
 .h-stand { margin: 0; font-family: var(--mono); font-size: 0.75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .h-score { margin: 0; font-family: var(--display); font-weight: 800; font-size: 2rem; }
 .h-terug { margin: 0; }
