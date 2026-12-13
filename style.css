@@ -420,6 +420,20 @@ main:focus { outline: none; }
 .kz-fb.goed { color: var(--good); }
 .kz-fb.fout { color: var(--loss); }
 @media (max-width: 640px) { .kz-opts { grid-template-columns: 1fr 1fr; } }
+.view > ol.keten { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 14px; max-width: 760px; }
+.keten li { display: grid; grid-template-columns: 7.5em 1fr 1.4em 1fr; gap: 8px; align-items: stretch; margin: 0; }
+.keten .k-pijl { align-self: center; text-align: center; font-weight: 700; color: var(--muted); }
+.keten .k-nr { font-family: var(--mono); font-size: 0.75rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); padding-top: 10px; }
+.keten p { margin: 0; padding: 8px 12px; border-radius: 6px; font-size: 0.95rem; line-height: 1.4; display: flex; flex-direction: column; gap: 2px; }
+.keten .k-prob { background: var(--loss-soft); border-left: 4px solid var(--loss); }
+.keten .k-opl { background: var(--accent-soft); border-left: 4px solid var(--accent); }
+.keten .k-l { font-family: var(--mono); font-size: 0.68rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+@media (max-width: 640px) {
+  .view > ol.keten { gap: 22px; }
+  .keten li { grid-template-columns: 1fr; gap: 4px; }
+  .keten .k-nr { padding-top: 0; }
+  .keten .k-pijl { transform: rotate(90deg); line-height: 1; }
+}
 .h-stand { margin: 0; font-family: var(--mono); font-size: 0.75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .h-score { margin: 0; font-family: var(--display); font-weight: 800; font-size: 2rem; }
 .h-terug { margin: 0; }

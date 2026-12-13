@@ -153,6 +153,37 @@
   }
 
   /* ------- herhaaltoets: tien willekeurige vragen uit alle hoofdstukken ------- */
+  /* De rode draad: per hoofdstuk het probleem (data-vraag) en de oplossing in één zin. */
+  const OPLOSSING = {
+    'regels-of-leren': 'Laat de computer de regels zelf uit voorbeelden halen.',
+    'model': 'Een rekenrecept met knoppen, de parameters, die je zo instelt dat de fout klein is.',
+    'leren': 'Gradient descent: draai elke knop een stapje de kant op waar de fout daalt.',
+    'neuron': 'Een neuron: tel de signalen gewogen op, plus de bias, en stuur dat door een activatiefunctie.',
+    'netwerk': 'Zet neuronen in lagen. Samen tekenen ze gebogen grenzen.',
+    'backpropagation': 'Backpropagation: stuur de fout laag voor laag terug en reken voor elk gewicht zijn aandeel uit.',
+    'generaliseren': 'Houd testdata achter en meet daarop, niet op de oefenvoorbeelden.',
+    'tokens': 'Knip tekst in tokens en geef elk token een nummer.',
+    'embeddings': 'Geef elk token een plek op een kaart van betekenis: een embedding.',
+    'volgend-woord': 'Voorspel steeds het volgende token. De tekst zelf bevat het goede antwoord.',
+    'attention': 'Attention: elk woord kijkt terug naar de andere en weegt hoe relevant ze zijn.',
+    'training': 'Fine-tuning op voorbeelden van goed gedrag en op de voorkeuren van mensen.',
+    'context': 'Het model onthoudt niets; zet in het contextvenster alles wat het nodig heeft.',
+    'rag': 'RAG: zoek eerst de relevante fragmenten op en zet die in de context.',
+    'agents': 'Geef het model tools en laat het in een lus denken, doen en kijken.'
+  };
+  function keten() {
+    const ol = $('#keten');
+    if (!ol) return;
+    hoofdstukken.filter(c => OPLOSSING[c.id]).forEach(c => {
+      ol.appendChild(h('li', null, [
+        h('a', { class: 'k-nr', href: '#' + c.id, text: 'Hoofdstuk ' + c.nr, 'aria-label': 'Hoofdstuk ' + c.nr + ': ' + c.titel }),
+        h('p', { class: 'k-prob' }, [h('span', { class: 'k-l', text: 'Probleem' }), h('span', { text: c.vraag })]),
+        h('span', { class: 'k-pijl', 'aria-hidden': 'true', text: '→' }),
+        h('p', { class: 'k-opl' }, [h('span', { class: 'k-l', text: 'Oplossing' }), h('span', { text: OPLOSSING[c.id] })])
+      ]));
+    });
+  }
+
   function herhaaltoets() {
     const box = $('#herhaal');
     if (!box) return;
@@ -310,6 +341,7 @@
     $$('.quiz').forEach(bouwQuiz);
     termen();
     herhaaltoets();
+    keten();
     bouwNav();
     $('#nav-toggle').addEventListener('click', () => {
       const open = $('#rail').classList.toggle('open');
