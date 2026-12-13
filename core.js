@@ -526,7 +526,10 @@
       $$('.lab-body, .quiz, details', kopie).forEach(x => x.parentNode.removeChild(x));
       const aantal = kopie.textContent.split(/\s+/).filter(Boolean).length;
       const min = Math.max(5, Math.round(aantal / 180 + $$('.opdracht', c.el).length * 3 + ((window.QUIZ || {})[c.id] || []).length));
-      $('.kicker', c.el).textContent = 'Deel ' + c.deel + ' · ' + DELEN[c.deel][0] + ' · Hoofdstuk ' + c.nr + ' van ' + hoofdstukken.length + ' · ± ' + min + ' minuten';
+      const kicker = $('.kicker', c.el);
+      kicker.textContent = 'Deel ' + c.deel + ' · ' + DELEN[c.deel][0] + ' · Hoofdstuk ' + c.nr + ' van ' + hoofdstukken.length + ' · ± ' + min + ' minuten';
+      const ik = icoon(c.id);
+      if (ik) { ik.className = 'kicker-icoon'; kicker.insertBefore(ik, kicker.firstChild); }
       const vorige = hoofdstukken[i - 1], volgende = hoofdstukken[i + 1];
       if (volgende) c.el.appendChild(h('aside', { class: 'vooruit' }, [
         h('span', { class: 'k-l', text: 'Het volgende probleem' }),
