@@ -386,7 +386,7 @@ main:focus { outline: none; }
 
 @media print {
   body { background: #fff; color: #000; }
-  .rail, .pager, .quiz, .overslaan, .term-uitleg, .lab .controls, .lab button, .lab input, .seg { display: none !important; }
+  .rail, .pager, .quiz, .overslaan, .term-uitleg, .lab .controls, .kopieer, .lab button, .lab input, .seg { display: none !important; }
   .shell { display: block; }
   main { padding: 0; max-width: none; }
   .view[hidden] { display: none !important; }
