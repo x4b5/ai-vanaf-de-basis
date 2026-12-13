@@ -178,6 +178,53 @@
     'rag': 'RAG: zoek eerst de relevante fragmenten op en zet die in de context.',
     'agents': 'Geef het model tools en laat het in een lus denken, doen en kijken.'
   };
+  const KORT = {
+    'regels-of-leren': 'Leren uit voorbeelden', 'model': 'Een model met knoppen', 'leren': 'Gradient descent', 'neuron': 'Een neuron',
+    'netwerk': 'Neuronen in lagen', 'backpropagation': 'Backpropagation', 'generaliseren': 'Testdata achterhouden', 'tokens': 'Tokens',
+    'embeddings': 'Embeddings', 'volgend-woord': 'Het volgende token voorspellen', 'attention': 'Attention', 'training': 'Fine-tuning en RLHF',
+    'context': 'Het contextvenster', 'rag': 'RAG', 'agents': 'Tools en een agent'
+  };
+  /* oefening: koppel vijf willekeurige problemen aan hun oplossing */
+  function koppel() {
+    const box = $('#koppel');
+    if (!box) return;
+    const schud = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    function ronde() {
+      box.textContent = '';
+      const keuze = schud(hoofdstukken.filter(c => KORT[c.id])).slice(0, 5).sort((a, b) => a.nr - b.nr);
+      const opties = schud(keuze.slice());
+      const lijst = h('ol', { class: 'koppel-lijst' });
+      const selects = keuze.map((c, i) => {
+        const id = 'koppel-' + i;
+        const sel = h('select', { id }, [h('option', { value: '', text: 'Kies de oplossing…' })].concat(opties.map(o => h('option', { value: o.id, text: KORT[o.id] }))));
+        const fb = h('p', { class: 'koppel-fb', 'aria-live': 'polite' });
+        lijst.appendChild(h('li', null, [h('label', { for: id, text: c.vraag }), sel, fb]));
+        sel.addEventListener('change', () => { fb.textContent = ''; fb.className = 'koppel-fb'; sel.classList.remove('goed', 'fout'); });
+        return { c, sel, fb };
+      });
+      const uitslag = h('p', { class: 'koppel-uitslag', 'aria-live': 'polite' });
+      const check = h('button', { class: 'btn primair', type: 'button', text: 'Controleer' });
+      const nieuw = h('button', { class: 'btn', type: 'button', text: 'Nieuwe ronde' });
+      check.addEventListener('click', () => {
+        let goed = 0;
+        selects.forEach(({ c, sel, fb }) => {
+          const ok = sel.value === c.id;
+          if (ok) goed++;
+          sel.classList.toggle('goed', ok); sel.classList.toggle('fout', !ok);
+          fb.className = 'koppel-fb ' + (ok ? 'goed' : 'fout');
+          fb.textContent = '';
+          fb.appendChild(h('span', { text: (ok ? 'Goed. ' : (sel.value ? 'Niet deze. ' : 'Nog niet gekozen. ')) + OPLOSSING[c.id] + ' ' }));
+          if (!ok) fb.appendChild(h('a', { href: '#' + c.id, text: 'Lees hoofdstuk ' + c.nr + ' terug' }));
+        });
+        uitslag.textContent = goed + ' van de 5 goed.' + (goed === 5 ? ' Je ziet de rode draad.' : ' Kies een nieuwe ronde voor andere problemen.');
+      });
+      nieuw.addEventListener('click', () => { ronde(); const s = $('select', box); if (s) s.focus(); });
+      box.appendChild(lijst);
+      box.appendChild(h('div', { class: 'row' }, [check, nieuw]));
+      box.appendChild(uitslag);
+    }
+    ronde();
+  }
   function keten() {
     const ol = $('#keten');
     if (!ol) return;
@@ -198,7 +245,7 @@
     const plat = t => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
     const blokken = [];
     hoofdstukken.forEach(c => $$('p, li, dd, dt, h1, h2, figcaption', c.el).forEach(el => {
-      if (el.closest('.lab-body, .quiz, .pager, .vooruit, .herhaal')) return;
+      if (el.closest('.lab-body, .quiz, .pager, .vooruit, .herhaal, .koppel')) return;
       const t = el.textContent.replace(/\s+/g, ' ').trim();
       if (t) blokken.push({ c, el, t, p: plat(t) });
     }));
@@ -433,6 +480,7 @@
     termen();
     herhaaltoets();
     keten();
+    koppel();
     kopieerKnoppen();
     zoeken();
     bouwNav();
