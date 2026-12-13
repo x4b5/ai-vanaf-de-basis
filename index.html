@@ -669,10 +669,11 @@
     <p>Eerdere taalmodellen lazen een tekst woord voor woord en probeerden alles in één geheugen te proppen. Bij lange teksten vervaagde het begin. Bovendien ging het trainen traag, omdat woord honderd pas aan de beurt was na woord negenennegentig.</p></div>
 
   <h2>Het idee</h2>
-  <p>Laat elk token <span class="mark">rechtstreeks terugkijken naar alle tokens ervoor</span> en voor elk bepalen: hoe relevant ben jij voor mij? Dat levert per token een verdeling van aandacht op, in procenten. Daarna haalt het token informatie op bij de anderen, naar rato van die aandacht. Zijn embedding wordt bijgewerkt: «moe» draagt na deze stap ook iets van «dier» in zich.</p>
+  <p>Laat elk token <span class="mark">rechtstreeks terugkijken naar alle tokens ervoor</span> en voor elk bepalen: hoe relevant ben jij voor mij? Dat levert per token een verdeling van aandacht op, in procenten. Daarna haalt het token informatie op bij de anderen, naar rato van die aandacht. Zijn embedding wordt bijgewerkt: «moe» draagt na deze stap ook iets van «paard» in zich.</p>
   <p>Waarom alleen terug? Een taalmodel schrijft van links naar rechts. Op het moment dat het «het» verwerkt, bestaat «moe» nog niet. Daarom mag het ook tijdens het trainen niet vooruit kijken. Dat heet <b>causale</b> attention. Er bestaan ook modellen die in beide richtingen kijken, bijvoorbeeld om teksten te doorzoeken, maar de taalmodellen achter ChatGPT en Claude kijken alleen terug.</p>
   <p>Hoe de aandacht verdeeld wordt, is niet geprogrammeerd. Het zijn weer gewichten, geleerd met backpropagation. Een model heeft bovendien veel van deze mechanismen naast elkaar, die elk op iets anders letten: de een op grammatica, de ander op naar wie een woord verwijst.</p>
   <p>Een <b>transformer</b> is het netwerk dat hieromheen gebouwd is. Het stapelt tientallen lagen. Elke laag doet twee dingen: eerst attention, zodat tokens informatie uitwisselen, dan een gewoon stukje neuraal netwerk dat elk token apart verder verwerkt. Laag na laag worden de embeddings rijker, tot de laatste laag er kansen voor het volgende token van maakt.</p>
+  <p>Eén ding ziet attention niet vanzelf: de volgorde. Voor de markeerstift is «hond bijt man» dezelfde verzameling woorden als «man bijt hond». Daarom krijgt elk token ook informatie over zijn <b>positie</b> mee. Daar bestaan verschillende rekentrucs voor, maar het resultaat is hetzelfde: het model weet niet alleen welke woorden er staan, maar ook waar.</p>
 
   <figure class="lab" style="box-shadow:none">
     <div class="lab-body">
