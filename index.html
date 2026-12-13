@@ -1519,6 +1519,41 @@
     <h2>Wat het model uit de data meeneemt</h2>
   <p>Een model kan niet beter zijn dan de tekst waarop het oefende. Daar volgen twee dingen uit die je bij elk taalmodel tegenkomt.</p>
   <p><b>Een kennisgrens.</b> De trainingsdata worden op een bepaald moment verzameld. Wat daarna gebeurde, staat er niet in. Vraag je naar iets van na die datum, dan weet het model het niet, en zonder hulp merkt het dat niet eens. Het antwoordt dan met wat vóór die datum waarschijnlijk was. Dat is een van de redenen voor RAG en voor tools zoals een zoekfunctie (hoofdstuk 14 en 15).</p>
+  <figure class="lab" style="box-shadow:none">
+    <div class="lab-body">
+      <svg class="diagram breed alleen-breed" viewBox="0 0 640 150" role="img" aria-label="Een tijdlijn. Eerst wordt tekst verzameld tot de kennisgrens. Daarna volgen maanden van trainen en afstemmen. Dan is het model een jaar of langer in gebruik. Vanaf de kennisgrens groeit elke dag wat het model niet weet.">
+        <polygon points="300,92 634,34 634,92" style="fill:var(--loss-soft)"/>
+        <text x="628" y="28" text-anchor="end" style="fill:var(--loss)">wat het model niet weet, groeit elke dag</text>
+        <rect x="6" y="92" width="294" height="22" rx="4" class="s-ink" stroke-width="1.2" style="fill:var(--accent-soft)"/>
+        <rect x="300" y="92" width="100" height="22" rx="4" class="f-surface s-ink" stroke-width="1.2"/>
+        <rect x="400" y="92" width="234" height="22" rx="4" class="s-ink" stroke-width="1.2" style="fill:var(--marker)"/>
+        <path d="M300 62 V122" stroke-width="2.5" style="stroke:var(--loss)"/>
+        <text x="300" y="56" text-anchor="middle" class="lbl" style="font-weight:700;fill:var(--loss)">kennisgrens</text>
+        <text x="153" y="132" text-anchor="middle" class="lbl">tekst verzameld, tot de grens</text>
+        <text x="350" y="132" text-anchor="middle" class="lbl">trainen</text>
+        <text x="517" y="132" text-anchor="middle" class="lbl">in gebruik</text>
+        <text x="350" y="148" text-anchor="middle">maanden</text>
+        <text x="517" y="148" text-anchor="middle">een jaar of langer</text>
+        <text x="634" y="148" text-anchor="end" class="axl">tijd →</text>
+        </svg>
+      <svg class="diagram alleen-smal" viewBox="0 0 340 168" role="img" aria-label="Een tijdlijn. Eerst wordt tekst verzameld tot de kennisgrens. Daarna volgen maanden van trainen en afstemmen. Dan is het model een jaar of langer in gebruik. Vanaf de kennisgrens groeit elke dag wat het model niet weet.">
+        <polygon points="128,92 336,34 336,92" style="fill:var(--loss-soft)"/>
+        <text x="330" y="28" text-anchor="end" style="fill:var(--loss)">wat het model mist</text>
+        <rect x="4" y="92" width="124" height="22" rx="4" class="s-ink" stroke-width="1.2" style="fill:var(--accent-soft)"/>
+        <rect x="128" y="92" width="62" height="22" rx="4" class="f-surface s-ink" stroke-width="1.2"/>
+        <rect x="190" y="92" width="146" height="22" rx="4" class="s-ink" stroke-width="1.2" style="fill:var(--marker)"/>
+        <path d="M128 62 V122" stroke-width="2.5" style="stroke:var(--loss)"/>
+        <text x="128" y="56" text-anchor="middle" class="lbl" style="font-weight:700;fill:var(--loss)">kennisgrens</text>
+        <text x="66" y="132" text-anchor="middle" class="lbl">tekst verzameld</text>
+        <text x="159" y="132" text-anchor="middle" class="lbl">trainen</text>
+        <text x="263" y="132" text-anchor="middle" class="lbl">in gebruik</text>
+        <text x="159" y="148" text-anchor="middle">maanden</text>
+        <text x="263" y="148" text-anchor="middle">een jaar of langer</text>
+        <text x="336" y="164" text-anchor="end" class="axl">tijd →</text>
+        </svg>
+    </div>
+    <figcaption>Tussen de kennisgrens en het moment dat jij een vraag stelt, zit vaak al een jaar of meer. Het model weet niet hoe lang dat gat is, tenzij de datum van vandaag in de context staat. Veel chatbots zetten die daarom in de systeemprompt.</figcaption>
+  </figure>
   <p><b>De scheefheid van de data.</b> Het model leert patronen, ook de scheve. Staat in de data «de ingenieur … hij» veel vaker dan «de ingenieur … zij», dan vindt het model «hij» waarschijnlijker. Niemand heeft dat zo bedoeld; het zit in de tekst. Fine-tuning en menselijke voorkeuren dempen zulke patronen, maar halen ze er niet volledig uit. Kijk dus kritisch naar wat een model als vanzelfsprekend presenteert.</p>
 
   <aside class="block echt"><h2>Probeer het bij een echte chatbot</h2>
