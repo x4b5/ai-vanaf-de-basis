@@ -259,6 +259,21 @@ div.kans:hover { background: none; }
 .att button.sterk { color: var(--on-marker); }
 .att button small { font-size: 0.68rem; color: inherit; opacity: .75; font-variant-numeric: tabular-nums; }
 .att button[aria-pressed="true"] { border: 2.5px solid var(--accent); }
+.att button.later { border-style: dashed; color: var(--muted); background: repeating-linear-gradient(135deg, transparent 0 5px, var(--line) 5px 6px); }
+.att-tabel { border-collapse: collapse; font-family: var(--mono); font-size: 0.8rem; margin: 0 auto; }
+.att-tabel caption { text-align: left; padding-bottom: 8px; caption-side: top; }
+.att-tabel th, .att-tabel td { padding: 0; text-align: center; }
+.att-tabel thead th { height: 74px; vertical-align: bottom; padding-bottom: 6px; font-weight: 500; color: var(--muted); }
+.att-tabel thead th span { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
+.att-tabel thead th.hoek { writing-mode: horizontal-tb; text-align: right; padding-right: 8px; font-size: 0.7rem; }
+.att-tabel tbody th { text-align: right; padding-right: 6px; }
+.att-tabel tbody th button { font: inherit; font-size: 0.85rem; background: none; border: 0; color: var(--ink); cursor: pointer; padding: 4px 6px; border-radius: 4px; }
+.att-tabel tbody th button:hover { background: var(--accent-soft); }
+.att-tabel tr.gekozen th button { background: var(--accent); color: var(--on-accent); }
+.att-tabel td { width: 34px; height: 30px; min-width: 30px; border: 1px solid var(--line); position: relative; font-size: 0.72rem; color: var(--ink); background: color-mix(in srgb, var(--marker) calc(var(--w, 0) * 100%), var(--surface)); }
+.att-tabel td.sterk { color: var(--on-marker); font-weight: 600; }
+.att-tabel td.later { background: repeating-linear-gradient(135deg, var(--surface) 0 5px, var(--line) 5px 6px); }
+.att-tabel tr.gekozen td { border-top: 2.5px solid var(--accent); border-bottom: 2.5px solid var(--accent); }
 .gesprek { display: flex; flex-direction: column; gap: 8px; }
 .bericht { max-width: 88%; padding: 8px 12px; border-radius: 10px; font-size: 0.93rem; line-height: 1.4; border: 1.5px solid var(--line); background: var(--paper); display: flex; flex-direction: column; gap: 2px; }
 .bericht.u { align-self: flex-end; background: var(--accent-soft); border-color: var(--accent); }
@@ -315,5 +330,9 @@ dl.woorden a { color: inherit; }
 }
 @media (max-width: 640px) {
   #neuron-diagram svg, #bp-diagram svg, #emb-kaart svg, #spam-plot svg, #model-plot svg, #gen-plot svg, svg.breed { min-width: 540px; }
+  .att-tabel td { width: 21px; min-width: 21px; height: 26px; font-size: 0.6rem; }
+  .att-tabel tbody th button { font-size: 0.75rem; padding: 3px 4px; }
+  .att-tabel thead th { height: 62px; font-size: 0.7rem; }
+  .att-tabel thead th.hoek { font-size: 0.6rem; padding-right: 4px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

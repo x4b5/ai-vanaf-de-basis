@@ -245,42 +245,81 @@
   /* ---------- 11: attention ---------- */
   lab('attention', () => {
     const BASIS = ['Het', 'dier', 'stak', 'de', 'straat', 'niet', 'over', 'omdat', 'het', 'te', null, 'was'];
-    const SPEC = {
-      moe: { 8: { 1: 0.58, 10: 0.14, 4: 0.07, 8: 0.06, 2: 0.05 }, 10: { 1: 0.42, 8: 0.22, 9: 0.1, 10: 0.1, 11: 0.06 } },
-      breed: { 8: { 4: 0.58, 10: 0.14, 1: 0.08, 8: 0.06, 2: 0.05 }, 10: { 4: 0.44, 8: 0.22, 9: 0.1, 10: 0.1, 11: 0.06 } },
-      alle: {
-        0: { 1: 0.55, 0: 0.2, 2: 0.1 }, 1: { 0: 0.28, 1: 0.24, 2: 0.24, 10: 0.1 }, 2: { 1: 0.3, 4: 0.28, 6: 0.2, 5: 0.1, 2: 0.06 }, 3: { 4: 0.6, 3: 0.15, 2: 0.1 },
-        4: { 3: 0.26, 4: 0.24, 2: 0.22, 6: 0.16 }, 5: { 2: 0.45, 6: 0.25, 5: 0.12 }, 6: { 2: 0.46, 4: 0.24, 5: 0.12, 6: 0.1 },
-        7: { 2: 0.3, 11: 0.25, 7: 0.15, 10: 0.12 }, 9: { 10: 0.6, 9: 0.15, 11: 0.1 }, 11: { 10: 0.4, 8: 0.3, 11: 0.12, 9: 0.08 }
-      }
+    /* Causaal: rij i verdeelt zijn aandacht alleen over de woorden 0 … i. Met de hand ingevuld ter illustratie. */
+    const RIJ = {
+      0: { 0: 1 }, 1: { 0: 0.45, 1: 0.55 }, 2: { 1: 0.62, 2: 0.25, 0: 0.13 }, 3: { 2: 0.5, 3: 0.35 }, 4: { 3: 0.3, 2: 0.3, 4: 0.25 },
+      5: { 2: 0.55, 5: 0.25 }, 6: { 2: 0.5, 4: 0.2, 5: 0.15 }, 7: { 2: 0.3, 5: 0.25, 7: 0.2 }, 8: { 1: 0.38, 4: 0.34, 7: 0.08, 8: 0.08 }, 9: { 8: 0.35, 9: 0.35 }
+    };
+    const VAR = {
+      moe: { 10: { 1: 0.5, 8: 0.22, 9: 0.08, 10: 0.08 }, 11: { 10: 0.3, 1: 0.28, 8: 0.2 } },
+      breed: { 10: { 4: 0.52, 8: 0.2, 9: 0.08, 10: 0.08 }, 11: { 10: 0.3, 4: 0.28, 8: 0.2 } }
     };
     const WAAROM = {
-      'moe:8': 'Een dier kan moe zijn, een straat niet. Daarom haalt «het» zijn betekenis vooral bij «dier».',
-      'breed:8': 'Een straat kan breed zijn, een dier is dat zelden. Eén ander woord aan het eind, en «het» kijkt naar «straat».',
-      'moe:10': '«moe» zoekt uit wie er moe is en komt via «het» bij «dier» uit.',
-      'breed:10': '«breed» zoekt uit wat er breed is en komt bij «straat» uit.'
+      0: 'Het eerste woord heeft niets om naar terug te kijken. Al zijn aandacht gaat naar zichzelf.',
+      2: '«stak» zoekt wie er iets doet en vindt «dier».',
+      8: 'Op deze plek bestaan «te», «' + '{v}' + '» en «was» nog niet. «het» kan dus niet weten waar het naar verwijst: dier en straat krijgen ongeveer evenveel aandacht.',
+      'moe:10': 'Pas hier valt de beslissing. «moe» zoekt wie er moe is en kijkt vooral naar «dier», en naar «het», dat ernaar verwijst. Een dier kan moe zijn, een straat niet.',
+      'breed:10': 'Pas hier valt de beslissing. «breed» zoekt wat er breed is en kijkt vooral naar «straat». Een straat kan breed zijn, een dier zelden.',
+      11: 'Het laatste woord haalt zijn informatie bij «{v}» en bij waar dat over ging.'
     };
-    let variant = 'moe', focus = 8;
-    function gewichten() {
-      const spec = (SPEC[variant][focus] || SPEC.alle[focus] || {}), n = BASIS.length, uit = new Array(n).fill(null);
+    let variant = 'moe', focus = 10, weergave = 'zin';
+    const woorden = () => BASIS.map(w => w == null ? variant : w);
+    function rij(i) {
+      const spec = (VAR[variant][i] || RIJ[i] || {}), uit = new Array(BASIS.length).fill(0);
       let som = 0, vrij = 0;
-      for (let i = 0; i < n; i++) if (spec[i] != null) { uit[i] = spec[i]; som += spec[i]; } else vrij++;
-      for (let i = 0; i < n; i++) if (uit[i] == null) uit[i] = (1 - som) / vrij;
+      for (let j = 0; j <= i; j++) if (spec[j] != null) som += spec[j]; else vrij++;
+      for (let j = 0; j <= i; j++) uit[j] = spec[j] != null ? spec[j] : (vrij ? (1 - som) / vrij : 0);
+      if (!vrij && som) for (let j = 0; j <= i; j++) uit[j] /= som;
       return uit;
     }
-    function render() {
-      const woorden = BASIS.map(w => w == null ? variant : w), g = gewichten(), box = $('#att-zin');
+    const kleur = v => v > 0.3 ? Math.max(0.78, Math.min(1, v * 1.6)) : v * 1.5;
+    function renderZin() {
+      const ws = woorden(), g = rij(focus), box = $('#att-zin');
       box.textContent = '';
-      woorden.forEach((w, i) => {
-        const sterk = g[i] > 0.3, b = h('button', { type: 'button', 'aria-pressed': i === focus ? 'true' : 'false', class: sterk ? 'sterk' : '' }, [h('span', { text: w }), h('small', { text: Math.round(g[i] * 100) + '%' })]);
-        b.style.setProperty('--w', sterk ? Math.max(0.78, Math.min(1, g[i] * 1.6)) : g[i] * 1.5);
+      ws.forEach((w, i) => {
+        const later = i > focus, sterk = !later && g[i] > 0.3;
+        const b = h('button', { type: 'button', 'aria-pressed': i === focus ? 'true' : 'false', class: (sterk ? 'sterk' : '') + (later ? ' later' : ''),
+          'aria-label': w + (later ? ', komt later, nog niet zichtbaar' : ', ' + Math.round(g[i] * 100) + ' procent aandacht') }, [h('span', { text: w }), h('small', { text: later ? '–' : Math.round(g[i] * 100) + '%' })]);
+        b.style.setProperty('--w', later ? 0 : kleur(g[i]));
         b.addEventListener('click', () => { focus = i; render(); });
         box.appendChild(b);
       });
-      const top = g.map((v, i) => ({ v, i })).filter(o => o.i !== focus).sort((a, b) => b.v - a.v).slice(0, 2);
-      $('#att-msg').textContent = 'Geselecteerd: «' + woorden[focus] + '». Het kijkt vooral naar «' + woorden[top[0].i] + '» (' + Math.round(top[0].v * 100) + '%) en «' + woorden[top[1].i] + '» (' + Math.round(top[1].v * 100) + '%). ' + (WAAROM[variant + ':' + focus] || 'De percentages tellen samen op tot 100: aandacht is een verdeling.');
+    }
+    function renderTabel() {
+      const ws = woorden(), t = $('#att-tabel');
+      t.textContent = '';
+      const kop = h('tr', null, [h('th', { scope: 'col', class: 'hoek', text: 'kijkt naar →' })]);
+      ws.forEach(w => kop.appendChild(h('th', { scope: 'col' }, [h('span', { text: w })])));
+      t.appendChild(h('thead', null, [kop]));
+      const body = h('tbody');
+      ws.forEach((w, i) => {
+        const g = rij(i), tr = h('tr', { class: i === focus ? 'gekozen' : '' });
+        const th = h('th', { scope: 'row' }, [h('button', { type: 'button', text: w, 'aria-pressed': i === focus ? 'true' : 'false' })]);
+        th.firstChild.addEventListener('click', () => { focus = i; render(); });
+        tr.appendChild(th);
+        ws.forEach((_, j) => {
+          const td = h('td', { class: j > i ? 'later' : '' });
+          if (j <= i) { td.style.setProperty('--w', kleur(g[j])); if (g[j] >= 0.3) td.className = 'sterk'; td.textContent = g[j] >= 0.05 ? Math.round(g[j] * 100) : ''; td.title = w + ' → ' + ws[j] + ': ' + Math.round(g[j] * 100) + '%'; }
+          tr.appendChild(td);
+        });
+        body.appendChild(tr);
+      });
+      t.appendChild(body);
+    }
+    function render() {
+      const ws = woorden(), g = rij(focus);
+      $('#att-zin').hidden = weergave !== 'zin';
+      $('#att-tabel-wrap').hidden = weergave !== 'tabel';
+      if (weergave === 'zin') renderZin(); else renderTabel();
+      const top = g.map((v, i) => ({ v, i })).filter(o => o.i !== focus && o.i < focus).sort((a, b) => b.v - a.v).slice(0, 2);
+      const uitleg = (WAAROM[variant + ':' + focus] || WAAROM[focus] || 'De percentages tellen samen op tot 100: aandacht is een verdeling over de woorden tot en met dit woord.').replace(/\{v\}/g, variant);
+      let t = 'Geselecteerd: «' + ws[focus] + '». ';
+      if (top.length === 2) t += 'Het kijkt vooral naar «' + ws[top[0].i] + '» (' + Math.round(top[0].v * 100) + '%) en «' + ws[top[1].i] + '» (' + Math.round(top[1].v * 100) + '%). ';
+      if (weergave === 'tabel') t += 'In de tabel is dat de omlijnde rij. ';
+      $('#att-msg').textContent = t + uitleg;
     }
     seg($('#att-variant'), v => { variant = v; render(); });
+    weergave = seg($('#att-weergave'), v => { weergave = v; render(); });
     render();
   });
 

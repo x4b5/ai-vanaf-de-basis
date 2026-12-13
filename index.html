@@ -636,7 +636,8 @@
     <p>Eerdere taalmodellen lazen een tekst woord voor woord en probeerden alles in één geheugen te proppen. Bij lange teksten vervaagde het begin. Bovendien ging het trainen traag, omdat woord honderd pas aan de beurt was na woord negenennegentig.</p></div>
 
   <h2>Het idee</h2>
-  <p>Laat elk token <span class="mark">rechtstreeks naar alle andere tokens kijken</span> en voor elk bepalen: hoe relevant ben jij voor mij? Dat levert per token een verdeling van aandacht op, in procenten. Daarna haalt het token informatie op bij de anderen, naar rato van die aandacht. Zijn embedding wordt bijgewerkt: het «het» van daarnet draagt nu ook iets van dier in zich.</p>
+  <p>Laat elk token <span class="mark">rechtstreeks terugkijken naar alle tokens ervoor</span> en voor elk bepalen: hoe relevant ben jij voor mij? Dat levert per token een verdeling van aandacht op, in procenten. Daarna haalt het token informatie op bij de anderen, naar rato van die aandacht. Zijn embedding wordt bijgewerkt: «moe» draagt na deze stap ook iets van «dier» in zich.</p>
+  <p>Waarom alleen terug? Een taalmodel schrijft van links naar rechts. Op het moment dat het «het» verwerkt, bestaat «moe» nog niet. Daarom mag het ook tijdens het trainen niet vooruit kijken. Dat heet <b>causale</b> attention. Er bestaan ook modellen die in beide richtingen kijken, bijvoorbeeld om teksten te doorzoeken, maar de taalmodellen achter ChatGPT en Claude kijken alleen terug.</p>
   <p>Hoe de aandacht verdeeld wordt, is niet geprogrammeerd. Het zijn weer gewichten, geleerd met backpropagation. Een model heeft bovendien veel van deze mechanismen naast elkaar, die elk op iets anders letten: de een op grammatica, de ander op naar wie een woord verwijst.</p>
   <p>Een <b>transformer</b> is het netwerk dat hieromheen gebouwd is. Het stapelt tientallen lagen. Elke laag doet twee dingen: eerst attention, zodat tokens informatie uitwisselen, dan een gewoon stukje neuraal netwerk dat elk token apart verder verwerkt. Laag na laag worden de embeddings rijker, tot de laatste laag er kansen voor het volgende token van maakt.</p>
 
@@ -674,23 +675,28 @@
     <div class="lab-body">
       <div class="row"><span class="sub">Laatste deel van de zin</span>
         <div class="seg" id="att-variant"><button type="button" data-v="moe" aria-pressed="true">… te moe was</button><button type="button" data-v="breed" aria-pressed="false">… te breed was</button></div></div>
+      <div class="row"><span class="sub">Weergave</span>
+        <div class="seg" id="att-weergave"><button type="button" data-v="zin" aria-pressed="true">Eén woord</button><button type="button" data-v="tabel" aria-pressed="false">Hele tabel</button></div></div>
       <div class="att" id="att-zin"></div>
+      <div class="tabel-wrap" id="att-tabel-wrap" hidden><table class="att-tabel" id="att-tabel"><caption class="sub">Elke rij is een woord; de vakjes zeggen hoeveel procent aandacht het aan de woorden bovenaan geeft</caption></table></div>
       <div class="melding" id="att-msg"></div>
     </div>
-    <p class="opdracht"><b>Opdracht.</b> Het woord «het» is geselecteerd. Wissel tussen «moe» en «breed» en kijk waar de markeerstift heen gaat. Klik daarna op andere woorden, bijvoorbeeld «stak».</p>
-    <figcaption>Illustratie. De percentages zijn met de hand ingevuld om het principe te tonen; in een echt model zijn ze geleerd, verschillen ze per laag en zijn ze niet altijd zo netjes te lezen. Hoe geler een woord, hoe meer aandacht het krijgt van het geselecteerde woord.</figcaption>
+    <p class="opdracht"><b>Opdracht.</b> «moe» is geselecteerd. Wissel tussen «moe» en «breed» en kijk waar de markeerstift heen gaat. Klik daarna op het tweede «het». Waarom twijfelt dat woord nog tussen dier en straat? Zet tot slot de weergave op Hele tabel. Waarom is de rechterbovenhelft leeg?</p>
+    <figcaption>Illustratie. De percentages zijn met de hand ingevuld om het principe te tonen; in een echt model zijn ze geleerd, verschillen ze per laag en zijn ze niet altijd zo netjes te lezen. Hoe geler een woord, hoe meer aandacht het krijgt van het geselecteerde woord. Gestreepte woorden komen later in de zin en zijn voor het geselecteerde woord nog niet zichtbaar.</figcaption>
   </figure>
 
-  <p>Attention loste ook het snelheidsprobleem op. Omdat elk token rechtstreeks naar alle andere kijkt, hoeft de tekst niet meer woord voor woord verwerkt te worden. Alles kan tegelijk, en dat is precies waar moderne rekenchips goed in zijn. Daardoor werd het mogelijk om op veel meer tekst te trainen dan voorheen.</p>
+  <p>Attention loste ook het snelheidsprobleem op. Tijdens het trainen staat de hele tekst al vast. Elk token kijkt alleen terug, maar hoeft niet te wachten tot zijn voorganger klaar is: alle posities worden tegelijk uitgerekend. Dat is precies waar moderne rekenchips goed in zijn. Daardoor werd het mogelijk om op veel meer tekst te trainen dan voorheen.</p>
 
   <details class="formule"><summary>De formule erachter</summary><div class="f-body">
     <p>Elk token maakt van zijn embedding drie nieuwe vectoren: een <b>vraag</b> (query: waar zoek ik naar?), een <b>sleutel</b> (key: wat heb ik te bieden?) en een <b>waarde</b> (value: wat geef ik door?). De aandacht van token A voor token B volgt uit hoe goed de vraag van A past bij de sleutel van B, gemeten met het inproduct uit hoofdstuk 9:</p>
     <div class="f">aandacht = softmax( vraag<sub>A</sub> · sleutel<sub>B</sub> / √d )</div>
     <p>De softmax (hoofdstuk 10) maakt er percentages van. De nieuwe embedding van A is de gewogen som van alle waarden. Het getal <code>d</code> is het aantal dimensies; delen door de wortel ervan houdt de getallen hanteerbaar.</p>
+    <p>Bij causale attention krijgen alle tokens ná A vooraf een score van min oneindig. Na de softmax wordt hun aandacht daardoor precies nul. Dat is de lege rechterbovenhelft van de tabel in het lab.</p>
   </div></details>
 
   <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
     <li>Attention laat elk token bepalen welke andere tokens relevant zijn en daar informatie ophalen.</li>
+    <li>In een taalmodel kijkt elk token alleen terug: latere tokens bestaan op dat moment nog niet.</li>
     <li>Een transformer stapelt vele lagen van attention plus een rekenlaag.</li>
     <li>De verdeling van aandacht is geleerd, niet geprogrammeerd.</li></ul></div>
   <div class="quiz" data-quiz="attention"></div>
