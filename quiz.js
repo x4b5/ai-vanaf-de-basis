@@ -144,7 +144,10 @@ window.QUIZ = {
       why: 'Klopt. Wat niet in de context staat, kan het model niet gebruiken. Het merkt ook niet dat er iets ontbreekt.' },
     { q: 'Waarom helpt het om in een prompt context en voorbeelden te geven?',
       a: ['Omdat het model dan langer nadenkt.', 'Omdat het model voortbouwt op wat er staat; een rijkere invoer maakt een goed vervolg waarschijnlijker.', 'Omdat het model daarvan bijleert voor volgende gebruikers.'], c: 1,
-      why: 'Precies. Je stuurt het model met de tekst die je het geeft. Iets anders heeft het niet.' }
+      why: 'Precies. Je stuurt het model met de tekst die je het geeft. Iets anders heeft het niet.' },
+    { q: 'In het prompt-lab schreef het model zonder context dat het pakket «morgen bezorgd» wordt. Waar komt dat vandaan?',
+      a: ['Het model heeft het pakket opgezocht.', 'Het is een waarschijnlijk klinkend vervolg: zo’n zin staat vaak in antwoorden van klantenservices, ook al weet het model niets over dit pakket.', 'Het model gokt bewust om de klant gerust te stellen.'], c: 1,
+      why: 'Juist. Ontbrekende feiten vult het model aan met wat gemiddeld waarschijnlijk is. Geef de feiten mee in de context, dan hoeft het niet te gokken.' }
   ],
   'rag': [
     { q: 'Voor welk probleem is RAG de oplossing?',

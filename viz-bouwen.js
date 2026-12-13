@@ -3,6 +3,57 @@
   'use strict';
   const { $, $$, svg, h, nl, lab, seg } = AI;
 
+  /* ---------- 13b: een prompt bouwen ---------- */
+  lab('context', () => {
+    const DEEL = {
+      rol: ['Rol', 'Je bent de klantenservice van webwinkel Fietsbel. Je schrijft informeel (je en jij), vriendelijk en to the point.'],
+      ctx: ['Context', 'Bestelling 4471 · fietsbel · verzonden op 12 maart · PostNL · trackcode 3SFB4471 · levertijd meestal 2 werkdagen'],
+      vraag: ['Vraag', 'Beantwoord deze mail: «Hallo, ik heb vorige week een fietsbel besteld (bestelling 4471), maar die is nog niet binnen. Waar blijft hij? Lisa»'],
+      vorm: ['Vorm', 'Antwoord in hoogstens drie zinnen. Sluit af met «Groet,» en de afzender.']
+    };
+    const knop = { rol: $('#pr-rol'), ctx: $('#pr-ctx'), vorm: $('#pr-vorm') };
+    function antwoord(rol, ctx, vorm) {
+      const d = [[rol ? 'Hoi Lisa,' : 'Beste Lisa,', ''], ['\n', '']];
+      if (ctx) d.push([rol ? 'Je fietsbel is op 12 maart met PostNL verzonden. Met code 3SFB4471 volg je het pakket; meestal is het binnen twee werkdagen bij je.' : 'Uw bestelling 4471 is op 12 maart met PostNL verzonden. Met code 3SFB4471 kunt u de zending volgen.', 'feit']);
+      else {
+        d.push([rol ? 'Wat vervelend dat je fietsbel er nog niet is! ' : 'Het spijt ons te horen dat uw bestelling nog niet is ontvangen. ', '']);
+        d.push([rol ? 'Goed nieuws: hij is onderweg en wordt morgen bij je bezorgd.' : 'Uw pakket is onderweg en wordt morgen bezorgd.', 'verzonnen']);
+      }
+      if (!vorm) d.push([' ' + (rol ? 'We snappen helemaal dat wachten niet leuk is, zeker als je graag wilt fietsen. Soms is het even druk bij de bezorgers. Heb je nog vragen, laat het ons dan vooral weten, we helpen je graag!' : 'Wij begrijpen dat wachten vervelend is. In drukke periodes kan de bezorging soms wat langer duren. Mocht u nog vragen hebben, aarzel dan niet om contact met ons op te nemen.'), 'vulling']);
+      d.push(['\n', '']);
+      d.push([vorm ? (rol ? 'Groet, team Fietsbel' : 'Groet, de klantenservice') : (rol ? 'Fietsende groetjes van het hele team van Fietsbel!' : 'Met vriendelijke groet,\nKlantenservice'), '']);
+      return d;
+    }
+    function render() {
+      const aan = { rol: knop.rol.checked, ctx: knop.ctx.checked, vorm: knop.vorm.checked };
+      const pr = $('#pr-prompt'); pr.textContent = '';
+      let woorden = 0;
+      ['rol', 'ctx', 'vraag', 'vorm'].forEach(k => {
+        const hier = k === 'vraag' || aan[k];
+        if (hier) woorden += DEEL[k][1].split(/\s+/).length;
+        pr.appendChild(h('div', { class: 'p-deel ' + k + (hier ? '' : ' uit') }, [
+          h('span', { class: 'p-kop', text: DEEL[k][0] }), h('span', { text: hier ? DEEL[k][1] : 'ontbreekt' })]));
+      });
+      $('#pr-tokens').textContent = '± ' + Math.round(woorden * 1.6) + ' tokens';
+      const d = antwoord(aan.rol, aan.ctx, aan.vorm), uit = $('#pr-uit'); uit.textContent = '';
+      d.forEach(([t, c]) => uit.appendChild(c ? h('span', { class: 'a-' + c, text: t }) : document.createTextNode(t)));
+      const tekst = d.map(x => x[0]).join(' ');
+      const aantal = tekst.split(/\s+/).filter(Boolean).length;
+      const lab = $('#pr-labels'); lab.textContent = '';
+      lab.appendChild(h('span', { class: 'pil', text: aan.rol ? 'toon: informeel, namens Fietsbel' : 'toon: formeel en algemeen' }));
+      lab.appendChild(h('span', { class: 'pil ' + (aan.ctx ? 'goed' : 'fout'), text: aan.ctx ? 'feiten: uit de context' : 'feiten: verzonnen' }));
+      lab.appendChild(h('span', { class: 'pil', text: aantal + ' woorden' }));
+      $('#pr-msg').textContent = [
+        aan.ctx ? 'De feiten komen nu uit de context: verzenddatum en trackcode staan letterlijk in de prompt, dus het model hoeft niet te gokken.'
+          : 'Zonder context weet het model niets over deze bestelling. «Morgen bezorgd» is verzonnen: zo’n zin komt in antwoorden van klantenservices vaak voor, dus hij klinkt waarschijnlijk.',
+        aan.rol ? 'De rol bepaalt de toon: informeel, namens Fietsbel.' : 'Zonder rol kiest het model de gemiddelde toon van een klantenservice: formeel en algemeen.',
+        aan.vorm ? 'De vormeis houdt het antwoord kort.' : 'Zonder vormeis vult het model aan met beleefdheidszinnen die niets toevoegen (gestreept).'
+      ].join(' ');
+    }
+    Object.keys(knop).forEach(k => knop[k].addEventListener('change', render));
+    render();
+  });
+
   /* ---------- 13: contextvenster ---------- */
   lab('context', () => {
     const B = [

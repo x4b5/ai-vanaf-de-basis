@@ -857,6 +857,27 @@
     <figcaption>Het venster is hier piepklein gemaakt om het effect zichtbaar te maken. De tokenaantallen zijn een schatting. Doorgestreepte berichten staan nog op jouw scherm, maar gaan niet meer mee naar het model.</figcaption>
   </figure>
 
+  <h2>Een prompt bouwen</h2>
+  <p>Omdat het model alleen de context heeft, is een prompt meer dan een vraag. Een goede prompt bestaat vaak uit drie lagen. Een <b>rol</b>: wie ben je, voor wie schrijf je, in welke toon? <b>Context</b>: de feiten die het model niet kan weten. En de gewenste <b>vorm</b>: hoe lang, welke opbouw, hoe af te sluiten. Elke laag die ontbreekt, vult het model in met wat gemiddeld het waarschijnlijkst is.</p>
+
+  <figure class="lab">
+    <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>Bouw een prompt</h2></div>
+    <div class="lab-body">
+      <div class="row">
+        <label class="schakel"><input type="checkbox" id="pr-rol"> Rol</label>
+        <label class="schakel"><input type="checkbox" id="pr-ctx"> Context</label>
+        <label class="schakel"><input type="checkbox" id="pr-vorm"> Vorm</label>
+      </div>
+      <div class="cols gelijk">
+        <div class="readout"><span class="sub">Wat het model leest · <span id="pr-tokens"></span></span><div class="prompt" id="pr-prompt"></div></div>
+        <div class="readout"><span class="sub">Wat het model terugschrijft</span><div class="uitvoer brief" id="pr-uit"></div><div class="row" id="pr-labels"></div></div>
+      </div>
+      <p class="melding" id="pr-msg" aria-live="polite"></p>
+    </div>
+    <p class="opdracht"><b>Opdracht.</b> Begin met alleen de vraag. Wat weet het model eigenlijk over deze bestelling? Zet daarna de lagen één voor één aan. Welke laag voorkomt dat het model iets verzint?</p>
+    <figcaption>Nagespeelde antwoorden die het typische effect van elke laag laten zien. De webwinkel, de klant en het pakket zijn verzonnen.</figcaption>
+  </figure>
+
   <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
     <li>Een taalmodel onthoudt niets tussen berichten. De app stuurt het hele gesprek steeds opnieuw mee.</li>
     <li>Het contextvenster is de maximale hoeveelheid tokens die het model in één keer kan lezen.</li>
