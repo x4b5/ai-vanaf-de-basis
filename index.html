@@ -1794,6 +1794,29 @@
     <li>RAG en agents zijn manieren om de juiste informatie in die context te krijgen en het model in stappen te laten werken.</li>
   </ol>
 
+  <h2>Zes misverstanden</h2>
+  <p>Nu je weet hoe het werkt, kun je een paar hardnekkige ideeën over AI zelf ontkrachten. Bedenk eerst wat er niet klopt, en klap dan open.</p>
+  <div class="mythes">
+    <details class="mythe"><summary><span class="k-l">Misverstand</span><span>«Een chatbot zoekt het antwoord op in een grote database.»</span></summary>
+      <p>Het model voorspelt token voor token wat waarschijnlijk volgt. Zijn kennis zit verspreid over miljarden gewichten, niet als tekst die je kunt opzoeken. Alleen met RAG of een zoektool zoekt het echt iets op.</p>
+      <p class="mythe-link">Zie <a href="#volgend-woord">hoofdstuk 10</a> en <a href="#rag">hoofdstuk 14</a>.</p></details>
+    <details class="mythe"><summary><span class="k-l">Misverstand</span><span>«Hij leert van mijn gesprekken.»</span></summary>
+      <p>Tijdens gebruik staan de gewichten vast. Wat hij lijkt te onthouden, staat in de context of in een geheugenfunctie die feiten terugzet in de context. Een aanbieder kan gesprekken wel later gebruiken om een volgend model te trainen, als je dat toestaat.</p>
+      <p class="mythe-link">Zie <a href="#training">hoofdstuk 12</a> en <a href="#context">hoofdstuk 13</a>.</p></details>
+    <details class="mythe"><summary><span class="k-l">Misverstand</span><span>«Als hij het stellig zegt, klopt het.»</span></summary>
+      <p>Stelligheid is een schrijfstijl, geen controle. Een verzonnen getal klinkt net zo vloeiend als een echt. Als beoordelaars stellige antwoorden belonen, leert het model zelfs extra stellig te klinken.</p>
+      <p class="mythe-link">Zie <a href="#volgend-woord">hoofdstuk 10</a> en <a href="#training">hoofdstuk 12</a>.</p></details>
+    <details class="mythe"><summary><span class="k-l">Misverstand</span><span>«Een computer rekent foutloos, dus een chatbot ook.»</span></summary>
+      <p>Een taalmodel rekent niet zoals een rekenmachine. Het voorspelt hoe de uitkomst eruit zal zien, en bij grote getallen gaat dat mis. Met een rekentool gaat het wel goed.</p>
+      <p class="mythe-link">Zie <a href="#agents">hoofdstuk 15</a>.</p></details>
+    <details class="mythe"><summary><span class="k-l">Misverstand</span><span>«Iemand heeft het model de regels aangeleerd.»</span></summary>
+      <p>Niemand schreef de regels. Ze zijn gevonden in voorbeelden, met miljoenen kleine stapjes gradient descent. Daarom weet ook niemand precies waar een bepaald feit in de gewichten zit.</p>
+      <p class="mythe-link">Zie <a href="#regels-of-leren">hoofdstuk 1</a> en <a href="#leren">hoofdstuk 3</a>.</p></details>
+    <details class="mythe"><summary><span class="k-l">Misverstand</span><span>«Het model leest woorden en letters zoals wij.»</span></summary>
+      <p>Het model ziet tokens: genummerde stukjes van woorden. Losse letters ziet het vaak niet, en daardoor gaat letters tellen soms mis.</p>
+      <p class="mythe-link">Zie <a href="#tokens">hoofdstuk 8</a>.</p></details>
+  </div>
+
   <h2>Prompt, RAG, fine-tuning of een agent?</h2>
   <p>Vier manieren om een model te laten doen wat jij nodig hebt. Ze lossen verschillende problemen op. Begin altijd met de eenvoudigste.</p>
   <div class="tabel-wrap">
