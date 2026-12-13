@@ -168,6 +168,7 @@ input[type="text"] { width: 100%; font: inherit; padding: 10px 12px; border: 2px
 
 /* ---------- svg ---------- */
 svg.plot, svg.diagram { width: 100%; height: auto; display: block; max-width: 100%; }
+svg.diagram.alleen-smal { display: none; }
 .plot text, .diagram text { font-family: var(--mono); font-size: 11px; fill: var(--muted); }
 .diagram text.lbl { font-family: var(--body); font-size: 13px; fill: var(--ink); }
 .diagram text.big { font-family: var(--display); font-weight: 700; font-size: 15px; fill: var(--ink); }
@@ -329,7 +330,8 @@ dl.woorden a { color: inherit; }
   dl.woorden dd { margin-bottom: 10px; }
 }
 @media (max-width: 640px) {
-  #neuron-diagram svg, #bp-diagram svg, #emb-kaart svg, #spam-plot svg, #model-plot svg, #gen-plot svg, svg.breed { min-width: 540px; }
+  svg.diagram.alleen-breed { display: none; }
+  svg.diagram.alleen-smal { display: block; }
   .att-tabel td { width: 21px; min-width: 21px; height: 26px; font-size: 0.6rem; }
   .att-tabel tbody th button { font-size: 0.75rem; padding: 3px 4px; }
   .att-tabel thead th { height: 62px; font-size: 0.7rem; }

@@ -1,7 +1,7 @@
 /* Labs van deel 1: spamfilter, lijn, gradient descent, neuron, netwerk, backpropagation, generaliseren. */
 (function () {
   'use strict';
-  const { $, $$, svg, h, rng, nl, euro, cssv, reduced, plot, lab, seg } = AI;
+  const { $, $$, svg, h, rng, nl, euro, cssv, reduced, plot, lab, seg, smal } = AI;
 
   /* Twaalf verzonnen huizen: [m², prijs in € 1.000] */
   const HUIZEN = [[45, 170], [55, 215], [62, 190], [70, 245], [78, 230], [85, 290], [95, 275], [104, 330], [112, 300], [120, 365], [135, 370], [148, 430]];
@@ -14,7 +14,7 @@
 
   function huisPlot(root, o) {
     const p = plot(root, {
-      W: o.W || 560, H: o.H || 340, xmin: 30, xmax: 160, ymin: 100, ymax: 500,
+      W: o.W || (smal() ? 400 : 560), H: o.H || 340, xmin: 30, xmax: 160, ymin: 100, ymax: 500,
       xt: [40, 60, 80, 100, 120, 140, 160], yt: [100, 200, 300, 400, 500],
       xl: 'oppervlakte (m²)', yl: 'prijs (× € 1.000)', label: o.label, m: { l: 58 }
     });
@@ -62,7 +62,7 @@
   /* ---------- 1: spamfilter ---------- */
   lab('regels-of-leren', () => {
     const GEWOON = [0, 0, 1, 1, 1, 2, 2, 3, 4, 6], SPAM = [2, 4, 5, 5, 6, 7, 7, 8, 9, 10];
-    const W = 560, H = 262, x0 = 96, x1 = 536;
+    const W = smal() ? 400 : 560, H = 262, x0 = smal() ? 72 : 96, x1 = W - 24;
     const sx = v => x0 + v / 10 * (x1 - x0);
     const s = svg('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'plot', role: 'img', 'aria-label': 'Twintig mails op een getallenlijn van 0 tot 10 uitroeptekens, met een verschuifbare drempel.' }, $('#spam-plot'));
     const zone = svg('rect', { y: 12, height: 152, class: 'f-b', opacity: 0.12 }, s);
@@ -306,34 +306,43 @@
 
   /* ---------- 4: neuron ---------- */
   lab('neuron', () => {
-    const s = svg('svg', { viewBox: '0 0 640 280', class: 'diagram', role: 'img', 'aria-label': 'Een neuron met drie invoeren, een optelknoop, een activatiefunctie en een uitvoer.' }, $('#neuron-diagram'));
-    const ys = [50, 140, 230], namen = ['warmte', 'regen', 'vrienden'];
-    const randen = ys.map(y => svg('line', { x1: 136, y1: y, x2: 302, y2: 140, 'stroke-linecap': 'round' }, s));
-    const wl = ys.map((y, i) => svg('text', { x: 136 + 0.42 * 166, y: y + 0.42 * (140 - y) - 7, 'text-anchor': 'middle', class: 'lbl halo' }, s));
+    // twee indelingen: breed (naast elkaar) en smal (compacter, namen boven de bolletjes)
+    const L = smal()
+      ? { W: 400, H: 290, ys: [64, 152, 240], cy: 152, xi: 50, ri: 22, xs: 190, rs: 28, bx: 236, bw: 86, xo: 366, ro: 26 }
+      : { W: 640, H: 280, ys: [50, 140, 230], cy: 140, xi: 110, ri: 26, xs: 332, rs: 32, bx: 410, bw: 120, xo: 598, ro: 31 };
+    const cy = L.cy, by = cy - 48, bh = 96, smalle = L.W < 500;
+    const s = svg('svg', { viewBox: '0 0 ' + L.W + ' ' + L.H, class: 'diagram', role: 'img', 'aria-label': 'Een neuron met drie invoeren, een optelknoop, een activatiefunctie en een uitvoer.' }, $('#neuron-diagram'));
+    const ys = L.ys, namen = ['warmte', 'regen', 'vrienden'];
+    const ex0 = L.xi + L.ri, ex1 = L.xs - L.rs + 2;
+    const randen = ys.map(y => svg('line', { x1: ex0, y1: y, x2: ex1, y2: cy, 'stroke-linecap': 'round' }, s));
+    const wl = ys.map((y, i) => svg('text', { x: ex0 + 0.42 * (ex1 - ex0), y: y + 0.42 * (cy - y) - 7, 'text-anchor': 'middle', class: 'lbl halo' }, s));
     const xv = ys.map((y, i) => {
-      svg('circle', { cx: 110, cy: y, r: 26, class: 'f-surface s-ink', 'stroke-width': 2 }, s);
-      svg('text', { x: 76, y: y + 4, 'text-anchor': 'end', class: 'lbl', text: namen[i] }, s);
-      return svg('text', { x: 110, y: y + 5, 'text-anchor': 'middle', class: 'big' }, s);
+      svg('circle', { cx: L.xi, cy: y, r: L.ri, class: 'f-surface s-ink', 'stroke-width': 2 }, s);
+      if (smalle) svg('text', { x: L.xi, y: y - L.ri - 7, 'text-anchor': 'middle', class: 'lbl', text: namen[i] }, s);
+      else svg('text', { x: L.xi - 34, y: y + 4, 'text-anchor': 'end', class: 'lbl', text: namen[i] }, s);
+      return svg('text', { x: L.xi, y: y + 5, 'text-anchor': 'middle', class: 'big' }, s);
     });
-    svg('line', { x1: 332, y1: 78, x2: 332, y2: 108, class: 's-ink', 'stroke-width': 2 }, s);
-    const bl = svg('text', { x: 332, y: 70, 'text-anchor': 'middle', class: 'lbl' }, s);
-    svg('circle', { cx: 332, cy: 140, r: 32, class: 'f-surface s-ink', 'stroke-width': 2 }, s);
-    svg('text', { x: 332, y: 134, 'text-anchor': 'middle', text: 'som' }, s);
-    const zl = svg('text', { x: 332, y: 153, 'text-anchor': 'middle', class: 'big' }, s);
-    svg('line', { x1: 364, y1: 140, x2: 410, y2: 140, class: 's-ink', 'stroke-width': 2 }, s);
-    svg('rect', { x: 410, y: 92, width: 120, height: 96, rx: 5, class: 'f-surface s-ink', 'stroke-width': 2 }, s);
-    svg('text', { x: 470, y: 84, 'text-anchor': 'middle', text: 'activatie' }, s);
-    svg('line', { x1: 470, y1: 98, x2: 470, y2: 182, class: 'gr' }, s);
+    svg('line', { x1: L.xs, y1: cy - L.rs - 30, x2: L.xs, y2: cy - L.rs, class: 's-ink', 'stroke-width': 2 }, s);
+    const bl = svg('text', { x: L.xs, y: cy - L.rs - 38, 'text-anchor': 'middle', class: 'lbl' }, s);
+    svg('circle', { cx: L.xs, cy, r: L.rs, class: 'f-surface s-ink', 'stroke-width': 2 }, s);
+    svg('text', { x: L.xs, y: cy - 6, 'text-anchor': 'middle', text: 'som' }, s);
+    const zl = svg('text', { x: L.xs, y: cy + 13, 'text-anchor': 'middle', class: 'big' }, s);
+    svg('line', { x1: L.xs + L.rs, y1: cy, x2: L.bx, y2: cy, class: 's-ink', 'stroke-width': 2 }, s);
+    svg('rect', { x: L.bx, y: by, width: L.bw, height: bh, rx: 5, class: 'f-surface s-ink', 'stroke-width': 2 }, s);
+    svg('text', { x: L.bx + L.bw / 2, y: by - 8, 'text-anchor': 'middle', text: 'activatie' }, s);
+    svg('line', { x1: L.bx + L.bw / 2, y1: by + 6, x2: L.bx + L.bw / 2, y2: by + bh - 6, class: 'gr' }, s);
+    const kx = z => L.bx + 8 + (z + 6) / 12 * (L.bw - 16), ky = z => by + 88 - sig(z) * 80;
     let d = '';
-    for (let i = 0; i <= 48; i++) { const z = -6 + i / 4; d += (i ? 'L' : 'M') + (418 + (z + 6) / 12 * 104).toFixed(1) + ' ' + (180 - sig(z) * 80).toFixed(1); }
+    for (let i = 0; i <= 48; i++) { const z = -6 + i / 4; d += (i ? 'L' : 'M') + kx(z).toFixed(1) + ' ' + ky(z).toFixed(1); }
     svg('path', { d, class: 's-ink f-none', 'stroke-width': 2 }, s);
     const stip = svg('circle', { r: 6, class: 'f-loss' }, s);
-    svg('line', { x1: 530, y1: 140, x2: 566, y2: 140, class: 's-ink', 'stroke-width': 2 }, s);
-    svg('circle', { cx: 598, cy: 140, r: 31, class: 'f-surface' }, s);
-    const uit = svg('circle', { cx: 598, cy: 140, r: 31, class: 'f-accent' }, s);
-    svg('circle', { cx: 598, cy: 140, r: 31, class: 'f-none s-ink', 'stroke-width': 2 }, s);
-    const ul = svg('text', { x: 598, y: 145, 'text-anchor': 'middle', class: 'big halo' }, s);
-    svg('text', { x: 598, y: 98, 'text-anchor': 'middle', text: 'zin om te gaan' }, s);
+    svg('line', { x1: L.bx + L.bw, y1: cy, x2: L.xo - L.ro, y2: cy, class: 's-ink', 'stroke-width': 2 }, s);
+    svg('circle', { cx: L.xo, cy, r: L.ro, class: 'f-surface' }, s);
+    const uit = svg('circle', { cx: L.xo, cy, r: L.ro, class: 'f-accent' }, s);
+    svg('circle', { cx: L.xo, cy, r: L.ro, class: 'f-none s-ink', 'stroke-width': 2 }, s);
+    const ul = svg('text', { x: L.xo, y: cy + 5, 'text-anchor': 'middle', class: 'big halo' }, s);
+    if (smalle) { svg('text', { x: L.xo, y: cy - L.ro - 24, 'text-anchor': 'middle', text: 'zin om' }, s); svg('text', { x: L.xo, y: cy - L.ro - 10, 'text-anchor': 'middle', text: 'te gaan' }, s); }
+    else svg('text', { x: L.W - 4, y: cy - 42, 'text-anchor': 'end', text: 'zin om te gaan' }, s);
     const ids = ['x1', 'x2', 'x3', 'w1', 'w2', 'w3', 'b'].map(k => $('#neuron-' + k));
     const haak = v => v < 0 ? '(' + nl(v, 1) + ')' : nl(v, 1);
     function render() {
@@ -352,7 +361,7 @@
       bl.textContent = 'bias ' + nl(b, 1);
       zl.textContent = nl(z, 2);
       const zc = Math.max(-6, Math.min(6, z));
-      stip.setAttribute('cx', 418 + (zc + 6) / 12 * 104); stip.setAttribute('cy', 180 - sig(zc) * 80);
+      stip.setAttribute('cx', kx(zc)); stip.setAttribute('cy', ky(zc));
       uit.setAttribute('opacity', o); ul.textContent = Math.round(o * 100) + '%';
       $('#neuron-som').textContent = nl(x[0], 2) + ' × ' + haak(w[0]) + '  +  ' + nl(x[1], 2) + ' × ' + haak(w[1]) + '  +  ' + x[2] + ' × ' + haak(w[2]) + '  +  ' + haak(b) + '  =  ' + nl(z, 2) + '   →   ' + Math.round(o * 100) + '% zin om te gaan';
     }
@@ -547,8 +556,10 @@
   lab('backpropagation', () => {
     const X0 = [1, 0.5], DOEL = 1, LR = 2;
     const BEGIN = [0.4, -0.6, 0.7, 0.2, -0.5, 0.3]; // x1→h1, x2→h1, x1→h2, x2→h2, h1→o, h2→o
-    const s = svg('svg', { viewBox: '0 0 640 300', class: 'diagram', role: 'img', 'aria-label': 'Netwerk met twee invoeren, twee verborgen neuronen en één uitvoer; op de lijnen staan de gewichten.' }, $('#bp-diagram'));
-    const K = { x1: [90, 80], x2: [90, 220], h1: [290, 80], h2: [290, 220], o: [480, 150] };
+    const SM = smal(), BW = SM ? 400 : 640, BH = SM ? 332 : 300;
+    const s = svg('svg', { viewBox: '0 0 ' + BW + ' ' + BH, class: 'diagram', role: 'img', 'aria-label': 'Netwerk met twee invoeren, twee verborgen neuronen en één uitvoer; op de lijnen staan de gewichten.' }, $('#bp-diagram'));
+    const K = SM ? { x1: [46, 80], x2: [46, 220], h1: [196, 80], h2: [196, 220], o: [330, 150] }
+      : { x1: [90, 80], x2: [90, 220], h1: [290, 80], h2: [290, 220], o: [480, 150] };
     const E = [['x1', 'h1', 0.5, -9, 0], ['x2', 'h1', 0.3, 14, 34], ['x1', 'h2', 0.3, -4, 34], ['x2', 'h2', 0.5, 19, 0], ['h1', 'o', 0.5, -9, 0], ['h2', 'o', 0.5, 19, 0]];
     const lijnen = E.map(e => svg('line', { x1: K[e[0]][0], y1: K[e[0]][1], x2: K[e[1]][0], y2: K[e[1]][1], 'stroke-linecap': 'round' }, s));
     const labels = E.map(e => { const a = K[e[0]], b = K[e[1]]; return svg('text', { x: a[0] + (b[0] - a[0]) * e[2] + e[4], y: a[1] + (b[1] - a[1]) * e[2] + e[3], 'text-anchor': 'middle', class: 'lbl halo' }, s); });
@@ -557,13 +568,23 @@
       svg('circle', { cx: K[k][0], cy: K[k][1], r: 27, class: 'f-surface s-ink', 'stroke-width': 2 }, s);
       knoop[k] = svg('text', { x: K[k][0], y: K[k][1] + 5, 'text-anchor': 'middle', class: 'big' }, s);
     });
-    svg('text', { x: 90, y: 38, 'text-anchor': 'middle', text: 'invoer' }, s); svg('text', { x: 290, y: 38, 'text-anchor': 'middle', text: 'verborgen laag' }, s); svg('text', { x: 480, y: 108, 'text-anchor': 'middle', text: 'uitvoer' }, s);
+    svg('text', { x: K.x1[0], y: 38, 'text-anchor': 'middle', text: 'invoer' }, s); svg('text', { x: K.h1[0], y: 38, 'text-anchor': 'middle', text: 'verborgen laag' }, s); svg('text', { x: K.o[0], y: 108, 'text-anchor': 'middle', text: 'uitvoer' }, s);
+    // het gewenste antwoord: rechts van de uitvoer (breed) of eronder (smal)
+    const G = SM ? [330, 290] : [596, 150];
     const fout = svg('g', {}, s);
-    svg('line', { x1: 512, y1: 150, x2: 560, y2: 150, class: 's-loss', 'stroke-width': 3, 'stroke-dasharray': '4 3' }, fout);
-    const foutTekst = svg('text', { x: 536, y: 138, 'text-anchor': 'middle', class: 'lbl', style: 'fill:var(--loss);font-weight:600' }, fout);
-    svg('circle', { cx: 596, cy: 150, r: 27, class: 'f-none s-good', 'stroke-width': 2, 'stroke-dasharray': '5 4' }, s);
-    svg('text', { x: 596, y: 155, 'text-anchor': 'middle', class: 'big', text: '1,00' }, s); svg('text', { x: 596, y: 108, 'text-anchor': 'middle', text: 'gewenst' }, s);
-    const richting = svg('text', { x: 290, y: 284, 'text-anchor': 'middle', class: 'lbl' }, s);
+    let foutTekst;
+    if (SM) {
+      svg('line', { x1: 330, y1: 182, x2: 330, y2: 258, class: 's-loss', 'stroke-width': 3, 'stroke-dasharray': '4 3' }, fout);
+      foutTekst = svg('text', { x: 322, y: 226, 'text-anchor': 'end', class: 'lbl', style: 'fill:var(--loss);font-weight:600' }, fout);
+    } else {
+      svg('line', { x1: 512, y1: 150, x2: 560, y2: 150, class: 's-loss', 'stroke-width': 3, 'stroke-dasharray': '4 3' }, fout);
+      foutTekst = svg('text', { x: 536, y: 138, 'text-anchor': 'middle', class: 'lbl', style: 'fill:var(--loss);font-weight:600' }, fout);
+    }
+    svg('circle', { cx: G[0], cy: G[1], r: 27, class: 'f-none s-good', 'stroke-width': 2, 'stroke-dasharray': '5 4' }, s);
+    svg('text', { x: G[0], y: G[1] + 5, 'text-anchor': 'middle', class: 'big', text: '1,00' }, s);
+    if (SM) svg('text', { x: G[0] - 36, y: G[1] + 4, 'text-anchor': 'end', text: 'gewenst' }, s);
+    else svg('text', { x: G[0], y: 108, 'text-anchor': 'middle', text: 'gewenst' }, s);
+    const richting = svg('text', SM ? { x: 150, y: 324, 'text-anchor': 'middle', class: 'lbl' } : { x: 290, y: 284, 'text-anchor': 'middle', class: 'lbl' }, s);
 
     let W, fase, ronde, hist, R, oud;
     function reken() {
@@ -640,7 +661,7 @@
     const alle = []; for (let d = 1; d <= 9; d++) { const co = fit(d); alle[d] = { co, tr: rmse(co, train), te: rmse(co, test) }; }
     let best = 1; for (let d = 2; d <= 9; d++) if (alle[d].te < alle[best].te) best = d;
 
-    const p = plot($('#gen-plot'), { W: 560, H: 320, xmin: -1.05, xmax: 1.05, ymin: -1.3, ymax: 1.3, xt: [-1, -0.5, 0, 0.5, 1], yt: [-1, -0.5, 0, 0.5, 1], fx: t => nl(t, 1), fy: t => nl(t, 1), xl: 'invoer', yl: 'uitkomst', label: 'Tien oefenpunten, tien tentamenpunten en de kromme van het model.', m: { l: 50 } });
+    const p = plot($('#gen-plot'), { W: smal() ? 400 : 560, H: smal() ? 340 : 320, xmin: -1.05, xmax: 1.05, ymin: -1.3, ymax: 1.3, xt: [-1, -0.5, 0, 0.5, 1], yt: [-1, -0.5, 0, 0.5, 1], fx: t => nl(t, 1), fy: t => nl(t, 1), xl: 'invoer', yl: 'uitkomst', label: 'Tien oefenpunten, tien tentamenpunten en de kromme van het model.', m: { l: 50 } });
     const cp = svg('clipPath', { id: 'clip-gen' }, p.s);
     svg('rect', { x: p.sx(-1.05), y: p.sy(1.3), width: p.sx(1.05) - p.sx(-1.05), height: p.sy(-1.3) - p.sy(1.3) }, cp);
     const kromme = svg('path', { class: 's-ink f-none', 'stroke-width': 2.5, 'clip-path': 'url(#clip-gen)' }, p.s);

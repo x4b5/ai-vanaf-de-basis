@@ -197,5 +197,8 @@
     return p ? p.getAttribute('data-v') : null;
   }
 
-  window.AI = { $, $$, svg, h, rng, nl, euro, cssv, reduced, plot, lab, seg, start };
+  /* smal scherm: diagrammen krijgen een eigen, smallere indeling zodat de letters leesbaar blijven */
+  const smal = () => window.matchMedia('(max-width: 640px)').matches;
+
+  window.AI = { $, $$, svg, h, rng, nl, euro, cssv, reduced, plot, lab, seg, start, smal };
 })();

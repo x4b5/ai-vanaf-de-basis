@@ -1,7 +1,7 @@
 /* Labs van deel 2: tokens, embeddings, volgend woord, attention, training. */
 (function () {
   'use strict';
-  const { $, $$, svg, h, rng, nl, reduced, lab, seg } = AI;
+  const { $, $$, svg, h, rng, nl, reduced, lab, seg, smal } = AI;
 
   /* ---------- 8: tokenizer ---------- */
   lab('tokens', () => {
@@ -113,10 +113,10 @@
       brood: [72, 60], kaas: [80, 64], appel: [87, 56], soep: [77, 52], pizza: [67, 54],
       fiets: [72, 17], auto: [81, 12], trein: [88, 20], bus: [76, 7], boot: [65, 10],
       man: [12, 10], vrouw: [27, 10], koning: [12, 26], koningin: [28, 27],
-      Frankrijk: [42, 30], Parijs: [42, 43], Nederland: [58, 30], Amsterdam: [59, 44]
+      Frankrijk: [41, 30], Parijs: [42, 43], Nederland: [59, 30], Amsterdam: [59, 44]
     };
     const SOMMEN = { koning: ['koning', 'man', 'vrouw'], parijs: ['Parijs', 'Frankrijk', 'Nederland'] };
-    const W = 620, H = 420, sx = x => 30 + x / 100 * (W - 60), sy = y => H - 34 - y / 70 * (H - 64);
+    const W = smal() ? 400 : 620, H = smal() ? 460 : 420, sx = x => 30 + x / 100 * (W - 60), sy = y => H - 34 - y / 70 * (H - 64);
     const s = svg('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'diagram', role: 'img', 'aria-label': 'Kaart met woorden als punten. Dieren, eten, vervoer, mensen en plaatsen liggen elk in een eigen groep.' }, $('#emb-kaart'));
     const defs = svg('defs', {}, s);
     [['pijl-emb-a', 'f-accent'], ['pijl-emb-i', 'f-ink']].forEach(m => { const mk = svg('marker', { id: m[0], viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 6, markerHeight: 6, orient: 'auto' }, defs); svg('path', { d: 'M0 0 L10 5 L0 10 z', class: m[1] }, mk); });
