@@ -118,7 +118,7 @@
     const n = hoofdstukken.filter(c => klaar(c.id)).length;
     $('#voortgang-tekst').textContent = n + ' van ' + hoofdstukken.length + ' hoofdstukken afgerond';
     $('#voortgang-bar').style.width = (n / hoofdstukken.length * 100) + '%';
-    $('#voortgang-wis').hidden = Object.keys(state.quiz).length === 0;
+    $('#voortgang-wis').hidden = Object.keys(state.quiz).length === 0 && Object.keys(state.eigen || {}).length === 0;
     zetStartKnop();
     markeerNav();
   }
@@ -255,8 +255,10 @@
         h('summary', {}, [h('span', { class: 'nr', text: c.nr }), document.createTextNode(c.titel)]),
         h('p', { class: 'spiek-vraag' }, [h('span', { class: 'k-l', text: 'Het probleem' }), document.createTextNode(c.vraag)]),
         ul.cloneNode(true),
+        eigenInSpiek[c.id] = h('p', { class: 'spiek-eigen', hidden: '' }, [h('span', { class: 'k-l', text: 'In jouw woorden' }), h('span')]),
         h('a', { class: 'spiek-link', href: '#' + c.id, text: 'Naar hoofdstuk ' + c.nr + ' →' })]);
       items.push(det);
+      vulEigenInSpiek(c.id);
     });
     const knop = h('button', { type: 'button', class: 'btn', text: 'Alles openklappen' });
     knop.addEventListener('click', () => {
@@ -266,6 +268,52 @@
     });
     box.appendChild(h('div', { class: 'row' }, [knop]));
     items.forEach(d => box.appendChild(d));
+  }
+
+  /* in je eigen woorden: vóór de samenvatting zelf de kern formuleren (wordt lokaal bewaard) */
+  const eigenInSpiek = {};
+  function eigenWoorden() {
+    state.eigen = state.eigen || {};
+    hoofdstukken.forEach(c => {
+      const ont = $('.onthoud', c.el);
+      if (!ont || !OPLOSSING[c.id]) return;
+      const id = 'eigen-' + c.id;
+      const ta = h('textarea', { id, rows: '3', placeholder: 'Het probleem was … De oplossing is …' });
+      ta.value = state.eigen[c.id] || '';
+      const status = h('span', { class: 'eigen-status', 'aria-live': 'polite' });
+      const kern = h('p', { class: 'eigen-kern', hidden: '' }, [h('span', { class: 'k-l', text: 'De kern volgens dit hoofdstuk' }), h('span', { text: OPLOSSING[c.id] })]);
+      const knop = h('button', { type: 'button', class: 'btn', 'aria-expanded': 'false', text: 'Vergelijk met de kern' });
+      knop.addEventListener('click', () => {
+        const open = kern.hidden;
+        kern.hidden = !open;
+        knop.setAttribute('aria-expanded', open ? 'true' : 'false');
+        knop.textContent = open ? 'Verberg de kern' : 'Vergelijk met de kern';
+      });
+      let timer = null;
+      ta.addEventListener('input', () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          const t = ta.value.trim();
+          if (t) state.eigen[c.id] = t; else delete state.eigen[c.id];
+          save();
+          status.textContent = t ? 'Bewaard op dit apparaat.' : '';
+          vulEigenInSpiek(c.id);
+        }, 400);
+      });
+      ont.parentNode.insertBefore(h('aside', { class: 'block eigen' }, [
+        h('h2', {}, [h('label', { for: id, text: 'In je eigen woorden' })]),
+        h('p', { text: 'Leg in één of twee zinnen uit welk probleem dit hoofdstuk oplost en hoe, alsof je het aan een vriend vertelt. Wat je zelf onder woorden brengt, onthoud je beter. Vergelijk het daarna met de kern.' }),
+        ta,
+        h('div', { class: 'row' }, [knop, status]),
+        kern]), ont);
+    });
+  }
+  function vulEigenInSpiek(id) {
+    const p = eigenInSpiek[id];
+    if (!p) return;
+    const t = (state.eigen || {})[id] || '';
+    p.hidden = !t;
+    p.lastChild.textContent = t;
   }
 
   /* oefening: koppel vijf willekeurige problemen aan hun oplossing */
@@ -329,7 +377,7 @@
     const plat = t => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
     const blokken = [];
     hoofdstukken.forEach(c => $$('p, li, dd, dt, h1, h2, figcaption', c.el).forEach(el => {
-      if (el.closest('.lab-body, .quiz, .pager, .vooruit, .herhaal, .koppel, .spiek')) return;
+      if (el.closest('.lab-body, .quiz, .pager, .vooruit, .herhaal, .koppel, .spiek, .eigen')) return;
       const t = el.textContent.replace(/\s+/g, ' ').trim();
       if (t) blokken.push({ c, el, t, p: plat(t) });
     }));
@@ -567,6 +615,7 @@
     $$('.quiz').forEach(bouwQuiz);
     spiekbriefje();
     termen();
+    eigenWoorden();
     herhaaltoets();
     keten();
     koppel();
@@ -582,8 +631,11 @@
     // overslaan-link: springt naar de inhoud zonder de hash (en dus het hoofdstuk) te veranderen
     $('#overslaan').addEventListener('click', e => { e.preventDefault(); $('#main').focus(); });
     $('#voortgang-wis').addEventListener('click', () => {
-      if (!window.confirm('Alle antwoorden en afgeronde hoofdstukken wissen?')) return;
+      if (!window.confirm('Alle antwoorden, je eigen zinnen en afgeronde hoofdstukken wissen?')) return;
       state = { quiz: {} }; save();
+      $$('.eigen textarea').forEach(t => { t.value = ''; });
+      $$('.eigen-status').forEach(t => { t.textContent = ''; });
+      Object.keys(eigenInSpiek).forEach(vulEigenInSpiek);
       $$('.quiz').forEach(bouwQuiz); bouwNav();
     });
     // bladeren met de pijltjestoetsen, behalve in invoervelden, schuiven en knoppengroepen

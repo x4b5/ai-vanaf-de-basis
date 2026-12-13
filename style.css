@@ -547,3 +547,19 @@ details.spiek-hfst[open] summary::after { transform: rotate(180deg); }
 @media (prefers-reduced-motion: reduce) { details.spiek-hfst summary::after { transition: none; } }
 .spiek-vraag { margin: 0 16px 8px 42px; font-style: italic; color: var(--muted); font-size: 0.95rem; }
 .spiek-vraag .k-l { display: block; font-style: normal; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--loss); margin-bottom: 2px; }
+
+/* in je eigen woorden */
+.view > .eigen { max-width: 680px; }
+.block.eigen { border: 2px solid var(--ink); border-radius: 8px; background: var(--surface); box-shadow: 4px 4px 0 var(--marker); padding: 14px 18px; display: flex; flex-direction: column; gap: 10px; }
+.block.eigen h2 { margin: 0; }
+.block.eigen h2 label { cursor: text; }
+.block.eigen p { margin: 0; }
+.block.eigen textarea { font: inherit; width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1.5px solid var(--ink); border-radius: 6px; background: var(--paper); color: var(--ink); resize: vertical; line-height: 1.5; }
+.block.eigen textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+.block.eigen .row { align-items: center; }
+.eigen-status { font-size: 0.85rem; color: var(--good); }
+.eigen-kern, .spiek-eigen { background: var(--good-soft); border-radius: 6px; padding: 10px 12px; line-height: 1.5; }
+.eigen-kern .k-l, .spiek-eigen .k-l { display: block; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--good); margin-bottom: 2px; }
+.spiek-eigen { margin: 4px 16px 4px 42px; font-size: 0.95rem; }
+.eigen-kern[hidden], .spiek-eigen[hidden] { display: none; }
+@media print { .block.eigen { display: none; } }
