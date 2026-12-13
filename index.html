@@ -192,6 +192,7 @@
   </figure>
 
   <p>Wat als de computer naar twee dingen tegelijk kijkt? Spam bevat vaak veel links naar websites; een enthousiaste mail van een vriend meestal niet. Zet elke mail als punt in een vlak: het aantal uitroeptekens naar rechts, het aantal links naar boven.</p>
+  <p>Een regel kan nu beide getallen optellen. Neem de grens 7. Een mail met 7 uitroeptekens en 0 links, met 4 en 3, of met 0 en 7: ze komen allemaal op 7 uit en liggen samen op één schuine lijn. Alles rechtsboven die lijn telt hoger op en heet spam.</p>
 
   <figure class="lab">
     <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>Een tweede kenmerk erbij</h2></div>
@@ -207,7 +208,7 @@
       <div class="melding" id="spam2-msg" aria-live="polite"></div>
     </div>
     <p class="opdracht"><b>Opdracht.</b> Verschuif de schuine lijn met de schuifregelaar, of laat de computer zoeken. Lukt 20 van de 20 nu wel? Zoek daarna de gewone mail met zes uitroeptekens. Waarom staat die nu wel goed?</p>
-    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Ja: bij «meer dan 7» staan alle twintig goed. De mail met zes uitroeptekens heeft maar één link en komt dus op 7 uit, net onder de grens. In één dimensie lagen spam en gewone mail door elkaar; met een extra dimensie past er een rechte lijn tussen. Echte modellen gebruiken om die reden honderden of duizenden kenmerken tegelijk.</p></details>
+    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Ja: bij «meer dan 7» staan alle twintig goed. De mail met zes uitroeptekens heeft maar één link en komt dus op 7 uit, net onder de grens. Met één getal per mail lagen spam en gewone mail door elkaar; met een tweede getal erbij past er een rechte lijn tussen. Echte modellen gebruiken om die reden honderden of duizenden kenmerken tegelijk.</p></details>
     <figcaption>Dezelfde twintig mails, nu ook met het aantal links. De regel telt beide kenmerken even zwaar. In hoofdstuk 4 zie je hoe een neuron elk kenmerk een eigen gewicht geeft.</figcaption>
   </figure>
 
@@ -340,6 +341,7 @@
     <p>In hoofdstuk 1 probeerde de computer gewoon alle standen van de knop. Met één knop en elf standen kan dat. Met twee knoppen van elk honderd standen zijn er al tienduizend combinaties. Met een miljoen knoppen zijn het er meer dan er atomen in het heelal zijn. Alles proberen is dus uitgesloten. Er is een slimmere manier nodig om de goede stand te vinden.</p></div>
 
   <h2>Het idee</h2>
+  <p>Reken voor elke stand van de knop de loss uit en teken die als hoogte. Dan krijg je een landschap met hellingen en een dal. Het laagste punt is de beste stand.</p>
   <p>Je hoeft niet het hele landschap te kennen. Het is genoeg om op de plek waar je staat te voelen <span class="mark">welke kant het omlaag gaat</span>. De wiskunde kan voor elke knop precies uitrekenen: als ik deze een klein beetje verder draai, wordt de loss dan groter of kleiner, en hoe snel? Dat getal heet de <b>gradiënt</b>.</p>
   <p>Daarna is het recept kort:</p>
   <ol>
@@ -426,9 +428,9 @@
     <p>De lijn uit hoofdstuk 2 had één invoer: de oppervlakte. Echte beslissingen hangen van veel dingen tegelijk af, en niet alles telt even zwaar. Sommige signalen pleiten vóór, andere tegen. Je hebt een bouwsteen nodig die <i>meerdere</i> invoeren tegen elkaar afweegt en er één uitkomst van maakt. En je wilt er een heleboel van kunnen stapelen.</p></div>
 
   <h2>Het idee</h2>
-  <p>Een <b>neuron</b> krijgt een paar getallen binnen. Elk getal wordt vermenigvuldigd met een eigen <b>gewicht</b>: hoe belangrijk is dit signaal, en telt het vóór (positief) of tegen (negatief)? Alles wordt opgeteld, samen met nog een eigen getal dat niet met een invoer wordt vermenigvuldigd: de <b>bias</b>. Die bepaalt hoe makkelijk het neuron over de streep te trekken is.</p>
+  <p>Een <b>neuron</b> krijgt een paar getallen binnen. Elk getal wordt vermenigvuldigd met een eigen <b>gewicht</b>: hoe belangrijk is dit signaal, en telt het vóór (positief) of tegen (negatief)? Alles wordt opgeteld, samen met nog een eigen getal dat niet met een invoer wordt vermenigvuldigd: de <b>bias</b>. Die bepaalt hoe makkelijk het neuron over de streep te trekken is. Het is hetzelfde soort knop als het startpunt van de lijn in hoofdstuk 2.</p>
   <p>Herken je het? Het spamfilter met twee kenmerken uit hoofdstuk 1 telde uitroeptekens en links op en keek of de som boven een drempel kwam. Dat was al bijna een neuron. Het verschil: een neuron geeft elk kenmerk een eigen gewicht, en die gewichten worden geleerd.</p>
-  <p>De som gaat daarna door een <b>activatiefunctie</b>. Die perst de uitkomst in een handig bereik, hier tussen 0 en 1. Een grote negatieve som wordt bijna 0, een grote positieve bijna 1. <span class="mark">De gewichten en de bias zijn de knoppen</span> waar het leren uit hoofdstuk 3 aan draait.</p>
+  <p>De som gaat daarna door een <b>activatiefunctie</b>. Die perst de uitkomst in een handig bereik, hier tussen 0 en 1. Een grote negatieve som wordt bijna 0, een grote positieve bijna 1. Zo lees je de uitkomst als een mate van ja: 0 is zeker niet, 1 is zeker wel. Belangrijker is dat de functie een bocht in de rekensom zet. Zonder die bocht kan een stapel neuronen niets wat één neuron niet ook kan; dat zie je in hoofdstuk 5. <span class="mark">De gewichten en de bias zijn de knoppen</span> waar het leren uit hoofdstuk 3 aan draait.</p>
   <p>De naam komt van de zenuwcellen in je brein, die ook signalen ontvangen en bij genoeg prikkeling zelf een signaal afgeven. De gelijkenis is losjes. Een kunstmatig neuron is een rekensom, geen cel.</p>
 
   <aside class="block analogie"><h2>Vergelijk het met</h2>
@@ -479,10 +481,10 @@
     <p class="lede">Eén neuron trekt één rechte streep. Zet er een paar naast elkaar en nog een laag erachter, en het geheel kan vormen leren die geen enkel neuron alleen kan.</p></header>
 
   <div class="block probleem"><h2>Voor welk probleem is dit de oplossing?</h2>
-    <p>Eén neuron verdeelt de wereld met een rechte grens: aan de ene kant ja, aan de andere kant nee. Dat werkt als de groepen netjes naast elkaar liggen. Maar stel dat de ene groep in het midden ligt en de andere eromheen. Er bestaat geen rechte lijn die een cirkel van zijn omgeving scheidt. In 1969 lieten onderzoekers zien dat een enkel neuron zelfs heel simpele patronen van dit soort niet kan leren. Het onderzoek naar neurale netwerken viel daarna jaren stil.</p></div>
+    <p>Denk terug aan het spamfilter met twee kenmerken uit hoofdstuk 1. Die regel trok één schuine lijn door het vlak, en een neuron met twee invoeren doet precies hetzelfde. Eén neuron verdeelt de wereld met een rechte grens: aan de ene kant ja, aan de andere kant nee. Dat werkt als de groepen netjes naast elkaar liggen. Maar stel dat de ene groep in het midden ligt en de andere eromheen. Er bestaat geen rechte lijn die een cirkel van zijn omgeving scheidt. In 1969 lieten onderzoekers zien dat een enkel neuron zelfs heel simpele patronen van dit soort niet kan leren. Het onderzoek naar neurale netwerken viel daarna jaren stil.</p></div>
 
   <h2>Het idee</h2>
-  <p>Gebruik meerdere neuronen, in <b>lagen</b>. De eerste laag kijkt naar de invoer; elk neuron daarin trekt zijn eigen rechte streep. De volgende laag kijkt niet meer naar de invoer zelf, maar naar <span class="mark">wat de neuronen ervoor ervan vonden</span>, en combineert hun strepen tot een vorm. Vier strepen maken samen een hok. Genoeg strepen benaderen een cirkel.</p>
+  <p>Gebruik meerdere neuronen, in <b>lagen</b>. De eerste laag kijkt naar de invoer; elk neuron daarin trekt zijn eigen rechte streep. De volgende laag kijkt niet meer naar de invoer zelf, maar naar <span class="mark">wat de neuronen ervoor ervan vonden</span>, en combineert hun strepen tot een vorm. Vier strepen maken samen een hok: een neuron in de volgende laag zegt ja, maar alleen als je binnen alle vier de strepen ligt. Genoeg strepen benaderen een cirkel.</p>
   <ul>
     <li>De <b>invoerlaag</b> bevat de getallen die je erin stopt.</li>
     <li>De <b>verborgen lagen</b> zitten ertussen. Verborgen, omdat je hun uitkomsten normaal niet te zien krijgt.</li>
@@ -590,7 +592,7 @@
     <p>Je zou elk gewicht apart een tikje kunnen geven en kijken wat de loss doet. Bij een miljard gewichten betekent dat een miljard keer het hele netwerk doorrekenen voor één stapje. Dat is ondoenlijk.</p></div>
 
   <h2>Het idee</h2>
-  <p>Reken de fout één keer uit aan het eind, en <span class="mark">geef hem laag voor laag terug naar voren</span>. Elke verbinding krijgt een deel van de schuld, in verhouding tot hoeveel ze aan de uitkomst bijdroeg. Een gewicht dat zwaar meetelde krijgt veel schuld; een gewicht dat nauwelijks meedeed bijna niets. Die schuld per gewicht is precies de gradiënt uit hoofdstuk 3.</p>
+  <p>Reken de fout één keer uit aan het eind, en <span class="mark">geef hem laag voor laag terug naar voren</span>. Elke verbinding krijgt een deel van de schuld, in verhouding tot hoeveel ze aan de uitkomst bijdroeg. Een gewicht dat zwaar meetelde krijgt veel schuld; een gewicht dat nauwelijks meedeed bijna niets. Die schuld per gewicht is precies de gradiënt uit hoofdstuk 3. Veel schuld betekent: draai je dit gewicht een tikje, dan verandert de fout flink. Dat meet de gradiënt, de steilheid van de helling voor deze ene knop. De schuld zegt dus ook welke kant je het gewicht op moet draaien.</p>
   <p>Eén trainingsronde heeft daarmee vier stappen:</p>
   <ol>
     <li><b>Vooruit:</b> stop een voorbeeld in het netwerk en reken de uitvoer uit.</li>
@@ -653,7 +655,7 @@
       </div>
     </div>
     <p class="opdracht"><b>Opdracht.</b> Loop één ronde stap voor stap door. Kijk bij stap 3 welke verbinding de meeste schuld krijgt. Speel daarna 20 rondes af en zie de fout dalen.</p>
-    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Bij stap 3 krijgen de twee verbindingen naar de uitvoer de meeste schuld: die zitten het dichtst bij de fout. Verder naar links wordt de schuld verdeeld en kleiner. Na 20 rondes is de fout duidelijk gedaald, omdat elke ronde alle gewichten een stukje de goede kant op schuift.</p></details>
+    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Bij stap 3 krijgen in dit voorbeeld de twee verbindingen naar de uitvoer de meeste schuld, omdat ze er rechtstreeks op werken. Dichtbij zijn is op zich geen schuld: in de keuken was de bouillon de boosdoener, niet de ober. Verder naar links wordt de schuld verdeeld en kleiner. Na 20 rondes is de fout duidelijk gedaald, omdat elke ronde alle gewichten een stukje de goede kant op schuift.</p></details>
     <figcaption>Een netwerk met twee invoeren, twee verborgen neuronen en één uitvoer. De getallen op de lijnen zijn de gewichten. De berekening is echt; het voorbeeld (invoer 1 en 0,5, gewenste uitvoer 1) is gekozen om het overzichtelijk te houden.</figcaption>
   </figure>
 
@@ -679,7 +681,8 @@
     <p>Trainen maakt de loss op de voorbeelden steeds kleiner. Het lijkt logisch om daarmee door te gaan tot hij nul is. Maar een model met genoeg knoppen kan elke lijst voorbeelden gewoon <i>onthouden</i>, inclusief toevalligheden en meetfouten. Zo'n model scoort perfect op wat het kent en slaat de plank mis bij alles wat nieuw is. En voor nieuwe gevallen had je het juist nodig.</p></div>
 
   <h2>Het idee</h2>
-  <p>Houd een deel van je voorbeelden achter. Het model traint op de <b>trainingsdata</b> en krijgt de <b>testdata</b> nooit te zien. Na afloop meet je de fout op die testdata. <span class="mark">Alleen dat cijfer zegt iets over de echte wereld.</span> Maar let op: kies je met de testdata welk model het beste is, dan heb je ze eigenlijk al gebruikt. Daarom houden ontwikkelaars vaak nog een aparte stapel achter om mee te kiezen, de <b>validatiedata</b>, en meten ze pas helemaal aan het eind op de testdata.</p>
+  <p>Houd een deel van je voorbeelden achter. Heb je 100 huizen, laat het model dan leren van 80 en test het op de andere 20. Het model traint op de <b>trainingsdata</b> en krijgt de <b>testdata</b> nooit te zien. Na afloop meet je de fout op die testdata. <span class="mark">Alleen dat cijfer zegt iets over de echte wereld.</span> Maar let op: kies je met de testdata welk model het beste is, dan heb je ze eigenlijk al gebruikt. Daarom houden ontwikkelaars vaak nog een aparte stapel achter om mee te kiezen, de <b>validatiedata</b>, en meten ze pas helemaal aan het eind op de testdata.</p>
+  <p>Hoe buigzaam een model is, hangt af van het aantal knoppen. Met twee knoppen krijg je een rechte lijn; met tien knoppen mag de lijn veel bochten maken.</p>
   <ul>
     <li>Is het model te simpel, dan mist het het patroon. Dat heet <b>underfitting</b>: slecht op training én test.</li>
     <li>Is het model te buigzaam, dan volgt het elke toevallige hobbel. Dat heet <b>overfitting</b>: uitstekend op training, slecht op test.</li>
@@ -1145,8 +1148,8 @@
     <figcaption>Eén zin van zes woorden levert vijf oefenopgaven op. Het geel gemarkeerde woord moet het model raden; de woorden ervoor mag het zien, de woorden erna nog niet. Bij het trainen worden alle opgaven uit een tekst tegelijk gemaakt.</figcaption>
   </figure>
   <p>Die oefening lijkt beperkt, maar ze dwingt tot veel. Om goed te raden wat volgt op «De hoofdstad van Frankrijk is», moet je een feit kennen. Voor «Ze liet het glas vallen en het» moet je iets van zwaartekracht snappen. Voor een goede volgende regel in een gedicht heb je gevoel voor rijm nodig. Wie deze ene taak heel goed leert, heeft onderweg grammatica, kennis en redeneerpatronen opgepikt.</p>
-  <p>Het model geeft daarbij nooit één woord terug. Het geeft <b>een kans voor elk token</b> in de woordenlijst. Daarna wordt er één gekozen. Dat token wordt achter de tekst geplakt en het geheel gaat opnieuw het model in. Zo schrijft het token voor token een antwoord.</p>
-  <p>Hoe er gekozen wordt, regel je met de <b>temperatuur</b>. Laag: bijna altijd het waarschijnlijkste token, dus voorspelbaar en saai. Hoog: ook onwaarschijnlijke tokens maken kans, dus verrassender en rommeliger. Daarom krijg je op dezelfde vraag niet steeds hetzelfde antwoord.</p>
+  <p>Het model geeft daarbij nooit één woord terug. Het geeft <b>een kans voor elk token</b> in de woordenlijst. Na «De hoofdstad van Frankrijk is» krijgt «Parijs» bijvoorbeeld 90 procent, «een» 3 procent, en de rest verdeelt zich over alle andere tokens. Daarna wordt er één gekozen. Dat token wordt achter de tekst geplakt en het geheel gaat opnieuw het model in. Zo schrijft het token voor token een antwoord.</p>
+  <p>Hoe er gekozen wordt, regel je met de <b>temperatuur</b>. Laag: bijna altijd het waarschijnlijkste token, dus voorspelbaar en saai. Hoog: ook onwaarschijnlijke tokens maken kans, dus verrassender en rommeliger. In het voorbeeld kiest een lage temperatuur bijna altijd «Parijs»; bij een hoge komt af en toe «een» erdoor, en loopt de zin anders. Daarom krijg je op dezelfde vraag niet steeds hetzelfde antwoord.</p>
 
   <aside class="block analogie"><h2>Vergelijk het met</h2>
     <p>De woordsuggesties boven het toetsenbord van je telefoon. Die doen in het klein hetzelfde: kijken naar wat je net typte en drie waarschijnlijke vervolgwoorden voorstellen. Een taalmodel is die functie, maar dan getraind op een groot deel van alle geschreven tekst en met de hele voorgaande tekst in beeld.</p></aside>
@@ -1205,7 +1208,7 @@
     <p>Eerdere taalmodellen lazen een tekst woord voor woord en probeerden alles in één geheugen te proppen. Bij lange teksten vervaagde het begin. Bovendien ging het trainen traag, omdat woord honderd pas aan de beurt was na woord negenennegentig.</p></div>
 
   <h2>Het idee</h2>
-  <p>Laat elk token <span class="mark">rechtstreeks terugkijken naar alle tokens ervoor</span> en voor elk bepalen: hoe relevant ben jij voor mij? Dat levert per token een verdeling van aandacht op, in procenten. Daarna haalt het token informatie op bij de anderen, naar rato van die aandacht. Zijn embedding wordt bijgewerkt: «moe» draagt na deze stap ook iets van «paard» in zich.</p>
+  <p>Laat elk token <span class="mark">rechtstreeks terugkijken naar alle tokens ervoor</span> en voor elk bepalen: hoe relevant ben jij voor mij? Dat levert per token een verdeling van aandacht op, in procenten. Daarna haalt het token informatie op bij de anderen, naar rato van die aandacht. Zijn embedding wordt bijgewerkt. In hoofdstuk 9 had elk woord één vaste plek op de kaart; attention schuift die plek per zin een stukje op. «Moe» draagt na deze stap ook iets van «paard» in zich. Het antwoord op de vraag van hierboven komt dus bij «moe» terecht, en elk woord dat daarna komt kan het daar terugvinden.</p>
   <p>Waarom alleen terug? Een taalmodel schrijft van links naar rechts. Op het moment dat het «het» verwerkt, bestaat «moe» nog niet. Daarom mag het ook tijdens het trainen niet vooruit kijken. Dat heet <b>causale</b> attention. Er bestaan ook modellen die in beide richtingen kijken, bijvoorbeeld om teksten te doorzoeken, maar de taalmodellen achter ChatGPT en Claude kijken alleen terug.</p>
   <p>Hoe de aandacht verdeeld wordt, is niet geprogrammeerd. Het zijn weer gewichten, geleerd met backpropagation. Een model heeft bovendien veel van deze mechanismen naast elkaar, die elk op iets anders letten: de een op grammatica, de ander op naar wie een woord verwijst.</p>
   <p>Een <b>transformer</b> is het netwerk dat hieromheen gebouwd is. Het stapelt tientallen lagen. Elke laag doet twee dingen: eerst attention, zodat tokens informatie uitwisselen, dan een gewoon stukje neuraal netwerk dat elk token apart verder verwerkt. Laag na laag worden de embeddings rijker, tot de laatste laag er kansen voor het volgende token van maakt.</p>
@@ -1408,6 +1411,7 @@
 
   <h2>Het idee</h2>
   <p>Het geheugen zit niet in het model, maar in de invoer. Bij elk nieuw bericht stuurt de app <span class="mark">het hele gesprek tot nu toe opnieuw mee</span>: de systeemprompt, al jouw berichten, alle eerdere antwoorden. Het model leest alles van voor af aan en voorspelt wat erop volgt. Het ziet dus elke keer een compleet document en heeft geen idee dat het al eerder met je sprak.</p>
+  <p>Bovenaan staat de systeemprompt uit hoofdstuk 12. Daarin zet de aanbieder bijvoorbeeld: je bent een behulpzame assistent, antwoord in de taal van de gebruiker, geef geen medisch advies. Jij ziet die tekst meestal niet, maar het model leest hem bij elk bericht opnieuw.</p>
   <p>Die invoer heet de <b>context</b>, en de maximale lengte het <b>contextvenster</b>. Het wordt gemeten in tokens. Bij moderne modellen is dat ruim honderdduizend tot een miljoen tokens of meer: genoeg voor een dik boek. Past het gesprek er niet meer in, dan moet er iets uit. Meestal vallen de oudste berichten af of worden ze samengevat.</p>
   <figure class="lab" style="box-shadow:none">
     <div class="lab-body">
@@ -1530,7 +1534,7 @@
   <h2>Het idee</h2>
   <p>Plak niet alles in de context, maar alleen <span class="mark">de paar fragmenten die bij deze vraag horen</span>. Dat heet <b>retrieval-augmented generation</b>: genereren, aangevuld met opgehaalde informatie. De stappen:</p>
   <ol>
-    <li><b>Vooraf:</b> knip alle documenten in fragmenten. Een apart embeddingmodel maakt van elk fragment één lijst getallen: hetzelfde idee als in hoofdstuk 9, maar voor een heel stuk tekst. Bewaar die in een database.</li>
+    <li><b>Vooraf:</b> knip alle documenten in fragmenten. Een apart embeddingmodel maakt van elk fragment één lijst getallen: hetzelfde idee als in hoofdstuk 9, maar voor een heel stuk tekst. Een hele alinea krijgt zo één plek op de betekeniskaart: een fragment over vakantiedagen komt dicht bij de vraag «hoeveel vrije dagen heb ik?» te liggen, en ver van een fragment over ziekmelden. Bewaar die getallen in een database.</li>
     <li><b>Zoeken:</b> komt er een vraag binnen, reken dan ook daarvan een embedding uit en zoek de fragmenten die er het dichtst bij liggen.</li>
     <li><b>Aanvullen:</b> zet die fragmenten samen met de vraag in de prompt.</li>
     <li><b>Genereren:</b> het model schrijft een antwoord op basis van wat het voor zich heeft.</li>
@@ -1681,6 +1685,7 @@
 
   <h2>Het idee</h2>
   <p>Vertel het model in de prompt welk gereedschap er beschikbaar is: een zoekfunctie, een rekenmachine, toegang tot een agenda. Elk stuk gereedschap heet een <b>tool</b>. Het model kan zo'n tool niet zelf uitvoeren, maar het kan wel <span class="mark">opschrijven dat het hem wil gebruiken</span>, in een afgesproken vorm. De software eromheen herkent dat, voert de tool echt uit en plakt het resultaat terug in de context. Het model leest verder en besluit wat de volgende stap is.</p>
+  <p>Het model schrijft bijvoorbeeld: «rekenmachine: 1.249 × 37». De software ziet dat, rekent het echt uit en zet «46.213» terug in de context. Daarna leest het model verder alsof het die uitkomst zelf had opgezocht.</p>
   <p>Laat je dat in een lus doorlopen tot de taak af is, dan heb je een <b>agent</b>:</p>
   <ol>
     <li><b>Denken:</b> wat weet ik, wat mis ik nog, wat is de volgende stap?</li>
