@@ -520,3 +520,10 @@ h1[tabindex="-1"]:focus { outline: none; }
 .op-pagina button[aria-current="location"] { color: var(--ink); font-weight: 600; box-shadow: inset 3px 0 0 var(--accent); }
 @media print { .op-pagina { display: none; } }
 .op-pagina .lab-mini { font-family: var(--mono); font-size: 0.62rem; letter-spacing: .06em; text-transform: uppercase; background: var(--accent); color: var(--on-accent); border-radius: 3px; padding: 0 4px; margin-right: 6px; vertical-align: 1px; }
+
+/* iconen op de hoofdstukkaarten */
+.kaart { position: relative; }
+.kaart .k-titel { padding-right: 40px; }
+.kaart .k-icoon { position: absolute; right: 12px; bottom: 10px; width: 30px; height: 30px; color: var(--accent); }
+.kaart .k-icoon svg { width: 100%; height: 100%; display: block; }
+.kaart:hover .k-icoon { color: var(--ink); }

@@ -75,6 +75,26 @@
   let hoofdstukken = [];
   let views = {};
 
+  /* kleine lijniconen voor de hoofdstukkaarten op de startpagina (24 × 24, lijn in currentColor) */
+  const ICOON = {
+    'regels-of-leren': '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3.5 7 L12 13 L20.5 7"/>',
+    'model': '<circle cx="12" cy="13" r="7"/><path d="M12 13 L16 8.5"/><path d="M4 5 l1.5 1.5 M20 5 l-1.5 1.5 M12 2 v2"/>',
+    'leren': '<path d="M2 5 Q12 30 22 5"/><circle cx="7.5" cy="12.5" r="2.2" fill="currentColor"/>',
+    'neuron': '<circle cx="16" cy="12" r="4"/><path d="M3 5 L12 12 M3 12 H12 M3 19 L12 12 M20 12 H22"/>',
+    'netwerk': '<circle cx="4" cy="8" r="2"/><circle cx="4" cy="16" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="20" cy="12" r="2"/><path d="M6 8 L10 5 M6 8 L10 12 M6 16 L10 12 M6 16 L10 19 M14 5 L18 11 M14 12 H18 M14 19 L18 13"/>',
+    'backpropagation': '<path d="M21 8 H5 M9 4 L5 8 L9 12"/><path d="M21 16 H11 M15 12.5 L11 16 L15 19.5" opacity=".55"/>',
+    'generaliseren': '<path d="M2 15 C6 1, 9 23, 12 12 S 18 1, 22 13"/><circle cx="5" cy="9" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="19" cy="7" r="1.4" fill="currentColor"/>',
+    'tokens': '<rect x="2" y="8" width="7" height="8" rx="2"/><rect x="11" y="8" width="5" height="8" rx="2"/><rect x="18" y="8" width="4" height="8" rx="1.5"/>',
+    'embeddings': '<path d="M3 21 V3 M3 21 H21" opacity=".55"/><circle cx="8" cy="15" r="2" fill="currentColor"/><circle cx="11" cy="13" r="2" fill="currentColor"/><circle cx="18" cy="6" r="2"/>',
+    'volgend-woord': '<rect x="2" y="10" width="6" height="4" rx="1" fill="currentColor"/><rect x="10" y="10" width="5" height="4" rx="1" fill="currentColor"/><path d="M19 6 V18"/>',
+    'attention': '<circle cx="19" cy="12" r="2.5" fill="currentColor"/><circle cx="4" cy="6" r="1.6"/><circle cx="5" cy="18" r="1.6"/><circle cx="10" cy="10" r="1.6"/><path d="M6 6.5 L16.5 11.3" stroke-width="3"/><path d="M7 17.5 L16.6 13" opacity=".6"/><path d="M11.6 10.4 L16.5 11.6" opacity=".6"/>',
+    'training': '<path d="M2 9 L12 4 L22 9 L12 14 Z"/><path d="M6 11 V16 Q12 19.5 18 16 V11"/>',
+    'context': '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M7 7 H17 M7 10.5 H17 M7 14 H13"/>',
+    'rag': '<circle cx="10" cy="10" r="6"/><path d="M14.5 14.5 L20.5 20.5"/><path d="M7.5 9 H12.5 M7.5 11.5 H11"/>',
+    'agents': '<path d="M19 8 A8 8 0 1 0 20 13"/><path d="M19.5 3.5 L19 8 L14.5 7.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/>',
+    'overzicht': '<path d="M4 19 C8 4, 15 21, 20 5"/><circle cx="4" cy="19" r="2" fill="currentColor"/><circle cx="20" cy="5" r="2" fill="currentColor"/>'
+  };
+  const icoon = id => ICOON[id] ? h('span', { class: 'k-icoon', 'aria-hidden': 'true', html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + ICOON[id] + '</svg>' }) : null;
   function bouwNav() {
     const nav = $('#nav'), route = $('#route');
     nav.textContent = ''; route.textContent = '';
@@ -89,7 +109,7 @@
           h('span', { class: 'vink', text: af ? '✓' : '', 'aria-label': af ? 'afgerond' : '' })])]));
         kaarten.appendChild(h('a', { class: 'kaart', href: '#' + c.id }, [
           h('span', { class: 'k-top' }, [h('span', { text: 'Hoofdstuk ' + c.nr }), h('span', { class: af ? 'k-klaar' : '', text: af ? '✓ afgerond' : '' })]),
-          h('span', { class: 'k-vraag', text: c.vraag }), h('span', { class: 'k-titel', text: c.titel })]));
+          h('span', { class: 'k-vraag', text: c.vraag }), h('span', { class: 'k-titel', text: c.titel }), icoon(c.id)]));
       });
       nav.appendChild(h('div', { class: 'nav-part' }, [h('h2', { text: 'Deel ' + d + ' · ' + DELEN[d][0] }), ol]));
       route.appendChild(h('div', { class: 'route-deel' }, [
