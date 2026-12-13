@@ -370,8 +370,9 @@
   });
 
   /* ---------- 5: netwerk trainen ---------- */
-  function Net(H, r) {
-    this.H = H; this.n = H ? 4 * H + 1 : 3;
+  function Net(H, r, lin) {
+    this.H = H; this.lin = !!lin; // lin: verborgen laag zonder activatiefunctie (geen knik)
+    this.n = H ? 4 * H + 1 : 3;
     this.p = new Float64Array(this.n); this.m = new Float64Array(this.n); this.v = new Float64Array(this.n); this.t = 0;
     for (let i = 0; i < this.n; i++) this.p[i] = (r() * 2 - 1) * (H ? 1.2 : 0.4);
     this.hid = new Float64Array(Math.max(1, H));
@@ -380,7 +381,7 @@
     const p = this.p, H = this.H;
     if (!H) return sig(p[0] * x + p[1] * y + p[2]);
     let z = p[4 * H];
-    for (let j = 0; j < H; j++) { const a = Math.tanh(p[2 * j] * x + p[2 * j + 1] * y + p[2 * H + j]); this.hid[j] = a; z += p[3 * H + j] * a; }
+    for (let j = 0; j < H; j++) { const zh = p[2 * j] * x + p[2 * j + 1] * y + p[2 * H + j], a = this.lin ? zh : Math.tanh(zh); this.hid[j] = a; z += p[3 * H + j] * a; }
     return sig(z);
   };
   Net.prototype.meet = function (data) {
@@ -396,7 +397,7 @@
       g[4 * H] += dz;
       for (let j = 0; j < H; j++) {
         const a = this.hid[j]; g[3 * H + j] += dz * a;
-        const dh = dz * p[3 * H + j] * (1 - a * a);
+        const dh = dz * p[3 * H + j] * (this.lin ? 1 : 1 - a * a);
         g[2 * j] += dh * d.x; g[2 * j + 1] += dh * d.y; g[2 * H + j] += dh;
       }
     });
@@ -428,7 +429,7 @@
 
   lab('netwerk', () => {
     const cv = $('#net-canvas'), ctx = cv.getContext('2d'), S = cv.width;
-    const run = $('#net-run'), strepen = $('#net-strepen');
+    const run = $('#net-run'), strepen = $('#net-strepen'), knik = $('#net-knik');
     let zichtbaar = 0, soort, H, data, net, n = 0, max = 1200, raf = null, zaad = 21, randen = [];
     function diagram() {
       const box = $('#net-diagram'); box.textContent = ''; randen = [];
@@ -492,7 +493,12 @@
       const I = hex(cssv('--ink')), P = hex(cssv('--surface')), p = net.p, lijst = [];
       labels = [];
       if (!H) lijst.push({ w1: p[0], w2: p[1], b: p[2], kleur: I, dikte: 5, nr: '' });
-      else for (let j = 0; j < H; j++) {
+      else if (net.lin) {
+        // zonder knik is alles samen één gewogen som: tel de strepen op tot één grens
+        let w1 = 0, w2 = 0, b = p[4 * H];
+        for (let j = 0; j < H; j++) { const v = p[3 * H + j]; w1 += v * p[2 * j]; w2 += v * p[2 * j + 1]; b += v * p[2 * H + j]; }
+        lijst.push({ w1, w2, b, kleur: I, dikte: 5, nr: '' });
+      } else for (let j = 0; j < H; j++) {
         const v = p[3 * H + j];
         lijst.push({ w1: p[2 * j], w2: p[2 * j + 1], b: p[2 * H + j], kleur: v >= 0 ? A : Bk, dikte: Math.min(9, 2.5 + Math.abs(v) * 1.3), nr: String(j + 1) });
       }
@@ -527,6 +533,7 @@
       const u = $('#net-uitleg');
       if (!strepen.checked) { u.textContent = 'Zet de strepen aan om te zien welke grens elk neuron trekt.'; return; }
       if (!H && !zichtbaar) { u.textContent = 'De streep van het ene neuron ligt nu buiten het vierkant, dus het neuron zegt overal hetzelfde.' + (n && soort !== 'groepen' ? ' Een rechte streep die deze punten scheidt bestaat niet; daarom komt de training niet verder.' : ''); return; }
+      if (H && net.lin) { u.textContent = 'Zonder knik is elk verborgen neuron gewoon een gewogen som. Sommen van sommen blijven een som, dus alle strepen tellen samen op tot één rechte grens' + (zichtbaar ? ': de zwarte gestreepte lijn.' : '. Die ligt nu zelfs buiten het vierkant, dus het netwerk zegt overal hetzelfde.') + ' Hoeveel neuronen je ook neemt: dit netwerk kan niet meer dan één neuron.'; return; }
       u.textContent = H
         ? 'Elke gestreepte lijn is de grens van één verborgen neuron, genummerd zoals in het schema. Aan de ene kant van zijn streep is het neuron actief, aan de andere kant niet. De uitvoer weegt die ' + H + ' ja/nee-signalen tegen elkaar af. Blauwe strepen duwen richting blauw, oranje richting oranje; dikker betekent zwaarder.'
         : 'De gestreepte lijn is de grens van het ene neuron: aan de ene kant zegt het blauw, aan de andere oranje. Meer dan één rechte streep heeft dit model niet.';
@@ -534,7 +541,7 @@
     function stop() { if (raf) { cancelAnimationFrame(raf); raf = null; } run.textContent = n ? 'Train verder' : 'Start training'; }
     function reset(nieuw) {
       stop(); if (nieuw) zaad += 7;
-      net = new Net(H, rng(zaad)); n = 0; max = 1200; diagram(); teken(); run.textContent = 'Start training';
+      net = new Net(H, rng(zaad), !knik.checked); knik.disabled = !H; n = 0; max = 1200; diagram(); teken(); run.textContent = 'Start training';
     }
     function lus() {
       for (let k = 0; k < 4; k++) { net.stap(data, 0.05); n++; }
@@ -548,6 +555,7 @@
     run.addEventListener('click', () => { if (raf) { stop(); return; } run.textContent = 'Pauze'; raf = requestAnimationFrame(lus); });
     $('#net-reset').addEventListener('click', () => reset(true));
     strepen.addEventListener('change', teken);
+    knik.addEventListener('change', () => reset(false));
     reset(false);
     return { stop, redraw: teken };
   });

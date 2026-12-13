@@ -345,6 +345,7 @@
           <canvas class="veld" id="net-canvas" width="720" height="720" role="img" aria-label="Vlak met blauwe en oranje punten; de achtergrondkleur toont wat het netwerk op elke plek voorspelt"></canvas>
           <div class="legenda"><span><i class="stip"></i>groep blauw</span><span><i class="stip b"></i>groep oranje</span><span>achtergrond: wat het netwerk daar voorspelt</span></div>
           <label class="row schakel" for="net-strepen"><input type="checkbox" id="net-strepen" checked> Toon de streep van elk neuron</label>
+          <label class="row schakel" for="net-knik"><input type="checkbox" id="net-knik" checked> Activatiefunctie in de verborgen laag (de knik)</label>
           <p class="melding" id="net-uitleg" aria-live="polite"></p>
         </div>
         <div class="stack">
@@ -359,7 +360,7 @@
         </div>
       </div>
     </div>
-    <p class="opdracht"><b>Opdracht.</b> Train eerst de cirkel met één neuron. Het blijft steken: met één rechte streep kun je geen cirkel omsluiten. Kies dan 4 neuronen en train opnieuw. Kijk hoe de vier strepen samen een hok rond de blauwe punten vormen. Probeer daarna de vier vlakken met 2 en met 8 neuronen.</p>
+    <p class="opdracht"><b>Opdracht.</b> Train eerst de cirkel met één neuron. Het blijft steken: met één rechte streep kun je geen cirkel omsluiten. Kies dan 4 neuronen en train opnieuw. Kijk hoe de vier strepen samen een hok rond de blauwe punten vormen. Probeer daarna de vier vlakken met 2 en met 8 neuronen. Zet tot slot de knik uit en train de cirkel met 8 neuronen. Wat blijft er over van al die neuronen?</p>
     <figcaption>Een echt neuraal netwerk dat ter plekke traint met gradient descent. Elke trainingsronde bekijkt het alle punten, meet de loss en stelt alle gewichten een beetje bij. De startwaarden zijn willekeurig; daarom verloopt elke training net anders.</figcaption>
   </figure>
 
