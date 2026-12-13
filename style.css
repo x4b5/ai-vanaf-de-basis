@@ -563,3 +563,6 @@ details.spiek-hfst[open] summary::after { transform: rotate(180deg); }
 .spiek-eigen { margin: 4px 16px 4px 42px; font-size: 0.95rem; }
 .eigen-kern[hidden], .spiek-eigen[hidden] { display: none; }
 @media print { .block.eigen { display: none; } }
+.spiek-beeld { margin: 0 16px 8px 42px; font-size: 0.95rem; }
+.spiek-beeld .k-l { display: block; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 2px; }
+.spiek-ul-l { display: block; margin: 0 16px 4px 42px; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--good); }

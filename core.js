@@ -243,6 +243,25 @@
     'embeddings': 'Embeddings', 'volgend-woord': 'Het volgende token voorspellen', 'attention': 'Attention', 'training': 'Fine-tuning en RLHF',
     'context': 'Het contextvenster', 'rag': 'RAG', 'agents': 'Tools en een agent'
   };
+  // het beeld uit «Vergelijk het met», kort, als geheugensteun in het spiekbriefje
+  const BEELD = {
+    'regels-of-leren': 'een kind dat leert wat een hond is door er veel te zien',
+    'model': 'een mengpaneel: dezelfde techniek, het gaat om de stand van de schuiven',
+    'leren': 'in dichte mist de berg af, op gevoel van je voeten',
+    'neuron': 'twijfelen over het terras: warmte, regen en vrienden wegen',
+    'netwerk': 'een lopende band: elke werkplek bouwt voort op de vorige',
+    'backpropagation': 'soep die terugkomt: de kritiek gaat terug naar wie het meest bijdroeg',
+    'generaliseren': 'twee studenten: de een stampt antwoorden, de ander snapt de methode',
+    'tokens': 'LEGO: met een vaste doos stenen bouw je alles',
+    'embeddings': 'een supermarkt: de plek vertelt waar iets bij hoort',
+    'volgend-woord': 'de woordsuggesties op je telefoon, maar dan heel groot',
+    'attention': 'een markeerstift: je blik springt terug naar wat ertoe doet',
+    'training': 'een loopbaan: brede opleiding, vakopleiding, briefje op de eerste werkdag',
+    'context': 'een collega zonder geheugen die elke ochtend het hele dossier leest',
+    'rag': 'een openboektentamen: de goede bladzijde vinden is het halve werk',
+    'agents': 'een collega in een kamer zonder ramen die een telefoon krijgt'
+  };
+
   /* spiekbriefje: alle «Dit weet je nu»-lijsten per hoofdstuk, opgehaald uit de hoofdstukken zelf */
   function spiekbriefje() {
     const box = $('#spiek');
@@ -254,6 +273,8 @@
       const det = h('details', { class: 'spiek-hfst' }, [
         h('summary', {}, [h('span', { class: 'nr', text: c.nr }), document.createTextNode(c.titel)]),
         h('p', { class: 'spiek-vraag' }, [h('span', { class: 'k-l', text: 'Het probleem' }), document.createTextNode(c.vraag)]),
+        BEELD[c.id] ? h('p', { class: 'spiek-beeld' }, [h('span', { class: 'k-l', text: 'Het beeld' }), document.createTextNode(BEELD[c.id].charAt(0).toUpperCase() + BEELD[c.id].slice(1) + '.')]) : null,
+        h('span', { class: 'k-l spiek-ul-l', text: 'Dit weet je nu' }),
         ul.cloneNode(true),
         eigenInSpiek[c.id] = h('p', { class: 'spiek-eigen', hidden: '' }, [h('span', { class: 'k-l', text: 'In jouw woorden' }), h('span')]),
         h('a', { class: 'spiek-link', href: '#' + c.id, text: 'Naar hoofdstuk ' + c.nr + ' →' })]);
