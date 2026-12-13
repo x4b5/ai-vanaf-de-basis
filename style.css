@@ -140,9 +140,9 @@ input[type="text"] { width: 100%; font: inherit; padding: 10px 12px; border: 2px
 .btn.primair { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 .btn.primair:hover { filter: brightness(1.1); }
 .btn:disabled { opacity: .45; cursor: default; }
-.seg { align-self: flex-start; display: inline-flex; flex-wrap: wrap; border: 2px solid var(--ink); border-radius: 6px; overflow: hidden; }
-.seg button { font: inherit; font-size: 0.9rem; font-weight: 500; padding: 7px 12px; border: 0; background: var(--surface); color: var(--ink); cursor: pointer; border-right: 1px solid var(--line); }
-.seg button:last-child { border-right: 0; }
+/* afbreken mag: de knoppen rekken dan uit tot volle rijen, de scheidingslijnen zijn de 1px-gaten op de achtergrond */
+.seg { align-self: flex-start; display: inline-flex; flex-wrap: wrap; gap: 1px; background: var(--line); border: 2px solid var(--ink); border-radius: 6px; overflow: hidden; max-width: 100%; }
+.seg button { flex: 1 1 auto; font: inherit; font-size: 0.9rem; font-weight: 500; padding: 7px 12px; border: 0; background: var(--surface); color: var(--ink); cursor: pointer; }
 .seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 
 .meter { height: 14px; border: 1.5px solid var(--ink); border-radius: 3px; background: var(--paper); overflow: hidden; }
