@@ -909,6 +909,86 @@
     <figcaption>Een echte BPE-tokenizer die hier traint op vijftien werkwoordsvormen. Het getal achter elk woord is hoe vaak het in de oefentekst staat; paren in veelvoorkomende woorden tellen dus zwaarder. Echte tokenizers trainen op miljarden woorden en maken tienduizenden van zulke stappen.</figcaption>
   </figure>
 
+  <h2>En plaatjes?</h2>
+  <p>Veel chatbots kunnen ook foto's lezen. Ook dat begint met knippen. Een plaatje wordt verdeeld in een raster van kleine vierkantjes, bijvoorbeeld van 16 bij 16 pixels. Elk vierkantje wordt een token met een eigen lijst getallen, net als een woorddeel. Daarna verwerkt het model beeldtokens en teksttokens samen, als één rij. Zo kan het een vraag over een foto beantwoorden.</p>
+  <figure class="lab" style="box-shadow:none">
+    <div class="lab-body">
+      <svg class="diagram breed alleen-breed" viewBox="0 0 640 126" role="img" aria-label="Een foto van een landschap met lucht, zon en gras wordt in een raster van 4 bij 4 vierkantjes geknipt. De vierkantjes gaan rij voor rij als beeldtokens achter elkaar, gevolgd door de teksttokens van de vraag: wat zie je?">
+        <defs><marker id="pijl-beeld" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-ink"/></marker></defs>
+        <rect x="8" y="24" width="24" height="24" rx="2" class="s-ink" stroke-width="1" style="fill:var(--accent-soft)"/>
+        <rect x="34" y="24" width="24" height="24" rx="2" class="s-ink" stroke-width="1" style="fill:var(--accent-soft)"/>
+        <rect x="60" y="24" width="24" height="24" rx="2" class="s-ink" stroke-width="1" style="fill:var(--accent-soft)"/>
+        <rect x="86" y="24" width="24" height="24" rx="2" class="s-ink" stroke-width="1" style="fill:var(--marker)"/>
+        <rect x="8" y="50" width="24" height="24" rx="2" class="s-ink" stroke-width="1" style="fill:var(--accent-soft)"/>
+        <rect x="34" y="50" width="24" height="24" rx="2" class="s-ink" stroke-width="1" style="fill:var(--accent-soft)"/>
+        <rect x="60" y="50" width="24" height="24" rx="2" class="s-ink" stroke-width="1" style="fill:var(--accent-soft)"/>
+        <rect x="86" y="50" width="24" height="24" rx="2" class="s-ink" stroke-width="1" style="fill:var(--accent-soft)"/>
+        <rect x="8" y="76" width="24" height="24" rx="2" class="s-ink" stroke-width="1" style="fill:var(--good)"/>
+        <rect x="34" y="76" width="24" height="24" rx="2" class="s-ink" stroke-width="1" style="fill:var(--good)"/>
+        <rect x="60" y="76" width="24" height="24" rx="2" class="s-ink" stroke-width="1" style="fill:var(--good)"/>
+        <rect x="86" y="76" width="24" height="24" rx="2" class="s-ink" stroke-width="1" style="fill:var(--good)"/>
+        <rect x="8" y="102" width="24" height="24" rx="2" class="s-ink" stroke-width="1" style="fill:var(--good)"/>
+        <rect x="34" y="102" width="24" height="24" rx="2" class="s-ink" stroke-width="1" style="fill:var(--good)"/>
+        <rect x="60" y="102" width="24" height="24" rx="2" class="s-ink" stroke-width="1" style="fill:var(--good)"/>
+        <rect x="86" y="102" width="24" height="24" rx="2" class="s-ink" stroke-width="1" style="fill:var(--good)"/>
+        <text x="8" y="14" class="lbl">foto</text>
+        <path d="M120 76 H150" class="s-ink" stroke-width="1.8" marker-end="url(#pijl-beeld)"/>
+        <text x="160" y="64" class="lbl">één rij tokens</text>
+        <rect x="160" y="76" width="22" height="22" rx="2" class="s-ink" stroke-width="1" style="fill:var(--accent-soft)"/>
+        <rect x="185" y="76" width="22" height="22" rx="2" class="s-ink" stroke-width="1" style="fill:var(--accent-soft)"/>
+        <rect x="210" y="76" width="22" height="22" rx="2" class="s-ink" stroke-width="1" style="fill:var(--accent-soft)"/>
+        <rect x="235" y="76" width="22" height="22" rx="2" class="s-ink" stroke-width="1" style="fill:var(--marker)"/>
+        <rect x="260" y="76" width="22" height="22" rx="2" class="s-ink" stroke-width="1" style="fill:var(--accent-soft)"/>
+        <rect x="285" y="76" width="22" height="22" rx="2" class="s-ink" stroke-width="1" style="fill:var(--accent-soft)"/>
+        <rect x="310" y="76" width="22" height="22" rx="2" class="s-ink" stroke-width="1" style="fill:var(--accent-soft)"/>
+        <rect x="335" y="76" width="22" height="22" rx="2" class="s-ink" stroke-width="1" style="fill:var(--accent-soft)"/>
+        <rect x="360" y="76" width="22" height="22" rx="2" class="s-ink" stroke-width="1" style="fill:var(--good)"/>
+        <text x="387" y="92" class="lbl">…</text>
+        <rect x="405" y="75" width="42" height="24" rx="4" class="f-surface s-ink" stroke-width="1.2"/><text x="426" y="92" text-anchor="middle" class="lbl">wat</text>
+        <rect x="451" y="75" width="42" height="24" rx="4" class="f-surface s-ink" stroke-width="1.2"/><text x="472" y="92" text-anchor="middle" class="lbl">zie</text>
+        <rect x="497" y="75" width="34" height="24" rx="4" class="f-surface s-ink" stroke-width="1.2"/><text x="514" y="92" text-anchor="middle" class="lbl">je</text>
+        <rect x="535" y="75" width="26" height="24" rx="4" class="f-surface s-ink" stroke-width="1.2"/><text x="548" y="92" text-anchor="middle" class="lbl">?</text>
+        <text x="160" y="118">16 beeldtokens</text>
+        <text x="409" y="118">teksttokens</text>
+        </svg>
+      <svg class="diagram alleen-smal" viewBox="0 0 340 200" role="img" aria-label="Een foto van een landschap met lucht, zon en gras wordt in een raster van 4 bij 4 vierkantjes geknipt. De vierkantjes gaan rij voor rij als beeldtokens achter elkaar, gevolgd door de teksttokens van de vraag: wat zie je?">
+        <defs><marker id="pijl-beelds" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-ink"/></marker></defs>
+        <rect x="8" y="24" width="20" height="20" rx="2" class="s-ink" stroke-width="1" style="fill:var(--accent-soft)"/>
+        <rect x="30" y="24" width="20" height="20" rx="2" class="s-ink" stroke-width="1" style="fill:var(--accent-soft)"/>
+        <rect x="52" y="24" width="20" height="20" rx="2" class="s-ink" stroke-width="1" style="fill:var(--accent-soft)"/>
+        <rect x="74" y="24" width="20" height="20" rx="2" class="s-ink" stroke-width="1" style="fill:var(--marker)"/>
+        <rect x="8" y="46" width="20" height="20" rx="2" class="s-ink" stroke-width="1" style="fill:var(--accent-soft)"/>
+        <rect x="30" y="46" width="20" height="20" rx="2" class="s-ink" stroke-width="1" style="fill:var(--accent-soft)"/>
+        <rect x="52" y="46" width="20" height="20" rx="2" class="s-ink" stroke-width="1" style="fill:var(--accent-soft)"/>
+        <rect x="74" y="46" width="20" height="20" rx="2" class="s-ink" stroke-width="1" style="fill:var(--accent-soft)"/>
+        <rect x="8" y="68" width="20" height="20" rx="2" class="s-ink" stroke-width="1" style="fill:var(--good)"/>
+        <rect x="30" y="68" width="20" height="20" rx="2" class="s-ink" stroke-width="1" style="fill:var(--good)"/>
+        <rect x="52" y="68" width="20" height="20" rx="2" class="s-ink" stroke-width="1" style="fill:var(--good)"/>
+        <rect x="74" y="68" width="20" height="20" rx="2" class="s-ink" stroke-width="1" style="fill:var(--good)"/>
+        <rect x="8" y="90" width="20" height="20" rx="2" class="s-ink" stroke-width="1" style="fill:var(--good)"/>
+        <rect x="30" y="90" width="20" height="20" rx="2" class="s-ink" stroke-width="1" style="fill:var(--good)"/>
+        <rect x="52" y="90" width="20" height="20" rx="2" class="s-ink" stroke-width="1" style="fill:var(--good)"/>
+        <rect x="74" y="90" width="20" height="20" rx="2" class="s-ink" stroke-width="1" style="fill:var(--good)"/>
+        <text x="8" y="14" class="lbl">foto</text>
+        <path d="M52 116 V124" class="s-ink" stroke-width="1.8" marker-end="url(#pijl-beelds)"/>
+        <text x="8" y="138" class="lbl">één rij tokens</text>
+        <rect x="8" y="150" width="22" height="22" rx="2" class="s-ink" stroke-width="1" style="fill:var(--accent-soft)"/>
+        <rect x="33" y="150" width="22" height="22" rx="2" class="s-ink" stroke-width="1" style="fill:var(--accent-soft)"/>
+        <rect x="58" y="150" width="22" height="22" rx="2" class="s-ink" stroke-width="1" style="fill:var(--accent-soft)"/>
+        <rect x="83" y="150" width="22" height="22" rx="2" class="s-ink" stroke-width="1" style="fill:var(--marker)"/>
+        <rect x="108" y="150" width="22" height="22" rx="2" class="s-ink" stroke-width="1" style="fill:var(--accent-soft)"/>
+        <text x="135" y="166" class="lbl">…</text>
+        <rect x="153" y="149" width="42" height="24" rx="4" class="f-surface s-ink" stroke-width="1.2"/><text x="174" y="166" text-anchor="middle" class="lbl">wat</text>
+        <rect x="199" y="149" width="42" height="24" rx="4" class="f-surface s-ink" stroke-width="1.2"/><text x="220" y="166" text-anchor="middle" class="lbl">zie</text>
+        <rect x="245" y="149" width="34" height="24" rx="4" class="f-surface s-ink" stroke-width="1.2"/><text x="262" y="166" text-anchor="middle" class="lbl">je</text>
+        <rect x="283" y="149" width="26" height="24" rx="4" class="f-surface s-ink" stroke-width="1.2"/><text x="296" y="166" text-anchor="middle" class="lbl">?</text>
+        <text x="8" y="192">16 beeldtokens</text>
+        <text x="157" y="192">teksttokens</text>
+        </svg>
+    </div>
+    <figcaption>Sterk vereenvoudigd: een echte foto levert honderden tot duizenden vierkantjes op. Het principe blijft: alles wat het model leest, is een rij tokens.</figcaption>
+  </figure>
+
   <aside class="block echt"><h2>Probeer het bij een echte chatbot</h2>
     <p>Vraag een chatbot om letters te tellen in een lang woord.</p>
     <div class="echt-vraag"><p>Hoe vaak komt de letter e voor in het woord «verkeersveiligheidsbeleid»?</p></div>
