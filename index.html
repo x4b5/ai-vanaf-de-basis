@@ -1272,6 +1272,54 @@
     <figcaption>Illustratie. De percentages zijn met de hand ingevuld om het principe te tonen; in een echt model zijn ze geleerd, verschillen ze per laag en zijn ze niet altijd zo netjes te lezen. Hoe geler een woord, hoe meer aandacht het krijgt van het geselecteerde woord. Gestreepte woorden komen later in de zin en zijn voor het geselecteerde woord nog niet zichtbaar.</figcaption>
   </figure>
 
+  <h2>Vraag, sleutel en waarde</h2>
+  <p>Hoe weet een woord wie relevant is? Elk token krijgt drie rollen. Het stelt een <b>vraag</b>: waar zoek ik naar? Het draagt een <b>sleutel</b>: dit heb ik te bieden. En het heeft een <b>waarde</b>: dit geef ik door als iemand naar mij kijkt. Past de vraag van het ene woord goed bij de sleutel van een ander, dan krijgt dat woord veel aandacht, en stroomt er veel van zijn waarde naartoe.</p>
+  <p>Denk aan een netwerkborrel. Iedereen draagt een naamkaartje met wat hij te bieden heeft en loopt rond met een eigen vraag. Je praat het langst met wie het best bij je vraag past, en je neemt vooral mee wat die vertelde. Welke vragen en sleutels een woord maakt, is niet ingesteld maar geleerd, net als alle andere gewichten.</p>
+  <figure class="lab" style="box-shadow:none">
+    <div class="lab-body">
+      <svg class="diagram breed alleen-breed" viewBox="0 0 640 214" role="img" aria-label="Het woord moe stelt een vraag: wie of wat is moe, ik zoek iets levends. Drie eerdere woorden tonen hun sleutel. Paard: een dier, kan moe zijn, past goed, 75 procent. Sprong: een beweging, 15 procent. Hek: een ding, 10 procent. Daarna stroomt vooral de waarde van paard naar moe: moe weet nu dat het over het paard gaat.">
+        <defs><marker id="pijl-qkv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--accent)"/></marker></defs>
+        <text x="10" y="16" class="axl">1 · vraag</text><text x="222" y="16" class="axl">2 · sleutels vergelijken</text><text x="500" y="16" class="axl">3 · waarde ophalen</text>
+        <rect x="8" y="62" width="136" height="88" rx="8" class="f-surface s-ink" stroke-width="2"/>
+        <text x="20" y="86" class="big">moe</text><text x="20" y="108">vraag: wie of wat</text><text x="20" y="124">is moe? ik zoek</text><text x="20" y="140">iets levends</text>
+        <rect x="222" y="30" width="212" height="46" rx="8" class="s-ink" stroke-width="1.5" style="fill:var(--marker)"/><text x="232" y="49" class="lbl" style="font-weight:700;fill:var(--on-marker)">paard</text><text x="232" y="66" style="fill:var(--on-marker)">sleutel: dier, kan moe zijn</text>
+        <path d="M146 106 C 180 106, 184 53, 216 53" fill="none" stroke-width="9.3" stroke-linecap="round" style="stroke:var(--accent)" opacity="0.87" marker-end="url(#pijl-qkv)"/>
+        <text x="190" y="48" text-anchor="middle" class="lbl">75%</text>
+        <path d="M438 53 C 466 53, 468 106, 494 106" fill="none" stroke-width="9.3" stroke-linecap="round" style="stroke:var(--accent)" opacity="0.87" marker-end="url(#pijl-qkv)"/>
+        <rect x="222" y="90" width="212" height="46" rx="8" class="s-ink" stroke-width="1.5" style="fill:var(--surface)"/><text x="232" y="109" class="lbl" style="font-weight:700">sprong</text><text x="232" y="126">sleutel: een beweging</text>
+        <path d="M146 106 C 180 106, 184 113, 216 113" fill="none" stroke-width="2.7" stroke-linecap="round" style="stroke:var(--accent)" opacity="0.53" marker-end="url(#pijl-qkv)"/>
+        <text x="190" y="108" text-anchor="middle" class="lbl">15%</text>
+        <path d="M438 113 C 466 113, 468 106, 494 106" fill="none" stroke-width="2.7" stroke-linecap="round" style="stroke:var(--accent)" opacity="0.53" marker-end="url(#pijl-qkv)"/>
+        <rect x="222" y="150" width="212" height="46" rx="8" class="s-ink" stroke-width="1.5" style="fill:var(--surface)"/><text x="232" y="169" class="lbl" style="font-weight:700">hek</text><text x="232" y="186">sleutel: een ding van hout</text>
+        <path d="M146 106 C 180 106, 184 173, 216 173" fill="none" stroke-width="2.1" stroke-linecap="round" style="stroke:var(--accent)" opacity="0.51" marker-end="url(#pijl-qkv)"/>
+        <text x="190" y="190" text-anchor="middle" class="lbl">10%</text>
+        <path d="M438 173 C 466 173, 468 106, 494 106" fill="none" stroke-width="2.1" stroke-linecap="round" style="stroke:var(--accent)" opacity="0.51" marker-end="url(#pijl-qkv)"/>
+        <rect x="498" y="62" width="136" height="88" rx="8" class="s-ink" stroke-width="2" style="fill:var(--accent-soft)"/>
+        <text x="510" y="86" class="big">moe</text><text x="510" y="108">nieuwe embedding:</text><text x="510" y="124">bevat nu vooral</text><text x="510" y="140">iets van «paard»</text>
+        </svg>
+      <svg class="diagram alleen-smal" viewBox="0 0 340 386" role="img" aria-label="Het woord moe stelt een vraag: wie of wat is moe, ik zoek iets levends. Drie eerdere woorden tonen hun sleutel. Paard: een dier, kan moe zijn, past goed, 75 procent. Sprong: een beweging, 15 procent. Hek: een ding, 10 procent. Daarna stroomt vooral de waarde van paard naar moe: moe weet nu dat het over het paard gaat.">
+        <defs><marker id="pijl-qkvs" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--accent)"/></marker></defs>
+        <rect x="8" y="4" width="324" height="58" rx="8" class="f-surface s-ink" stroke-width="2"/>
+        <text x="20" y="26" class="big">moe</text><text x="84" y="22">vraag: wie of wat is moe?</text><text x="84" y="38">ik zoek iets levends</text>
+        <text x="8" y="86" class="axl">vergelijk de vraag met de sleutels</text>
+        <rect x="8" y="96" width="236" height="46" rx="8" class="s-ink" stroke-width="1.5" style="fill:var(--marker)"/><text x="18" y="115" class="lbl" style="font-weight:700;fill:var(--on-marker)">paard</text><text x="18" y="132" style="fill:var(--on-marker)">sleutel: dier, kan moe zijn</text>
+        <text x="332" y="118" text-anchor="end" class="big">75%</text>
+        <rect x="260" y="128" width="72" height="6" rx="3" style="fill:var(--accent)"/>
+        <rect x="8" y="152" width="236" height="46" rx="8" class="s-ink" stroke-width="1.5" style="fill:var(--surface)"/><text x="18" y="171" class="lbl" style="font-weight:700">sprong</text><text x="18" y="188">sleutel: een beweging</text>
+        <text x="332" y="174" text-anchor="end" class="big">15%</text>
+        <rect x="317.6" y="184" width="14.4" height="6" rx="3" style="fill:var(--accent)"/>
+        <rect x="8" y="208" width="236" height="46" rx="8" class="s-ink" stroke-width="1.5" style="fill:var(--surface)"/><text x="18" y="227" class="lbl" style="font-weight:700">hek</text><text x="18" y="244">sleutel: een ding van hout</text>
+        <text x="332" y="230" text-anchor="end" class="big">10%</text>
+        <rect x="322.4" y="240" width="9.6" height="6" rx="3" style="fill:var(--accent)"/>
+        <path d="M170 266 V302" fill="none" stroke-width="9.3" stroke-linecap="round" style="stroke:var(--accent)" opacity="0.87" marker-end="url(#pijl-qkvs)"/>
+        <text x="184" y="290" class="axl">waarde ophalen</text>
+        <rect x="8" y="310" width="324" height="70" rx="8" class="s-ink" stroke-width="2" style="fill:var(--accent-soft)"/>
+        <text x="20" y="334" class="big">moe</text><text x="20" y="354">nieuwe embedding: bevat nu</text><text x="20" y="370">vooral iets van «paard»</text>
+        </svg>
+    </div>
+    <figcaption>Een geschetst voorbeeld: in een echt model zijn vraag, sleutel en waarde lijsten getallen, en kijkt «moe» naar alle eerdere woorden tegelijk. De percentages zijn wat het lab hierboven liet zien.</figcaption>
+  </figure>
+
   <p>Attention loste ook het snelheidsprobleem op. Tijdens het trainen staat de hele tekst al vast. Elk token kijkt alleen terug, maar hoeft niet te wachten tot zijn voorganger klaar is: alle posities worden tegelijk uitgerekend. Dat is precies waar moderne rekenchips goed in zijn. Daardoor werd het mogelijk om op veel meer tekst te trainen dan voorheen.</p>
 
   <aside class="block echt"><h2>Probeer het bij een echte chatbot</h2>
@@ -1290,7 +1338,9 @@
     <li>Attention laat elk token bepalen welke andere tokens relevant zijn en daar informatie ophalen.</li>
     <li>In een taalmodel kijkt elk token alleen terug: latere tokens bestaan op dat moment nog niet.</li>
     <li>Een transformer stapelt vele lagen van attention plus een rekenlaag.</li>
-    <li>De verdeling van aandacht is geleerd, niet geprogrammeerd.</li></ul></div>
+    <li>De verdeling van aandacht is geleerd, niet geprogrammeerd.</li>
+    <li>Elk token stelt een vraag en draagt een sleutel; hoe beter die passen, hoe meer van de waarde van het andere token wordt opgehaald.</li>
+  </ul></div>
   <div class="quiz" data-quiz="attention"></div>
 </section>
 
@@ -1871,6 +1921,7 @@
     <dt>Temperatuur</dt><dd>Instelling voor hoe avontuurlijk het volgende token gekozen wordt. <a href="#volgend-woord">Hoofdstuk 10</a></dd>
     <dt>Hallucinatie</dt><dd>Een antwoord dat aannemelijk klinkt maar niet klopt. <a href="#volgend-woord">Hoofdstuk 10</a></dd>
     <dt>Attention</dt><dd>Mechanisme waarmee tokens bepalen welke andere tokens ertoe doen. <a href="#attention">Hoofdstuk 11</a></dd>
+    <dt>Vraag, sleutel, waarde</dt><dd>De drie rollen van een token bij attention (query, key, value): waar zoek ik naar, wat heb ik te bieden, wat geef ik door. <a href="#attention">Hoofdstuk 11</a></dd>
     <dt>Transformer</dt><dd>Netwerkontwerp rond attention; de basis van moderne taalmodellen. <a href="#attention">Hoofdstuk 11</a></dd>
     <dt>LLM</dt><dd>Large language model: een groot taalmodel zoals de modellen achter ChatGPT en Claude. <a href="#training">Hoofdstuk 12</a></dd>
     <dt>Voortraining, fine-tuning</dt><dd>Eerst breed leren op veel tekst, daarna gericht bijschaven. <a href="#training">Hoofdstuk 12</a></dd>
