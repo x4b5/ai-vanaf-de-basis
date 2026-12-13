@@ -260,6 +260,11 @@ canvas.veld { width: 100%; max-width: 380px; aspect-ratio: 1; border: 2px solid 
 .bron.gekozen { border: 2px solid var(--accent); background: var(--accent-soft); }
 .bron .score { display: grid; grid-template-columns: 1fr 44px; gap: 8px; align-items: center; font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
 .bron .score i { display: block; height: 6px; border-radius: 3px; background: var(--accent); min-width: 0; }
+.vraagvec { display: flex; flex-direction: column; gap: 6px; padding: 12px; border: 2px solid var(--ink); border-radius: 6px; background: var(--surface); }
+.thema-kop, .strook { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 3px; }
+.thema-kop span { font-family: var(--mono); font-size: 0.66rem; color: var(--muted); text-align: center; overflow: hidden; text-overflow: ellipsis; }
+.strook i { display: block; height: 16px; border-radius: 2px; background: var(--accent); opacity: calc(0.08 + var(--v, 0) * 0.92); }
+.bron .strook i { height: 9px; }
 .bronnen { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
 pre.prompt { margin: 0; font-family: var(--mono); font-size: 0.82rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 6px; padding: 12px; }
 .log { display: flex; flex-direction: column; gap: 8px; list-style: none; margin: 0; padding: 0; }

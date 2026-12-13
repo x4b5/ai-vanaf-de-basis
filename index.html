@@ -762,7 +762,7 @@
     <li><b>Aanvullen:</b> zet die fragmenten samen met de vraag in de prompt.</li>
     <li><b>Genereren:</b> het model schrijft een antwoord op basis van wat het voor zich heeft.</li>
   </ol>
-  <p>Omdat het zoeken op embeddings werkt en niet op letterlijke woorden, vindt een vraag over «vrije dagen» ook een fragment over «vakantie». En omdat het antwoord uit een aanwijsbaar fragment komt, kan het systeem een bron noemen. Het model zelf verandert niet: aan de gewichten wordt niets gedaan.</p>
+  <p>Omdat het zoeken op embeddings werkt en niet op letterlijke woorden, vindt een vraag over «vrije dagen» ook een fragment over «vakantie». Je ziet het hieronder gebeuren. En omdat het antwoord uit een aanwijsbaar fragment komt, kan het systeem een bron noemen. Het model zelf verandert niet: aan de gewichten wordt niets gedaan.</p>
 
   <aside class="block analogie"><h2>Vergelijk het met</h2>
     <p>Een openboektentamen. Je hoeft de stof niet uit je hoofd te kennen. Je moet wel snel de goede bladzijde vinden en daar een helder antwoord van maken. Vind je de verkeerde bladzijde, dan wordt je antwoord ook verkeerd, hoe goed je ook formuleert.</p></aside>
@@ -770,20 +770,25 @@
   <figure class="lab">
     <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>Vraag het aan het handboek</h2></div>
     <div class="lab-body">
-      <label class="ctl" for="rag-in"><span class="ctl-l">Stap 1 · De vraag</span><input type="text" id="rag-in" value="Hoeveel vakantiedagen heb ik?" autocomplete="off"></label>
+      <label class="ctl" for="rag-in"><span class="ctl-l">Stap 1 · De vraag</span><input type="text" id="rag-in" value="Hoeveel vrije dagen krijg ik?" autocomplete="off"></label>
       <div class="row"><span class="sub">Of probeer</span>
-        <button class="btn" type="button" data-rag="Wat moet ik doen als ik ziek ben?">Ziek</button>
+        <button class="btn" type="button" data-rag="Hoeveel vrije dagen krijg ik?">Vrije dagen</button>
+        <button class="btn" type="button" data-rag="Ik heb koorts, wie moet ik bellen?">Koorts</button>
+        <button class="btn" type="button" data-rag="Krijg ik iets terug voor mijn treinreis?">Treinreis</button>
         <button class="btn" type="button" data-rag="Krijg ik korting op een taart?">Korting</button>
-        <button class="btn" type="button" data-rag="Hoe laat gaat de winkel open op zaterdag?">Openingstijd</button>
+        <button class="btn" type="button" data-rag="Hoe laat gaat de winkel open op zaterdag?">Zaterdag</button>
         <button class="btn" type="button" data-rag="Mag ik thuiswerken?">Thuiswerken</button></div>
-      <span class="sub">Stap 2 · Zoeken: hoe goed past elk fragment bij de vraag?</span>
+      <div class="row"><span class="sub">Stap 2 · Zoeken</span>
+        <div class="seg" id="rag-modus"><button type="button" data-v="betekenis" aria-pressed="true">Op betekenis</button><button type="button" data-v="woorden" aria-pressed="false">Op letterlijke woorden</button></div></div>
+      <div class="vraagvec" id="rag-vraagvec"></div>
+      <span class="sub">Hoe goed past elk fragment bij de vraag?</span>
       <div class="bronnen" id="rag-bronnen"></div>
       <span class="sub">Stap 3 · Aanvullen: dit gaat naar het model</span>
       <pre class="prompt" id="rag-prompt"></pre>
       <div class="melding" id="rag-msg"></div>
     </div>
-    <p class="opdracht"><b>Opdracht.</b> Probeer de voorbeeldvragen en kijk welke fragmenten worden gekozen. Stel daarna de vraag over thuiswerken, waar het handboek niets over zegt. Wat hoort een goed systeem dan te doen?</p>
-    <figcaption>Het handboek van de verzonnen bakkerij De Korenaar. Het zoeken gebeurt hier echt, maar eenvoudig: op overeenkomende woorden, waarbij zeldzame woorden zwaarder tellen. Echte RAG-systemen vergelijken embeddings en vinden daardoor ook fragmenten met andere woorden maar dezelfde betekenis.</figcaption>
+    <p class="opdracht"><b>Opdracht.</b> De vraag over vrije dagen vindt het fragment over vakantie, al staat het woord «vrij» er nergens in. Zet het zoeken op letterlijke woorden: wat vindt het nu? Probeer ook koorts en de treinreis in beide standen. Stel tot slot de vraag over thuiswerken, waar het handboek niets over zegt. Wat hoort een goed systeem dan te doen?</p>
+    <figcaption>Het handboek van de verzonnen bakkerij De Korenaar. Beide manieren van zoeken rekenen hier echt. Op betekenis: elke tekst krijgt een embedding van 8 getallen, één per thema, en de score is hoe dicht de embeddings van vraag en fragment bij elkaar liggen (de cosinusgelijkenis uit hoofdstuk 9). Die 8 thema's zijn met de hand gekozen; een echt embeddingmodel leert er honderden zelf. Op woorden: overeenkomende woorden tellen, zeldzame zwaarder.</figcaption>
   </figure>
 
   <div class="block onthoud"><h2>Dit weet je nu</h2><ul>

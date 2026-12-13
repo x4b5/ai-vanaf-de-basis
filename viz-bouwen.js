@@ -1,7 +1,7 @@
 /* Labs van deel 3: contextvenster, RAG, agents. */
 (function () {
   'use strict';
-  const { $, $$, svg, h, lab } = AI;
+  const { $, $$, svg, h, nl, lab, seg } = AI;
 
   /* ---------- 13: contextvenster ---------- */
   lab('context', () => {
@@ -59,29 +59,83 @@
     const sets = DOCS.map(d => new Set(woorden(d[0] + ' ' + d[1])));
     const df = {}; sets.forEach(s => s.forEach(w => { df[w] = (df[w] || 0) + 1; }));
     const idf = w => Math.log(1 + DOCS.length / (df[w] || 0.5));
+    /* Zoeken op betekenis: met de hand gemaakte embeddings van 8 getallen, één per thema. */
+    const THEMA = ['verlof', 'ziekte', 'tijden', 'reizen', 'geld', 'eten', 'korting', 'thuis'];
+    const LEX = [
+      ['vakantie', 0, 1], ['verlof', 0, 1], ['vrije', 0, 1], ['vrij', 0, 1], ['feestdag', 0, 0.8], ['dagen', 0, 0.6], ['weken', 0, 0.3],
+      ['ziek', 1, 1], ['koorts', 1, 1], ['griep', 1, 1], ['verkouden', 1, 1], ['dokter', 1, 0.8], ['huisarts', 1, 0.8], ['pijn', 1, 0.8], ['beter', 1, 0.5], ['gezond', 1, 0.8],
+      ['open', 2, 1], ['gesloten', 2, 1], ['sluit', 2, 1], ['tijd', 2, 0.8], ['uur', 2, 0.6], ['laat', 2, 0.5], ['vroeg', 2, 0.6],
+      ['maandag', 2, 0.7], ['dinsdag', 2, 0.7], ['woensdag', 2, 0.7], ['donderdag', 2, 0.7], ['vrijdag', 2, 0.7], ['zaterdag', 2, 0.7], ['zondag', 2, 0.7], ['ochtend', 2, 0.6], ['avond', 2, 0.6], ['weekend', 2, 0.7],
+      ['reis', 3, 1], ['kilometer', 3, 1], ['trein', 3, 1], ['fiets', 3, 1], ['auto', 3, 1], ['bus', 3, 1], ['rijden', 3, 0.8], ['woon', 3, 0.6], ['afstand', 3, 0.8], ['benzine', 3, 0.8], ['parkeren', 3, 0.7],
+      ['vergoed', 4, 1], ['terug', 4, 0.5], ['cent', 4, 1], ['kosten', 4, 1], ['betaal', 4, 1], ['geld', 4, 1], ['euro', 4, 1], ['prijs', 4, 0.8], ['salaris', 4, 1], ['procent', 4, 0.5],
+      ['noten', 5, 1], ['noot', 5, 1], ['pinda', 5, 1], ['sesam', 5, 1], ['allerg', 5, 1], ['gluten', 5, 1], ['brood', 5, 0.6], ['broden', 5, 0.6], ['gebak', 5, 0.6], ['taart', 5, 0.6], ['sporen', 5, 0.5], ['eten', 5, 0.6], ['ingredi', 5, 0.9],
+      ['korting', 6, 1], ['personeel', 6, 0.8], ['medewerker', 6, 0.5], ['goedkoper', 6, 0.7], ['aanbieding', 6, 0.9],
+      ['thuis', 7, 1], ['kantoor', 7, 0.8], ['werkplek', 7, 0.8], ['laptop', 7, 0.7]
+    ].sort((a, b) => b[0].length - a[0].length);
+    function vector(tekst) {
+      const v = new Array(THEMA.length).fill(0);
+      (tekst.toLowerCase().match(/[a-zà-ÿ]+/g) || []).forEach(w => {
+        // het langste passende woorddeel wint, zodat «vrijdag» niet als «vrij» telt
+        const hit = LEX.find(l => w.indexOf(l[0]) === 0) || (w.length > 6 && LEX.find(l => l[0].length >= 4 && w.indexOf(l[0]) > 0));
+        if (hit) v[hit[1]] += hit[2];
+      });
+      return v;
+    }
+    const lengte = v => Math.sqrt(v.reduce((s, x) => s + x * x, 0));
+    const cos = (a, b) => { const la = lengte(a), lb = lengte(b); return la && lb ? a.reduce((s, x, i) => s + x * b[i], 0) / (la * lb) : 0; };
+    const DVEC = DOCS.map(d => vector(d[0] + ' ' + d[1]));
+    function strook(v) {
+      const m = Math.max.apply(null, v) || 1, el = h('span', { class: 'strook', 'aria-hidden': 'true' });
+      v.forEach((x, i) => { const c = h('i', { title: THEMA[i] + ': ' + nl(x, 1) }); c.style.setProperty('--v', (x / m).toFixed(2)); el.appendChild(c); });
+      return el;
+    }
+
     const inp = $('#rag-in');
+    let modus = 'betekenis';
     function render() {
-      const vraag = inp.value.trim(), q = Array.from(new Set(woorden(vraag)));
-      const tot = q.reduce((s, w) => s + idf(w), 0) || 1;
-      const scores = sets.map((s, i) => ({ i, s: q.reduce((a, w) => a + (s.has(w) ? idf(w) : 0), 0) / tot }));
+      const vraag = inp.value.trim();
+      let scores;
+      const qv = vector(vraag);
+      if (modus === 'woorden') {
+        const q = Array.from(new Set(woorden(vraag)));
+        const tot = q.reduce((s, w) => s + idf(w), 0) || 1;
+        scores = sets.map((s, i) => ({ i, s: q.reduce((a, w) => a + (s.has(w) ? idf(w) : 0), 0) / tot }));
+      } else scores = DVEC.map((d, i) => ({ i, s: Math.max(0, cos(qv, d)) }));
       const gesorteerd = scores.slice().sort((a, b) => b.s - a.s);
-      const top = gesorteerd[0].s, gekozen = top > 0 ? gesorteerd.filter(o => o.s >= 0.4 * top).slice(0, 2).map(o => o.i) : [];
+      const top = gesorteerd[0].s, drempel = modus === 'woorden' ? 0.4 * top : Math.max(0.3, 0.6 * top);
+      const gekozen = top > 0 ? gesorteerd.filter(o => o.s > 0 && o.s >= drempel).slice(0, 2).map(o => o.i) : [];
+      const qbox = $('#rag-vraagvec'); qbox.textContent = '';
+      qbox.hidden = modus !== 'betekenis';
+      if (modus === 'betekenis') {
+        const kop = h('div', { class: 'thema-kop' });
+        THEMA.forEach(t => kop.appendChild(h('span', { text: t })));
+        qbox.appendChild(h('span', { class: 'sub', text: 'Embedding van de vraag: hoe sterk gaat hij over elk thema?' }));
+        qbox.appendChild(kop); qbox.appendChild(strook(qv));
+        if (!lengte(qv) && vraag) qbox.appendChild(h('span', { class: 'sub', text: 'Geen enkel woord van deze vraag past bij een thema: de embedding is leeg.' }));
+      }
       const box = $('#rag-bronnen'); box.textContent = '';
       DOCS.forEach((d, i) => {
         const balk = document.createElement('i'); balk.style.width = Math.round(scores[i].s * 100) + '%';
-        box.appendChild(h('div', { class: 'bron' + (gekozen.indexOf(i) >= 0 ? ' gekozen' : '') }, [
-          h('b', { text: d[0] + (gekozen.indexOf(i) >= 0 ? ' · gekozen' : '') }), h('span', { text: d[1] }),
-          h('span', { class: 'score' }, [h('span', null, [balk]), h('span', { text: Math.round(scores[i].s * 100) + '%' })])]));
+        const kids = [h('b', { text: d[0] + (gekozen.indexOf(i) >= 0 ? ' · gekozen' : '') }), h('span', { text: d[1] })];
+        if (modus === 'betekenis') kids.push(strook(DVEC[i]));
+        kids.push(h('span', { class: 'score' }, [h('span', null, [balk]), h('span', { text: Math.round(scores[i].s * 100) + '%' })]));
+        box.appendChild(h('div', { class: 'bron' + (gekozen.indexOf(i) >= 0 ? ' gekozen' : '') }, kids));
       });
       const bronnen = gekozen.map((i, k) => '[Bron ' + (k + 1) + ' · ' + DOCS[i][0] + ']\n' + DOCS[i][1]).join('\n\n');
       $('#rag-prompt').textContent = 'Beantwoord de vraag alleen met de bronnen hieronder.\nStaat het antwoord er niet in, zeg dat dan eerlijk.\n\n' + (bronnen || '(geen passende bron gevonden)') + '\n\nVraag: ' + (vraag || '…');
       const msg = $('#rag-msg');
       if (!vraag) { msg.className = 'melding'; msg.textContent = 'Typ een vraag om te zoeken.'; }
-      else if (!gekozen.length) { msg.className = 'melding fout'; msg.textContent = 'Geen enkel fragment past bij deze vraag. Dankzij de instructie bovenaan de prompt hoort het model nu te zeggen dat het handboek hier niets over vermeldt. Zonder die instructie zou het iets aannemelijks kunnen verzinnen.'; }
+      else if (!gekozen.length) {
+        msg.className = 'melding fout';
+        msg.textContent = (modus === 'woorden' && lengte(qv)
+          ? 'Geen fragment bevat dezelfde woorden als de vraag. Zoeken op woorden mist dan ook fragmenten die wel over hetzelfde gaan. Zet het zoeken op betekenis en kijk wat er verandert.'
+          : 'Geen enkel fragment past bij deze vraag. Dankzij de instructie bovenaan de prompt hoort het model nu te zeggen dat het handboek hier niets over vermeldt. Zonder die instructie zou het iets aannemelijks kunnen verzinnen.');
+      }
       else { msg.className = 'melding goed'; msg.textContent = 'Stap 4 · Genereren: het model leest deze prompt en schrijft een antwoord op basis van ' + (gekozen.length === 1 ? 'dit fragment' : 'deze fragmenten') + '. Het kan erbij vermelden waar het antwoord vandaan komt: ' + gekozen.map(i => DOCS[i][0]).join(' en ') + '.'; }
     }
     inp.addEventListener('input', render);
     $$('[data-rag]').forEach(b => b.addEventListener('click', () => { inp.value = b.getAttribute('data-rag'); render(); }));
+    modus = seg($('#rag-modus'), v => { modus = v; render(); });
     render();
   });
 
