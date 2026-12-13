@@ -108,7 +108,7 @@
       </div>
     </div>
     <p class="opdracht"><b>Opdracht.</b> Schuif de drempel tot zoveel mogelijk mails goed staan. Druk daarna op de knop: de computer probeert alle standen en houdt de beste. Lukt het om alle 20 goed te krijgen?</p>
-    <figcaption>Twintig verzonnen mails, ingedeeld op het aantal uitroeptekens. Met één kenmerk lukt 20 uit 20 niet: sommige gewone mails zijn enthousiast en sommige spam is kalm. Daarom gebruiken echte modellen heel veel kenmerken tegelijk.</figcaption>
+    <figcaption>Twintig verzonnen mails, ingedeeld op het aantal uitroeptekens. Met één kenmerk lukt 20 van de 20 niet: sommige gewone mails zijn enthousiast en sommige spam is kalm. Daarom gebruiken echte modellen heel veel kenmerken tegelijk.</figcaption>
   </figure>
 
   <p>Wat je net deed, is leren in het klein. Er was een <b>knop</b> (de drempel), er waren <b>voorbeelden</b> met het goede antwoord, en er was een <b>score</b> die zei hoe goed de knop stond. De computer deed daarna hetzelfde als jij, alleen sneller. Meer is het in de kern niet.</p>
@@ -272,7 +272,7 @@
     <p>De lijn uit hoofdstuk 2 had één invoer: de oppervlakte. Echte beslissingen hangen van veel dingen tegelijk af, en niet alles telt even zwaar. Sommige signalen pleiten vóór, andere tegen. Je hebt een bouwsteen nodig die <i>meerdere</i> invoeren tegen elkaar afweegt en er één uitkomst van maakt. En je wilt er een heleboel van kunnen stapelen.</p></div>
 
   <h2>Het idee</h2>
-  <p>Een <b>neuron</b> krijgt een paar getallen binnen. Elk getal wordt vermenigvuldigd met een eigen <b>gewicht</b>: hoe belangrijk is dit signaal, en telt het vóór (positief) of tegen (negatief)? Alles wordt opgeteld, samen met een vast getal, de <b>bias</b>. Die bepaalt hoe makkelijk het neuron over de streep te trekken is.</p>
+  <p>Een <b>neuron</b> krijgt een paar getallen binnen. Elk getal wordt vermenigvuldigd met een eigen <b>gewicht</b>: hoe belangrijk is dit signaal, en telt het vóór (positief) of tegen (negatief)? Alles wordt opgeteld, samen met nog een eigen getal dat niet met een invoer wordt vermenigvuldigd: de <b>bias</b>. Die bepaalt hoe makkelijk het neuron over de streep te trekken is.</p>
   <p>De som gaat daarna door een <b>activatiefunctie</b>. Die perst de uitkomst in een handig bereik, hier tussen 0 en 1. Een grote negatieve som wordt bijna 0, een grote positieve bijna 1. <span class="mark">De gewichten en de bias zijn de knoppen</span> waar het leren uit hoofdstuk 3 aan draait.</p>
   <p>De naam komt van de zenuwcellen in je brein, die ook signalen ontvangen en bij genoeg prikkeling zelf een signaal afgeven. De gelijkenis is losjes. Een kunstmatig neuron is een rekensom, geen cel.</p>
 
@@ -307,7 +307,7 @@
     <div class="f">som z = w₁·x₁ + w₂·x₂ + w₃·x₃ + b</div>
     <p>De activatiefunctie in dit lab is de sigmoïde, een S-vormige kromme:</p>
     <div class="f">uitvoer = 1 / (1 + e<sup>−z</sup>)</div>
-    <p>Moderne netwerken gebruiken vaak een nog eenvoudigere activatie, ReLU: alles onder nul wordt nul, de rest blijft wat het is. Het principe is gelijk: zonder zo'n knik zou een netwerk alleen rechte verbanden kunnen leren.</p>
+    <p>Moderne netwerken gebruiken vaak een nog eenvoudigere activatie, ReLU: alles onder nul wordt nul, de rest blijft wat het is. Het principe is gelijk: zonder zo'n bocht of knik zou een netwerk alleen rechte verbanden kunnen leren.</p>
   </div></details>
 
   <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
@@ -345,7 +345,7 @@
           <canvas class="veld" id="net-canvas" width="720" height="720" role="img" aria-label="Vlak met blauwe en oranje punten; de achtergrondkleur toont wat het netwerk op elke plek voorspelt"></canvas>
           <div class="legenda"><span><i class="stip"></i>groep blauw</span><span><i class="stip b"></i>groep oranje</span><span>achtergrond: wat het netwerk daar voorspelt</span></div>
           <label class="row schakel" for="net-strepen"><input type="checkbox" id="net-strepen" checked> Toon de streep van elk neuron</label>
-          <label class="row schakel" for="net-knik"><input type="checkbox" id="net-knik" checked> Activatiefunctie in de verborgen laag (de knik)</label>
+          <label class="row schakel" for="net-knik"><input type="checkbox" id="net-knik" checked> Activatiefunctie in de verborgen laag (de bocht)</label>
           <p class="melding" id="net-uitleg" aria-live="polite"></p>
         </div>
         <div class="stack">
@@ -360,7 +360,7 @@
         </div>
       </div>
     </div>
-    <p class="opdracht"><b>Opdracht.</b> Train eerst de cirkel met één neuron. Het blijft steken: met één rechte streep kun je geen cirkel omsluiten. Kies dan 4 neuronen en train opnieuw. Kijk hoe de vier strepen samen een hok rond de blauwe punten vormen. Probeer daarna de vier vlakken met 2 en met 8 neuronen. Zet tot slot de knik uit en train de cirkel met 8 neuronen. Wat blijft er over van al die neuronen?</p>
+    <p class="opdracht"><b>Opdracht.</b> Train eerst de cirkel met één neuron. Het blijft steken: met één rechte streep kun je geen cirkel omsluiten. Kies dan 4 neuronen en train opnieuw. Kijk hoe de vier strepen samen een hok rond de blauwe punten vormen. Probeer daarna de vier vlakken met 2 en met 8 neuronen. Zet tot slot de activatiefunctie uit en train de cirkel met 8 neuronen. Wat blijft er over van al die neuronen?</p>
     <figcaption>Een echt neuraal netwerk dat ter plekke traint met gradient descent. Elke trainingsronde bekijkt het alle punten, meet de loss en stelt alle gewichten een beetje bij. De startwaarden zijn willekeurig; daarom verloopt elke training net anders.</figcaption>
   </figure>
 
@@ -441,7 +441,7 @@
     <p>Trainen maakt de loss op de voorbeelden steeds kleiner. Het lijkt logisch om daarmee door te gaan tot hij nul is. Maar een model met genoeg knoppen kan elke lijst voorbeelden gewoon <i>onthouden</i>, inclusief toevalligheden en meetfouten. Zo'n model scoort perfect op wat het kent en slaat de plank mis bij alles wat nieuw is. En voor nieuwe gevallen had je het juist nodig.</p></div>
 
   <h2>Het idee</h2>
-  <p>Houd een deel van je voorbeelden achter. Het model traint op de <b>trainingsdata</b> en krijgt de <b>testdata</b> nooit te zien. Na afloop meet je de fout op die testdata. <span class="mark">Alleen dat cijfer zegt iets over de echte wereld.</span></p>
+  <p>Houd een deel van je voorbeelden achter. Het model traint op de <b>trainingsdata</b> en krijgt de <b>testdata</b> nooit te zien. Na afloop meet je de fout op die testdata. <span class="mark">Alleen dat cijfer zegt iets over de echte wereld.</span> Maar let op: kies je met de testdata welk model het beste is, dan heb je ze eigenlijk al gebruikt. Daarom houden ontwikkelaars vaak nog een aparte stapel achter om mee te kiezen, de <b>validatiedata</b>, en meten ze pas helemaal aan het eind op de testdata.</p>
   <ul>
     <li>Is het model te simpel, dan mist het het patroon. Dat heet <b>underfitting</b>: slecht op training én test.</li>
     <li>Is het model te buigzaam, dan volgt het elke toevallige hobbel. Dat heet <b>overfitting</b>: uitstekend op training, slecht op test.</li>
@@ -592,7 +592,7 @@
   <p>Onthoud dit hoofdstuk goed. Embeddings komen terug bij attention (hoofdstuk 11), en ze zijn de motor achter het zoeken in documenten bij RAG (hoofdstuk 14).</p>
 
   <details class="formule"><summary>De formule erachter</summary><div class="f-body">
-    <p>Hoe dicht twee embeddings bij elkaar liggen, meet je meestal met de <b>cosinusgelijkenis</b>: de hoek tussen de twee pijlen vanuit het nulpunt. Wijzen ze dezelfde kant op, dan is de uitkomst 1. Staan ze haaks, dan is die 0.</p>
+    <p>Hoe dicht twee embeddings bij elkaar liggen, meet je meestal met de <b>cosinusgelijkenis</b>, gebaseerd op de hoek tussen de twee pijlen vanuit het nulpunt. Wijzen ze dezelfde kant op, dan is de uitkomst 1. Staan ze haaks, dan is die 0. Wijzen ze precies tegengesteld, dan is die −1.</p>
     <div class="f">gelijkenis(a, b) = (a · b) / (lengte van a × lengte van b)</div>
     <p>Hierin is <code>a · b</code> het inproduct: vermenigvuldig de getallen op dezelfde positie met elkaar en tel alles op.</p>
   </div></details>
@@ -613,7 +613,7 @@
     <p>Leren heeft voorbeelden nodig met het goede antwoord erbij. Voor het spamfilter moest iemand elke mail labelen. Voor een model dat taal moet begrijpen, zou je miljarden zinnen moeten voorzien van uitleg over grammatica, feiten en bedoeling. Dat is onbetaalbaar mensenwerk. Hoe kom je aan genoeg oefenmateriaal zonder dat iemand het hoeft na te kijken?</p></div>
 
   <h2>Het idee</h2>
-  <p>Gebruik tekst die al bestaat en <span class="mark">laat de tekst zelf het antwoord zijn</span>. Dek het laatste woord van een zin af en laat het model raden. Het goede antwoord staat er gewoon. Elke zin op internet, in elk boek en elk artikel wordt zo een oefenopgave, zonder dat er een mens aan te pas komt.</p>
+  <p>Gebruik tekst die al bestaat en <span class="mark">laat de tekst zelf het antwoord zijn</span>. Dek steeds het volgende woord af, op elke plek in de tekst: na «De», na «De hoofdstad», na «De hoofdstad van» … en laat het model raden. Het goede antwoord staat er gewoon. Elke zin op internet, in elk boek en elk artikel wordt zo een oefenopgave, zonder dat er een mens aan te pas komt.</p>
   <p>Die oefening lijkt beperkt, maar ze dwingt tot veel. Om goed te raden wat volgt op «De hoofdstad van Frankrijk is», moet je een feit kennen. Voor «Ze liet het glas vallen en het» moet je iets van zwaartekracht snappen. Voor een goede volgende regel in een gedicht heb je gevoel voor rijm nodig. Wie deze ene taak heel goed leert, heeft onderweg grammatica, kennis en redeneerpatronen opgepikt.</p>
   <p>Het model geeft daarbij nooit één woord terug. Het geeft <b>een kans voor elk token</b> in de woordenlijst. Daarna wordt er één gekozen. Dat token wordt achter de tekst geplakt en het geheel gaat opnieuw het model in. Zo schrijft het token voor token een antwoord.</p>
   <p>Hoe er gekozen wordt, regel je met de <b>temperatuur</b>. Laag: bijna altijd het waarschijnlijkste token, dus voorspelbaar en saai. Hoog: ook onwaarschijnlijke tokens maken kans, dus verrassender en rommeliger. Daarom krijg je op dezelfde vraag niet steeds hetzelfde antwoord.</p>
@@ -662,10 +662,10 @@
 <!-- ======================= 11 ======================= -->
 <section class="view chapter" data-view="attention" data-part="2" data-title="Attention en de transformer" data-vraag="Hoe weet een woord welke andere woorden ertoe doen?" hidden>
   <header class="ch-head"><p class="kicker"></p><h1>Attention en de transformer</h1>
-    <p class="lede">Attention laat elk woord naar alle andere woorden kijken en bepalen welke ertoe doen. Het is de uitvinding uit 2017 waar ChatGPT, Claude en alle andere moderne taalmodellen op gebouwd zijn.</p></header>
+    <p class="lede">Attention laat elk woord naar alle andere woorden kijken en bepalen welke ertoe doen. De transformer, het netwerkontwerp uit 2017 dat attention centraal zet, is de basis van ChatGPT, Claude en vrijwel alle andere moderne taalmodellen.</p></header>
 
   <div class="block probleem"><h2>Voor welk probleem is dit de oplossing?</h2>
-    <p>Het model uit het vorige lab keek één woord terug en raakte de draad kwijt. Betekenis hangt vaak af van woorden die ver weg staan. Neem: «Het dier stak de straat niet over omdat het te moe was.» Waar slaat het tweede «het» op? Op het dier. Verander «moe» in «breed» en het slaat op de straat. Je moet de hele zin overzien om dat te weten.</p>
+    <p>Het model uit het vorige lab keek één woord terug en raakte de draad kwijt. Betekenis hangt vaak af van woorden die ver weg staan. Neem: «Het paard sprong niet over het hek omdat het te moe was.» Waar slaat het laatste «het» op? Op het paard. Verander «moe» in «hoog» en het slaat op het hek. Je moet de hele zin overzien om dat te weten.</p>
     <p>Eerdere taalmodellen lazen een tekst woord voor woord en probeerden alles in één geheugen te proppen. Bij lange teksten vervaagde het begin. Bovendien ging het trainen traag, omdat woord honderd pas aan de beurt was na woord negenennegentig.</p></div>
 
   <h2>Het idee</h2>
@@ -719,14 +719,14 @@
     <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>Waar kijkt een woord naar?</h2></div>
     <div class="lab-body">
       <div class="row"><span class="sub">Laatste deel van de zin</span>
-        <div class="seg" id="att-variant"><button type="button" data-v="moe" aria-pressed="true">… te moe was</button><button type="button" data-v="breed" aria-pressed="false">… te breed was</button></div></div>
+        <div class="seg" id="att-variant"><button type="button" data-v="moe" aria-pressed="true">… te moe was</button><button type="button" data-v="hoog" aria-pressed="false">… te hoog was</button></div></div>
       <div class="row"><span class="sub">Weergave</span>
         <div class="seg" id="att-weergave"><button type="button" data-v="zin" aria-pressed="true">Eén woord</button><button type="button" data-v="tabel" aria-pressed="false">Hele tabel</button></div></div>
       <div class="att" id="att-zin"></div>
       <div class="tabel-wrap" id="att-tabel-wrap" hidden><table class="att-tabel" id="att-tabel"><caption class="sub">Elke rij is een woord; de vakjes zeggen hoeveel procent aandacht het aan de woorden bovenaan geeft</caption></table></div>
       <div class="melding" id="att-msg"></div>
     </div>
-    <p class="opdracht"><b>Opdracht.</b> «moe» is geselecteerd. Wissel tussen «moe» en «breed» en kijk waar de markeerstift heen gaat. Klik daarna op het tweede «het». Waarom twijfelt dat woord nog tussen dier en straat? Zet tot slot de weergave op Hele tabel. Waarom is de rechterbovenhelft leeg?</p>
+    <p class="opdracht"><b>Opdracht.</b> «moe» is geselecteerd. Wissel tussen «moe» en «hoog» en kijk waar de markeerstift heen gaat. Klik daarna op de «het» na «omdat». Waarom twijfelt dat woord nog tussen paard en hek? Zet tot slot de weergave op Hele tabel. Waarom is de rechterbovenhelft leeg?</p>
     <figcaption>Illustratie. De percentages zijn met de hand ingevuld om het principe te tonen; in een echt model zijn ze geleerd, verschillen ze per laag en zijn ze niet altijd zo netjes te lezen. Hoe geler een woord, hoe meer aandacht het krijgt van het geselecteerde woord. Gestreepte woorden komen later in de zin en zijn voor het geselecteerde woord nog niet zichtbaar.</figcaption>
   </figure>
 
@@ -756,6 +756,7 @@
     <p>Een model dat alleen geleerd heeft tekst voort te zetten, is nog geen assistent. Stel het een vraag en het kan net zo goed verdergaan met nóg een vraag, omdat vragen op internet vaak in lijstjes staan. Het weet veel, maar het weet niet dat jij een antwoord wilt, dat het beleefd moet blijven of dat het moet zeggen wanneer het iets niet weet. Hoe maak je van kennis gedrag?</p></div>
 
   <h2>Het idee</h2>
+  <p>Zo’n groot, op heel veel tekst getraind taalmodel heet ook een <b>LLM</b>, van <i>large language model</i>.</p>
   <p><b>Fase 1: voortraining</b> (<i>pretraining</i>). Het model krijgt een enorme hoeveelheid tekst en doet steeds de oefening uit hoofdstuk 10: voorspel het volgende token, meet de fout, stel de gewichten bij. Dit kost weken tot maanden op duizenden gespecialiseerde chips. Hier komt de kennis vandaan. Het resultaat heet een basismodel.</p>
   <p><b>Fase 2: fine-tuning.</b> Het basismodel traint verder, nu op een veel kleinere, zorgvuldig samengestelde verzameling voorbeelden van goed gedrag: een vraag met een behulpzaam antwoord, een schadelijk verzoek met een weigering. Vaak beoordelen mensen daarbij antwoorden, en leert het model wat de voorkeur heeft. <span class="mark">De gewichten zijn dezelfde; ze worden bijgeschaafd.</span></p>
   <p><b>Tijdens gebruik</b> leert het model niets meer. De gewichten staan vast. Wat een aanbieder nog kan doen, is een stuk tekst vóór jouw vraag zetten met instructies: de <b>systeemprompt</b>. Daar gaat het volgende hoofdstuk over.</p>
@@ -779,7 +780,7 @@
   <p>Voorbeelden van goed gedrag uitschrijven is duur. Kiezen is makkelijker: lees twee antwoorden en wijs het betere aan. Daar is een slimme omweg op gebouwd.</p>
   <ol>
     <li><b>Mensen vergelijken.</b> Beoordelaars zien steeds twee antwoorden op dezelfde vraag en kiezen het betere. Dat gebeurt tienduizenden keren.</li>
-    <li><b>Een beloningsmodel leert de smaak.</b> Een apart model leert uit al die keuzes een score te geven: hoe hoger, hoe meer mensen dit antwoord zouden kiezen. Het is gewoon weer gradient descent; de loss is hoe vaak het de keuze van de mens verkeerd voorspelt.</li>
+    <li><b>Een beloningsmodel leert de smaak.</b> Een apart model leert uit al die keuzes een score te geven: hoe hoger, hoe meer mensen dit antwoord zouden kiezen. Het is gewoon weer gradient descent; de loss is groter naarmate het de keuze van de mens slechter voorspelt.</li>
     <li><b>Het taalmodel oefent tegen die score.</b> Het schrijft antwoorden op nieuwe vragen, het beloningsmodel deelt punten uit, en de gewichten schuiven richting antwoorden met veel punten.</li>
   </ol>
   <p>Dit heet <b>RLHF</b>: <i>reinforcement learning from human feedback</i>, leren van menselijke feedback. Het heeft een keerzijde. Het model leert niet wat goed ís, maar wat beoordelaars belonen. Belonen ze stellige antwoorden, dan leert het stellig klinken, ook als het iets niet weet. Belonen ze instemming, dan leert het je naar de mond praten.</p>
@@ -830,7 +831,7 @@
         <text x="170" y="200" text-anchor="middle">aantal parameters</text><text x="170" y="216" text-anchor="middle">elke streep naar rechts is honderd keer zoveel</text>
       </svg>
     </div>
-    <figcaption>Aantal parameters op een logaritmische schaal. Op een gewone schaal zou de bovenste balk onzichtbaar dun zijn. Van nieuwere modellen maken de makers het aantal vaak niet meer bekend.</figcaption>
+    <figcaption>Aantal parameters op een logaritmische schaal. Op een gewone schaal zou de bovenste balk onzichtbaar kort zijn. Van nieuwere modellen maken de makers het aantal vaak niet meer bekend.</figcaption>
   </figure>
 
   <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
@@ -909,13 +910,13 @@
     <p class="lede">RAG zoekt bij elke vraag de relevante stukken tekst op en zet die in de context. Het model hoeft het antwoord dan niet te weten; het hoeft het alleen te lezen.</p></header>
 
   <div class="block probleem"><h2>Voor welk probleem is dit de oplossing?</h2>
-    <p>Een taalmodel weet alleen wat in de trainingsdata stond. Het kent jouw personeelshandboek niet, noch de mail van gisteren of het nieuws van vanochtend. Vraag je ernaar, dan doet het wat het altijd doet: iets waarschijnlijks produceren. Dat is de hallucinatie uit hoofdstuk 10.</p>
+    <p>Een taalmodel weet alleen wat in de trainingsdata stond. Het kent jouw personeelshandboek niet, en ook de mail van gisteren en het nieuws van vanochtend niet. Vraag je ernaar, dan doet het wat het altijd doet: iets waarschijnlijks produceren. Dat is de hallucinatie uit hoofdstuk 10.</p>
     <p>Opnieuw trainen op jouw documenten is duur, traag en morgen alweer verouderd. Alle documenten in de context plakken kan ook niet: het venster is eindig, en elk token kost geld en tijd.</p></div>
 
   <h2>Het idee</h2>
   <p>Plak niet alles in de context, maar alleen <span class="mark">de paar fragmenten die bij deze vraag horen</span>. Dat heet <b>retrieval-augmented generation</b>: genereren, aangevuld met opgehaalde informatie. De stappen:</p>
   <ol>
-    <li><b>Vooraf:</b> knip alle documenten in fragmenten en reken van elk fragment een embedding uit (hoofdstuk 9). Bewaar die in een database.</li>
+    <li><b>Vooraf:</b> knip alle documenten in fragmenten. Een apart embeddingmodel maakt van elk fragment één lijst getallen: hetzelfde idee als in hoofdstuk 9, maar voor een heel stuk tekst. Bewaar die in een database.</li>
     <li><b>Zoeken:</b> komt er een vraag binnen, reken dan ook daarvan een embedding uit en zoek de fragmenten die er het dichtst bij liggen.</li>
     <li><b>Aanvullen:</b> zet die fragmenten samen met de vraag in de prompt.</li>
     <li><b>Genereren:</b> het model schrijft een antwoord op basis van wat het voor zich heeft.</li>
@@ -951,7 +952,7 @@
 
   <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
     <li>RAG haalt bij elke vraag relevante fragmenten op en zet ze in de context.</li>
-    <li>Het zoeken gebeurt met embeddings: fragmenten waarvan de betekenis dicht bij de vraag ligt.</li>
+    <li>Het zoeken gebeurt met embeddings: fragmenten waarvan de betekenis dicht bij de vraag ligt. Vaak combineren systemen dat met gewoon zoeken op woorden.</li>
     <li>De kwaliteit van het antwoord hangt af van wat er gevonden wordt. Verkeerde fragmenten geven verkeerde antwoorden.</li></ul></div>
   <div class="quiz" data-quiz="rag"></div>
 </section>
@@ -1093,7 +1094,7 @@
     <dt>Gradient descent</dt><dd>Leren door kleine stappen te zetten in de richting waarin de loss daalt. <a href="#leren">Hoofdstuk 3</a></dd>
     <dt>Leertempo</dt><dd>De grootte van die stappen. <a href="#leren">Hoofdstuk 3</a></dd>
     <dt>Neuron</dt><dd>Rekeneenheid die invoeren weegt, optelt en door een activatiefunctie haalt. <a href="#neuron">Hoofdstuk 4</a></dd>
-    <dt>Bias</dt><dd>Vast getal in een neuron dat de drempel bepaalt. <a href="#neuron">Hoofdstuk 4</a></dd>
+    <dt>Bias</dt><dd>Eigen getal in een neuron dat bij de som wordt opgeteld en de drempel bepaalt. Wordt ook geleerd. <a href="#neuron">Hoofdstuk 4</a></dd>
     <dt>Laag, deep learning</dt><dd>Een rij neuronen; netwerken met veel lagen heten diep. <a href="#netwerk">Hoofdstuk 5</a></dd>
     <dt>Backpropagation</dt><dd>Algoritme dat de fout terugverdeelt over alle gewichten. <a href="#backpropagation">Hoofdstuk 6</a></dd>
     <dt>Overfitting</dt><dd>Voorbeelden onthouden in plaats van het patroon leren. <a href="#generaliseren">Hoofdstuk 7</a></dd>

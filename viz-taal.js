@@ -284,22 +284,22 @@
 
   /* ---------- 11: attention ---------- */
   lab('attention', () => {
-    const BASIS = ['Het', 'dier', 'stak', 'de', 'straat', 'niet', 'over', 'omdat', 'het', 'te', null, 'was'];
+    const BASIS = ['Het', 'paard', 'sprong', 'niet', 'over', 'het', 'hek', 'omdat', 'het', 'te', null, 'was'];
     /* Causaal: rij i verdeelt zijn aandacht alleen over de woorden 0 … i. Met de hand ingevuld ter illustratie. */
     const RIJ = {
-      0: { 0: 1 }, 1: { 0: 0.45, 1: 0.55 }, 2: { 1: 0.62, 2: 0.25, 0: 0.13 }, 3: { 2: 0.5, 3: 0.35 }, 4: { 3: 0.3, 2: 0.3, 4: 0.25 },
-      5: { 2: 0.55, 5: 0.25 }, 6: { 2: 0.5, 4: 0.2, 5: 0.15 }, 7: { 2: 0.3, 5: 0.25, 7: 0.2 }, 8: { 1: 0.38, 4: 0.34, 7: 0.08, 8: 0.08 }, 9: { 8: 0.35, 9: 0.35 }
+      0: { 0: 1 }, 1: { 0: 0.45, 1: 0.55 }, 2: { 1: 0.62, 2: 0.25, 0: 0.13 }, 3: { 2: 0.55, 3: 0.25 }, 4: { 2: 0.5, 3: 0.15, 4: 0.2 },
+      5: { 4: 0.4, 5: 0.35 }, 6: { 4: 0.3, 5: 0.3, 6: 0.25 }, 7: { 2: 0.3, 3: 0.25, 7: 0.2 }, 8: { 1: 0.38, 6: 0.34, 7: 0.08, 8: 0.08 }, 9: { 8: 0.35, 9: 0.35 }
     };
     const VAR = {
       moe: { 10: { 1: 0.5, 8: 0.22, 9: 0.08, 10: 0.08 }, 11: { 10: 0.3, 1: 0.28, 8: 0.2 } },
-      breed: { 10: { 4: 0.52, 8: 0.2, 9: 0.08, 10: 0.08 }, 11: { 10: 0.3, 4: 0.28, 8: 0.2 } }
+      hoog: { 10: { 6: 0.52, 8: 0.2, 9: 0.08, 10: 0.08 }, 11: { 10: 0.3, 6: 0.28, 8: 0.2 } }
     };
     const WAAROM = {
       0: 'Het eerste woord heeft niets om naar terug te kijken. Al zijn aandacht gaat naar zichzelf.',
-      2: '«stak» zoekt wie er iets doet en vindt «dier».',
-      8: 'Op deze plek bestaan «te», «' + '{v}' + '» en «was» nog niet. «het» kan dus niet weten waar het naar verwijst: dier en straat krijgen ongeveer evenveel aandacht.',
-      'moe:10': 'Pas hier valt de beslissing. «moe» zoekt wie er moe is en kijkt vooral naar «dier», en naar «het», dat ernaar verwijst. Een dier kan moe zijn, een straat niet.',
-      'breed:10': 'Pas hier valt de beslissing. «breed» zoekt wat er breed is en kijkt vooral naar «straat». Een straat kan breed zijn, een dier zelden.',
+      2: '«sprong» zoekt wie er iets doet en vindt «paard».',
+      8: 'Op deze plek bestaan «te», «' + '{v}' + '» en «was» nog niet. «het» kan dus niet weten waar het naar verwijst: paard en hek krijgen ongeveer evenveel aandacht.',
+      'moe:10': 'Pas hier valt de beslissing. «moe» zoekt wie er moe is en kijkt vooral naar «paard», en naar «het», dat ernaar verwijst. Een paard kan moe zijn, een hek niet.',
+      'hoog:10': 'Pas hier valt de beslissing. «hoog» zoekt wat er te hoog is en kijkt vooral naar «hek». Een hek kan te hoog zijn om overheen te springen.',
       11: 'Het laatste woord haalt zijn informatie bij «{v}» en bij waar dat over ging.'
     };
     let variant = 'moe', focus = 10, weergave = 'zin';

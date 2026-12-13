@@ -119,16 +119,23 @@
     qs.forEach((q, i) => {
       const fb = h('p', { class: 'q-fb', 'aria-live': 'polite' });
       const opts = h('div', { class: 'q-opts' });
-      const knoppen = q.a.map((t, j) => {
+      // vaste, maar per vraag andere volgorde: de plek van het goede antwoord verraadt niets
+      let zaad = 7; for (const ch of v + ':' + i) zaad = (zaad * 31 + ch.charCodeAt(0)) % 2147483647;
+      const r = rng(zaad + 1), volgorde = q.a.map((t, j) => j);
+      for (let k = volgorde.length - 1; k > 0; k--) { const m = Math.floor(r() * (k + 1)); const t = volgorde[k]; volgorde[k] = volgorde[m]; volgorde[m] = t; }
+      const knoppen = [];
+      volgorde.forEach(j => {
+        const t = q.a[j];
         const b = h('button', { class: 'opt', type: 'button', text: t });
+        b.dataset.j = j;
         b.addEventListener('click', () => {
           if (j === q.c) { goed(); state.quiz[v + ':' + i] = true; save(); bouwNav(); eind(); }
           else { b.classList.add('fout'); b.disabled = true; fb.className = 'q-fb fout'; fb.textContent = 'Nog niet. Kijk nog eens naar de uitleg hierboven en probeer een ander antwoord.'; }
         });
-        opts.appendChild(b); return b;
+        opts.appendChild(b); knoppen.push(b);
       });
       function goed() {
-        knoppen.forEach((b, j) => { b.disabled = true; if (j === q.c) b.classList.add('goed'); });
+        knoppen.forEach(b => { b.disabled = true; if (+b.dataset.j === q.c) b.classList.add('goed'); });
         fb.className = 'q-fb goed'; fb.textContent = q.why;
       }
       el.appendChild(h('div', { class: 'q' }, [h('p', { class: 'q-t' }, [h('span', { class: 'q-n', text: (i + 1) + '.' }), h('span', { text: q.q })]), opts, fb]));
