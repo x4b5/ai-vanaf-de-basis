@@ -18,7 +18,7 @@ Wie de wiskunde wil zien, klapt het blok *De formule erachter* open.
 | 3 · Erbovenop bouwen | het contextvenster dat volloopt, een prompt in lagen opbouwen, zoeken op woorden tegenover zoeken op betekenis (RAG), een agent die denkt, doet, kijkt en een fout herstelt, en een oefening: welke techniek past bij welk probleem? |
 
 Het slothoofdstuk laat je problemen aan hun oplossing koppelen, zet alle vijftien onder elkaar, ontkracht zes veelgehoorde
-misverstanden over AI, wijst bronnen aan om verder te leren en heeft een herhaaltoets die vragen die je
+misverstanden over AI, zet alle samenvattingen op een rij als spiekbriefje, wijst bronnen aan om verder te leren en heeft een herhaaltoets die vragen die je
 eerder fout had vaker terug laat komen.
 
 De hoofdstukken 8 tot en met 15 sluiten af met een vraag die je aan een echte chatbot kunt stellen,

@@ -529,3 +529,19 @@ h1[tabindex="-1"]:focus { outline: none; }
 .kaart:hover .k-icoon { color: var(--ink); }
 .kicker-icoon { display: inline-block; width: 18px; height: 18px; vertical-align: -4px; margin-right: 8px; color: var(--accent); }
 .kicker-icoon svg { width: 100%; height: 100%; display: block; }
+
+/* spiekbriefje: alle «Dit weet je nu»-lijsten */
+.view > .spiek { max-width: 680px; display: flex; flex-direction: column; gap: 8px; }
+.spiek .row { margin-bottom: 4px; }
+details.spiek-hfst { border: 1.5px solid var(--line); border-radius: 8px; background: var(--surface); }
+details.spiek-hfst[open] { border-color: var(--ink); box-shadow: 3px 3px 0 var(--good); }
+details.spiek-hfst summary { cursor: pointer; padding: 10px 14px; font-family: var(--display); font-weight: 600; line-height: 1.35; display: flex; gap: 10px; align-items: baseline; }
+details.spiek-hfst summary .nr { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); min-width: 1.6em; }
+details.spiek-hfst ul { margin: 0; padding: 0 16px 6px 42px; display: flex; flex-direction: column; gap: 6px; font-size: 0.95rem; line-height: 1.5; }
+.spiek-link { display: inline-block; margin: 4px 0 12px 42px; font-size: 0.88rem; }
+@media print { .spiek .row, .spiek-link { display: none; } details.spiek-hfst { break-inside: avoid; box-shadow: none; } }
+details.spiek-hfst summary { list-style: none; }
+details.spiek-hfst summary::-webkit-details-marker { display: none; }
+details.spiek-hfst summary::after { content: '▾'; margin-left: auto; color: var(--muted); font-family: var(--body); transition: transform .15s; }
+details.spiek-hfst[open] summary::after { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { details.spiek-hfst summary::after { transition: none; } }

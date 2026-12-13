@@ -243,6 +243,30 @@
     'embeddings': 'Embeddings', 'volgend-woord': 'Het volgende token voorspellen', 'attention': 'Attention', 'training': 'Fine-tuning en RLHF',
     'context': 'Het contextvenster', 'rag': 'RAG', 'agents': 'Tools en een agent'
   };
+  /* spiekbriefje: alle «Dit weet je nu»-lijsten per hoofdstuk, opgehaald uit de hoofdstukken zelf */
+  function spiekbriefje() {
+    const box = $('#spiek');
+    if (!box) return;
+    const items = [];
+    hoofdstukken.forEach(c => {
+      const ul = $('.onthoud ul', c.el);
+      if (!ul || c.id === 'overzicht') return;
+      const det = h('details', { class: 'spiek-hfst' }, [
+        h('summary', {}, [h('span', { class: 'nr', text: c.nr }), document.createTextNode(c.titel)]),
+        ul.cloneNode(true),
+        h('a', { class: 'spiek-link', href: '#' + c.id, text: 'Naar hoofdstuk ' + c.nr + ' →' })]);
+      items.push(det);
+    });
+    const knop = h('button', { type: 'button', class: 'btn', text: 'Alles openklappen' });
+    knop.addEventListener('click', () => {
+      const open = items.some(d => !d.open);
+      items.forEach(d => { d.open = open; });
+      knop.textContent = open ? 'Alles dichtklappen' : 'Alles openklappen';
+    });
+    box.appendChild(h('div', { class: 'row' }, [knop]));
+    items.forEach(d => box.appendChild(d));
+  }
+
   /* oefening: koppel vijf willekeurige problemen aan hun oplossing */
   function koppel() {
     const box = $('#koppel');
@@ -304,7 +328,7 @@
     const plat = t => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
     const blokken = [];
     hoofdstukken.forEach(c => $$('p, li, dd, dt, h1, h2, figcaption', c.el).forEach(el => {
-      if (el.closest('.lab-body, .quiz, .pager, .vooruit, .herhaal, .koppel')) return;
+      if (el.closest('.lab-body, .quiz, .pager, .vooruit, .herhaal, .koppel, .spiek')) return;
       const t = el.textContent.replace(/\s+/g, ' ').trim();
       if (t) blokken.push({ c, el, t, p: plat(t) });
     }));
@@ -540,6 +564,7 @@
         h('a', { class: 'btn primair', href: '#' + (volgende ? volgende.id : 'start'), text: volgende ? volgende.nr + '. ' + volgende.titel + ' →' : 'Terug naar het leerpad' })]));
     });
     $$('.quiz').forEach(bouwQuiz);
+    spiekbriefje();
     termen();
     herhaaltoets();
     keten();
@@ -570,8 +595,8 @@
       else if (i >= 0) location.hash = i > 0 ? hoofdstukken[i - 1].id : 'start';
     });
     // bij printen: formuleblokken openklappen
-    window.addEventListener('beforeprint', () => $$('details.formule').forEach(d => { d.dataset.wasOpen = d.open ? '1' : ''; d.open = true; }));
-    window.addEventListener('afterprint', () => $$('details.formule').forEach(d => { d.open = d.dataset.wasOpen === '1'; }));
+    window.addEventListener('beforeprint', () => $$('details.formule, details.spiek-hfst').forEach(d => { d.dataset.wasOpen = d.open ? '1' : ''; d.open = true; }));
+    window.addEventListener('afterprint', () => $$('details.formule, details.spiek-hfst').forEach(d => { d.open = d.dataset.wasOpen === '1'; }));
     const herteken = () => { const a = actief[huidige()]; if (a) a.forEach(l => l && l.redraw && l.redraw()); };
     if (window.matchMedia) {
       const mq = window.matchMedia('(prefers-color-scheme: dark)');
