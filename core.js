@@ -144,6 +144,83 @@
     eind();
   }
 
+
+  /* ------- vaktermen: eerste vermelding per hoofdstuk is aanklikbaar ------- */
+  // [patroon, plek in de woordenlijst (dl.woorden in het laatste hoofdstuk)]
+  const TERMEN = [
+    [/\b(parameters?|gewichten|gewicht)\b/i, 0], [/\b(loss)\b/i, 1], [/\b(gradient descent)\b/i, 2], [/\b(leertempo)\b/i, 3],
+    [/\b(neuronen|neuron)\b/i, 4], [/\b(bias)\b/i, 5], [/\b(deep learning)\b/i, 6], [/\b(backpropagation)\b/i, 7],
+    [/\b(overfitting)\b/i, 8], [/\b(tokens?)\b/i, 9], [/\b(embeddings?|vectoren|vector)\b/i, 10], [/\b(temperatuur)\b/i, 11],
+    [/\b(hallucinaties|hallucinatie|hallucineren|hallucineert)\b/i, 12], [/\b(attention)\b/i, 13], [/\b(transformers?)\b/i, 14],
+    [/\b(LLM's|LLM)\b/, 15], [/\b(voortraining|fine-tuning)\b/i, 16], [/\b(contextvenster)\b/i, 17], [/\b(systeemprompt|prompts?)\b/i, 18],
+    [/\b(RAG)\b/, 19], [/\b(agents?|tools?)\b/i, 20]
+  ];
+  let uitlegBox = null, uitlegKnop = null;
+  function sluitUitleg() {
+    if (!uitlegBox) return;
+    uitlegBox.parentNode.removeChild(uitlegBox); uitlegBox = null;
+    if (uitlegKnop) uitlegKnop.setAttribute('aria-expanded', 'false');
+    uitlegKnop = null;
+  }
+  function toonUitleg(knop, woord) {
+    const zelfde = uitlegKnop === knop;
+    sluitUitleg();
+    if (zelfde) return;
+    const link = woord.dd.querySelector('a');
+    uitlegBox = h('div', { class: 'term-uitleg', id: 'term-uitleg', role: 'note' }, [
+      h('b', { text: woord.dt }), h('p', { text: woord.tekst }),
+      link ? h('a', { href: link.getAttribute('href'), text: 'Uitgelegd in ' + link.textContent.toLowerCase() + ' →' }) : null
+    ].filter(Boolean));
+    document.body.appendChild(uitlegBox);
+    const r = knop.getBoundingClientRect(), bw = uitlegBox.offsetWidth;
+    const links = Math.max(window.scrollX + 8, Math.min(r.left + window.scrollX, window.scrollX + document.documentElement.clientWidth - bw - 8));
+    uitlegBox.style.left = links + 'px';
+    uitlegBox.style.top = (r.bottom + window.scrollY + 6) + 'px';
+    knop.setAttribute('aria-expanded', 'true');
+    uitlegKnop = knop;
+  }
+  function termen() {
+    const dl = $('dl.woorden');
+    if (!dl) return;
+    const woorden = $$('dt', dl).map(dt => {
+      const dd = dt.nextElementSibling, kopie = dd.cloneNode(true), a = dd.querySelector('a');
+      $$('a', kopie).forEach(x => x.parentNode.removeChild(x));
+      return { dt: dt.textContent, dd, tekst: kopie.textContent.trim(), thuis: a ? a.getAttribute('href').slice(1) : '' };
+    });
+    hoofdstukken.forEach(c => {
+      if (c.id === 'overzicht') return;
+      const gehad = new Set();
+      $$('p, li', c.el).forEach(blok => {
+        if (blok.closest('.lab, .quiz, .ch-head, .pager, dl, table, figcaption, .route')) return;
+        const loper = document.createTreeWalker(blok, NodeFilter.SHOW_TEXT, {
+          acceptNode: n => n.parentElement.closest('a, b, strong, button, code, .term') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
+        });
+        const knopen = []; while (loper.nextNode()) knopen.push(loper.currentNode);
+        knopen.forEach(node => {
+          let rest = node;
+          for (let k = 0; k < TERMEN.length && rest; k++) {
+            const re = TERMEN[k][0], i = TERMEN[k][1], w = woorden[i];
+            if (!w || gehad.has(i) || w.thuis === c.id) continue;
+            const m = re.exec(rest.nodeValue);
+            if (!m) continue;
+            gehad.add(i);
+            const na = rest.splitText(m.index), daarna = na.splitText(m[1].length);
+            const knop = h('button', { type: 'button', class: 'term', 'aria-expanded': 'false', 'aria-controls': 'term-uitleg', text: m[1] });
+            knop.addEventListener('click', e => { e.stopPropagation(); toonUitleg(knop, w); });
+            na.parentNode.replaceChild(knop, na);
+            // verder zoeken in de tekst na deze term (het stuk ervoor is al doorzocht op deze termen)
+            rest = daarna.nodeValue ? daarna : null;
+            k = -1;
+          }
+        });
+      });
+    });
+    document.addEventListener('click', e => { if (uitlegBox && !uitlegBox.contains(e.target)) sluitUitleg(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && uitlegBox) { const k = uitlegKnop; sluitUitleg(); if (k) k.focus(); } });
+    window.addEventListener('hashchange', sluitUitleg);
+    window.addEventListener('resize', sluitUitleg);
+  }
+
   function toon() {
     const v = huidige();
     Object.keys(actief).forEach(k => { if (k !== v) actief[k].forEach(l => l && l.stop && l.stop()); });
@@ -171,6 +248,7 @@
         h('a', { class: 'btn primair', href: '#' + (volgende ? volgende.id : 'start'), text: volgende ? volgende.nr + '. ' + volgende.titel + ' →' : 'Terug naar het leerpad' })]));
     });
     $$('.quiz').forEach(bouwQuiz);
+    termen();
     bouwNav();
     $('#nav-toggle').addEventListener('click', () => {
       const open = $('#rail').classList.toggle('open');
