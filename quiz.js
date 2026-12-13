@@ -70,7 +70,10 @@ window.QUIZ = {
       why: 'Juist. Eerst een voorspelling maken, dan de fout bepalen, die terugverdelen en ten slotte de gewichten aanpassen.' },
     { q: 'Een gewicht droeg nauwelijks bij aan een foute uitkomst. Wat gebeurt ermee?',
       a: ['Het wordt net zo sterk aangepast als de rest, want alle gewichten krijgen dezelfde stap.', 'Het wordt maar een klein beetje aangepast.', 'Het wordt verwijderd uit het netwerk.'], c: 1,
-      why: 'Klopt. De aanpassing is evenredig met het aandeel in de fout. Weinig schuld, weinig verandering.' }
+      why: 'Klopt. De aanpassing is evenredig met het aandeel in de fout. Weinig schuld, weinig verandering.' },
+    { q: 'Krijgt de verbinding die het dichtst bij de uitvoer zit altijd de meeste schuld?',
+      a: ['Ja, want de fout wordt aan het eind gemeten en wordt bij elke laag terug kleiner.', 'Nee. Een verbinding krijgt schuld naar hoeveel ze aan de fout bijdroeg, waar ze ook zit.', 'Nee. Juist de verbindingen bij de invoer krijgen de meeste schuld, omdat alles daar begint.'], c: 1,
+      why: 'Precies. In de keuken was de bouillon de boosdoener, niet de ober. Backpropagation rekent per verbinding uit hoe sterk de fout ervan afhangt.' },
   ],
   'generaliseren': [
     { q: 'Een model scoort 99% op de trainingsdata en 60% op nieuwe data. Wat is er aan de hand?',
@@ -81,7 +84,10 @@ window.QUIZ = {
       why: 'Ja. Alleen een cijfer op ongeziene data zegt iets over hoe het model zich in de praktijk houdt.' },
     { q: 'In het lab overfit het buigzaamste model op 10 punten. Wat gebeurt er als je het 40 oefenpunten geeft?',
       a: ['Het overfit nog erger, want met 40 punten is er ook meer ruis om te onthouden.', 'Het kan niet meer door alle punten tegelijk, dus volgt het meer het patroon.', 'Niets: hoe buigzaam een model is, hangt af van het model en niet van de hoeveelheid data.'], c: 1,
-      why: 'Klopt. Meer voorbeelden maken toevalligheden onmogelijk om allemaal te volgen. Daarom helpt meer data tegen overfitting.' }
+      why: 'Klopt. Meer voorbeelden maken toevalligheden onmogelijk om allemaal te volgen. Daarom helpt meer data tegen overfitting.' },
+    { q: 'Je hebt 100 huizen met hun prijs. Hoe meet je eerlijk of je model ook nieuwe huizen goed voorspelt?',
+      a: ['Train op alle 100 huizen en kijk hoe klein de fout op diezelfde 100 wordt.', 'Train op 80 huizen en meet de fout op de 20 die het model nooit zag.', 'Train op alle 100 en vraag het model hoe zeker het is van elke voorspelling.'], c: 1,
+      why: 'Precies. Alleen de fout op huizen die het model niet kende, zegt iets over nieuwe gevallen.' },
   ],
   'tokens': [
     { q: 'Waarom knippen taalmodellen tekst in woorddelen en niet in hele woorden?',
@@ -165,7 +171,10 @@ window.QUIZ = {
       why: 'Precies. Je stuurt het model met de tekst die je het geeft. Iets anders heeft het niet.' },
     { q: 'In het prompt-lab schreef het model zonder context dat het pakket «morgen bezorgd» wordt. Waar komt dat vandaan?',
       a: ['Het model heeft de bezorgstatus van het pakket online opgezocht.', 'Zo’n zin staat vaak in antwoorden van klantenservices, dus klinkt hij waarschijnlijk.', 'Het model gokt bewust iets geruststellends, omdat het wil dat de klant tevreden is.'], c: 1,
-      why: 'Juist. Ontbrekende feiten vult het model aan met wat gemiddeld waarschijnlijk is. Geef de feiten mee in de context, dan hoeft het niet te gokken.' }
+      why: 'Juist. Ontbrekende feiten vult het model aan met wat gemiddeld waarschijnlijk is. Geef de feiten mee in de context, dan hoeft het niet te gokken.' },
+    { q: 'Je vertelt een chatbot je lievelingskleur. In een nieuw gesprek weet hij die nog. Hoe kan dat?',
+      a: ['De app heeft het feit bewaard en zet het ongemerkt terug in de context van het nieuwe gesprek.', 'Het model heeft van jouw gesprek geleerd: zijn gewichten zijn daarna een klein beetje bijgesteld.', 'Het model herkent je aan je schrijfstijl en haalt je kleur uit wat het tijdens de training zag.'], c: 0,
+      why: 'Precies. Tijdens gebruik staan de gewichten vast. Een geheugenfunctie werkt via de context: de app plakt bewaarde feiten er weer in.' },
   ],
   'rag': [
     { q: 'Voor welk probleem is RAG de oplossing?',
