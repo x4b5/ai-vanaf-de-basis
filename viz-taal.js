@@ -3,6 +3,16 @@
   'use strict';
   const { $, $$, svg, h, rng, nl, reduced, lab, seg, smal } = AI;
 
+  // de veertig zinnetjes waarop het mini-taalmodel (hfst 10) en de contextburen (hfst 9) leren
+  const ZINNEN40 = ['de kat zit op de mat', 'de kat slaapt op de bank', 'de hond ligt op de mat', 'de hond rent door de tuin', 'de kat rent door het huis',
+    'het kind speelt in de tuin', 'het kind leest een boek', 'de vrouw leest een boek op de bank', 'de man drinkt koffie in de tuin', 'de vrouw drinkt thee in het huis',
+    'de hond ziet de kat', 'de kat ziet de vogel', 'de vogel zit in de boom', 'de vogel zingt in de tuin', 'het kind ziet de hond',
+    'de man fietst naar het werk', 'de vrouw fietst naar de stad', 'het kind loopt naar school', 'de hond loopt naar de man', 'de kat loopt naar het kind',
+    'de man leest de krant', 'de zon schijnt in de tuin', 'de zon schijnt op het huis', 'de boom staat in de tuin', 'het boek ligt op de bank',
+    'de krant ligt op de mat', 'de man zit op de bank', 'de vrouw zit in de tuin', 'het kind slaapt in het huis', 'de hond slaapt op de bank',
+    'de vogel ziet de zon', 'de kat drinkt melk', 'het kind drinkt melk in de tuin', 'de man ziet de vrouw', 'de vrouw ziet het kind',
+    'de fiets staat in de tuin', 'de man fietst door de stad', 'de hond rent naar de boom', 'het kind speelt met de hond', 'de kat speelt met het kind'];
+
   /* ---------- 8: tokenizer ---------- */
   lab('tokens', () => {
     const VOCAB = ('de het een en van is in op te dat die voor met niet zijn er aan om ook als maar bij of uit nog naar dan wat hoe wel kan ik je we ze hij zij dit ' +
@@ -159,16 +169,46 @@
     kies('kat');
   });
 
+  /* ---------- 9b: buren uit de context ---------- */
+  lab('embeddings', () => {
+    const LIDW = new Set(['de', 'het', 'een']);
+    const WOORDEN = ['kat', 'hond', 'vogel', 'man', 'vrouw', 'kind', 'tuin', 'huis', 'bank', 'mat', 'koffie', 'thee', 'melk', 'boek', 'krant'];
+    // tel voor elk woord welke woorden er binnen twee plaatsen naast staan (lidwoorden tellen niet mee)
+    const ctx = {};
+    ZINNEN40.forEach(z => {
+      const w = z.split(' ');
+      w.forEach((a, i) => {
+        if (LIDW.has(a)) return;
+        for (let j = Math.max(0, i - 2); j <= Math.min(w.length - 1, i + 2); j++) {
+          if (j === i || LIDW.has(w[j])) continue;
+          const t = ctx[a] = ctx[a] || {}; t[w[j]] = (t[w[j]] || 0) + 1;
+        }
+      });
+    });
+    const cos = (a, b) => { let d = 0, na = 0, nb = 0; for (const k in a) { na += a[k] * a[k]; if (b[k]) d += a[k] * b[k]; } for (const k in b) nb += b[k] * b[k]; return d / Math.sqrt(na * nb); };
+    const kies = $('#cb-woorden');
+    WOORDEN.forEach(w => kies.appendChild(h('button', { type: 'button', 'data-v': w, 'aria-pressed': w === 'kat' ? 'true' : 'false', text: w })));
+    function render(w) {
+      const eigen = ctx[w], buren = Object.keys(eigen).sort((a, b) => eigen[b] - eigen[a] || a.localeCompare(b, 'nl'));
+      const bz = $('#cb-buur'); bz.textContent = '';
+      buren.slice(0, 10).forEach(b => bz.appendChild(h('span', { class: 'cb-chip', text: b + ' ×' + eigen[b] })));
+      if (buren.length > 10) bz.appendChild(h('span', { class: 'sub', text: '+ ' + (buren.length - 10) + ' andere' }));
+      const lijst = WOORDEN.filter(x => x !== w).map(x => ({ x, s: cos(eigen, ctx[x]) })).sort((a, b) => b.s - a.s).slice(0, 4);
+      const ol = $('#cb-lijkt'); ol.textContent = '';
+      lijst.forEach(r => {
+        const gedeeld = Object.keys(eigen).filter(k => ctx[r.x][k]).sort((a, b) => Math.min(eigen[b], ctx[r.x][b]) - Math.min(eigen[a], ctx[r.x][a])).slice(0, 4);
+        const balk = h('span', { class: 'cb-balk' }, [h('i')]); balk.firstChild.style.width = Math.round(r.s * 100) + '%';
+        ol.appendChild(h('li', null, [h('b', { text: r.x }), balk, h('span', { class: 'b-getal', text: Math.round(r.s * 100) + '%' }),
+          h('span', { class: 'cb-ged', text: gedeeld.length ? 'samen in de buurt van: ' + gedeeld.join(', ') : 'geen gedeelde buren' })]));
+      });
+      $('#cb-msg').textContent = '«' + w + '» lijkt het meest op «' + lijst[0].x + '». Niemand heeft dat verteld: ze komen in dezelfde soort zinnen voor, naast dezelfde woorden. Precies die overeenkomst maakt hun lijstjes getallen gelijk.';
+    }
+    render(seg(kies, render));
+  });
+
   /* ---------- 10: volgend woord ---------- */
   lab('volgend-woord', () => {
-    const CORPUS = ['de kat zit op de mat', 'de kat slaapt op de bank', 'de hond ligt op de mat', 'de hond rent door de tuin', 'de kat rent door het huis',
-      'het kind speelt in de tuin', 'het kind leest een boek', 'de vrouw leest een boek op de bank', 'de man drinkt koffie in de tuin', 'de vrouw drinkt thee in het huis',
-      'de hond ziet de kat', 'de kat ziet de vogel', 'de vogel zit in de boom', 'de vogel zingt in de tuin', 'het kind ziet de hond',
-      'de man fietst naar het werk', 'de vrouw fietst naar de stad', 'het kind loopt naar school', 'de hond loopt naar de man', 'de kat loopt naar het kind',
-      'de man leest de krant', 'de zon schijnt in de tuin', 'de zon schijnt op het huis', 'de boom staat in de tuin', 'het boek ligt op de bank',
-      'de krant ligt op de mat', 'de man zit op de bank', 'de vrouw zit in de tuin', 'het kind slaapt in het huis', 'de hond slaapt op de bank',
-      'de vogel ziet de zon', 'de kat drinkt melk', 'het kind drinkt melk in de tuin', 'de man ziet de vrouw', 'de vrouw ziet het kind',
-      'de fiets staat in de tuin', 'de man fietst door de stad', 'de hond rent naar de boom', 'het kind speelt met de hond', 'de kat speelt met het kind'];
+    const CORPUS = ZINNEN40;
     const alles = ['.'].concat(CORPUS.join(' . ').split(' '), ['.']);
     const een = {}, twee = {}, ZINNEN = new Set(CORPUS);
     const tel = (tab, k, v) => { (tab[k] = tab[k] || {})[v] = (tab[k][v] || 0) + 1; };

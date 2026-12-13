@@ -94,7 +94,10 @@ window.QUIZ = {
       why: 'Ja. Ze beginnen willekeurig en schuiven tijdens het trainen naar plekken die het voorspellen makkelijker maken.' },
     { q: 'Wat zegt het dat koning − man + vrouw vlak bij koningin uitkomt?',
       a: ['Dat het model een woordenboek heeft geraadpleegd.', 'Dat een richting in de ruimte een betekenisverschil kan vastleggen, hier mannelijk naar vrouwelijk.', 'Dat de woorden alfabetisch geordend zijn.'], c: 1,
-      why: 'Klopt. Verbanden tussen woorden worden richtingen, en daar kun je mee rekenen.' }
+      why: 'Klopt. Verbanden tussen woorden worden richtingen, en daar kun je mee rekenen.' },
+    { q: 'In het lab vond de computer dat «koffie» op «thee» lijkt. Hoe kwam hij daarop?',
+      a: ['Iemand heeft ze in dezelfde categorie gezet.', 'Ze lijken op elkaar qua spelling.', 'Ze staan in de zinnen naast dezelfde woorden, zoals «drinkt»; woorden met hetzelfde gezelschap krijgen gelijkende getallen.'], c: 2,
+      why: 'Juist. Betekenis komt hier uit gebruik: je kent een woord aan de woorden eromheen.' }
   ],
   'volgend-woord': [
     { q: 'Wat geeft een taalmodel terug bij elke stap?',

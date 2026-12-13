@@ -571,6 +571,21 @@
     <figcaption>Een getekende illustratie in twee dimensies. De plekken zijn met de hand gekozen om het principe te laten zien; in een echt model zijn ze geleerd en zijn er honderden tot duizenden dimensies.</figcaption>
   </figure>
 
+  <h2>Waar komen die plekken vandaan?</h2>
+  <p>Je kent een woord aan het gezelschap dat het houdt. «Kat» en «hond» staan in dezelfde soort zinnen: ze slapen op de bank, rennen door de tuin, zien de vogel. Een model dat het volgende woord moet voorspellen (hoofdstuk 10), heeft er dus baat bij om ze bijna dezelfde getallen te geven. Wat het leert over wat er na «kat» komt, geldt dan ook grotendeels voor «hond». Zo schuiven woorden met hetzelfde gezelschap tijdens het trainen vanzelf naar elkaar toe.</p>
+
+  <figure class="lab">
+    <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>Ken een woord aan zijn buren</h2></div>
+    <div class="lab-body">
+      <div class="seg" id="cb-woorden" aria-label="Kies een woord"></div>
+      <div class="readout"><span class="sub">De buurwoorden: wat staat er binnen twee plaatsen naast dit woord, in veertig zinnetjes?</span><div class="row cb-chips" id="cb-buur"></div></div>
+      <div class="readout"><span class="sub">Welke woorden hebben het meest hetzelfde gezelschap?</span><ol class="cb-lijst" id="cb-lijkt"></ol></div>
+      <p class="melding" id="cb-msg" aria-live="polite"></p>
+    </div>
+    <p class="opdracht"><b>Opdracht.</b> Bekijk de buurwoorden van «kat» en daarna die van «hond». Kies dan «koffie» en «boek». Welke paren vindt de computer, alleen door te tellen wat ernaast staat?</p>
+    <figcaption>Dit is echt uitgerekend op dezelfde veertig zinnetjes als het taalmodel in hoofdstuk 10. Elk woord krijgt als lijstje getallen de tellingen van zijn buurwoorden; de score is de cosinusgelijkenis van die lijstjes. Lidwoorden tellen niet mee. Een echt model leert compactere embeddings via het voorspellen zelf, maar het effect is hetzelfde.</figcaption>
+  </figure>
+
   <p>Onthoud dit hoofdstuk goed. Embeddings komen terug bij attention (hoofdstuk 11), en ze zijn de motor achter het zoeken in documenten bij RAG (hoofdstuk 14).</p>
 
   <details class="formule"><summary>De formule erachter</summary><div class="f-body">
