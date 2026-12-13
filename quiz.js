@@ -73,7 +73,7 @@ window.QUIZ = {
       why: 'Klopt. De aanpassing is evenredig met het aandeel in de fout. Weinig schuld, weinig verandering.' },
     { q: 'Krijgt de verbinding die het dichtst bij de uitvoer zit altijd de meeste schuld?',
       a: ['Ja, want de fout wordt aan het eind gemeten en wordt bij elke laag terug kleiner.', 'Nee. Een verbinding krijgt schuld naar hoeveel ze aan de fout bijdroeg, waar ze ook zit.', 'Nee. Juist de verbindingen bij de invoer krijgen de meeste schuld, omdat alles daar begint.'], c: 1,
-      why: 'Precies. In de keuken was de bouillon de boosdoener, niet de ober. Backpropagation rekent per verbinding uit hoe sterk de fout ervan afhangt.' },
+      why: 'Precies. In het restaurant was de bouillon de boosdoener, niet de ober. Backpropagation rekent per verbinding uit hoe sterk de fout ervan afhangt.' },
   ],
   'generaliseren': [
     { q: 'Een model scoort 99% op de trainingsdata en 60% op nieuwe data. Wat is er aan de hand?',
