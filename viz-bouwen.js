@@ -262,4 +262,70 @@
     seg($('#ag-scenario'), v => { SC = SCENARIO[v]; STAPPEN = SC.stappen; n = 1; render(); });
     n = 1; render();
   });
+
+  /* ---------- 16: welke techniek past? ---------- */
+  lab('overzicht', () => {
+    const box = $('#kz');
+    if (!box) return;
+    const NAAM = ['Betere prompt', 'RAG', 'Fine-tuning', 'Agent met tools'];
+    const WAT = [
+      'Een betere prompt helpt als het model de kennis en de vaardigheid al heeft, maar niet snapt wat je wilt.',
+      'RAG helpt als het model informatie mist die ergens in documenten staat.',
+      'Fine-tuning verandert het gedrag blijvend, maar vraagt duizenden goede voorbeelden en is geen goede manier om feiten toe te voegen.',
+      'Een agent met tools helpt als er iets gedaan, opgezocht of uitgerekend moet worden, vaak in meerdere stappen.'
+    ];
+    const SIT = [
+      { t: 'Je chatbot geeft lange lappen tekst, terwijl je steeds een lijstje van drie punten wilt.', c: 0,
+        u: 'Het model kan prima lijstjes maken; het weet alleen niet dat jij dat wilt. Zeg het in de prompt, liefst met een voorbeeld.' },
+      { t: 'Medewerkers willen vragen stellen over jullie eigen personeelshandboek: 300 pagina’s, elke maand bijgewerkt.', c: 1,
+        u: 'Het handboek zat niet in de trainingsdata en verandert steeds. Zoek bij elke vraag de juiste passages op en zet ze in de context.' },
+      { t: 'Een assistent moet een vergaderruimte vinden die donderdag vrij is, en die meteen reserveren.', c: 3,
+        u: 'Hier moet iets gebeuren in de echte wereld: agenda’s bekijken, een ruimte kiezen, reserveren. Daarvoor heeft het model tools en een lus nodig.' },
+      { t: 'Het model schrijft «u», maar jullie huisstijl is «je».', c: 0,
+        u: 'Eén zin in de instructies lost dit op. Fine-tuning zou werken, maar is veel te zwaar voor zo’n kleine wens.' },
+      { t: 'Een klein, goedkoop model moet supportmails in twaalf vaste categorieën indelen. Je hebt 50.000 mails die al zijn ingedeeld.', c: 2,
+        u: 'Een smalle taak die heel vaak terugkomt, plus een berg goede voorbeelden: precies waar fine-tuning voor is. Het kleine model leert de taak blijvend.' },
+      { t: 'Antwoorden moeten gebaseerd zijn op de artikelen uit jullie eigen nieuwsarchief, met een bronvermelding erbij.', c: 1,
+        u: 'Opzoeken en dan antwoorden: RAG. Omdat je weet welke fragmenten zijn opgehaald, kun je de bron er zo bij zetten.' },
+      { t: 'Het model telt een lange lijst bedragen op en zit er vaak een paar euro naast.', c: 3,
+        u: 'Een taalmodel voorspelt cijfers als tekst en is dus geen rekenmachine. Geef het een rekentool, dan rekent de computer en schrijft het model.' },
+      { t: 'Een ziekenhuis wil dat elk radiologieverslag precies in het eigen, ingewikkelde format staat. Er zijn 20.000 voorbeeldverslagen.', c: 2,
+        u: 'Een vaste stijl die het model altijd moet volgen, met heel veel voorbeelden: daar helpt fine-tuning. Een prompt met een paar voorbeelden haalt dat niveau vaak niet.' },
+      { t: 'Elke ochtend moet de inbox worden doorgelopen. Afspraakverzoeken worden herkend en er komen conceptantwoorden klaar te staan.', c: 3,
+        u: 'Meerdere stappen met handelingen: mails ophalen, beoordelen, agenda bekijken, concepten opslaan. Een agent, met jouw goedkeuring voordat er iets wordt verstuurd.' }
+    ];
+    let nr, goed;
+    function begin() { nr = 0; goed = 0; toon(); }
+    function toon() {
+      box.textContent = '';
+      const s = SIT[nr];
+      const fb = h('p', { class: 'kz-fb', 'aria-live': 'polite' });
+      const verder = h('button', { class: 'btn primair', type: 'button', text: nr + 1 < SIT.length ? 'Volgende situatie' : 'Bekijk je score', hidden: true });
+      const opts = h('div', { class: 'kz-opts' });
+      const knoppen = NAAM.map((n, j) => {
+        const b = h('button', { class: 'opt', type: 'button', text: n });
+        b.addEventListener('click', () => {
+          knoppen.forEach((x, k) => { x.disabled = true; if (k === s.c) x.classList.add('goed'); });
+          if (j === s.c) { goed++; fb.className = 'kz-fb goed'; fb.textContent = 'Goed gekozen. ' + s.u; }
+          else { b.classList.add('fout'); fb.className = 'kz-fb fout'; fb.textContent = 'Hier werkt ' + ['een betere prompt', 'RAG', 'fine-tuning', 'een agent met tools'][s.c] + ' het best. ' + s.u + ' ' + WAT[j]; }
+          verder.hidden = false; verder.focus();
+        });
+        opts.appendChild(b); return b;
+      });
+      verder.addEventListener('click', () => { nr++; if (nr < SIT.length) { toon(); box.querySelector('.opt').focus(); } else eind(); });
+      box.append(
+        h('p', { class: 'h-stand', text: 'Situatie ' + (nr + 1) + ' van ' + SIT.length + ' · ' + goed + ' goed' }),
+        h('p', { class: 'kz-sit', text: s.t }), opts, fb, verder);
+    }
+    function eind() {
+      box.textContent = '';
+      const opnieuw = h('button', { class: 'btn', type: 'button', text: 'Nog een keer' });
+      opnieuw.addEventListener('click', () => { begin(); box.querySelector('.opt').focus(); });
+      box.append(h('p', { class: 'h-score', text: goed + ' van ' + SIT.length + ' goed' }),
+        h('p', { text: goed >= 8 ? 'Je herkent welk probleem bij welke oplossing hoort. Dat is de vraag die je in de praktijk het vaakst moet beantwoorden.' : 'Kijk nog eens naar de tabel hierboven. De vraag is steeds: mist het model kennis, begrijpt het niet wat je wilt, moet het zich blijvend anders gedragen, of moet er iets gebeuren?' }),
+        opnieuw);
+      opnieuw.focus();
+    }
+    begin();
+  });
 })();

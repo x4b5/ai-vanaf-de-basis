@@ -411,6 +411,15 @@ main:focus { outline: none; }
 .herhaal { padding: 18px 20px; border: 2px solid var(--ink); border-radius: 10px; background: var(--surface); box-shadow: 4px 4px 0 var(--ink); display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
 .herhaal .q { border-top: 0; padding-top: 0; width: 100%; }
 .herhaal .q > .btn { align-self: flex-start; }
+.kz { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.kz-sit { margin: 0; font-family: var(--display); font-size: 1.15rem; font-weight: 600; line-height: 1.4; max-width: 46em; }
+.kz-opts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: 100%; }
+.kz-opts .opt { text-align: center; }
+.kz-fb { margin: 0; font-size: 0.95rem; max-width: 46em; }
+.kz-fb:empty { display: none; }
+.kz-fb.goed { color: var(--good); }
+.kz-fb.fout { color: var(--loss); }
+@media (max-width: 640px) { .kz-opts { grid-template-columns: 1fr 1fr; } }
 .h-stand { margin: 0; font-family: var(--mono); font-size: 0.75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .h-score { margin: 0; font-family: var(--display); font-weight: 800; font-size: 2rem; }
 .h-terug { margin: 0; }
