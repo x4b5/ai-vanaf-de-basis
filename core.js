@@ -114,6 +114,45 @@
   function markeerNav() {
     const v = huidige();
     $$('[data-nav]').forEach(a => { if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    opDezePagina(v);
+  }
+
+  /* kleine inhoudsopgave onder het actieve hoofdstuk in de navigatie, die meeloopt met het lezen */
+  let kopjes = [];
+  function opDezePagina(v) {
+    $$('.op-pagina').forEach(x => x.parentNode.removeChild(x));
+    kopjes = [];
+    const link = $('[data-nav="' + v + '"]');
+    if (!link) return;
+    const doelen = $$(':scope > h2, :scope > figure.lab > .lab-head > h2, :scope > .quiz', views[v]).map(k =>
+      k.classList.contains('quiz') ? { el: k, tekst: 'Toets jezelf' }
+        : k.closest('.lab-head') ? { el: k.closest('figure'), tekst: k.textContent, lab: true } : { el: k, tekst: k.textContent });
+    if (doelen.length < 2) return;
+    const ul = h('ul', { class: 'op-pagina', 'aria-label': 'Op deze pagina' });
+    doelen.forEach(d => {
+      const knop = h('button', { type: 'button', class: d.lab ? 'is-lab' : '' }, [d.lab ? h('span', { class: 'lab-mini', text: 'lab' }) : null, document.createTextNode(d.tekst)]);
+      knop.addEventListener('click', () => {
+        d.el.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
+        const kop = d.el.tagName === 'H2' ? d.el : $('h2', d.el);
+        if (kop) { kop.setAttribute('tabindex', '-1'); kop.focus({ preventScroll: true }); }
+        $('#rail').classList.remove('open');
+        $('#nav-toggle').setAttribute('aria-expanded', 'false');
+      });
+      d.knop = knop;
+      ul.appendChild(h('li', null, [knop]));
+    });
+    link.parentNode.appendChild(ul);
+    // houd het actieve hoofdstuk zichtbaar in de (los scrollende) navigatiekolom
+    const rail = $('#rail'), r = link.getBoundingClientRect(), rr = rail.getBoundingClientRect();
+    if (rail.scrollHeight > rail.clientHeight && (r.top < rr.top || r.bottom + ul.offsetHeight > rr.bottom)) rail.scrollTop += r.top - rr.top - rr.height / 3;
+    kopjes = doelen;
+    volgKopje();
+  }
+  function volgKopje() {
+    if (!kopjes.length) return;
+    let actief = kopjes[0];
+    kopjes.forEach(d => { if (d.el.getBoundingClientRect().top < 140) actief = d; });
+    kopjes.forEach(d => { if (d === actief) d.knop.setAttribute('aria-current', 'location'); else d.knop.removeAttribute('aria-current'); });
   }
   const huidige = () => { const v = location.hash.slice(1); return views[v] ? v : 'start'; };
 
@@ -450,7 +489,8 @@
       tik = setTimeout(() => {
         tik = null;
         try { history.replaceState({ y: Math.round(window.scrollY) }, '', location.href); } catch (e) { /* geen geschiedenis */ }
-      }, 250);
+        volgKopje();
+      }, 150);
     }, { passive: true });
   }
 

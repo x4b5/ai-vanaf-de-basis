@@ -512,3 +512,11 @@ h1[tabindex="-1"]:focus { outline: none; }
 .koppel-fb a { margin-left: 2px; }
 .koppel-uitslag { margin: 0; font-weight: 600; }
 .koppel-uitslag:empty { display: none; }
+
+/* op deze pagina: kopjes van het actieve hoofdstuk in de navigatie */
+.op-pagina { list-style: none; margin: 4px 0 6px 34px; padding: 0 0 0 10px; border-left: 2px solid var(--line); display: flex; flex-direction: column; gap: 1px; }
+.op-pagina button { font: inherit; font-size: 0.82rem; line-height: 1.3; text-align: left; width: 100%; padding: 4px 6px; border: 0; border-radius: 4px; background: none; color: var(--muted); cursor: pointer; }
+.op-pagina button:hover { background: var(--accent-soft); color: var(--ink); }
+.op-pagina button[aria-current="location"] { color: var(--ink); font-weight: 600; box-shadow: inset 3px 0 0 var(--accent); }
+@media print { .op-pagina { display: none; } }
+.op-pagina .lab-mini { font-family: var(--mono); font-size: 0.62rem; letter-spacing: .06em; text-transform: uppercase; background: var(--accent); color: var(--on-accent); border-radius: 3px; padding: 0 4px; margin-right: 6px; vertical-align: 1px; }
