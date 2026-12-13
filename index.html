@@ -84,6 +84,53 @@
 
   <h2>Het idee</h2>
   <p>Draai het om. Geef de computer geen regels, maar <span class="mark">voorbeelden met het goede antwoord erbij</span>: duizend mails waarvan je weet of ze spam zijn. Laat de computer vervolgens zelf een regel zoeken die bij die voorbeelden past. Dat zoeken noemen we <b>leren</b>, en het vakgebied heet <b>machine learning</b>.</p>
+  <figure class="lab" style="box-shadow:none">
+    <div class="lab-body">
+      <svg class="diagram breed alleen-breed" viewBox="0 0 640 282" role="img" aria-label="Twee schema's. Gewone software: regels en gegevens gaan de computer in, antwoorden komen eruit. Machine learning: voorbeelden en de goede antwoorden gaan erin, en de regels, het model, komen eruit.">
+        <defs><marker id="pijl-rl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-ink"/></marker></defs>
+        <text x="10" y="20" class="big">Gewone software</text>
+        <rect x="10" y="34" width="170" height="40" rx="6" class="f-surface s-ink" stroke-width="1.5"/><text x="95" y="59" text-anchor="middle" class="lbl">Regels</text>
+        <rect x="10" y="86" width="170" height="40" rx="6" class="f-surface s-ink" stroke-width="1.5"/><text x="95" y="111" text-anchor="middle" class="lbl">Gegevens</text>
+        <rect x="250" y="52" width="140" height="56" rx="8" class="f-ink"/><text x="320" y="85" text-anchor="middle" class="lbl" style="fill:var(--paper)">Computer voert uit</text>
+        <path d="M180 54 C198 54 232 72 248 72" class="s-ink f-none" stroke-width="1.5" marker-end="url(#pijl-rl)"/>
+        <path d="M180 106 C198 106 232 88 248 88" class="s-ink f-none" stroke-width="1.5" marker-end="url(#pijl-rl)"/>
+        <path d="M390 80 H458" class="s-ink" stroke-width="1.5" marker-end="url(#pijl-rl)"/>
+        <rect x="460" y="60" width="170" height="40" rx="6" class="f-surface" stroke="var(--ink)" stroke-width="1.5"/>
+        <text x="545" y="85" text-anchor="middle" class="lbl">Antwoorden</text>
+        <text x="10" y="158" class="big">Machine learning</text>
+        <rect x="10" y="172" width="170" height="40" rx="6" class="f-surface s-ink" stroke-width="1.5"/><text x="95" y="197" text-anchor="middle" class="lbl">Voorbeelden</text>
+        <rect x="10" y="224" width="170" height="40" rx="6" class="f-surface s-ink" stroke-width="1.5"/><text x="95" y="249" text-anchor="middle" class="lbl">Goede antwoorden</text>
+        <rect x="250" y="190" width="140" height="56" rx="8" class="f-ink"/><text x="320" y="223" text-anchor="middle" class="lbl" style="fill:var(--paper)">Computer zoekt</text>
+        <path d="M180 192 C198 192 232 210 248 210" class="s-ink f-none" stroke-width="1.5" marker-end="url(#pijl-rl)"/>
+        <path d="M180 244 C198 244 232 226 248 226" class="s-ink f-none" stroke-width="1.5" marker-end="url(#pijl-rl)"/>
+        <path d="M390 218 H458" class="s-ink" stroke-width="1.5" marker-end="url(#pijl-rl)"/>
+        <rect x="460" y="192" width="170" height="52" rx="6" style="fill:var(--marker)" stroke="var(--ink)" stroke-width="2.5"/>
+        <text x="545" y="215" text-anchor="middle" class="lbl" style="font-weight:700;fill:var(--on-marker)">Regels</text><text x="545" y="232" text-anchor="middle" style="fill:var(--on-marker)">het model</text>
+        </svg>
+      <svg class="diagram alleen-smal" viewBox="0 0 340 282" role="img" aria-label="Twee schema's. Gewone software: regels en gegevens gaan de computer in, antwoorden komen eruit. Machine learning: voorbeelden en de goede antwoorden gaan erin, en de regels, het model, komen eruit.">
+        <defs><marker id="pijl-rls" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-ink"/></marker></defs>
+        <text x="6" y="20" class="big">Gewone software</text>
+        <rect x="6" y="34" width="112" height="40" rx="6" class="f-surface s-ink" stroke-width="1.5"/><text x="62" y="59" text-anchor="middle" class="lbl">Regels</text>
+        <rect x="6" y="86" width="112" height="40" rx="6" class="f-surface s-ink" stroke-width="1.5"/><text x="62" y="111" text-anchor="middle" class="lbl">Gegevens</text>
+        <rect x="150" y="52" width="74" height="56" rx="8" class="f-ink"/><text x="187" y="85" text-anchor="middle" class="lbl" style="fill:var(--paper)">Computer</text>
+        <path d="M118 54 C136 54 132 72 148 72" class="s-ink f-none" stroke-width="1.5" marker-end="url(#pijl-rls)"/>
+        <path d="M118 106 C136 106 132 88 148 88" class="s-ink f-none" stroke-width="1.5" marker-end="url(#pijl-rls)"/>
+        <path d="M224 80 H246" class="s-ink" stroke-width="1.5" marker-end="url(#pijl-rls)"/>
+        <rect x="248" y="60" width="86" height="40" rx="6" class="f-surface" stroke="var(--ink)" stroke-width="1.5"/>
+        <text x="291" y="85" text-anchor="middle" class="lbl">Antwoorden</text>
+        <text x="6" y="158" class="big">Machine learning</text>
+        <rect x="6" y="172" width="112" height="40" rx="6" class="f-surface s-ink" stroke-width="1.5"/><text x="62" y="197" text-anchor="middle" class="lbl">Voorbeelden</text>
+        <rect x="6" y="224" width="112" height="40" rx="6" class="f-surface s-ink" stroke-width="1.5"/><text x="62" y="249" text-anchor="middle" class="lbl">Antwoorden</text>
+        <rect x="150" y="190" width="74" height="56" rx="8" class="f-ink"/><text x="187" y="223" text-anchor="middle" class="lbl" style="fill:var(--paper)">Computer</text>
+        <path d="M118 192 C136 192 132 210 148 210" class="s-ink f-none" stroke-width="1.5" marker-end="url(#pijl-rls)"/>
+        <path d="M118 244 C136 244 132 226 148 226" class="s-ink f-none" stroke-width="1.5" marker-end="url(#pijl-rls)"/>
+        <path d="M224 218 H246" class="s-ink" stroke-width="1.5" marker-end="url(#pijl-rls)"/>
+        <rect x="248" y="192" width="86" height="52" rx="6" style="fill:var(--marker)" stroke="var(--ink)" stroke-width="2.5"/>
+        <text x="291" y="215" text-anchor="middle" class="lbl" style="font-weight:700;fill:var(--on-marker)">Regels</text><text x="291" y="232" text-anchor="middle" style="fill:var(--on-marker)">het model</text>
+        </svg>
+    </div>
+    <figcaption>Dezelfde computer, omgekeerde richting. Bij gewone software schrijft een mens de regels. Bij machine learning zijn de regels de uitkomst.</figcaption>
+  </figure>
   <p>De begrippen lopen vaak door elkaar. Zo zitten ze in elkaar:</p>
   <ul>
     <li><b>AI</b> (kunstmatige intelligentie) is de brede term: computers die taken doen waarvoor je denkwerk nodig lijkt te hebben.</li>
@@ -91,6 +138,31 @@
     <li><b>Neurale netwerken</b> zijn één soort lerend model, en veruit het succesvolste (hoofdstuk 4 tot en met 6).</li>
     <li><b>Taalmodellen</b> zoals ChatGPT en Claude zijn zeer grote neurale netwerken die op tekst zijn getraind (deel 2).</li>
   </ul>
+  <figure class="lab" style="box-shadow:none">
+    <div class="lab-body">
+      <svg class="diagram breed alleen-breed" viewBox="0 0 640 204" role="img" aria-label="Vier rechthoeken in elkaar: AI is de buitenste. Daarin zit machine learning, daarin neurale netwerken, en daarin taalmodellen zoals ChatGPT en Claude.">
+        <rect x="4" y="4" width="632" height="196" rx="10" style="fill:var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+        <text x="18" y="30" class="big">AI</text><text x="622" y="30" text-anchor="end">computers die taken doen waarvoor je denkwerk nodig lijkt</text>
+        <rect x="26" y="46" width="588" height="148" rx="9" style="fill:color-mix(in srgb, var(--accent-soft) 45%, var(--surface))" stroke="var(--ink)" stroke-width="1.5"/>
+        <text x="40" y="72" class="big">Machine learning</text><text x="600" y="72" text-anchor="end">de computer leert uit voorbeelden</text>
+        <rect x="48" y="88" width="544" height="100" rx="8" style="fill:color-mix(in srgb, var(--accent-soft) 80%, var(--surface))" stroke="var(--ink)" stroke-width="1.5"/>
+        <text x="62" y="114" class="big">Neurale netwerken</text><text x="578" y="114" text-anchor="end">hoofdstuk 4 tot en met 6</text>
+        <rect x="70" y="130" width="500" height="52" rx="7" style="fill:var(--marker)" stroke="var(--ink)" stroke-width="1.5"/>
+        <text x="84" y="156" class="big" style="fill:var(--on-marker)">Taalmodellen</text><text x="556" y="156" text-anchor="end" style="fill:var(--on-marker)">ChatGPT, Claude · deel 2</text>
+        </svg>
+      <svg class="diagram alleen-smal" viewBox="0 0 340 212" role="img" aria-label="Vier rechthoeken in elkaar: AI is de buitenste. Daarin zit machine learning, daarin neurale netwerken, en daarin taalmodellen zoals ChatGPT en Claude.">
+        <rect x="4" y="4" width="332" height="204" rx="10" style="fill:var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+        <text x="14" y="23" class="big">AI</text><text x="14" y="39">taken die denkwerk lijken te vragen</text>
+        <rect x="16" y="48" width="308" height="154" rx="9" style="fill:color-mix(in srgb, var(--accent-soft) 45%, var(--surface))" stroke="var(--ink)" stroke-width="1.5"/>
+        <text x="26" y="67" class="big">Machine learning</text><text x="26" y="83">de computer leert uit voorbeelden</text>
+        <rect x="28" y="92" width="284" height="104" rx="8" style="fill:color-mix(in srgb, var(--accent-soft) 80%, var(--surface))" stroke="var(--ink)" stroke-width="1.5"/>
+        <text x="38" y="111" class="big">Neurale netwerken</text><text x="38" y="127">hoofdstuk 4 tot en met 6</text>
+        <rect x="40" y="136" width="260" height="54" rx="7" style="fill:var(--marker)" stroke="var(--ink)" stroke-width="1.5"/>
+        <text x="50" y="155" class="big" style="fill:var(--on-marker)">Taalmodellen</text><text x="50" y="171" style="fill:var(--on-marker)">ChatGPT, Claude · deel 2</text>
+        </svg>
+    </div>
+    <figcaption>Elke binnenste doos is een speciaal geval van de doos eromheen. Dit leerpad loopt van buiten naar binnen.</figcaption>
+  </figure>
 
   <aside class="block analogie"><h2>Vergelijk het met</h2>
     <p>Een kind leert het woord hond niet uit een definitie. Je wijst honden aan: die, en die, en die daar ook. Na genoeg voorbeelden herkent het kind een hond die het nooit eerder zag. Niemand heeft de regel uitgelegd; het kind heeft hem zelf gevormd.</p></aside>
