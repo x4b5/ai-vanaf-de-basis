@@ -271,7 +271,7 @@
     const WAT = [
       'Een betere prompt helpt als het model de kennis en de vaardigheid al heeft, maar niet snapt wat je wilt.',
       'RAG helpt als het model informatie mist die ergens in documenten staat.',
-      'Fine-tuning verandert het gedrag blijvend, maar vraagt duizenden goede voorbeelden en is geen goede manier om feiten toe te voegen.',
+      'Fine-tuning verandert het gedrag blijvend, maar vraagt honderden tot duizenden goede voorbeelden en is geen goede manier om feiten toe te voegen.',
       'Een agent met tools helpt als er iets gedaan, opgezocht of uitgerekend moet worden, vaak in meerdere stappen.'
     ];
     const SIT = [
@@ -289,7 +289,7 @@
         u: 'Opzoeken en dan antwoorden: RAG. Omdat je weet welke fragmenten zijn opgehaald, kun je de bron er zo bij zetten.' },
       { t: 'Het model telt een lange lijst bedragen op en zit er vaak een paar euro naast.', c: 3,
         u: 'Een taalmodel voorspelt cijfers als tekst en is dus geen rekenmachine. Geef het een rekentool, dan rekent de computer en schrijft het model.' },
-      { t: 'Een ziekenhuis wil dat elk radiologieverslag precies in het eigen, ingewikkelde format staat. Er zijn 20.000 voorbeeldverslagen.', c: 2,
+      { t: 'Een ziekenhuis wil dat elk radiologieverslag precies in het eigen, ingewikkelde format staat. Er zijn 20.000 voorbeeldverslagen. Met instructies en voorbeelden in de prompt wijkt het model nog vaak af.', c: 2,
         u: 'Een vaste stijl die het model altijd moet volgen, met heel veel voorbeelden: daar helpt fine-tuning. Een prompt met een paar voorbeelden haalt dat niveau vaak niet.' },
       { t: 'Elke ochtend moet de inbox worden doorgelopen. Afspraakverzoeken worden herkend en er komen conceptantwoorden klaar te staan.', c: 3,
         u: 'Meerdere stappen met handelingen: mails ophalen, beoordelen, agenda bekijken, concepten opslaan. Een agent, met jouw goedkeuring voordat er iets wordt verstuurd.' }

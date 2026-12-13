@@ -7,7 +7,7 @@ window.QUIZ = {
     { q: 'Wat is het wezenlijke verschil tussen klassieke software en machine learning?',
       a: ['Machine learning is klassieke software op veel snellere computers, zodat er meer regels tegelijk kunnen draaien.', 'Bij klassieke software schrijft een mens de regels; bij machine learning vindt de computer ze in voorbeelden.', 'Machine learning werkt zonder programmacode: de computer leert alles door zelf mee te lezen op internet.'], c: 1,
       why: 'Precies. De programmeur levert voorbeelden en een manier om te meten hoe goed het gaat; de regel zelf wordt gevonden.' },
-    { q: 'In het lab kreeg je nooit 20 van de 20 mails goed. Waar ligt dat aan?',
+    { q: 'In het eerste lab, met alleen uitroeptekens, kreeg je nooit 20 van de 20 mails goed. Waar ligt dat aan?',
       a: ['De computer zocht niet lang genoeg; met meer rekentijd had hij de perfecte drempel toch nog gevonden.', 'Alleen het aantal uitroeptekens zegt te weinig: gewone mail kan enthousiast zijn en spam kalm.', 'Een paar mails stonden in de verkeerde groep, dus de data bevatte fouten die het leren in de war brachten.'], c: 1,
       why: 'Klopt. De groepen overlappen op dit ene kenmerk. Langer zoeken helpt niet; meer en betere kenmerken wel.' },
     { q: 'Welke uitspraak over de begrippen klopt?',
@@ -55,7 +55,7 @@ window.QUIZ = {
       a: ['Naar de oorspronkelijke invoer, net als elk neuron in de eerste laag.', 'Naar de uitkomsten van de neuronen in de laag ervoor.', 'Naar het gewenste antwoord, zodat het kan zien of de vorige laag gelijk had.'], c: 1,
       why: 'Precies. Daardoor kan elke laag voortbouwen op wat de vorige al heeft herkend.' },
     { q: 'Wat is het belangrijkste verschil tussen het netwerk uit dit lab en een groot taalmodel?',
-      a: ['Een taalmodel werkt met regels over grammatica.', 'Vooral de schaal: miljarden parameters in plaats van enkele tientallen.', 'Een taalmodel heeft geen gewichten maar een database.'], c: 1,
+      a: ['Een taalmodel werkt met regels over grammatica die taalkundigen erin hebben gezet.', 'Vooral de schaal: miljarden parameters in plaats van enkele tientallen.', 'Een taalmodel heeft geen gewichten, maar zoekt antwoorden op in een grote database.'], c: 1,
       why: 'Klopt. De bouwstenen en de manier van trainen zijn dezelfde. Een taalmodel heeft daarnaast een slimme opbouw (hoofdstuk 11).' },
     { q: 'Zonder activatiefunctie leerde het netwerk met 8 neuronen de cirkel niet. Waarom?',
       a: ['Acht neuronen zijn te weinig voor een cirkel; daar zijn er minstens een paar honderd voor nodig.', 'Zonder activatiefunctie zijn alle lagen samen weer één gewogen som, met één rechte grens.', 'De training was te kort, want zonder activatiefunctie leert een netwerk veel langzamer.'], c: 1,
@@ -124,7 +124,7 @@ window.QUIZ = {
       a: ['Elk token krijgt informatie over zijn positie mee.', 'Het model leest de woorden altijd alfabetisch, en de volgorde is dus voorspelbaar.', 'Dat weet het niet; daarom halen taalmodellen onderwerp en lijdend voorwerp vaak door elkaar.'], c: 0,
       why: 'Klopt. Naast de betekenis van een token krijgt het model ook mee waar het staat. Zo is «hond» vooraan iets anders dan «hond» achteraan.' },
     { q: 'Welk probleem lost attention op?',
-      a: ['Dat tekst eerst in tokens geknipt moet worden voordat een model hem kan lezen.', 'Dat de betekenis van een woord kan afhangen van woorden die ver weg staan in de tekst.', 'Dat modellen te veel parameters hebben.'], c: 1,
+      a: ['Dat tekst eerst in tokens geknipt moet worden voordat een model hem kan lezen.', 'Dat de betekenis van een woord kan afhangen van woorden die ver weg staan in de tekst.', 'Dat modellen te veel parameters hebben en daardoor te traag worden.'], c: 1,
       why: 'Ja. Elk token kan rechtstreeks informatie ophalen bij elk ander token, hoe ver weg ook.' },
     { q: 'In het lab twijfelde «het» na «omdat» tussen «paard» en «hek». Waarom?',
       a: ['Het model is slecht getraind; een beter model had bij «het» al geweten wat bedoeld is.', 'Een taalmodel kijkt alleen terug, en de aanwijzing «moe» of «hoog» komt pas later.', 'Omdat «paard» en «hek» in de zin precies even ver van «het» af staan.'], c: 1,
@@ -150,7 +150,7 @@ window.QUIZ = {
       a: ['Niets; het model begrijpt zelf wel dat een lang antwoord niet beter hoeft te zijn.', 'Dat lange antwoorden beter zijn: het leert wat beloond wordt, niet wat goed is.', 'Dat het korter moet schrijven, omdat het doorheeft dat de beoordelaars zich vergissen.'], c: 1,
       why: 'Juist. Het beloningsmodel neemt de smaak van de beoordelaars over, inclusief hun blinde vlekken, en het taalmodel volgt die punten.' },
     { q: 'Je vraagt een model naar een gebeurtenis van vorige week en krijgt een zelfverzekerd maar verouderd antwoord. Hoe komt dat?',
-      a: ['Wat na het verzamelen van de trainingsdata gebeurde, zit niet in het model.', 'Het model zoekt elke keer op internet, maar kreeg deze keer een oude pagina terug.', 'Het model weet het wel, maar heeft van de beoordelaars geleerd geen nieuws te vertellen.'], c: 0,
+      a: ['Wat na het verzamelen van de trainingsdata gebeurde, zit niet in het model.', 'Het model kent het nieuws wel, maar de aanbieder laat het alleen oudere informatie noemen.', 'Het model weet het wel, maar heeft van de beoordelaars geleerd geen nieuws te vertellen.'], c: 0,
       why: 'Klopt. Het model weet niet wat het niet weet, en vult het gat met wat vroeger waarschijnlijk was. RAG of een zoektool lost dat op.' }
   ],
   'context': [
@@ -169,7 +169,7 @@ window.QUIZ = {
   ],
   'rag': [
     { q: 'Voor welk probleem is RAG de oplossing?',
-      a: ['Het model is te traag.', 'Het model mist kennis uit eigen of actuele documenten.', 'Het model schrijft te formeel; met voorbeelddocumenten leert het een andere toon.'], c: 1,
+      a: ['Het model antwoordt te traag op lange vragen.', 'Het model mist kennis uit eigen of actuele documenten.', 'Het model schrijft te formeel; met voorbeelddocumenten leert het een andere toon.'], c: 1,
       why: 'Ja. RAG brengt de ontbrekende kennis in de context, op het moment dat ze nodig is.' },
     { q: 'De vraag «Hoeveel vrije dagen krijg ik?» vond bij zoeken op betekenis het fragment over vakantie. Waarom lukte dat op letterlijke woorden niet?',
       a: ['Het woord «vrij» staat niet in het fragment, en zoeken op woorden kijkt niet naar betekenis.', 'Zoeken op woorden is trager en stopte voordat het bij het fragment over vakantie was.', 'Het fragment was te lang; zoeken op woorden leest alleen de eerste zin van elk stuk.'], c: 0,
@@ -197,7 +197,7 @@ window.QUIZ = {
   ],
   'overzicht': [
     { q: 'Een model moet vragen beantwoorden over handleidingen die elke week veranderen. Wat ligt het meest voor de hand?',
-      a: ['Fine-tuning, elke week opnieuw, zodat het model de nieuwste versie kent.', 'RAG: de actuele fragmenten opzoeken en meegeven.', 'Een hogere temperatuur.'], c: 1,
+      a: ['Fine-tuning, elke week opnieuw, zodat het model de nieuwste versie kent.', 'RAG: de actuele fragmenten opzoeken en meegeven.', 'Een hogere temperatuur, zodat het model vaker iets nieuws zegt.'], c: 1,
       why: 'Juist. Het is een kennisprobleem met snel veranderende informatie. Dat is waar RAG voor bedoeld is.' },
     { q: 'Het model geeft goede antwoorden, maar steeds als lange lap tekst terwijl jij een tabel wilt. Waar begin je?',
       a: ['Bij de prompt: zeg welke vorm je wilt en geef een voorbeeld.', 'Bij fine-tuning op honderden tabellen, zodat het model blijvend anders schrijft.', 'Bij een agent met tools die de tekst achteraf omzet in een tabel.'], c: 0,

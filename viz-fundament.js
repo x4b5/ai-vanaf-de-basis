@@ -764,6 +764,7 @@
       const msg = $('#gen-msg'); let t, soort = '';
       if (!cb.checked) t = 'Zonder tentamen zie je alleen de oefenfout. Die daalt bij elke stap, dus het lijkt alsof buigzamer altijd beter is.';
       else if (d === best) { t = 'Hier is de fout op het tentamen het kleinst. Het model volgt het patroon en negeert de toevallige afwijkingen.'; soort = ' goed'; }
+      else if (a.te <= alle[best].te * 1.2) t = 'De tentamenfout ligt hier vrijwel even laag als bij de beste stand. Het model volgt het patroon.';
       else if (d < best) t = 'Underfitting: het model is te stijf en mist de golf in de data. Het scoort matig op oefenvragen én tentamen.';
       else if (a.te > alle[best].te * 1.4) { t = 'Overfitting: de kromme raakt bijna elk oefenpunt, maar slingert ertussen alle kanten op. Op het tentamen gaat het mis.'; soort = ' fout'; }
       else t = 'De oefenfout daalt nog, maar de tentamenfout begint op te lopen. Het model gaat toevalligheden volgen.';
