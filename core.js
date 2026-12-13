@@ -99,10 +99,17 @@
     $('#voortgang-tekst').textContent = n + ' van ' + hoofdstukken.length + ' hoofdstukken afgerond';
     $('#voortgang-bar').style.width = (n / hoofdstukken.length * 100) + '%';
     $('#voortgang-wis').hidden = Object.keys(state.quiz).length === 0;
-    const eerste = hoofdstukken.find(c => !klaar(c.id));
-    const knop = $('#start-knop');
-    if (eerste && n > 0) { knop.href = '#' + eerste.id; knop.textContent = 'Ga verder bij hoofdstuk ' + eerste.nr; }
+    zetStartKnop();
     markeerNav();
+  }
+  // de startknop gaat naar het laatst bezochte hoofdstuk, of anders naar het eerste dat nog niet af is
+  function zetStartKnop() {
+    const n = hoofdstukken.filter(c => klaar(c.id)).length;
+    const laatst = hoofdstukken.find(c => c.id === state.laatst);
+    const doel = laatst && !klaar(laatst.id) ? laatst : hoofdstukken.find(c => !klaar(c.id));
+    const knop = $('#start-knop');
+    if (doel && (n > 0 || laatst)) { knop.href = '#' + doel.id; knop.textContent = 'Ga verder bij hoofdstuk ' + doel.nr; }
+    else { knop.href = '#' + hoofdstukken[0].id; knop.textContent = 'Begin bij hoofdstuk 1'; }
   }
   function markeerNav() {
     const v = huidige();
@@ -331,6 +338,7 @@
     if (labs[v] && !actief[v]) {
       actief[v] = labs[v].map(fn => { try { return fn(views[v]) || {}; } catch (e) { console.error('Lab ' + v + ' kon niet starten', e); return {}; } });
     } else if (actief[v]) actief[v].forEach(l => l && l.start && l.start());
+    if (hoofdstukken.some(c => c.id === v) && state.laatst !== v) { state.laatst = v; save(); zetStartKnop(); }
     markeerNav();
     $('#rail').classList.remove('open');
     $('#nav-toggle').setAttribute('aria-expanded', 'false');
