@@ -210,6 +210,100 @@
     return { stop };
   });
 
+  /* ---------- 3b: hoogtekaart met twee knoppen ---------- */
+  lab('leren', () => {
+    const cv = $('#kaart-canvas'), ctx = cv.getContext('2d'), CW = cv.width, CH = cv.height;
+    const M = { l: 78, r: 16, t: 14, b: 64 }, W0 = -0.5, W1 = 5, B0 = -1.5, B1 = 4;
+    const px = w => M.l + (w - W0) / (W1 - W0) * (CW - M.l - M.r), py = b => CH - M.b - (b - B0) / (B1 - B0) * (CH - M.t - M.b);
+    const vw = x => W0 + (x - M.l) / (CW - M.l - M.r) * (W1 - W0), vb = y => B0 + (CH - M.b - y) / (CH - M.t - M.b) * (B1 - B0);
+    const mx = X.reduce((a, c) => a + c, 0) / N, my = Y.reduce((a, c) => a + c, 0) / N;
+    let sxy = 0, sxx = 0; X.forEach((x, i) => { sxy += (x - mx) * (Y[i] - my); sxx += (x - mx) * (x - mx); });
+    const WOPT = sxy / sxx, BOPT = my - WOPT * mx, LOPT = loss(WOPT, BOPT);
+    const STARTS = [[0.3, 3.5], [4.6, -1.1], [0.2, 0.1], [4.6, 3.6]];
+    const hp = huisPlot($('#kaart-plot'), { W: 380, H: 300, label: 'De lijn door de huizen bij de huidige stand van beide knoppen.' });
+    const slr = $('#kaart-lr'), run = $('#kaart-run'), msg = $('#kaart-msg');
+    let kaart = null, w, b, n, pad, timer = null, k = 0;
+    const grad = (w, b) => { let gw = 0, gb = 0; X.forEach((x, i) => { const e = w * x + b - Y[i]; gw += 2 * e * x / N; gb += 2 * e / N; }); return [gw, gb]; };
+    const weg = () => !isFinite(w) || Math.abs(w) > 40 || Math.abs(b) > 40;
+    function bouwKaart() {
+      const A = hex(cssv('--accent')), P = hex(cssv('--surface')), I = hex(cssv('--ink')), img = ctx.createImageData(CW, CH), BANDEN = 14;
+      const lmin = Math.log(LOPT), lmax = Math.log(Math.max(loss(W0, B0), loss(W0, B1), loss(W1, B0), loss(W1, B1))), band = new Int16Array(CW * CH).fill(-1);
+      for (let y = M.t; y < CH - M.b; y++) for (let x = M.l; x < CW - M.r; x++) {
+        const t = Math.min(1, Math.max(0, (Math.log(loss(vw(x), vb(y))) - lmin) / (lmax - lmin)));
+        band[y * CW + x] = Math.floor(Math.pow(t, 0.8) * BANDEN);
+      }
+      for (let y = 0; y < CH; y++) for (let x = 0; x < CW; x++) {
+        const i = y * CW + x, o = i * 4, bd = band[i];
+        let c = P;
+        if (bd >= 0) {
+          const mix = 0.92 - 0.88 * bd / BANDEN;
+          c = P.map((v, j) => v + (A[j] - v) * mix);
+          const rand = (x + 1 < CW && band[i + 1] >= 0 && band[i + 1] !== bd) || (y + 1 < CH && band[i + CW] >= 0 && band[i + CW] !== bd);
+          if (rand) c = c.map((v, j) => v + (I[j] - v) * 0.35);
+        }
+        img.data[o] = c[0]; img.data[o + 1] = c[1]; img.data[o + 2] = c[2]; img.data[o + 3] = 255;
+      }
+      kaart = img;
+    }
+    function teken() {
+      if (!kaart) bouwKaart();
+      ctx.putImageData(kaart, 0, 0);
+      const I = cssv('--ink'), Mu = cssv('--muted'), font = cssv('--mono') || 'monospace';
+      ctx.strokeStyle = I; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(M.l, M.t); ctx.lineTo(M.l, CH - M.b); ctx.lineTo(CW - M.r, CH - M.b); ctx.stroke();
+      ctx.fillStyle = Mu; ctx.font = '21px ' + font; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+      [0, 1, 2, 3, 4].forEach(t => ctx.fillText((t * 1000).toLocaleString('nl-NL'), px(t), CH - M.b + 8));
+      ctx.fillStyle = I; ctx.fillText('helling (€ per m²)', (M.l + CW - M.r) / 2, CH - 28);
+      ctx.fillStyle = Mu; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+      [-1, 0, 1, 2, 3].forEach(t => ctx.fillText(t === 0 ? '0' : (t * 100) + 'k', M.l - 8, py(t)));
+      ctx.save(); ctx.translate(18, (M.t + CH - M.b) / 2); ctx.rotate(-Math.PI / 2); ctx.textAlign = 'center'; ctx.fillStyle = I; ctx.fillText('startpunt (€)', 0, 0); ctx.restore();
+      // optimum
+      ctx.strokeStyle = I; ctx.lineWidth = 3; const ox = px(WOPT), oy = py(BOPT);
+      ctx.beginPath(); ctx.moveTo(ox - 8, oy - 8); ctx.lineTo(ox + 8, oy + 8); ctx.moveTo(ox + 8, oy - 8); ctx.lineTo(ox - 8, oy + 8); ctx.stroke();
+      // pad
+      ctx.save(); ctx.beginPath(); ctx.rect(M.l, M.t, CW - M.l - M.r, CH - M.t - M.b); ctx.clip();
+      const L = cssv('--loss');
+      ctx.strokeStyle = L; ctx.lineWidth = 2.5; ctx.beginPath();
+      pad.forEach((q, i) => { if (i) ctx.lineTo(px(q[0]), py(q[1])); else ctx.moveTo(px(q[0]), py(q[1])); }); ctx.stroke();
+      ctx.fillStyle = L; pad.forEach(q => { ctx.beginPath(); ctx.arc(px(q[0]), py(q[1]), 3, 0, 7); ctx.fill(); });
+      if (!weg()) { ctx.beginPath(); ctx.arc(px(w), py(b), 11, 0, 7); ctx.fillStyle = L; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = cssv('--surface'); ctx.stroke(); }
+      ctx.restore();
+    }
+    function render() {
+      teken();
+      if (!weg()) hp.update(w, b, true);
+      $('#kaart-lr-out').textContent = nl(+slr.value, 2);
+      $('#kaart-n').textContent = n;
+      $('#kaart-w').textContent = weg() ? '–' : euro(w * 1000) + '/m²';
+      $('#kaart-b').textContent = weg() ? '–' : euro(b * 100000);
+      $('#kaart-l').textContent = weg() ? 'onbegrensd' : nl(loss(w, b), 2);
+      let t, soort = '';
+      if (weg()) { t = 'Ontspoord. Dwars op het smalle dal is de grond zo steil dat elke stap verder over het dal heen schiet dan de vorige. Verlaag het leertempo en kies een ander startpunt.'; soort = ' fout'; }
+      else if (loss(w, b) < LOPT + 0.0015) { t = 'In het dal na ' + n + ' stappen. Kijk naar het pad: eerst een paar grote stappen de steile wand af, daarna een lange, trage tocht over de bijna vlakke bodem van het dal.'; soort = ' goed'; }
+      else if (n === 0) t = 'De bal ligt op een helling van de kaart. Elke stap gaat recht naar beneden, loodrecht op de hoogtelijnen. Dat is niet altijd recht op het laagste punt af.';
+      else if (n > 6 && Math.hypot(pad[n][0] - pad[n - 1][0], pad[n][1] - pad[n - 1][1]) < 0.03) t = 'Nu kruipt de bal over de vlakke bodem van het dal. De helling is daar klein, dus de stappen ook.';
+      else t = 'De bal daalt de steile wand van het dal af. Daar is de helling groot, dus zijn de stappen groot.';
+      msg.className = 'melding' + soort; msg.textContent = t;
+    }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } run.textContent = 'Laat afdalen'; }
+    function zet(nw, nb) { stop(); w = nw; b = nb; n = 0; pad = [[w, b]]; render(); }
+    function stap() { const g = grad(w, b), lr = +slr.value; w -= lr * g[0]; b -= lr * g[1]; n++; pad.push([w, b]); }
+    run.addEventListener('click', () => {
+      if (timer) { stop(); return; }
+      if (weg() || loss(w, b) < LOPT + 0.0015) zet(STARTS[k % STARTS.length][0], STARTS[k % STARTS.length][1]);
+      run.textContent = 'Pauze';
+      timer = setInterval(() => { stap(); render(); if (weg() || loss(w, b) < LOPT + 0.0015 || n >= 400) stop(); }, reduced() ? 10 : 45);
+    });
+    $('#kaart-start').addEventListener('click', () => { k++; const s0 = STARTS[k % STARTS.length]; zet(s0[0], s0[1]); });
+    slr.addEventListener('input', () => { $('#kaart-lr-out').textContent = nl(+slr.value, 2); });
+    cv.addEventListener('click', e => {
+      const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * CW, y = (e.clientY - r.top) / r.height * CH;
+      if (x < M.l || x > CW - M.r || y < M.t || y > CH - M.b) return;
+      zet(vw(x), vb(y));
+    });
+    zet(STARTS[0][0], STARTS[0][1]);
+    return { stop, redraw() { kaart = null; render(); } };
+  });
+
   /* ---------- 4: neuron ---------- */
   lab('neuron', () => {
     const s = svg('svg', { viewBox: '0 0 640 280', class: 'diagram', role: 'img', 'aria-label': 'Een neuron met drie invoeren, een optelknoop, een activatiefunctie en een uitvoer.' }, $('#neuron-diagram'));

@@ -26,6 +26,9 @@ window.QUIZ = {
     { q: 'Je zette het leertempo op 1,20 en de bal vloog het dal uit. Waarom?',
       a: ['De stappen waren zo groot dat het model steeds verder over het laagste punt heen sprong.', 'Het model had te weinig voorbeelden.', 'De gradiënt wees de verkeerde kant op.'], c: 0,
       why: 'Juist. De richting was steeds goed, maar de stap te groot. Elke sprong kwam hoger op de andere helling uit.' },
+    { q: 'Op de hoogtekaart ging de bal eerst snel en daarna heel langzaam. Hoe komt dat?',
+      a: ['Het leertempo werd onderweg automatisch kleiner.', 'De wand van het dal is steil, dus grote stappen; de bodem van het smalle dal is bijna vlak, dus kleine stappen.', 'De computer werd moe.'], c: 1,
+      why: 'Precies. De stapgrootte is leertempo maal helling. Op de vlakke bodem van een smal dal is de helling klein, dus de voortgang traag.' },
     { q: 'Waarom probeert een model niet gewoon alle mogelijke standen van de knoppen?',
       a: ['Dat geeft een slechter resultaat.', 'Met veel knoppen zijn er onvoorstelbaar veel combinaties; dat is niet door te rekenen.', 'Dat mag niet van de wiskunde.'], c: 1,
       why: 'Klopt. Het aantal combinaties groeit explosief met elke extra knop. Gradient descent hoeft alleen lokaal de helling te kennen.' }

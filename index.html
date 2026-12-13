@@ -207,7 +207,32 @@
     <figcaption>Zelfde huizen als in hoofdstuk 2. Het startpunt staat vast op € 65.000, zodat er één knop overblijft en het landschap een enkele kromme is. Het streepje door de bal is de gradiënt: de helling van de grond onder je voeten.</figcaption>
   </figure>
 
-  <p>Bij een echt model gebeurt precies dit, maar dan in miljoenen richtingen tegelijk. Het landschap is dan geen kromme maar een onvoorstelbaar gebergte. Het principe blijft: voel de helling, zet een stap omlaag.</p>
+  <h2>Twee knoppen: een landkaart</h2>
+  <p>Laat je ook het startpunt vrij, dan heeft het model twee knoppen. Het landschap is dan geen kromme meer maar een gebied met heuvels en een dal, zoals op een wandelkaart. Elke plek op de kaart is één stand van beide knoppen; de kleur is de hoogte, dus de loss. Gradient descent kijkt nu in twee richtingen tegelijk welke kant het omlaag gaat.</p>
+
+  <figure class="lab">
+    <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>Afdalen op de hoogtekaart</h2></div>
+    <div class="lab-body">
+      <div class="cols">
+        <div class="stack"><span class="sub">De kaart: loss bij elke stand van beide knoppen</span>
+          <canvas class="kaart" id="kaart-canvas" width="640" height="560" role="img" aria-label="Hoogtekaart van de loss met de helling horizontaal en het startpunt verticaal. Hoe blauwer, hoe lager de loss. Een bal loopt een pad naar het laagste punt."></canvas>
+          <div class="legenda"><span><i class="stip loss"></i>de bal: huidige stand</span><span>hoe blauwer, hoe lager de loss</span><span>× het laagste punt</span></div></div>
+        <div class="stack"><span class="sub">Het model bij deze stand</span><div id="kaart-plot"></div>
+          <div class="readout"><span>Stap <b class="num" id="kaart-n">0</b> · helling <b class="num" id="kaart-w"></b> · startpunt <b class="num" id="kaart-b"></b> · loss <b class="num" id="kaart-l"></b></span></div></div>
+      </div>
+      <div class="cols">
+        <label class="ctl" for="kaart-lr"><span class="ctl-l">Leertempo <output id="kaart-lr-out"></output></span>
+          <input type="range" id="kaart-lr" min="0.05" max="0.6" step="0.05" value="0.3"></label>
+        <div class="row"><button class="btn primair" type="button" id="kaart-run">Laat afdalen</button><button class="btn" type="button" id="kaart-start">Ander startpunt</button></div>
+      </div>
+      <div class="melding" id="kaart-msg" aria-live="polite"></div>
+    </div>
+    <p class="opdracht"><b>Opdracht.</b> Laat de bal afdalen en kijk naar de vorm van het pad. Waarom gaat het eerst snel en daarna zo langzaam? Klik daarna ergens op de kaart om zelf een startpunt te kiezen, en probeer een leertempo van 0,60.</p>
+    <figcaption>Dezelfde twaalf huizen, nu met beide knoppen vrij. De kaart is echt uitgerekend: voor elke pixel de loss van die stand. Het dal is lang en smal, omdat de twee knoppen elkaar deels kunnen vervangen: een iets steilere lijn met een lager startpunt past bijna net zo goed.</figcaption>
+  </figure>
+
+  <p>Het smalle dal is geen toeval van dit voorbeeld. Echte landschappen zitten vol met zulke ravijnen. Daarom gebruiken echte trainers slimmere varianten van gradient descent, die per knop de stapgrootte aanpassen en vaart houden in de goede richting. Het netwerk in hoofdstuk 5 traint met zo'n variant, Adam geheten. Het principe blijft gelijk: voel de helling, zet een stap omlaag.</p>
+  <p>Bij een echt model gebeurt dit in miljoenen richtingen tegelijk. Dat landschap kun je niet meer tekenen, maar de wiskunde werkt er precies hetzelfde.</p>
 
   <details class="formule"><summary>De formule erachter</summary><div class="f-body">
     <p>De gradiënt is de afgeleide van de loss naar een knop: hoeveel de loss verandert als de knop een heel klein beetje verandert. De update voor knop <code>w</code>, met leertempo <code>η</code>:</p>
