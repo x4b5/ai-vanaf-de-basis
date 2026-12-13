@@ -756,6 +756,82 @@
 
   <h2>Het idee</h2>
   <p>Geef elk token geen enkel nummer, maar <span class="mark">een lijstje getallen dat werkt als coördinaten</span>. Net zoals twee getallen een plek op een landkaart aanwijzen. Zo'n lijstje heet een <b>embedding</b> of <b>vector</b>. Woorden die in vergelijkbare zinnen voorkomen, krijgen coördinaten dicht bij elkaar.</p>
+  <figure class="lab" style="box-shadow:none">
+    <div class="lab-body">
+      <svg class="diagram breed alleen-breed" viewBox="0 0 640 192" role="img" aria-label="Links: als volgnummer op één lijn staat kat op 4.107, belasting op 18.000 en poes op 31.850, zodat kat dichter bij belasting ligt dan bij poes. Rechts: als embedding met twee coördinaten liggen kat en poes vlak naast elkaar, hond iets verder, en belasting ver weg in een andere hoek.">
+        <text x="4" y="18" class="big">Als volgnummer</text>
+        <text x="4" y="36">één getal per woord</text>
+        <path d="M10 102 H294" class="s-ink" stroke-width="1.5"/>
+        <path d="M10 98 V106" class="s-ink" stroke-width="1"/>
+        <text x="10" y="120" text-anchor="start">0</text>
+        <path d="M81 98 V106" class="s-ink" stroke-width="1"/>
+        <text x="81" y="120" text-anchor="middle">10.000</text>
+        <path d="M152 98 V106" class="s-ink" stroke-width="1"/>
+        <text x="152" y="120" text-anchor="middle">20.000</text>
+        <path d="M223 98 V106" class="s-ink" stroke-width="1"/>
+        <text x="223" y="120" text-anchor="middle">30.000</text>
+        <path d="M294 98 V106" class="s-ink" stroke-width="1"/>
+        <text x="294" y="120" text-anchor="end">40.000</text>
+        <circle cx="39.1597" cy="102" r="6" class="s-ink" stroke-width="1.5" style="fill:var(--marker)"/>
+        <text x="39.1597" y="88" text-anchor="middle" class="lbl">kat</text>
+        <circle cx="137.8" cy="102" r="6" class="s-ink" stroke-width="1.5" style="fill:var(--surface)"/>
+        <text x="137.8" y="138" text-anchor="middle" class="lbl">belasting</text>
+        <circle cx="236.135" cy="102" r="6" class="s-ink" stroke-width="1.5" style="fill:var(--marker)"/>
+        <text x="236.135" y="88" text-anchor="middle" class="lbl">poes</text>
+        <path d="M39.1597 68 H236.135" class="s-ink" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <text x="137.647" y="62" text-anchor="middle">ver uit elkaar</text>
+        <path d="M318 20 V182" class="s-ink" stroke-width="1" stroke-dasharray="2 4"/>
+        <text x="336" y="18" class="big">Als embedding</text>
+        <text x="336" y="36">een lijstje getallen = een plek</text>
+        <rect x="342" y="48" width="288" height="116" rx="6" class="f-surface s-ink" stroke-width="1.2"/>
+        <circle cx="518.16" cy="121.36" r="6" class="s-ink" stroke-width="1.5" style="fill:var(--marker)"/>
+        <text x="529.16" y="125.36" text-anchor="start" class="lbl">kat</text>
+        <circle cx="496.72" cy="111.76" r="6" class="s-ink" stroke-width="1.5" style="fill:var(--marker)"/>
+        <text x="485.72" y="115.76" text-anchor="end" class="lbl">poes</text>
+        <circle cx="544.96" cy="138.64" r="6" class="s-ink" stroke-width="1.5" style="fill:var(--surface)"/>
+        <text x="555.96" y="142.64" text-anchor="start" class="lbl">hond</text>
+        <circle cx="384.16" cy="77.2" r="6" class="s-ink" stroke-width="1.5" style="fill:var(--surface)"/>
+        <text x="395.16" y="81.2" text-anchor="start" class="lbl">belasting</text>
+        <text x="342" y="182">kat = (0,62 · 0,34), poes = (0,54 · 0,44)</text>
+        </svg>
+      <svg class="diagram alleen-smal" viewBox="0 0 340 358" role="img" aria-label="Links: als volgnummer op één lijn staat kat op 4.107, belasting op 18.000 en poes op 31.850, zodat kat dichter bij belasting ligt dan bij poes. Rechts: als embedding met twee coördinaten liggen kat en poes vlak naast elkaar, hond iets verder, en belasting ver weg in een andere hoek.">
+        <text x="4" y="18" class="big">Als volgnummer</text>
+        <text x="4" y="36">één getal per woord</text>
+        <path d="M10 102 H330" class="s-ink" stroke-width="1.5"/>
+        <path d="M10 98 V106" class="s-ink" stroke-width="1"/>
+        <text x="10" y="120" text-anchor="start">0</text>
+        <path d="M90 98 V106" class="s-ink" stroke-width="1"/>
+        <text x="90" y="120" text-anchor="middle">10.000</text>
+        <path d="M170 98 V106" class="s-ink" stroke-width="1"/>
+        <text x="170" y="120" text-anchor="middle">20.000</text>
+        <path d="M250 98 V106" class="s-ink" stroke-width="1"/>
+        <text x="250" y="120" text-anchor="middle">30.000</text>
+        <path d="M330 98 V106" class="s-ink" stroke-width="1"/>
+        <text x="330" y="120" text-anchor="end">40.000</text>
+        <circle cx="42.856" cy="102" r="6" class="s-ink" stroke-width="1.5" style="fill:var(--marker)"/>
+        <text x="42.856" y="88" text-anchor="middle" class="lbl">kat</text>
+        <circle cx="154" cy="102" r="6" class="s-ink" stroke-width="1.5" style="fill:var(--surface)"/>
+        <text x="154" y="138" text-anchor="middle" class="lbl">belasting</text>
+        <circle cx="264.8" cy="102" r="6" class="s-ink" stroke-width="1.5" style="fill:var(--marker)"/>
+        <text x="264.8" y="88" text-anchor="middle" class="lbl">poes</text>
+        <path d="M42.856 68 H264.8" class="s-ink" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <text x="153.828" y="62" text-anchor="middle">ver uit elkaar</text>
+        <text x="4" y="184" class="big">Als embedding</text>
+        <text x="4" y="202">een lijstje getallen = een plek</text>
+        <rect x="10" y="214" width="320" height="116" rx="6" class="f-surface s-ink" stroke-width="1.2"/>
+        <circle cx="206" cy="287.36" r="6" class="s-ink" stroke-width="1.5" style="fill:var(--marker)"/>
+        <text x="217" y="291.36" text-anchor="start" class="lbl">kat</text>
+        <circle cx="182" cy="277.76" r="6" class="s-ink" stroke-width="1.5" style="fill:var(--marker)"/>
+        <text x="171" y="281.76" text-anchor="end" class="lbl">poes</text>
+        <circle cx="236" cy="304.64" r="6" class="s-ink" stroke-width="1.5" style="fill:var(--surface)"/>
+        <text x="247" y="308.64" text-anchor="start" class="lbl">hond</text>
+        <circle cx="56" cy="243.2" r="6" class="s-ink" stroke-width="1.5" style="fill:var(--surface)"/>
+        <text x="67" y="247.2" text-anchor="start" class="lbl">belasting</text>
+        <text x="10" y="348">kat = (0,62 · 0,34), poes = (0,54 · 0,44)</text>
+        </svg>
+    </div>
+    <figcaption>Het probleem en de oplossing naast elkaar. Met één volgnummer is de afstand tussen woorden toeval. Met coördinaten kan het model verwante woorden dicht bij elkaar zetten. De getallen zijn verzonnen om het idee te laten zien.</figcaption>
+  </figure>
   <p>Een echte embedding heeft geen twee getallen maar honderden tot duizenden. Elke richting in die ruimte kan een aspect van betekenis dragen: levend of levenloos, groot of klein, formeel of informeel. Niemand vult die getallen in. Ze zijn zelf parameters en worden tijdens het trainen geleerd, met backpropagation, net als alle andere gewichten.</p>
   <p>Het verrassende is dat richtingen daardoor iets gaan betekenen. De stap van man naar vrouw is ongeveer dezelfde als die van koning naar koningin. Betekenis is meetkunde geworden.</p>
 
