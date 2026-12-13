@@ -943,11 +943,17 @@
     <figcaption>Aantal parameters op een logaritmische schaal. Op een gewone schaal zou de bovenste balk onzichtbaar kort zijn. Van nieuwere modellen maken de makers het aantal vaak niet meer bekend.</figcaption>
   </figure>
 
-  <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
+    <h2>Wat het model uit de data meeneemt</h2>
+  <p>Een model kan niet beter zijn dan de tekst waarop het oefende. Daar volgen twee dingen uit die je bij elk taalmodel tegenkomt.</p>
+  <p><b>Een kennisgrens.</b> De trainingsdata worden op een bepaald moment verzameld. Wat daarna gebeurde, staat er niet in. Vraag je naar iets van na die datum, dan weet het model het niet, en zonder hulp merkt het dat niet eens. Het antwoordt dan met wat vóór die datum waarschijnlijk was. Dat is een van de redenen voor RAG en voor tools zoals een zoekfunctie (hoofdstuk 14 en 15).</p>
+  <p><b>De scheefheid van de data.</b> Het model leert patronen, ook de scheve. Staat in de data «de ingenieur … hij» veel vaker dan «de ingenieur … zij», dan vindt het model «hij» waarschijnlijker. Niemand heeft dat zo bedoeld; het zit in de tekst. Fine-tuning en menselijke voorkeuren dempen zulke patronen, maar halen ze er niet volledig uit. Kijk dus kritisch naar wat een model als vanzelfsprekend presenteert.</p>
+
+<div class="block onthoud"><h2>Dit weet je nu</h2><ul>
     <li>Voortraining op enorme hoeveelheden tekst levert kennis en taalgevoel op.</li>
     <li>Fine-tuning op gekozen voorbeelden maakt van de tekstvoorspeller een assistent.</li>
     <li>Met RLHF leert een model van menselijke voorkeuren. Het leert dan wat beoordelaars belonen, ook hun blinde vlekken.</li>
-    <li>Na de training liggen de gewichten vast. Een model leert niet van jouw gesprek.</li></ul></div>
+    <li>Na de training liggen de gewichten vast. Een model leert niet van jouw gesprek.</li>
+    <li>Een model kent niets van na zijn trainingsdata, en neemt ook de scheve patronen uit die data over.</li></ul></div>
   <div class="quiz" data-quiz="training"></div>
 </section>
 

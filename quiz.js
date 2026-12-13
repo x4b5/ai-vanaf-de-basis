@@ -148,7 +148,10 @@ window.QUIZ = {
       why: 'Klopt. Je correctie staat alleen in de tekst van dit gesprek. Hoe dat werkt, lees je in het volgende hoofdstuk.' },
     { q: 'Beoordelaars kiezen bij RLHF vaak het langere antwoord, ook als het niets toevoegt. Wat leert het model daarvan?',
       a: ['Niets; het model begrijpt zelf wel dat een lang antwoord niet beter hoeft te zijn.', 'Dat lange antwoorden beter zijn: het leert wat beloond wordt, niet wat goed is.', 'Dat het korter moet schrijven, omdat het doorheeft dat de beoordelaars zich vergissen.'], c: 1,
-      why: 'Juist. Het beloningsmodel neemt de smaak van de beoordelaars over, inclusief hun blinde vlekken, en het taalmodel volgt die punten.' }
+      why: 'Juist. Het beloningsmodel neemt de smaak van de beoordelaars over, inclusief hun blinde vlekken, en het taalmodel volgt die punten.' },
+    { q: 'Je vraagt een model naar een gebeurtenis van vorige week en krijgt een zelfverzekerd maar verouderd antwoord. Hoe komt dat?',
+      a: ['Wat na het verzamelen van de trainingsdata gebeurde, zit niet in het model.', 'Het model zoekt elke keer op internet, maar kreeg deze keer een oude pagina terug.', 'Het model weet het wel, maar heeft van de beoordelaars geleerd geen nieuws te vertellen.'], c: 0,
+      why: 'Klopt. Het model weet niet wat het niet weet, en vult het gat met wat vroeger waarschijnlijk was. RAG of een zoektool lost dat op.' }
   ],
   'context': [
     { q: 'Hoe «onthoudt» een chatbot wat je eerder in het gesprek zei?',
