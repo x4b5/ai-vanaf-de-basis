@@ -30,6 +30,9 @@ zodat je het principe terugziet in een model dat je zelf gebruikt.
 Alle modellen rekenen echt in de browser: er wordt niets naar een server gestuurd.
 De voortgang van de toetsen wordt alleen in de browser zelf bewaard.
 
+Op de gepubliceerde site kun je de leersite op je telefoon of computer installeren als app. Na één bezoek werkt hij ook
+zonder internet (alleen de lettertypes kunnen dan terugvallen op een standaardletter als ze nog niet bewaard waren).
+
 ## Lokaal bekijken
 
 Het is een statische site zonder bouwstap. Open `index.html` in een browser, of start een lokale server:

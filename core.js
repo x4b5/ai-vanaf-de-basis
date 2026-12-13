@@ -785,5 +785,10 @@
   /* smal scherm: diagrammen krijgen een eigen, smallere indeling zodat de letters leesbaar blijven */
   const smal = () => window.matchMedia('(max-width: 640px)').matches;
 
+  // offline gebruik, alleen op de gepubliceerde site (niet vanaf een bestand en niet ingesloten in een andere pagina)
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && window.top === window) {
+    window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => { /* dan maar zonder */ }); });
+  }
+
   window.AI = { $, $$, svg, h, rng, nl, euro, cssv, reduced, plot, lab, seg, start, smal };
 })();
