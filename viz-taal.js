@@ -127,7 +127,7 @@
     };
     const SOMMEN = { koning: ['koning', 'man', 'vrouw'], parijs: ['Parijs', 'Frankrijk', 'Nederland'] };
     const W = smal() ? 400 : 620, H = smal() ? 460 : 420, sx = x => 30 + x / 100 * (W - 60), sy = y => H - 34 - y / 70 * (H - 64);
-    const s = svg('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'diagram', role: 'img', 'aria-label': 'Kaart met woorden als punten. Dieren, eten, vervoer, mensen en plaatsen liggen elk in een eigen groep.' }, $('#emb-kaart'));
+    const s = svg('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'diagram', role: 'group', 'aria-label': 'Kaart met woorden als punten. Klik op een woord om zijn buren te zien. Dieren, eten, vervoer, mensen en plaatsen liggen elk in een eigen groep.' }, $('#emb-kaart'));
     const defs = svg('defs', {}, s);
     [['pijl-emb-a', 'f-accent'], ['pijl-emb-i', 'f-ink']].forEach(m => { const mk = svg('marker', { id: m[0], viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 6, markerHeight: 6, orient: 'auto' }, defs); svg('path', { d: 'M0 0 L10 5 L0 10 z', class: m[1] }, mk); });
     svg('rect', { x: 1, y: 1, width: W - 2, height: H - 2, rx: 6, class: 'f-none s-muted', 'stroke-dasharray': '2 5' }, s);
