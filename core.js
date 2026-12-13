@@ -145,6 +145,53 @@
     eind();
   }
 
+  /* ------- herhaaltoets: tien willekeurige vragen uit alle hoofdstukken ------- */
+  function herhaaltoets() {
+    const box = $('#herhaal');
+    if (!box) return;
+    const schud = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+    let reeks, nr, goed, fouten;
+    function begin() {
+      const alle = [];
+      hoofdstukken.forEach(c => ((window.QUIZ || {})[c.id] || []).forEach(q => alle.push({ q, c })));
+      reeks = schud(alle).slice(0, 10); nr = 0; goed = 0; fouten = [];
+      vraag();
+    }
+    function vraag() {
+      box.textContent = '';
+      const { q, c } = reeks[nr];
+      const fb = h('p', { class: 'q-fb', 'aria-live': 'polite' }), opts = h('div', { class: 'q-opts' });
+      const volgorde = schud(q.a.map((t, j) => j));
+      const verder = h('button', { class: 'btn primair', type: 'button', text: nr + 1 < reeks.length ? 'Volgende vraag' : 'Bekijk je score', hidden: true });
+      const knoppen = volgorde.map(j => {
+        const b = h('button', { class: 'opt', type: 'button', text: q.a[j] });
+        b.addEventListener('click', () => {
+          knoppen.forEach((x, k) => { x.disabled = true; if (volgorde[k] === q.c) x.classList.add('goed'); });
+          if (j === q.c) { goed++; fb.className = 'q-fb goed'; fb.textContent = q.why; }
+          else { b.classList.add('fout'); fouten.push(c); fb.className = 'q-fb fout'; fb.textContent = 'Niet goed; het juiste antwoord is groen. ' + q.why.replace(/^(Ja|Precies|Klopt|Juist|Goed|Inderdaad|Exact|Correct|Mooi|Zeker)[.!,:]?\s+/, ''); }
+          verder.hidden = false; verder.focus();
+        });
+        opts.appendChild(b); return b;
+      });
+      verder.addEventListener('click', () => { nr++; if (nr < reeks.length) vraag(); else eind(); });
+      box.appendChild(h('div', { class: 'q' }, [
+        h('p', { class: 'h-stand', text: 'Vraag ' + (nr + 1) + ' van ' + reeks.length + ' · uit hoofdstuk ' + c.nr + ', ' + c.titel }),
+        h('p', { class: 'q-t' }, [h('span', { class: 'q-n', text: (nr + 1) + '.' }), h('span', { text: q.q })]), opts, fb, verder]));
+      if (nr > 0) knoppen[0].focus();
+    }
+    function eind() {
+      box.textContent = '';
+      const terug = fouten.filter((c, i) => fouten.indexOf(c) === i);
+      const kids = [h('p', { class: 'h-score', text: goed + ' van ' + reeks.length + ' goed' }),
+        h('p', { text: goed === reeks.length ? 'Alles goed. De basis zit erin.' : goed >= 7 ? 'Sterk. Lees de hoofdstukken hieronder nog eens door, dan zit het helemaal vast.' : 'Een paar onderwerpen zijn nog niet blijven hangen. Lees deze hoofdstukken nog eens en doe de toets later opnieuw.' })];
+      if (terug.length) kids.push(h('ul', { class: 'h-terug' }, terug.map(c => h('li', null, [h('a', { href: '#' + c.id, text: 'Hoofdstuk ' + c.nr + ': ' + c.titel })]))));
+      const opnieuw = h('button', { class: 'btn', type: 'button', text: 'Nieuwe tien vragen' });
+      opnieuw.addEventListener('click', begin);
+      kids.push(opnieuw);
+      kids.forEach(k => box.appendChild(k));
+    }
+    $('#herhaal-start').addEventListener('click', begin);
+  }
 
   /* ------- vaktermen: eerste vermelding per hoofdstuk is aanklikbaar ------- */
   // [patroon, plek in de woordenlijst (dl.woorden in het laatste hoofdstuk)]
@@ -255,6 +302,7 @@
     });
     $$('.quiz').forEach(bouwQuiz);
     termen();
+    herhaaltoets();
     bouwNav();
     $('#nav-toggle').addEventListener('click', () => {
       const open = $('#rail').classList.toggle('open');
