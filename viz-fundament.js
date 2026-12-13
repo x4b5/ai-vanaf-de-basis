@@ -325,8 +325,8 @@
 
   lab('netwerk', () => {
     const cv = $('#net-canvas'), ctx = cv.getContext('2d'), S = cv.width;
-    const run = $('#net-run');
-    let soort, H, data, net, n = 0, max = 1200, raf = null, zaad = 21, randen = [];
+    const run = $('#net-run'), strepen = $('#net-strepen');
+    let zichtbaar = 0, soort, H, data, net, n = 0, max = 1200, raf = null, zaad = 21, randen = [];
     function diagram() {
       const box = $('#net-diagram'); box.textContent = ''; randen = [];
       const s = svg('svg', { viewBox: '0 0 320 150', class: 'diagram', role: 'img', 'aria-label': 'Schema van het netwerk: twee invoeren, ' + (H || 'geen') + ' verborgen neuronen, één uitvoer.' }, box);
@@ -335,7 +335,10 @@
       if (!H) { rand(52, 50, 258, 75, 0); rand(52, 100, 258, 75, 1); }
       else hy.forEach((y, j) => { rand(52, 50, 152, y, 2 * j); rand(52, 100, 152, y, 2 * j + 1); rand(168, y, 258, 75, 3 * H + j); });
       iy.forEach((y, i) => { svg('circle', { cx: 40, cy: y, r: 12, class: 'f-surface s-ink', 'stroke-width': 1.5 }, s); svg('text', { x: 40, y: y + 4, 'text-anchor': 'middle', text: i ? 'y' : 'x' }, s); });
-      hy.forEach(y => svg('circle', { cx: 160, cy: y, r: H > 4 ? 7 : 10, class: 'f-surface s-ink', 'stroke-width': 1.5 }, s));
+      hy.forEach((y, j) => {
+        svg('circle', { cx: 160, cy: y, r: H > 4 ? 8 : 10, class: 'f-surface s-ink', 'stroke-width': 1.5 }, s);
+        svg('text', { x: 160, y: y + 3.5, 'text-anchor': 'middle', text: j + 1, style: 'font-size:' + (H > 4 ? 9.5 : 11) + 'px;fill:var(--ink)' }, s);
+      });
       svg('circle', { cx: 270, cy: 75, r: 12, class: 'f-ink' }, s);
       svg('text', { x: 40, y: 146, 'text-anchor': 'middle', text: 'invoer' }, s);
       svg('text', { x: 296, y: 79, text: 'uit' }, s);
@@ -347,18 +350,83 @@
         ctx.fillStyle = 'rgb(' + P.map((v, k) => Math.round(v + (C[k] - v) * mix)).join(',') + ')';
         ctx.fillRect(i * cel, j * cel, cel + 1, cel + 1);
       }
-      ctx.lineWidth = 3; ctx.strokeStyle = 'rgb(' + P.join(',') + ')';
+      if (strepen.checked) tekenStrepen(A, Bk);
+      uitleg();
+      ctx.setLineDash([]); ctx.lineWidth = 3; ctx.strokeStyle = 'rgb(' + P.join(',') + ')';
       data.forEach(d => {
         const px = (d.x + 1) / 2 * S, py = (1 - d.y) / 2 * S;
         ctx.fillStyle = 'rgb(' + (d.c ? A : Bk).join(',') + ')';
         ctx.beginPath(); if (d.c) ctx.arc(px, py, 10, 0, 7); else ctx.rect(px - 9, py - 9, 18, 18);
         ctx.fill(); ctx.stroke();
       });
+      if (strepen.checked) tekenLabels();
       randen.forEach(r => { const w = net.p[r.idx]; r.e.setAttribute('class', w >= 0 ? 's-a' : 's-b'); r.e.setAttribute('stroke-width', Math.min(7, 0.6 + Math.abs(w) * 1.1)); });
       const m = net.meet(data);
       $('#net-acc').textContent = Math.round(m.acc * 100) + '%';
       $('#net-n').textContent = n; $('#net-l').textContent = nl(m.loss, 2); $('#net-p').textContent = net.n;
       return m;
+    }
+    /* De grens van een neuron: w1·x + w2·y + b = 0, geknipt op het vierkant van -1 tot 1. */
+    function grens(w1, w2, b) {
+      const pts = [];
+      if (Math.abs(w2) > 1e-9) [-1, 1].forEach(x => { const y = -(w1 * x + b) / w2; if (y >= -1 && y <= 1) pts.push([x, y]); });
+      if (Math.abs(w1) > 1e-9) [-1, 1].forEach(y => { const x = -(w2 * y + b) / w1; if (x > -1 && x < 1) pts.push([x, y]); });
+      return pts.length >= 2 ? [pts[0], pts[1]] : null;
+    }
+    const naarCanvas = q => [(q[0] + 1) / 2 * S, (1 - q[1]) / 2 * S];
+    let labels = [];
+    function tekenLabels() {
+      const I = hex(cssv('--ink')), P = hex(cssv('--surface'));
+      ctx.setLineDash([]);
+      labels.forEach(l => {
+        ctx.fillStyle = 'rgb(' + P.join(',') + ')'; ctx.strokeStyle = 'rgb(' + l.kleur.join(',') + ')'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.arc(l.mx, l.my, 19, 0, 7); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = 'rgb(' + I.join(',') + ')'; ctx.font = '600 22px ' + (cssv('--mono') || 'monospace');
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(l.nr, l.mx, l.my + 1);
+      });
+    }
+    function tekenStrepen(A, Bk) {
+      const I = hex(cssv('--ink')), P = hex(cssv('--surface')), p = net.p, lijst = [];
+      labels = [];
+      if (!H) lijst.push({ w1: p[0], w2: p[1], b: p[2], kleur: I, dikte: 5, nr: '' });
+      else for (let j = 0; j < H; j++) {
+        const v = p[3 * H + j];
+        lijst.push({ w1: p[2 * j], w2: p[2 * j + 1], b: p[2 * H + j], kleur: v >= 0 ? A : Bk, dikte: Math.min(9, 2.5 + Math.abs(v) * 1.3), nr: String(j + 1) });
+      }
+      ctx.setLineDash([16, 10]);
+      const geplaatst = [];
+      zichtbaar = 0;
+      lijst.forEach(l => {
+        const g = grens(l.w1, l.w2, l.b); if (!g) return;
+        zichtbaar++;
+        const a = naarCanvas(g[0]), c = naarCanvas(g[1]);
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = 'rgba(' + P.join(',') + ',0.85)'; ctx.lineWidth = l.dikte + 5;
+        ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(c[0], c[1]); ctx.stroke();
+        ctx.strokeStyle = 'rgb(' + l.kleur.join(',') + ')'; ctx.lineWidth = l.dikte;
+        ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(c[0], c[1]); ctx.stroke();
+        if (l.nr) {
+          let mx = 0, my = 0, beste = -1;
+          for (let t = 0.12; t <= 0.89; t += 0.0385) {
+            const qx = a[0] + (c[0] - a[0]) * t, qy = a[1] + (c[1] - a[1]) * t;
+            if (qx < 30 || qy < 30 || qx > S - 30 || qy > S - 30) continue;
+            const d = geplaatst.reduce((m, q) => Math.min(m, Math.hypot(q[0] - qx, q[1] - qy)), 1e9);
+            if (d > beste) { beste = d; mx = qx; my = qy; }
+          }
+          if (beste < 0) { mx = (a[0] + c[0]) / 2; my = (a[1] + c[1]) / 2; }
+          geplaatst.push([mx, my]);
+          labels.push({ mx, my, nr: l.nr, kleur: l.kleur });
+        }
+      });
+      ctx.setLineDash([]);
+    }
+    function uitleg() {
+      const u = $('#net-uitleg');
+      if (!strepen.checked) { u.textContent = 'Zet de strepen aan om te zien welke grens elk neuron trekt.'; return; }
+      if (!H && !zichtbaar) { u.textContent = 'De streep van het ene neuron ligt nu buiten het vierkant, dus het neuron zegt overal hetzelfde.' + (n && soort !== 'groepen' ? ' Een rechte streep die deze punten scheidt bestaat niet; daarom komt de training niet verder.' : ''); return; }
+      u.textContent = H
+        ? 'Elke gestreepte lijn is de grens van één verborgen neuron, genummerd zoals in het schema. Aan de ene kant van zijn streep is het neuron actief, aan de andere kant niet. De uitvoer weegt die ' + H + ' ja/nee-signalen tegen elkaar af. Blauwe strepen duwen richting blauw, oranje richting oranje; dikker betekent zwaarder.'
+        : 'De gestreepte lijn is de grens van het ene neuron: aan de ene kant zegt het blauw, aan de andere oranje. Meer dan één rechte streep heeft dit model niet.';
     }
     function stop() { if (raf) { cancelAnimationFrame(raf); raf = null; } run.textContent = n ? 'Train verder' : 'Start training'; }
     function reset(nieuw) {
@@ -376,6 +444,7 @@
     data = maakData(soort);
     run.addEventListener('click', () => { if (raf) { stop(); return; } run.textContent = 'Pauze'; raf = requestAnimationFrame(lus); });
     $('#net-reset').addEventListener('click', () => reset(true));
+    strepen.addEventListener('change', teken);
     reset(false);
     return { stop, redraw: teken };
   });
