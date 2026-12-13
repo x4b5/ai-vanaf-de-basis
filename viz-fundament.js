@@ -649,9 +649,13 @@
   lab('generaliseren', () => {
     const r = rng(194), f = x => 0.55 * Math.sin(2.8 * x) + 0.25 * x;
     const gauss = () => Math.sqrt(-2 * Math.log(r() + 1e-12)) * Math.cos(2 * Math.PI * r());
-    const train = [], test = [];
-    for (let i = 0; i < 10; i++) { const x = -0.92 + i * 1.84 / 9 + (r() - 0.5) * 0.08; train.push([x, f(x) + 0.13 * gauss()]); }
+    const weinig = [], test = [];
+    for (let i = 0; i < 10; i++) { const x = -0.92 + i * 1.84 / 9 + (r() - 0.5) * 0.08; weinig.push([x, f(x) + 0.13 * gauss()]); }
     for (let i = 0; i < 10; i++) { const x = -0.86 + r() * 1.72; test.push([x, f(x) + 0.13 * gauss()]); }
+    // dezelfde tien plus dertig extra oefenpunten uit dezelfde bron, met dezelfde ruis
+    const veel = weinig.slice();
+    for (let i = 0; i < 30; i++) { const x = -0.95 + r() * 1.9; veel.push([x, f(x) + 0.13 * gauss()]); }
+    let train = weinig;
     function fit(d) {
       const n = d + 1, A = [];
       for (let j = 0; j < n; j++) { A.push(new Array(n + 1).fill(0)); for (let k = 0; k < n; k++) A[j][k] = train.reduce((s, p) => s + Math.pow(p[0], j + k), 0); A[j][n] = train.reduce((s, p) => s + p[1] * Math.pow(p[0], j), 0); }
@@ -666,16 +670,22 @@
     }
     const evalp = (co, x) => co.reduce((s, c, i) => s + c * Math.pow(x, i), 0);
     const rmse = (co, set) => Math.sqrt(set.reduce((s, p) => s + Math.pow(evalp(co, p[0]) - p[1], 2), 0) / set.length);
-    const alle = []; for (let d = 1; d <= 9; d++) { const co = fit(d); alle[d] = { co, tr: rmse(co, train), te: rmse(co, test) }; }
-    let best = 1; for (let d = 2; d <= 9; d++) if (alle[d].te < alle[best].te) best = d;
+    let alle, best;
+    function bereken() {
+      alle = []; for (let d = 1; d <= 9; d++) { const co = fit(d); alle[d] = { co, tr: rmse(co, train), te: rmse(co, test) }; }
+      best = 1; for (let d = 2; d <= 9; d++) if (alle[d].te < alle[best].te) best = d;
+    }
+    bereken();
 
-    const p = plot($('#gen-plot'), { W: smal() ? 400 : 560, H: smal() ? 340 : 320, xmin: -1.05, xmax: 1.05, ymin: -1.3, ymax: 1.3, xt: [-1, -0.5, 0, 0.5, 1], yt: [-1, -0.5, 0, 0.5, 1], fx: t => nl(t, 1), fy: t => nl(t, 1), xl: 'invoer', yl: 'uitkomst', label: 'Tien oefenpunten, tien tentamenpunten en de kromme van het model.', m: { l: 50 } });
+    const p = plot($('#gen-plot'), { W: smal() ? 400 : 560, H: smal() ? 340 : 320, xmin: -1.05, xmax: 1.05, ymin: -1.3, ymax: 1.3, xt: [-1, -0.5, 0, 0.5, 1], yt: [-1, -0.5, 0, 0.5, 1], fx: t => nl(t, 1), fy: t => nl(t, 1), xl: 'invoer', yl: 'uitkomst', label: 'Oefenpunten, tien tentamenpunten en de kromme van het model.', m: { l: 50 } });
     const cp = svg('clipPath', { id: 'clip-gen' }, p.s);
     svg('rect', { x: p.sx(-1.05), y: p.sy(1.3), width: p.sx(1.05) - p.sx(-1.05), height: p.sy(-1.3) - p.sy(1.3) }, cp);
     const kromme = svg('path', { class: 's-ink f-none', 'stroke-width': 2.5, 'clip-path': 'url(#clip-gen)' }, p.s);
     const gTest = svg('g', {}, p.s);
     test.forEach(q => svg('rect', { x: p.sx(q[0]) - 5.5, y: p.sy(q[1]) - 5.5, width: 11, height: 11, rx: 1.5, class: 'f-b' }, gTest));
-    train.forEach(q => svg('circle', { cx: p.sx(q[0]), cy: p.sy(q[1]), r: 6, class: 'f-a' }, p.s));
+    const gTrain = svg('g', {}, p.s);
+    const tekenTrain = () => { gTrain.textContent = ''; train.forEach(q => svg('circle', { cx: p.sx(q[0]), cy: p.sy(q[1]), r: train.length > 10 ? 5 : 6, class: 'f-a' }, gTrain)); };
+    tekenTrain();
     const sd = $('#gen-d'), cb = $('#gen-test');
     function render() {
       const d = +sd.value, a = alle[d];
@@ -692,9 +702,11 @@
       else if (d < best) t = 'Underfitting: het model is te stijf en mist de golf in de data. Het scoort matig op oefenvragen én tentamen.';
       else if (a.te > alle[best].te * 1.4) { t = 'Overfitting: de kromme raakt bijna elk oefenpunt, maar slingert ertussen alle kanten op. Op het tentamen gaat het mis.'; soort = ' fout'; }
       else t = 'De oefenfout daalt nog, maar de tentamenfout begint op te lopen. Het model gaat toevalligheden volgen.';
+      if (cb.checked && train.length > 10 && d >= 7) t += ' Met veertig oefenpunten kan zelfs dit buigzame model ze niet meer allemaal raken. Het wordt gedwongen het patroon te volgen, en de tentamenfout blijft laag.';
       msg.className = 'melding' + soort; msg.textContent = t;
     }
     sd.addEventListener('input', render); cb.addEventListener('change', render);
+    seg($('#gen-n'), v => { train = v === '40' ? veel : weinig; bereken(); tekenTrain(); render(); });
     render();
   });
 })();

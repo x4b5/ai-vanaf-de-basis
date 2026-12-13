@@ -75,7 +75,10 @@ window.QUIZ = {
       why: 'Precies. Het grote gat tussen training en test is het kenmerk van overfitting.' },
     { q: 'Waarom houd je een deel van de data achter als testdata?',
       a: ['Om te meten hoe het model presteert op gevallen die het niet kon onthouden.', 'Omdat trainen op alle data te lang duurt.', 'Om het model extra te laten oefenen.'], c: 0,
-      why: 'Ja. Alleen een cijfer op ongeziene data zegt iets over hoe het model zich in de praktijk houdt.' }
+      why: 'Ja. Alleen een cijfer op ongeziene data zegt iets over hoe het model zich in de praktijk houdt.' },
+    { q: 'In het lab overfit het buigzaamste model op 10 punten. Wat gebeurt er als je het 40 oefenpunten geeft?',
+      a: ['Het overfit nog erger, want er is meer ruis om te onthouden.', 'Het kan niet meer door alle punten tegelijk gaan en wordt gedwongen het patroon te volgen.', 'Niets; de hoeveelheid data maakt voor overfitting niet uit.'], c: 1,
+      why: 'Klopt. Meer voorbeelden maken toevalligheden onmogelijk om allemaal te volgen. Daarom helpt meer data tegen overfitting.' }
   ],
   'tokens': [
     { q: 'Waarom knippen taalmodellen tekst in woorddelen en niet in hele woorden?',

@@ -462,6 +462,8 @@
           <label class="ctl" for="gen-d"><span class="ctl-l">Buigzaamheid van het model <output id="gen-d-out"></output></span>
             <input type="range" id="gen-d" min="1" max="9" step="1" value="1"></label>
           <label class="row schakel" for="gen-test"><input type="checkbox" id="gen-test" checked> Toon de tentamenvragen</label>
+          <span class="sub">Hoeveel oefenvragen?</span>
+          <div class="seg" id="gen-n" aria-label="Aantal oefenvragen"><button type="button" data-v="10" aria-pressed="true">10 oefenpunten</button><button type="button" data-v="40" aria-pressed="false">40 oefenpunten</button></div>
         </div>
         <div class="stack">
           <div class="readout"><span class="ctl-l"><span>Fout op oefenvragen</span><b class="num" id="gen-tr"></b></span><div class="meter blauw" id="gen-tr-m"><span></span></div></div>
@@ -470,7 +472,7 @@
         </div>
       </div>
     </div>
-    <p class="opdracht"><b>Opdracht.</b> Schuif de buigzaamheid langzaam van 1 naar 9. De fout op de oefenvragen daalt steeds. Bij welke stand is de fout op het tentamen het kleinst, en wat gebeurt er daarna?</p>
+    <p class="opdracht"><b>Opdracht.</b> Schuif de buigzaamheid langzaam van 1 naar 9. De fout op de oefenvragen daalt steeds. Bij welke stand is de fout op het tentamen het kleinst, en wat gebeurt er daarna? Kies dan <b>40 oefenpunten</b> en schuif opnieuw naar 9. Wat doet meer data met het overfitten?</p>
     <figcaption>Het model is een kromme die steeds meer bochten mag maken (een polynoom van graad 1 tot 9). De blauwe punten gebruikt het om te leren; de oranje krijgt het niet te zien.</figcaption>
   </figure>
 
