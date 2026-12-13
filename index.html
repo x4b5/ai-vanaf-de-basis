@@ -1159,64 +1159,6 @@
     <li><b>Doen:</b> een tool aanroepen.</li>
     <li><b>Kijken:</b> het resultaat lezen. Daarna terug naar stap 1.</li>
   </ol>
-  <figure class="lab" style="box-shadow:none">
-    <div class="lab-body">
-      <svg class="diagram breed alleen-breed" viewBox="0 0 640 352" role="img" aria-label="De lus van een agent in twee kolommen. Links het model, dat alleen tekst schrijft: kijken en denken, dan een tool aanvragen. Rechts de software, die de tool echt uitvoert en het resultaat terugplakt in de context. Daarna kijkt en denkt het model opnieuw. Is de taak af, dan gaat er een antwoord naar jou.">
-        <defs><marker id="pijl-ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-ink"/></marker></defs>
-        <rect x="2" y="96" width="316" height="254" rx="8" class="f-surface" stroke="var(--line)"/>
-        <rect x="322" y="96" width="316" height="254" rx="8" style="fill:var(--accent-soft)" stroke="var(--line)"/>
-        <text x="12" y="326" class="big">Het model</text><text x="12" y="342">schrijft alleen tekst</text>
-        <text x="332" y="326" class="big">De software</text><text x="332" y="342">voert echt uit</text>
-        <rect x="40" y="8" width="220" height="54" rx="6" style="fill:var(--marker)" stroke="var(--ink)" stroke-width="2"/>
-        <text x="150" y="31" text-anchor="middle" class="lbl" style="font-weight:700;fill:var(--on-marker)">Antwoord aan jou</text><text x="150" y="49" text-anchor="middle" style="fill:var(--on-marker)">als de taak af is</text>
-        <rect x="40" y="120" width="220" height="54" rx="6" class="f-paper s-ink" stroke-width="1.5"/>
-        <text x="150" y="143" text-anchor="middle" class="lbl" style="font-weight:700">Kijken en denken</text>
-        <text x="150" y="161" text-anchor="middle">wat weet ik, wat mis ik?</text>
-        <rect x="40" y="228" width="220" height="54" rx="6" class="f-paper s-ink" stroke-width="1.5"/>
-        <text x="150" y="251" text-anchor="middle" class="lbl" style="font-weight:700">Doen</text>
-        <text x="150" y="269" text-anchor="middle">schrijf een tool-aanvraag</text>
-        <rect x="360" y="228" width="220" height="54" rx="6" class="f-paper s-ink" stroke-width="1.5"/>
-        <text x="470" y="251" text-anchor="middle" class="lbl" style="font-weight:700">Tool uitvoeren</text>
-        <text x="470" y="269" text-anchor="middle">zoeken, rekenen, agenda</text>
-        <rect x="360" y="120" width="220" height="54" rx="6" class="f-paper s-ink" stroke-width="1.5"/>
-        <text x="470" y="143" text-anchor="middle" class="lbl" style="font-weight:700">Resultaat terugplakken</text>
-        <text x="470" y="161" text-anchor="middle">in de context van het model</text>
-        <path d="M150 120 V64" class="s-ink f-none" stroke-width="1.8" marker-end="url(#pijl-ag)"/>
-        <path d="M150 174 V226" class="s-ink f-none" stroke-width="1.8" marker-end="url(#pijl-ag)"/>
-        <path d="M260 255 H358" class="s-ink f-none" stroke-width="1.8" marker-end="url(#pijl-ag)"/>
-        <path d="M470 228 V176" class="s-ink f-none" stroke-width="1.8" marker-end="url(#pijl-ag)"/>
-        <path d="M360 147 H262" class="s-ink f-none" stroke-width="1.8" marker-end="url(#pijl-ag)"/>
-        <text x="320" y="140" text-anchor="middle" class="halo">opnieuw</text>
-        </svg>
-      <svg class="diagram alleen-smal" viewBox="0 0 340 352" role="img" aria-label="De lus van een agent in twee kolommen. Links het model, dat alleen tekst schrijft: kijken en denken, dan een tool aanvragen. Rechts de software, die de tool echt uitvoert en het resultaat terugplakt in de context. Daarna kijkt en denkt het model opnieuw. Is de taak af, dan gaat er een antwoord naar jou.">
-        <defs><marker id="pijl-ags" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-ink"/></marker></defs>
-        <rect x="2" y="96" width="166" height="254" rx="8" class="f-surface" stroke="var(--line)"/>
-        <rect x="172" y="96" width="166" height="254" rx="8" style="fill:var(--accent-soft)" stroke="var(--line)"/>
-        <text x="12" y="326" class="big">Het model</text><text x="12" y="342">schrijft alleen tekst</text>
-        <text x="182" y="326" class="big">De software</text><text x="182" y="342">voert echt uit</text>
-        <rect x="6" y="8" width="156" height="54" rx="6" style="fill:var(--marker)" stroke="var(--ink)" stroke-width="2"/>
-        <text x="84" y="31" text-anchor="middle" class="lbl" style="font-weight:700;fill:var(--on-marker)">Antwoord aan jou</text><text x="84" y="49" text-anchor="middle" style="fill:var(--on-marker)">als de taak af is</text>
-        <rect x="6" y="120" width="156" height="54" rx="6" class="f-paper s-ink" stroke-width="1.5"/>
-        <text x="84" y="143" text-anchor="middle" class="lbl" style="font-weight:700">Kijken en denken</text>
-        <text x="84" y="161" text-anchor="middle">wat mis ik nog?</text>
-        <rect x="6" y="228" width="156" height="54" rx="6" class="f-paper s-ink" stroke-width="1.5"/>
-        <text x="84" y="251" text-anchor="middle" class="lbl" style="font-weight:700">Doen</text>
-        <text x="84" y="269" text-anchor="middle">vraag een tool aan</text>
-        <rect x="174" y="228" width="156" height="54" rx="6" class="f-paper s-ink" stroke-width="1.5"/>
-        <text x="252" y="251" text-anchor="middle" class="lbl" style="font-weight:700">Tool uitvoeren</text>
-        <text x="252" y="269" text-anchor="middle">zoeken, rekenen</text>
-        <rect x="174" y="120" width="156" height="54" rx="6" class="f-paper s-ink" stroke-width="1.5"/>
-        <text x="252" y="143" text-anchor="middle" class="lbl" style="font-weight:700">Terugplakken</text>
-        <text x="252" y="161" text-anchor="middle">in de context</text>
-        <path d="M84 120 V64" class="s-ink f-none" stroke-width="1.8" marker-end="url(#pijl-ags)"/>
-        <path d="M84 174 V226" class="s-ink f-none" stroke-width="1.8" marker-end="url(#pijl-ags)"/>
-        <path d="M162 255 H172" class="s-ink f-none" stroke-width="1.8" marker-end="url(#pijl-ags)"/>
-        <path d="M252 228 V176" class="s-ink f-none" stroke-width="1.8" marker-end="url(#pijl-ags)"/>
-        <path d="M174 147 H164" class="s-ink f-none" stroke-width="1.8" marker-end="url(#pijl-ags)"/>
-        </svg>
-    </div>
-    <figcaption>Het model en de software wisselen elkaar af. Het model beslist en schrijft; de software doet en plakt het resultaat terug. Het model zelf voert nooit iets uit.</figcaption>
-  </figure>
   <p>Het model is nog steeds hetzelfde: het voorspelt tokens. Het verschil zit in wat eromheen gebouwd is. RAG uit het vorige hoofdstuk is zo bekeken één vaste tool die altijd eerst wordt aangeroepen. Een agent kiest zelf welke tools hij gebruikt en in welke volgorde.</p>
   <p>Dat maakt agents krachtig en ook riskanter. Een fout in stap twee werkt door in alles wat volgt, en een agent die mag mailen of betalen kan echte schade aanrichten. Daarom vragen goede systemen om bevestiging bij handelingen die je niet kunt terugdraaien.</p>
 
