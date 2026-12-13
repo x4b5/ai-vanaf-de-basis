@@ -391,6 +391,27 @@
     });
   }
 
+  /* tussenstop aan het eind van deel 1 en 2: wat je in dit deel hebt opgebouwd, als één keten */
+  function tussenstops() {
+    [1, 2].forEach(d => {
+      const deel = hoofdstukken.filter(c => c.deel === d && KORT[c.id]);
+      const laatste = deel[deel.length - 1], volgend = DELEN[d + 1];
+      if (!laatste) return;
+      const plek = $('.vooruit', laatste.el) || $('.pager', laatste.el);
+      const rij = h('ol', { class: 'tussen-rij' });
+      deel.forEach(c => rij.appendChild(h('li', null, [h('a', { href: '#' + c.id, text: KORT[c.id] })])));
+      laatste.el.insertBefore(h('aside', { class: 'tussenstop', 'aria-labelledby': 'tussen-' + d }, [
+        h('span', { class: 'k-l', text: 'Tussenstop' }),
+        h('h2', { id: 'tussen-' + d, text: 'Deel ' + d + ' zit erop: ' + DELEN[d][0].toLowerCase() }),
+        h('p', { text: d === 1
+          ? 'Elk hoofdstuk loste een probleem op dat het vorige liet liggen. Samen vormen ze het recept om een neuraal netwerk te laten leren, en te controleren of dat gelukt is:'
+          : 'Met deze bouwstenen wordt een netwerk een taalmodel. Elk hoofdstuk bouwde voort op het vorige:' }),
+        rij,
+        h('p', { class: 'tussen-verder', text: 'Hierna komt deel ' + (d + 1) + ', ' + volgend[0] + '. ' + volgend[1] })
+      ]), plek);
+    });
+  }
+
   /* ------- zoeken in alle hoofdstukken ------- */
   function zoeken() {
     const inp = $('#zoek-in'), uit = $('#zoek-uit');
@@ -398,7 +419,7 @@
     const plat = t => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
     const blokken = [];
     hoofdstukken.forEach(c => $$('p, li, dd, dt, h1, h2, figcaption', c.el).forEach(el => {
-      if (el.closest('.lab-body, .quiz, .pager, .vooruit, .herhaal, .koppel, .spiek, .eigen')) return;
+      if (el.closest('.lab-body, .quiz, .pager, .vooruit, .herhaal, .koppel, .spiek, .eigen, .tussenstop')) return;
       const t = el.textContent.replace(/\s+/g, ' ').trim();
       if (t) blokken.push({ c, el, t, p: plat(t) });
     }));
@@ -675,6 +696,7 @@
     eigenWoorden();
     herhaaltoets();
     keten();
+    tussenstops();
     koppel();
     kopieerKnoppen();
     zoeken();

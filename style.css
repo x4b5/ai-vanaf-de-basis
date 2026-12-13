@@ -586,3 +586,16 @@ details.spiek-hfst[open] summary::after { transform: rotate(180deg); }
 .batch-leg span { display: block; }
 .batch-leg i { vertical-align: middle; margin-right: 6px; }
 .lab-body > .batch-intro { margin: 0; }
+
+/* tussenstop aan het eind van een deel */
+.view > .tussenstop { max-width: 760px; }
+.tussenstop { border: 2px solid var(--ink); border-radius: 10px; background: var(--surface); box-shadow: 5px 6px 0 var(--marker); padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+.tussenstop h2 { margin: 0; font-size: 1.25rem; }
+.tussenstop p { margin: 0; line-height: 1.5; }
+.tussenstop .k-l { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.tussen-rij { list-style: none; margin: 0; padding: 0 !important; display: flex; flex-wrap: wrap; gap: 8px 4px; align-items: center; }
+.tussen-rij li { display: inline-flex; align-items: center; gap: 4px; margin: 0; }
+.tussen-rij li + li::before { content: '→'; color: var(--muted); font-weight: 700; margin-right: 2px; }
+.tussen-rij a { display: inline-block; padding: 5px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--ink); text-decoration: none; font-size: 0.9rem; border: 1.5px solid var(--accent); }
+.tussen-rij a:hover { background: var(--accent); color: var(--paper); }
+.tussen-verder { color: var(--muted); font-size: 0.95rem; }
