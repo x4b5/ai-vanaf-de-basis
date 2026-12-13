@@ -301,7 +301,7 @@
       if (c.id === 'overzicht') return;
       const gehad = new Set();
       $$('p, li', c.el).forEach(blok => {
-        if (blok.closest('.lab, .quiz, .ch-head, .pager, dl, table, figcaption, .route')) return;
+        if (blok.closest('.lab, .quiz, .ch-head, .pager, .vooruit, dl, table, figcaption, .route')) return;
         const loper = document.createTreeWalker(blok, NodeFilter.SHOW_TEXT, {
           acceptNode: n => n.parentElement.closest('a, b, strong, button, code, .term') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
         });
@@ -359,6 +359,10 @@
       const min = Math.max(5, Math.round(aantal / 180 + $$('.opdracht', c.el).length * 3 + ((window.QUIZ || {})[c.id] || []).length));
       $('.kicker', c.el).textContent = 'Deel ' + c.deel + ' · ' + DELEN[c.deel][0] + ' · Hoofdstuk ' + c.nr + ' van ' + hoofdstukken.length + ' · ± ' + min + ' minuten';
       const vorige = hoofdstukken[i - 1], volgende = hoofdstukken[i + 1];
+      if (volgende) c.el.appendChild(h('aside', { class: 'vooruit' }, [
+        h('span', { class: 'k-l', text: 'Het volgende probleem' }),
+        h('p', { text: volgende.vraag }),
+        h('span', { class: 'vooruit-sub', text: 'Daarover gaat hoofdstuk ' + volgende.nr + '.' })]));
       c.el.appendChild(h('div', { class: 'pager' }, [
         h('a', { class: 'btn', href: '#' + (vorige ? vorige.id : 'start'), text: vorige ? '← ' + vorige.nr + '. ' + vorige.titel : '← Naar het leerpad' }),
         h('a', { class: 'btn primair', href: '#' + (volgende ? volgende.id : 'start'), text: volgende ? volgende.nr + '. ' + volgende.titel + ' →' : 'Terug naar het leerpad' })]));
