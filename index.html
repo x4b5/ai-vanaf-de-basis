@@ -181,7 +181,27 @@
     </div>
     <p class="opdracht"><b>Opdracht.</b> Schuif de drempel tot zoveel mogelijk mails goed staan. Druk daarna op de knop: de computer probeert alle standen en houdt de beste. Lukt het om alle 20 goed te krijgen?</p>
     <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Nee. Met één knop kom je hoogstens op 17 van de 20, en de computer vindt ook niets beters. Sommige gewone mails hebben veel uitroeptekens en sommige spam maar een paar. De grens ligt dus niet aan de knop, maar aan het ene kenmerk: dat zegt te weinig.</p></details>
-    <figcaption>Twintig verzonnen mails, ingedeeld op het aantal uitroeptekens. Met één kenmerk lukt 20 van de 20 niet: sommige gewone mails zijn enthousiast en sommige spam is kalm. Daarom gebruiken echte modellen heel veel kenmerken tegelijk.</figcaption>
+    <figcaption>Twintig verzonnen mails, ingedeeld op het aantal uitroeptekens. Met één kenmerk lukt 20 van de 20 niet: sommige gewone mails zijn enthousiast en sommige spam is kalm. Hieronder zie je wat een tweede kenmerk doet.</figcaption>
+  </figure>
+
+  <p>Wat als de computer naar twee dingen tegelijk kijkt? Spam bevat vaak veel links naar websites; een enthousiaste mail van een vriend meestal niet. Zet elke mail als punt in een vlak: uitroeptekens naar rechts, links naar boven.</p>
+
+  <figure class="lab">
+    <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>Een tweede kenmerk erbij</h2></div>
+    <div class="lab-body">
+      <div id="spam2-plot"></div>
+      <div class="legenda"><span><i class="stip"></i>gewone mail</span><span><i class="stip b"></i>spam</span><span><i class="stip open"></i>met kring: verkeerd ingedeeld</span></div>
+      <div class="cols">
+        <label class="ctl" for="spam2-t"><span>Regel: het is spam bij uitroeptekens + links meer dan <output id="spam2-t-out">3</output></span>
+          <input type="range" id="spam2-t" min="0" max="17" step="1" value="3"></label>
+        <div class="readout"><span class="groot" id="spam2-score">–</span><span>mails goed ingedeeld</span>
+          <div class="row"><button class="btn primair" type="button" id="spam2-zoek">Laat de computer zoeken</button></div></div>
+      </div>
+      <div class="melding" id="spam2-msg" aria-live="polite"></div>
+    </div>
+    <p class="opdracht"><b>Opdracht.</b> Schuif de schuine lijn of laat de computer zoeken. Lukt 20 van de 20 nu wel? Zoek daarna de gewone mail met zes uitroeptekens. Waarom staat die nu wel goed?</p>
+    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Ja: bij «meer dan 7» staan alle twintig goed. De mail met zes uitroeptekens heeft maar één link en komt dus op 7 uit, net onder de grens. In één dimensie lagen spam en gewone mail door elkaar; met een extra dimensie past er een rechte lijn tussen. Echte modellen gebruiken om die reden honderden of duizenden kenmerken tegelijk.</p></details>
+    <figcaption>Dezelfde twintig mails, nu ook met het aantal links. De regel telt beide kenmerken even zwaar. In hoofdstuk 4 zie je hoe een neuron elk kenmerk een eigen gewicht geeft.</figcaption>
   </figure>
 
   <p>Wat je net deed, is leren in het klein. Er was een <b>knop</b> (de drempel), er waren <b>voorbeelden</b> met het goede antwoord, en er was een <b>score</b> die zei hoe goed de knop stond. De computer deed daarna hetzelfde als jij, alleen sneller. Meer is het in de kern niet.</p>

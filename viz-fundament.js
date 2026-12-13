@@ -136,6 +136,71 @@
     return { stop() { if (timer) { clearInterval(timer); timer = null; klaarZoeken(); } } };
   });
 
+  /* ---------- 1b: twee kenmerken ---------- */
+  lab('regels-of-leren', () => {
+    // [uitroeptekens, links] per mail; dezelfde uitroeptekens als hierboven
+    const GEWOON = [[0, 1], [0, 0], [1, 2], [1, 0], [1, 1], [2, 1], [2, 0], [3, 1], [4, 0], [6, 1]];
+    const SPAM = [[2, 6], [4, 5], [5, 4], [5, 6], [6, 3], [7, 4], [7, 5], [8, 3], [9, 2], [10, 1]];
+    const X0 = -0.6, X1 = 10.6, Y0 = -0.6, Y1 = 7.6;
+    const p = plot($('#spam2-plot'), { W: smal() ? 400 : 560, H: 330, xmin: X0, xmax: X1, ymin: Y0, ymax: Y1, xt: [0, 2, 4, 6, 8, 10], yt: [0, 2, 4, 6],
+      xl: 'aantal uitroeptekens', yl: 'aantal links', label: 'Twintig mails als punten: naar rechts meer uitroeptekens, naar boven meer links. Een schuine lijn scheidt spam van gewone mail.', m: { l: 46 } });
+    const zone = svg('path', { class: 'f-b', opacity: 0.12 }, p.s);
+    const lijn = svg('line', { class: 's-ink', 'stroke-width': 2.5, 'stroke-dasharray': '6 4' }, p.s);
+    const zoneTekst = svg('text', { class: 'axl', 'text-anchor': 'end', x: p.sx(X1) - 6, y: p.sy(Y1) + 16, text: 'model zegt: spam' }, p.s);
+    const punten = [];
+    [[GEWOON, false], [SPAM, true]].forEach(([lijst, spam]) => lijst.forEach(([e, l]) => {
+      const cx = p.sx(e), cy = p.sy(l);
+      if (spam) svg('rect', { x: cx - 6, y: cy - 6, width: 12, height: 12, rx: 1.5, class: 'f-b' }, p.s);
+      else svg('circle', { cx, cy, r: 6.5, class: 'f-a' }, p.s);
+      const kruis = svg('g', { class: 's-ink', 'stroke-width': 2.2, 'stroke-linecap': 'round' }, p.s);
+      svg('circle', { cx, cy, r: 10.5, class: 'f-none' }, kruis);
+      punten.push({ som: e + l, spam, kruis });
+    }));
+    // het deel van het vlak waar uitroeptekens + links > c (half vlak geknipt op de rechthoek)
+    function halfvlak(c) {
+      const hoek = [[X0, Y0], [X1, Y0], [X1, Y1], [X0, Y1]], uit = [];
+      const f = q => q[0] + q[1] - c;
+      hoek.forEach((a, i) => {
+        const b = hoek[(i + 1) % 4], fa = f(a), fb = f(b);
+        if (fa > 0) uit.push(a);
+        if ((fa > 0) !== (fb > 0)) { const t = fa / (fa - fb); uit.push([a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])]); }
+      });
+      return uit;
+    }
+    const slider = $('#spam2-t'), knop = $('#spam2-zoek');
+    const score = t => punten.filter(q => (q.som > t) === q.spam).length;
+    let timer = null;
+    function render() {
+      const t = +slider.value, c = t + 0.5, sc = score(t);
+      $('#spam2-t-out').textContent = t;
+      $('#spam2-score').textContent = sc + ' van 20';
+      const poly = halfvlak(c);
+      zone.setAttribute('d', poly.length ? 'M' + poly.map(q => p.sx(q[0]) + ' ' + p.sy(q[1])).join(' L') + ' Z' : '');
+      const a = [Math.max(X0, c - Y1), Math.min(Y1, c - X0)], b = [Math.min(X1, c - Y0), Math.max(Y0, c - X1)];
+      lijn.setAttribute('x1', p.sx(a[0])); lijn.setAttribute('y1', p.sy(c - a[0]));
+      lijn.setAttribute('x2', p.sx(b[0])); lijn.setAttribute('y2', p.sy(c - b[0]));
+      zoneTekst.setAttribute('visibility', poly.length ? 'visible' : 'hidden');
+      punten.forEach(q => q.kruis.setAttribute('visibility', (q.som > t) !== q.spam ? 'visible' : 'hidden'));
+      const msg = $('#spam2-msg');
+      msg.className = 'melding' + (sc === 20 ? ' goed' : '');
+      msg.textContent = sc === 20 ? 'Alle twintig goed. Met twee kenmerken past er een rechte lijn tussen spam en gewone mail. De enthousiaste gewone mail heeft veel uitroeptekens, maar bijna geen links.'
+        : 'De schuine lijn hoort bij de regel: uitroeptekens + links meer dan ' + t + '. Alles rechtsboven de lijn noemt het model spam.';
+    }
+    slider.addEventListener('input', render);
+    function klaarZoeken() {
+      let best = 0; for (let v = 1; v <= 17; v++) if (score(v) > score(best)) best = v;
+      slider.value = best; render(); knop.disabled = false; knop.textContent = 'Laat de computer zoeken';
+    }
+    knop.addEventListener('click', () => {
+      if (reduced()) { klaarZoeken(); return; }
+      knop.disabled = true; knop.textContent = 'Bezig met proberen…';
+      let v = 0; slider.value = 0; render();
+      timer = setInterval(() => { v++; if (v > 17) { clearInterval(timer); timer = null; klaarZoeken(); return; } slider.value = v; render(); }, 220);
+    });
+    render();
+    return { stop() { if (timer) { clearInterval(timer); timer = null; klaarZoeken(); } } };
+  });
+
   /* ---------- 2: lijn leggen ---------- */
   lab('model', () => {
     const hp = huisPlot($('#model-plot'), { label: 'Huizen als stippen met een instelbare lijn en de afstanden tot die lijn.' });
