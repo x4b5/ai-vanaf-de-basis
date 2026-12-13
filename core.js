@@ -306,7 +306,7 @@
     [/\b(overfitting)\b/i, 9], [/\b(trainingsdata|testdata|validatiedata)\b/i, 10], [/\b(tokens?)\b/i, 11], [/\b(embeddings?|vectoren|vector)\b/i, 12], [/\b(temperatuur)\b/i, 13],
     [/\b(hallucinaties|hallucinatie|hallucineren|hallucineert)\b/i, 14], [/\b(attention)\b/i, 15], [/\b(transformers?)\b/i, 16],
     [/\b(LLM's|LLM)\b/, 17], [/\b(voortraining|fine-tuning)\b/i, 18], [/\b(contextvenster)\b/i, 19], [/\b(systeemprompt|prompts?)\b/i, 20],
-    [/\b(RAG)\b/, 21], [/\b(agents?|tools?)\b/i, 22]
+    [/\b(RAG)\b/, 21], [/\b(agents?|tools?)\b/i, 22], [/\b(MCP)\b/, 23]
   ];
   let uitlegBox = null, uitlegKnop = null;
   function sluitUitleg() {
