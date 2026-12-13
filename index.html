@@ -338,7 +338,7 @@
     <p class="lede">Een model leert door heel vaak een kleine stap te zetten in de richting waarin de fout daalt. Die methode heet gradient descent en drijft vrijwel alle AI aan.</p></header>
 
   <div class="block probleem"><h2>Voor welk probleem is dit de oplossing?</h2>
-    <p>In hoofdstuk 1 probeerde de computer gewoon alle standen van de knop. Met één knop en elf standen kan dat. Met twee knoppen van elk honderd standen zijn er al tienduizend combinaties. Met een miljoen knoppen zijn het er meer dan er atomen in het heelal zijn. Alles proberen is dus uitgesloten. Er is een slimmere manier nodig om de goede stand te vinden.</p></div>
+    <p>In hoofdstuk 1 probeerde de computer gewoon alle standen van de knop. Met één knop en elf standen kan dat. Met twee knoppen van elk honderd standen zijn er al tienduizend combinaties. Elke knop die erbij komt, vermenigvuldigt dat aantal met honderd: met tien knoppen is het een 1 met twintig nullen. Met een miljoen knoppen zijn het er meer dan er atomen in het heelal zijn. Alles proberen is dus uitgesloten. Er is een slimmere manier nodig om de goede stand te vinden.</p></div>
 
   <h2>Het idee</h2>
   <p>Reken voor elke stand van de knop de loss uit en teken die als hoogte. Dan krijg je een landschap met hellingen en een dal. Het laagste punt is de beste stand.</p>
@@ -1694,7 +1694,9 @@
   </ol>
   <p>Het model is nog steeds hetzelfde: het voorspelt tokens. Het verschil zit in wat eromheen gebouwd is. RAG uit het vorige hoofdstuk is zo bekeken één vaste tool die altijd eerst wordt aangeroepen. Een agent kiest zelf welke tools hij gebruikt en in welke volgorde.</p>
   <p>Dat maakt agents krachtig en ook riskanter. Een fout in stap twee werkt door in alles wat volgt, en een agent die mag mailen of betalen kan echte schade aanrichten. Daarom vragen goede systemen om bevestiging bij handelingen die je niet kunt terugdraaien.</p>
-  <p>Twee dingen kom je in de praktijk vaak tegen. Veel moderne modellen <b>denken eerst na</b> voordat ze antwoorden: ze schrijven een tussenstap uit, soms verborgen voor de gebruiker, en lezen die zelf terug. Dat is geen ander soort rekenen; het zijn gewoon extra tokens in de context, waardoor het model een moeilijke vraag in stukjes kan aanpakken. Het kost wel tijd en tokens. En om tools makkelijk aan te sluiten bestaan er standaarden, zoals <b>MCP</b> (Model Context Protocol). Daarmee beschrijft een dienst, zoals een agenda of een database, één keer welke tools hij aanbiedt, en kan elk model dat de standaard kent ze gebruiken.</p>
+  <p>Twee dingen kom je in de praktijk vaak tegen.</p>
+  <p><b>Eerst nadenken.</b> Veel moderne modellen <b>denken eerst na</b> voordat ze antwoorden: ze schrijven een tussenstap uit, soms verborgen voor de gebruiker, en lezen die zelf terug. Dat is geen ander soort rekenen; het zijn gewoon extra tokens in de context, waardoor het model een moeilijke vraag in stukjes kan aanpakken. Het kost wel tijd en tokens.</p>
+  <p><b>Een standaard voor tools.</b> Om tools makkelijk aan te sluiten bestaan er standaarden, zoals <b>MCP</b> (Model Context Protocol). Daarmee beschrijft een dienst, zoals een agenda of een database, één keer welke tools hij aanbiedt, en kan elk model dat de standaard kent ze gebruiken.</p>
 
   <aside class="block analogie"><h2>Vergelijk het met</h2>
     <p>Een slimme nieuwe collega die opgesloten zit in een kamer zonder ramen. Hij kan alleen briefjes onder de deur door schuiven. Zo kan hij adviseren, maar niets uitvoeren. Geef hem een telefoon, een rekenmachine en toegang tot het archief, en hij kan iets uitzoeken, het resultaat bekijken en dan pas beslissen wat hij daarna doet.</p></aside>
