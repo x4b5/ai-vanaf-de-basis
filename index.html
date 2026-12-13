@@ -1935,6 +1935,68 @@
   <h2>Het idee</h2>
   <p>Vertel het model in de prompt welk gereedschap er beschikbaar is: een zoekfunctie, een rekenmachine, toegang tot een agenda. Elk stuk gereedschap heet een <b>tool</b>. Het model kan zo'n tool niet zelf uitvoeren, maar het kan wel <span class="mark">opschrijven dat het hem wil gebruiken</span>, in een afgesproken vorm. De software eromheen herkent dat, voert de tool echt uit en plakt het resultaat terug in de context. Het model leest verder en besluit wat de volgende stap is.</p>
   <p>Het model schrijft bijvoorbeeld: «rekenmachine: 1.249 × 37». De software ziet dat, rekent het echt uit en zet «46.213» terug in de context. Daarna leest het model verder alsof het die uitkomst zelf had opgezocht.</p>
+<figure class="lab" style="box-shadow:none">
+<div class="lab-body">
+      <svg class="diagram breed alleen-breed" viewBox="0 0 640 250" role="img" aria-label="Twee banen. Boven het model, onder de software. Stap 1: het model schrijft rekenmachine: 1.249 maal 37. Stap 2: de software herkent dat en rekent het echt uit. Stap 3: de software zet 46.213 terug in de context. Stap 4: het model leest verder en schrijft het antwoord.">
+      <defs><marker id="tl-pijl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-ink"/></marker></defs>
+      <rect x="0" y="4" width="640" height="104" rx="10" style="fill:var(--accent-soft)"/>
+      <rect x="0" y="134" width="640" height="104" rx="10" style="fill:var(--surface);stroke:var(--line)"/>
+      <text x="12" y="24" class="axl">MODEL: schrijft alleen tekst</text>
+      <text x="12" y="154" class="axl">SOFTWARE: voert echt uit</text>
+      <rect x="14" y="34" width="140" height="66" rx="8" class="s-ink" stroke-width="1.2" style="fill:var(--surface)"/>
+      <text x="84" y="54" text-anchor="middle" class="lbl" style="font-weight:700">1 · Vraagt aan</text>
+      <text x="84" y="74" text-anchor="middle" style="font-family:var(--mono, monospace)">rekenmachine:</text>
+      <text x="84" y="90" text-anchor="middle">1.249 × 37</text>
+      <rect x="170" y="164" width="140" height="66" rx="8" class="s-ink" stroke-width="1.2" style="fill:var(--paper)"/>
+      <text x="240" y="184" text-anchor="middle" class="lbl" style="font-weight:700">2 · Herkent</text>
+      <text x="240" y="204" text-anchor="middle">«dat is een</text>
+      <text x="240" y="220" text-anchor="middle">tool-aanroep»</text>
+      <rect x="326" y="164" width="140" height="66" rx="8" class="s-ink" stroke-width="1.2" style="fill:var(--good-soft)"/>
+      <text x="396" y="184" text-anchor="middle" class="lbl" style="font-weight:700">3 · Rekent uit</text>
+      <text x="396" y="204" text-anchor="middle">1.249 × 37</text>
+      <text x="396" y="220" text-anchor="middle">= 46.213</text>
+      <rect x="482" y="34" width="140" height="66" rx="8" class="s-ink" stroke-width="1.2" style="fill:var(--surface)"/>
+      <text x="552" y="54" text-anchor="middle" class="lbl" style="font-weight:700">4 · Leest verder</text>
+      <text x="552" y="74" text-anchor="middle">«Het antwoord</text>
+      <text x="552" y="90" text-anchor="middle">is 46.213.»</text>
+      <path d="M154 67 C184 67 190 130 200 162" class="s-ink f-none" stroke-width="1.6" marker-end="url(#tl-pijl)"/>
+      <path d="M310 197 H324" class="s-ink f-none" stroke-width="1.6" marker-end="url(#tl-pijl)"/>
+      <path d="M466 197 C506 197 472 100 480 70" class="s-ink f-none" stroke-width="1.6" marker-end="url(#tl-pijl)"/>
+      <text x="494" y="119" class="lbl" style="fill:var(--good)">46.213 terug</text><text x="494" y="133" class="lbl" style="fill:var(--good)">in de context</text>
+      </svg>
+      <svg class="diagram alleen-smal" viewBox="0 0 340 404" role="img" aria-label="Twee banen. Boven het model, onder de software. Stap 1: het model schrijft rekenmachine: 1.249 maal 37. Stap 2: de software herkent dat en rekent het echt uit. Stap 3: de software zet 46.213 terug in de context. Stap 4: het model leest verder en schrijft het antwoord.">
+      <defs><marker id="tl-pijl-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-ink"/></marker></defs>
+      <rect x="0" y="4" width="166" height="396" rx="10" style="fill:var(--accent-soft)"/>
+      <rect x="174" y="4" width="166" height="396" rx="10" style="fill:var(--surface);stroke:var(--line)"/>
+      <text x="83" y="24" text-anchor="middle" class="axl">MODEL</text>
+      <text x="257" y="24" text-anchor="middle" class="axl">SOFTWARE</text>
+      <text x="83" y="40" text-anchor="middle" class="axl">schrijft tekst</text>
+      <text x="257" y="40" text-anchor="middle" class="axl">voert uit</text>
+      <rect x="10" y="54" width="146" height="66" rx="8" class="s-ink" stroke-width="1.2" style="fill:var(--surface)"/>
+      <text x="83" y="74" text-anchor="middle" class="lbl" style="font-weight:700">1 · Vraagt aan</text>
+      <text x="83" y="94" text-anchor="middle" style="font-family:var(--mono, monospace)">rekenmachine:</text>
+      <text x="83" y="110" text-anchor="middle">1.249 × 37</text>
+      <rect x="184" y="134" width="146" height="66" rx="8" class="s-ink" stroke-width="1.2" style="fill:var(--paper)"/>
+      <text x="257" y="154" text-anchor="middle" class="lbl" style="font-weight:700">2 · Herkent</text>
+      <text x="257" y="174" text-anchor="middle">«dat is een</text>
+      <text x="257" y="190" text-anchor="middle">tool-aanroep»</text>
+      <rect x="184" y="222" width="146" height="66" rx="8" class="s-ink" stroke-width="1.2" style="fill:var(--good-soft)"/>
+      <text x="257" y="242" text-anchor="middle" class="lbl" style="font-weight:700">3 · Rekent uit</text>
+      <text x="257" y="262" text-anchor="middle">1.249 × 37</text>
+      <text x="257" y="278" text-anchor="middle">= 46.213</text>
+      <rect x="10" y="318" width="146" height="66" rx="8" class="s-ink" stroke-width="1.2" style="fill:var(--surface)"/>
+      <text x="83" y="338" text-anchor="middle" class="lbl" style="font-weight:700">4 · Leest verder</text>
+      <text x="83" y="358" text-anchor="middle">«Het antwoord</text>
+      <text x="83" y="374" text-anchor="middle">is 46.213.»</text>
+      <path d="M156 87 C200 87 257 100 257 132" class="s-ink f-none" stroke-width="1.6" marker-end="url(#tl-pijl-s)"/>
+      <path d="M257 200 V220" class="s-ink f-none" stroke-width="1.6" marker-end="url(#tl-pijl-s)"/>
+      <path d="M257 288 C257 320 200 351 158 351" class="s-ink f-none" stroke-width="1.6" marker-end="url(#tl-pijl-s)"/>
+      <text x="83" y="284" text-anchor="middle" class="lbl" style="fill:var(--good)">46.213 komt terug</text>
+      <text x="83" y="300" text-anchor="middle" class="lbl" style="fill:var(--good)">in de context</text>
+      </svg>
+</div>
+<figcaption>Het model drukt nooit zelf op de knoppen van de rekenmachine. Het schrijft een verzoek; de software doet het echte werk en legt het resultaat terug in de context.</figcaption>
+</figure>
   <p>Laat je dat in een lus doorlopen tot de taak af is, dan heb je een <b>agent</b>:</p>
   <ol>
     <li><b>Denken:</b> wat weet ik, wat mis ik nog, wat is de volgende stap?</li>
