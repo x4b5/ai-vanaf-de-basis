@@ -98,7 +98,10 @@ window.QUIZ = {
       why: 'Klopt. Door steeds het vaakste paar samen te voegen worden veelvoorkomende woorddelen vanzelf één token.' },
     { q: 'Wat krijgt het model uiteindelijk binnen?',
       a: ['De letters van de tekst, één voor één, zodat het model kan spellen.', 'Een rij nummers: voor elk token het bijbehorende nummer uit de woordenlijst.', 'Een plaatje van de tekst, dat het model leest zoals jij een bladzijde.'], c: 1,
-      why: 'Klopt. Het model ziet geen letters en weet dus ook niet vanzelf hoe een woord gespeld is.' }
+      why: 'Klopt. Het model ziet geen letters en weet dus ook niet vanzelf hoe een woord gespeld is.' },
+    { q: 'Hoe leest een taalmodel dat ook foto\'s begrijpt een plaatje?',
+      a: ['Het leest de pixels één voor één, zoals het bij tekst letter voor letter leest.', 'Een apart programma zet de foto om in een beschrijving; alleen die tekst gaat erin.', 'Het knipt de foto in vierkantjes en maakt van elk vierkantje een token.'], c: 2,
+      why: 'Precies. Elk vierkantje krijgt een eigen lijst getallen, net als een woorddeel. Beeld en tekst gaan samen als één rij tokens het model in.' },
   ],
   'embeddings': [
     { q: 'Wat is een embedding?',
@@ -123,7 +126,10 @@ window.QUIZ = {
       why: 'Precies. Bestaande tekst levert vraag en antwoord tegelijk. Daardoor kan er op enorme hoeveelheden getraind worden.' },
     { q: 'Waarom kan een taalmodel iets beweren dat niet klopt?',
       a: ['Het kiest tokens die waarschijnlijk zijn, en controleert niet of het resultaat waar is.', 'Het is zo geprogrammeerd dat het af en toe iets verzint, om minder saai te klinken.', 'Dat gebeurt alleen als de temperatuur te laag staat; bij een hoge temperatuur klopt alles.'], c: 0,
-      why: 'Klopt. Waarschijnlijk en waar vallen vaak samen, maar niet altijd. Zo ontstaat een hallucinatie.' }
+      why: 'Klopt. Waarschijnlijk en waar vallen vaak samen, maar niet altijd. Zo ontstaat een hallucinatie.' },
+    { q: 'Je vraagt naar de burgemeester van een klein dorp in 1923 en krijgt vlot een naam. Wat is er waarschijnlijk gebeurd?',
+      a: ['De kans was over veel namen verspreid, en het model koos er toch één.', 'Het model zocht de naam op in een lijst met alle Nederlandse burgemeesters.', 'Het model leidde de naam af uit een vaste regel voor achternamen in dorpen.'], c: 0,
+      why: 'Precies. Bij een onbekend feit is er geen duidelijke piek, maar het model moet toch een token kiezen. Het resultaat klinkt even stellig als een bekend feit.' },
   ],
   'attention': [
     { q: 'Attention zelf ziet het verschil niet tussen «hond bijt man» en «man bijt hond». Hoe weet een transformer toch de volgorde?',
@@ -140,7 +146,10 @@ window.QUIZ = {
       why: 'Juist. Ook attention bestaat uit gewichten die met backpropagation zijn gevonden.' },
     { q: 'Waaruit bestaat één laag van een transformer?',
       a: ['Attention, gevolgd door een stukje gewoon neuraal netwerk.', 'Een tokenizer, gevolgd door een woordenboek.', 'Een database met feiten waarin elk token zijn betekenis opzoekt.'], c: 0,
-      why: 'Klopt. Eerst wisselen de tokens informatie uit, daarna wordt elk token verder verwerkt. Dat herhaalt zich tientallen keren.' }
+      why: 'Klopt. Eerst wisselen de tokens informatie uit, daarna wordt elk token verder verwerkt. Dat herhaalt zich tientallen keren.' },
+    { q: 'Wanneer krijgt het ene token veel aandacht van een ander token?',
+      a: ['Als het in de zin direct naast dat andere token staat.', 'Als de vraag van het andere token goed past bij zijn sleutel.', 'Als het vaker in de trainingsdata voorkwam dan het andere token.'], c: 1,
+      why: 'Precies. Elk token stelt een vraag en draagt een sleutel. Hoe beter vraag en sleutel passen, hoe meer aandacht en hoe meer van de waarde wordt opgehaald.' },
   ],
   'training': [
     { q: 'Wat levert de voortraining op?',
