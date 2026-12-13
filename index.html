@@ -1012,6 +1012,100 @@
     <li><b>Aanvullen:</b> zet die fragmenten samen met de vraag in de prompt.</li>
     <li><b>Genereren:</b> het model schrijft een antwoord op basis van wat het voor zich heeft.</li>
   </ol>
+  <figure class="lab" style="box-shadow:none">
+    <div class="lab-body">
+      <svg class="diagram breed alleen-breed" viewBox="0 0 640 276" role="img" aria-label="Schema van RAG in twee delen. Vooraf, één keer: documenten worden in fragmenten geknipt, elk fragment krijgt een embedding, en die gaan in een database. Bij elke vraag: de vraag krijgt ook een embedding, het systeem zoekt de fragmenten die er het dichtst bij liggen, zet die samen met de vraag in de prompt, en het model schrijft een antwoord met bron.">
+        <defs><marker id="pijl-rag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-ink"/></marker></defs>
+        <rect x="2" y="2" width="636" height="102" rx="8" class="f-surface" stroke="var(--line)"/>
+        <rect x="2" y="150" width="636" height="124" rx="8" style="fill:var(--accent-soft)" stroke="var(--line)"/>
+        <text x="12" y="22" class="big">Vooraf, één keer</text>
+        <text x="12" y="172" class="big">Bij elke vraag</text>
+        <rect x="12" y="44" width="110" height="50" rx="6" class="f-paper s-ink" stroke-width="1.5"/>
+        <text x="67" y="66" text-anchor="middle" class="lbl" style="font-weight:700">Documenten</text>
+        <text x="67" y="83" text-anchor="middle">handboek, mails</text>
+        <rect x="138.5" y="44" width="110" height="50" rx="6" class="f-paper s-ink" stroke-width="1.5"/>
+        <text x="193.5" y="66" text-anchor="middle" class="lbl" style="font-weight:700">Knippen</text>
+        <text x="193.5" y="83" text-anchor="middle">in fragmenten</text>
+        <rect x="265" y="44" width="110" height="50" rx="6" class="f-paper s-ink" stroke-width="1.5"/>
+        <text x="320" y="66" text-anchor="middle" class="lbl" style="font-weight:700">Embeddings</text>
+        <text x="320" y="83" text-anchor="middle">per fragment</text>
+        <rect x="391.5" y="44" width="110" height="50" rx="6" class="f-paper s-ink" stroke-width="1.5"/>
+        <text x="446.5" y="66" text-anchor="middle" class="lbl" style="font-weight:700">Database</text>
+        <text x="446.5" y="83" text-anchor="middle">getallen + tekst</text>
+        <rect x="12" y="196" width="110" height="50" rx="6" class="f-paper s-ink" stroke-width="1.5"/>
+        <text x="67" y="218" text-anchor="middle" class="lbl" style="font-weight:700">Vraag</text>
+        <text x="67" y="235" text-anchor="middle">«vrije dagen?»</text>
+        <rect x="138.5" y="196" width="110" height="50" rx="6" class="f-paper s-ink" stroke-width="1.5"/>
+        <text x="193.5" y="218" text-anchor="middle" class="lbl" style="font-weight:700">Zoeken</text>
+        <text x="193.5" y="235" text-anchor="middle">dichtstbij</text>
+        <rect x="265" y="196" width="110" height="50" rx="6" class="f-paper s-ink" stroke-width="1.5"/>
+        <text x="320" y="218" text-anchor="middle" class="lbl" style="font-weight:700">Prompt</text>
+        <text x="320" y="235" text-anchor="middle">vraag + stukken</text>
+        <rect x="391.5" y="196" width="110" height="50" rx="8" class="f-ink"/>
+        <text x="446.5" y="218" text-anchor="middle" class="lbl" style="font-weight:700;fill:var(--paper)">Model</text>
+        <text x="446.5" y="235" text-anchor="middle" style="fill:var(--paper)">schrijft</text>
+        <rect x="518" y="196" width="110" height="50" rx="6" style="fill:var(--marker)" stroke="var(--ink)" stroke-width="2"/>
+        <text x="573" y="218" text-anchor="middle" class="lbl" style="font-weight:700;fill:var(--on-marker)">Antwoord</text>
+        <text x="573" y="235" text-anchor="middle" style="fill:var(--on-marker)">met bron</text>
+        <path d="M122 69 H136.5" class="s-ink f-none" stroke-width="1.6" marker-end="url(#pijl-rag)"/>
+        <path d="M248.5 69 H263" class="s-ink f-none" stroke-width="1.6" marker-end="url(#pijl-rag)"/>
+        <path d="M375 69 H389.5" class="s-ink f-none" stroke-width="1.6" marker-end="url(#pijl-rag)"/>
+        <path d="M122 221 H136.5" class="s-ink f-none" stroke-width="1.6" marker-end="url(#pijl-rag)"/>
+        <path d="M248.5 221 H263" class="s-ink f-none" stroke-width="1.6" marker-end="url(#pijl-rag)"/>
+        <path d="M375 221 H389.5" class="s-ink f-none" stroke-width="1.6" marker-end="url(#pijl-rag)"/>
+        <path d="M501.5 221 H516" class="s-ink f-none" stroke-width="1.6" marker-end="url(#pijl-rag)"/>
+        <path d="M446.5 94 V125 H193.5 V194" class="s-ink f-none" stroke-width="1.6" marker-end="url(#pijl-rag)"/>
+        <text x="203.5" y="141" class="halo">opgezocht: de fragmenten die het dichtst bij de vraag liggen</text>
+        </svg>
+      <svg class="diagram alleen-smal" viewBox="0 0 340 420" role="img" aria-label="Schema van RAG in twee delen. Vooraf, één keer: documenten worden in fragmenten geknipt, elk fragment krijgt een embedding, en die gaan in een database. Bij elke vraag: de vraag krijgt ook een embedding, het systeem zoekt de fragmenten die er het dichtst bij liggen, zet die samen met de vraag in de prompt, en het model schrijft een antwoord met bron.">
+        <defs><marker id="pijl-rags" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-ink"/></marker></defs>
+        <rect x="0" y="0" width="166" height="292" rx="8" class="f-surface" stroke="var(--line)"/>
+        <rect x="174" y="0" width="166" height="420" rx="8" style="fill:var(--accent-soft)" stroke="var(--line)"/>
+        <text x="10" y="18" class="big">Vooraf</text><text x="10" y="33">één keer</text>
+        <text x="188" y="18" class="big">Bij elke vraag</text><text x="188" y="33">steeds opnieuw</text>
+        <rect x="10" y="44" width="146" height="46" rx="6" class="f-paper s-ink" stroke-width="1.5"/>
+        <text x="83" y="64" text-anchor="middle" class="lbl" style="font-weight:700">Documenten</text>
+        <text x="83" y="81" text-anchor="middle">handboek, mails</text>
+        <rect x="10" y="106" width="146" height="46" rx="6" class="f-paper s-ink" stroke-width="1.5"/>
+        <text x="83" y="126" text-anchor="middle" class="lbl" style="font-weight:700">Knippen</text>
+        <text x="83" y="143" text-anchor="middle">in fragmenten</text>
+        <rect x="10" y="168" width="146" height="46" rx="6" class="f-paper s-ink" stroke-width="1.5"/>
+        <text x="83" y="188" text-anchor="middle" class="lbl" style="font-weight:700">Embeddings</text>
+        <text x="83" y="205" text-anchor="middle">per fragment</text>
+        <rect x="10" y="230" width="146" height="46" rx="6" class="f-paper s-ink" stroke-width="1.5"/>
+        <text x="83" y="250" text-anchor="middle" class="lbl" style="font-weight:700">Database</text>
+        <text x="83" y="267" text-anchor="middle">getallen + tekst</text>
+        <rect x="184" y="44" width="146" height="46" rx="6" class="f-paper s-ink" stroke-width="1.5"/>
+        <text x="257" y="64" text-anchor="middle" class="lbl" style="font-weight:700">Vraag</text>
+        <text x="257" y="81" text-anchor="middle">«vrije dagen?»</text>
+        <rect x="184" y="106" width="146" height="46" rx="6" class="f-paper s-ink" stroke-width="1.5"/>
+        <text x="257" y="126" text-anchor="middle" class="lbl" style="font-weight:700">Embedding</text>
+        <text x="257" y="143" text-anchor="middle">van de vraag</text>
+        <rect x="184" y="168" width="146" height="46" rx="6" class="f-paper s-ink" stroke-width="1.5"/>
+        <text x="257" y="188" text-anchor="middle" class="lbl" style="font-weight:700">Zoeken</text>
+        <text x="257" y="205" text-anchor="middle">dichtstbijzijnde</text>
+        <rect x="184" y="230" width="146" height="46" rx="6" class="f-paper s-ink" stroke-width="1.5"/>
+        <text x="257" y="250" text-anchor="middle" class="lbl" style="font-weight:700">Prompt</text>
+        <text x="257" y="267" text-anchor="middle">vraag + stukken</text>
+        <rect x="184" y="292" width="146" height="46" rx="8" class="f-ink"/>
+        <text x="257" y="312" text-anchor="middle" class="lbl" style="font-weight:700;fill:var(--paper)">Model</text>
+        <text x="257" y="329" text-anchor="middle" style="fill:var(--paper)">leest en schrijft</text>
+        <rect x="184" y="354" width="146" height="46" rx="6" style="fill:var(--marker)" stroke="var(--ink)" stroke-width="2"/>
+        <text x="257" y="374" text-anchor="middle" class="lbl" style="font-weight:700;fill:var(--on-marker)">Antwoord</text>
+        <text x="257" y="391" text-anchor="middle" style="fill:var(--on-marker)">met bron</text>
+        <path d="M83 90 V104" class="s-ink f-none" stroke-width="1.6" marker-end="url(#pijl-rags)"/>
+        <path d="M83 152 V166" class="s-ink f-none" stroke-width="1.6" marker-end="url(#pijl-rags)"/>
+        <path d="M83 214 V228" class="s-ink f-none" stroke-width="1.6" marker-end="url(#pijl-rags)"/>
+        <path d="M257 90 V104" class="s-ink f-none" stroke-width="1.6" marker-end="url(#pijl-rags)"/>
+        <path d="M257 152 V166" class="s-ink f-none" stroke-width="1.6" marker-end="url(#pijl-rags)"/>
+        <path d="M257 214 V228" class="s-ink f-none" stroke-width="1.6" marker-end="url(#pijl-rags)"/>
+        <path d="M257 276 V290" class="s-ink f-none" stroke-width="1.6" marker-end="url(#pijl-rags)"/>
+        <path d="M257 338 V352" class="s-ink f-none" stroke-width="1.6" marker-end="url(#pijl-rags)"/>
+        <path d="M156 253 L182 197" class="s-ink f-none" stroke-width="1.6" marker-end="url(#pijl-rags)"/>
+        </svg>
+    </div>
+    <figcaption>Het zware werk gebeurt vooraf. Bij een vraag is het alleen zoeken en een langere prompt; het model zelf blijft precies hetzelfde.</figcaption>
+  </figure>
   <p>Omdat het zoeken op embeddings werkt en niet op letterlijke woorden, vindt een vraag over «vrije dagen» ook een fragment over «vakantie». Je ziet het hieronder gebeuren. En omdat het antwoord uit een aanwijsbaar fragment komt, kan het systeem een bron noemen. Het model zelf verandert niet: aan de gewichten wordt niets gedaan.</p>
 
   <aside class="block analogie"><h2>Vergelijk het met</h2>
