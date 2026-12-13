@@ -191,6 +191,49 @@
     });
   }
 
+  /* ------- zoeken in alle hoofdstukken ------- */
+  function zoeken() {
+    const inp = $('#zoek-in'), uit = $('#zoek-uit');
+    if (!inp) return;
+    const plat = t => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    const blokken = [];
+    hoofdstukken.forEach(c => $$('p, li, dd, dt, h1, h2, figcaption', c.el).forEach(el => {
+      if (el.closest('.lab-body, .quiz, .pager, .vooruit, .herhaal')) return;
+      const t = el.textContent.replace(/\s+/g, ' ').trim();
+      if (t) blokken.push({ c, el, t, p: plat(t) });
+    }));
+    let timer = null;
+    function zoek() {
+      const q = plat(inp.value.trim());
+      uit.textContent = '';
+      if (q.length < 3) return;
+      const per = new Map();
+      blokken.forEach(b => { const i = b.p.indexOf(q); if (i >= 0 && !per.has(b.c.id)) per.set(b.c.id, { b, i }); });
+      if (!per.size) { uit.appendChild(h('li', { class: 'leeg', text: 'Niets gevonden.' })); return; }
+      [...per.values()].slice(0, 10).forEach(({ b, i }) => {
+        let van = Math.max(0, i - 40), tot = Math.min(b.t.length, i + q.length + 60);
+        if (van > 0) { const sp = b.t.indexOf(' ', van); if (sp >= 0 && sp < i) van = sp + 1; }
+        if (tot < b.t.length) { const sp = b.t.lastIndexOf(' ', tot); if (sp > i + q.length) tot = sp; }
+        const a = h('a', { href: '#' + b.c.id }, [
+          h('b', { text: b.c.id === 'overzicht' && b.el.closest('dl') ? 'Woordenlijst' : 'Hoofdstuk ' + b.c.nr + ' · ' + b.c.titel }),
+          document.createTextNode((van ? '… ' : '') + b.t.slice(van, i)), h('mark', { text: b.t.slice(i, i + q.length) }),
+          document.createTextNode(b.t.slice(i + q.length, tot) + (tot < b.t.length ? ' …' : ''))]);
+        a.addEventListener('click', e => {
+          e.preventDefault();
+          if (location.hash !== '#' + b.c.id) location.hash = b.c.id;
+          setTimeout(() => {
+            const det = b.el.closest('details'); if (det) det.open = true;
+            b.el.scrollIntoView({ block: 'center', behavior: reduced() ? 'auto' : 'smooth' });
+            b.el.classList.remove('zoek-treffer'); void b.el.offsetWidth; b.el.classList.add('zoek-treffer');
+          }, 60);
+        });
+        uit.appendChild(h('li', null, [a]));
+      });
+    }
+    inp.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(zoek, 120); });
+    inp.addEventListener('keydown', e => { if (e.key === 'Escape') { inp.value = ''; zoek(); } });
+  }
+
   function herhaaltoets() {
     const box = $('#herhaal');
     if (!box) return;
@@ -371,6 +414,7 @@
     termen();
     herhaaltoets();
     keten();
+    zoeken();
     bouwNav();
     $('#nav-toggle').addEventListener('click', () => {
       const open = $('#rail').classList.toggle('open');

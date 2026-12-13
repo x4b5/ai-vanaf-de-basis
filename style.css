@@ -329,7 +329,7 @@ dl.woorden a { color: inherit; }
   .shell { grid-template-columns: minmax(0, 1fr); }
   .rail { position: static; height: auto; border-right: 0; border-bottom: 2px solid var(--ink); padding: 12px 16px; gap: 12px; }
   .rail .nav-toggle { display: inline-flex; }
-  .rail:not(.open) .nav, .rail:not(.open) .voortgang { display: none; }
+  .rail:not(.open) .nav, .rail:not(.open) .voortgang, .rail:not(.open) .zoek { display: none; }
   main { padding-top: 28px; }
   .hero { grid-template-columns: minmax(0, 1fr); }
   .opt, .q-opts, .q-fb { margin-left: 0; padding-left: 0; }
@@ -363,6 +363,20 @@ button.term:hover, button.term[aria-expanded="true"] { background: var(--accent-
 main:focus { outline: none; }
 .voortgang .wis { align-self: flex-start; font: inherit; font-size: 0.75rem; color: var(--muted); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
 .voortgang .wis:hover { color: var(--ink); }
+.zoek { display: flex; flex-direction: column; gap: 6px; }
+.zoek-l { font-family: var(--mono); font-size: 0.68rem; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.zoek input { font: inherit; font-size: 0.9rem; padding: 7px 10px; border: 1.5px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); width: 100%; }
+.zoek input:focus { border-color: var(--accent); outline: 2px solid var(--accent-soft); }
+.zoek-uit { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; max-height: 50vh; overflow-y: auto; }
+.zoek-uit:empty { display: none; }
+.zoek-uit a { display: block; padding: 6px 8px; border-radius: 6px; text-decoration: none; color: var(--ink); font-size: 0.82rem; line-height: 1.35; border: 1px solid var(--line); background: var(--surface); }
+.zoek-uit a:hover, .zoek-uit a:focus { border-color: var(--accent); }
+.zoek-uit b { display: block; font-size: 0.72rem; font-family: var(--mono); color: var(--muted); font-weight: 600; }
+.zoek-uit mark { background: var(--marker); color: var(--on-marker); padding: 0 1px; }
+.zoek-uit .leeg { font-size: 0.82rem; color: var(--muted); }
+.zoek-treffer { animation: treffer 2s ease-out; }
+@keyframes treffer { 0%, 40% { background: var(--marker); color: var(--on-marker); } 100% { background: transparent; } }
+@media (prefers-reduced-motion: reduce) { .zoek-treffer { animation: none; outline: 3px solid var(--marker); } }
 
 @media print {
   body { background: #fff; color: #000; }
