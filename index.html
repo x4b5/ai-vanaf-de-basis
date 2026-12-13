@@ -405,6 +405,7 @@
 
   <p>Het smalle dal is geen toeval van dit voorbeeld. Echte landschappen zitten vol met zulke ravijnen. Daarom gebruiken echte trainers slimmere varianten van gradient descent, die per knop de stapgrootte aanpassen en vaart houden in de goede richting. Het netwerk in hoofdstuk 5 traint met zo'n variant, Adam geheten. Het principe blijft gelijk: voel de helling, zet een stap omlaag.</p>
   <p>Bij een echt model gebeurt dit in miljoenen richtingen tegelijk. Dat landschap kun je niet meer tekenen, maar de wiskunde werkt er precies hetzelfde.</p>
+  <p>Nog één praktische truc. Om de helling precies te kennen, zou je de loss over álle voorbeelden moeten uitrekenen. Bij miljoenen voorbeelden duurt dat veel te lang voor één stapje. Daarom kijkt een trainer telkens naar een klein, willekeurig groepje voorbeelden: een <b>batch</b>. Dat geeft een schatting van de helling. Die is niet perfect, maar goed genoeg om een stap te zetten. Zoals een kok die één lepel soep proeft in plaats van de hele pan. Is elk voorbeeld één keer aan de beurt geweest, dan heet dat een <b>epoch</b>. Kleine modellen gaan vaak vele epochs door dezelfde data; grote taalmodellen zien de meeste tekst maar één of een paar keer.</p>
 
   <details class="formule"><summary>De formule erachter</summary><div class="f-body">
     <p>De gradiënt is de afgeleide van de loss naar een knop: hoeveel de loss verandert als de knop een heel klein beetje verandert. De update voor knop <code>w</code>, met leertempo <code>η</code>:</p>
@@ -416,7 +417,8 @@
   <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
     <li>Gradient descent: bepaal per knop welke kant de loss daalt en zet een kleine stap die kant op.</li>
     <li>De gradiënt is de richting en steilheid van de helling.</li>
-    <li>Het leertempo bepaalt de stapgrootte. Te klein is traag, te groot ontspoort.</li></ul></div>
+    <li>Het leertempo bepaalt de stapgrootte. Te klein is traag, te groot ontspoort.</li>
+    <li>In de praktijk schat je de helling op een klein groepje voorbeelden tegelijk, een batch.</li></ul></div>
   <div class="quiz" data-quiz="leren"></div>
 </section>
 
