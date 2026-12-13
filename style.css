@@ -121,6 +121,10 @@ details.formule .f-body { padding: 0 16px 16px; display: flex; flex-direction: c
 .lab-tag { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; background: var(--accent); color: var(--on-accent); padding: 3px 8px; border-radius: 3px; font-weight: 600; }
 .lab-head h2 { font-size: 1.15rem; }
 .lab-body { padding: 18px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+details.antwoord { margin: -8px 18px 16px; border: 1.5px dashed var(--line); border-radius: 6px; font-size: 0.95rem; }
+details.antwoord summary { cursor: pointer; padding: 8px 14px; font-weight: 600; color: var(--accent); }
+details.antwoord[open] summary { border-bottom: 1px dashed var(--line); }
+details.antwoord p { margin: 0; padding: 10px 14px 12px; line-height: 1.5; }
 .opdracht { margin: 0 18px 16px; padding: 12px 14px; background: var(--accent-soft); border-radius: 6px; font-size: 0.98rem; }
 .lab figcaption { padding: 12px 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.88rem; line-height: 1.5; }
 .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; align-items: start; }

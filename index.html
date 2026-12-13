@@ -108,6 +108,7 @@
       </div>
     </div>
     <p class="opdracht"><b>Opdracht.</b> Schuif de drempel tot zoveel mogelijk mails goed staan. Druk daarna op de knop: de computer probeert alle standen en houdt de beste. Lukt het om alle 20 goed te krijgen?</p>
+    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Nee. Met één knop kom je hoogstens op 17 van de 20, en de computer vindt ook niets beters. Sommige gewone mails hebben veel uitroeptekens en sommige spam geen enkel. De grens ligt dus niet aan de knop, maar aan het ene kenmerk: dat zegt te weinig.</p></details>
     <figcaption>Twintig verzonnen mails, ingedeeld op het aantal uitroeptekens. Met één kenmerk lukt 20 van de 20 niet: sommige gewone mails zijn enthousiast en sommige spam is kalm. Daarom gebruiken echte modellen heel veel kenmerken tegelijk.</figcaption>
   </figure>
 
@@ -160,6 +161,7 @@
       </div>
     </div>
     <p class="opdracht"><b>Opdracht.</b> Draai aan beide knoppen tot de lijn er gemiddeld minder dan € 20.000 naast zit. Let op wat de rode streepjes doen.</p>
+    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>De rode streepjes zijn de missers per huis. Draai je aan één knop, dan worden sommige korter en andere langer. Je zit goed als de lijn midden door de wolk punten loopt, met ongeveer evenveel punten erboven als eronder. Dat zoeken met de hand is precies wat hoofdstuk 3 automatiseert.</p></details>
     <figcaption>Twaalf verzonnen huizen. De lijn is het model; de twee schuiven zijn de parameters.</figcaption>
   </figure>
 
@@ -219,6 +221,7 @@
       <div id="leren-msg"></div>
     </div>
     <p class="opdracht"><b>Opdracht.</b> Laat het model leren met leertempo 0,30. Druk dan op Opnieuw en probeer 0,05, daarna 1,00 en tot slot 1,20. Wat gebeurt er met de bal?</p>
+    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Bij 0,30 rolt de bal netjes het dal in. Bij 0,05 gaat het goed, maar heel traag. Bij 1,00 springt de bal heen en weer over het dal en komt er pas na veel stappen. Bij 1,20 springt hij steeds verder weg: de fout wordt groter in plaats van kleiner. Een leertempo kiezen is een afweging tussen snelheid en stabiliteit.</p></details>
     <figcaption>Zelfde huizen als in hoofdstuk 2. Het startpunt staat vast op € 65.000, zodat er één knop overblijft en het landschap een enkele kromme is. Het streepje door de bal is de gradiënt: de helling van de grond onder je voeten.</figcaption>
   </figure>
 
@@ -243,6 +246,7 @@
       <div class="melding" id="kaart-msg" aria-live="polite"></div>
     </div>
     <p class="opdracht"><b>Opdracht.</b> Laat de bal afdalen en kijk naar de vorm van het pad. Waarom gaat het eerst snel en daarna zo langzaam? Klik daarna ergens op de kaart om zelf een startpunt te kiezen, en probeer een leertempo van 0,60.</p>
+    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Op de steile wand is de helling groot, dus de stappen ook. Op de bijna vlakke bodem van het smalle dal is de helling klein, en worden de stappen piepklein. Met leertempo 0,60 schiet de bal over de steile wand heen en raakt hij uit de bocht.</p></details>
     <figcaption>Dezelfde twaalf huizen, nu met beide knoppen vrij. De kaart is echt uitgerekend: voor elke pixel de loss van die stand. Het dal is lang en smal, omdat de twee knoppen elkaar deels kunnen vervangen: een iets steilere lijn met een lager startpunt past bijna net zo goed.</figcaption>
   </figure>
 
@@ -299,6 +303,7 @@
       </div>
     </div>
     <p class="opdracht"><b>Opdracht.</b> Stel de gewichten zo in dat dit neuron bij harde regen altijd thuisblijft, hoe warm het ook is en wie er ook meegaat. Zet daarna alle drie de gewichten op 0. Wat bepaalt de uitkomst nu nog?</p>
+    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Geef regen een groot negatief gewicht, sterker dan warmte en vrienden samen kunnen goedmaken. Zet je alle gewichten op 0, dan telt de situatie niet meer mee. Alleen de bias bepaalt dan nog de uitkomst, en het neuron zegt altijd hetzelfde.</p></details>
     <figcaption>Dikke lijn: zwaar gewicht. Blauw telt voor, oranje telt tegen. Het kleine grafiekje rechts is de activatiefunctie; de stip laat zien waar de som uitkomt.</figcaption>
   </figure>
 
@@ -361,6 +366,7 @@
       </div>
     </div>
     <p class="opdracht"><b>Opdracht.</b> Train eerst de cirkel met één neuron. Het blijft steken: met één rechte streep kun je geen cirkel omsluiten. Kies dan 4 neuronen en train opnieuw. Kijk hoe de vier strepen samen een hok rond de blauwe punten vormen. Probeer daarna de vier vlakken met 2 en met 8 neuronen. Zet tot slot de activatiefunctie uit en train de cirkel met 8 neuronen. Wat blijft er over van al die neuronen?</p>
+    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Eén neuron trekt één rechte streep en kan de cirkel niet omsluiten. Met 4 neuronen leggen vier strepen samen een vierhoek om de blauwe punten. Zonder activatiefunctie tellen alle strepen op tot één rechte lijn: acht neuronen zijn dan niet sterker dan één.</p></details>
     <figcaption>Een echt neuraal netwerk dat ter plekke traint met gradient descent. Elke trainingsronde bekijkt het alle punten, meet de loss en stelt alle gewichten een beetje bij. De startwaarden zijn willekeurig; daarom verloopt elke training net anders.</figcaption>
   </figure>
 
@@ -416,6 +422,7 @@
       </div>
     </div>
     <p class="opdracht"><b>Opdracht.</b> Loop één ronde stap voor stap door. Kijk bij stap 3 welke verbinding de meeste schuld krijgt. Speel daarna 20 rondes af en zie de fout dalen.</p>
+    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Bij stap 3 krijgen de twee verbindingen naar de uitvoer de meeste schuld: die zitten het dichtst bij de fout. Verder naar links wordt de schuld verdeeld en kleiner. Na 20 rondes is de fout duidelijk gedaald, omdat elke ronde alle gewichten een stukje de goede kant op schuift.</p></details>
     <figcaption>Een netwerk met twee invoeren, twee verborgen neuronen en één uitvoer. De getallen op de lijnen zijn de gewichten. De berekening is echt; het voorbeeld (invoer 1 en 0,5, gewenste uitvoer 1) is gekozen om het overzichtelijk te houden.</figcaption>
   </figure>
 
@@ -473,6 +480,7 @@
       </div>
     </div>
     <p class="opdracht"><b>Opdracht.</b> Schuif de buigzaamheid langzaam van 1 naar 9. De fout op de oefenvragen daalt steeds. Bij welke stand is de fout op het tentamen het kleinst, en wat gebeurt er daarna? Kies dan <b>40 oefenpunten</b> en schuif opnieuw naar 9. Wat doet meer data met het overfitten?</p>
+    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Met 10 punten is de tentamenfout het kleinst rond stand 3. Daarna blijft de oefenfout dalen, tot 0 bij stand 9, maar de tentamenfout schiet omhoog: het model gaat door elk punt, ruis inbegrepen. Met 40 punten kan zelfs stand 9 niet meer door alle punten tegelijk, en de tentamenfout blijft laag. Meer data is een van de beste middelen tegen overfitting.</p></details>
     <figcaption>Het model is een kromme die steeds meer bochten mag maken (een polynoom van graad 1 tot 9). De blauwe punten gebruikt het om te leren; de oranje krijgt het niet te zien.</figcaption>
   </figure>
 
@@ -513,6 +521,7 @@
         <span class="mono" id="tok-ids" style="overflow-wrap:anywhere"></span></div>
     </div>
     <p class="opdracht"><b>Opdracht.</b> Vergelijk gewone woorden met het verzonnen woord. Welke blijven heel, en wat gebeurt er met een woord dat niet in de lijst staat?</p>
+    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Veelvoorkomende woorden zoals «de», «kat» en «zit» zijn één token. Een verzonnen woord als «flurbelkwast» staat niet in de lijst en valt uiteen in kleine stukjes, soms in losse letters. Het model kan er dus nog steeds iets mee; het kost alleen meer tokens.</p></details>
     <figcaption>Een vereenvoudigde tokenizer met een kleine, met de hand samengestelde lijst van Nederlandse woorddelen. Echte tokenizers werken volgens hetzelfde principe met een veel grotere, automatisch geleerde lijst, en knippen daardoor op andere plekken.</figcaption>
   </figure>
 
@@ -534,6 +543,7 @@
       <div class="chips" id="bpe-test-uit"></div>
     </div>
     <p class="opdracht"><b>Opdracht.</b> Druk een paar keer op de knop. Het gemarkeerde paar in de oefentekst wordt samengevoegd. Na hoeveel stappen is «werk» één token? Kijk ook hoe de oefentekst steeds minder tokens lang wordt, en knip daarna een woord dat er niet in staat, zoals «verwerken» of «werkend».</p>
+    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Na 7 stappen is «werk» één token. Bij elke samenvoeging wordt de oefentekst een token korter per keer dat het paar voorkomt. Een woord dat niet in de oefentekst staat, wordt geknipt in stukken die wel in de lijst staan, zoals «werk» met de rest eromheen.</p></details>
     <figcaption>Een echte BPE-tokenizer die hier traint op vijftien werkwoordsvormen. Het getal achter elk woord is hoe vaak het in de oefentekst staat; paren in veelvoorkomende woorden tellen dus zwaarder. Echte tokenizers trainen op miljarden woorden en maken tienduizenden van zulke stappen.</figcaption>
   </figure>
 
@@ -571,6 +581,7 @@
       <div class="melding" id="emb-msg"></div>
     </div>
     <p class="opdracht"><b>Opdracht.</b> Klik op een woord en bekijk de drie dichtstbijzijnde buren. Probeer daarna de twee sommen: de pijl van het ene woord naar het andere wordt verplaatst naar een derde woord. Waar komt hij uit?</p>
+    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Buren zijn woorden met een verwante betekenis. Koning − man + vrouw komt uit bij koningin, Parijs − Frankrijk + Nederland bij Amsterdam. De pijl van man naar vrouw betekent zoiets als «maak vrouwelijk», en die richting werkt ook vanaf koning.</p></details>
     <figcaption>Een getekende illustratie in twee dimensies. De plekken zijn met de hand gekozen om het principe te laten zien; in een echt model zijn ze geleerd en zijn er honderden tot duizenden dimensies.</figcaption>
   </figure>
 
@@ -586,6 +597,7 @@
       <p class="melding" id="cb-msg" aria-live="polite"></p>
     </div>
     <p class="opdracht"><b>Opdracht.</b> Bekijk de buurwoorden van «kat» en daarna die van «hond». Kies dan «koffie» en «boek». Welke paren vindt de computer, alleen door te tellen wat ernaast staat?</p>
+    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Kat en hond delen veel buurwoorden en komen daarom bij elkaar uit. Koffie lijkt het meest op thee, via woorden als «drinkt», en boek op krant. De computer weet niets van dranken of lezen. Hij telt alleen wat er in de zinnen naast staat.</p></details>
     <figcaption>Dit is echt uitgerekend op dezelfde veertig zinnetjes als het taalmodel in hoofdstuk 10. Elk woord krijgt als lijstje getallen de tellingen van zijn buurwoorden; de score is de cosinusgelijkenis van die lijstjes. Lidwoorden tellen niet mee. Een echt model leert compactere embeddings via het voorspellen zelf, maar het effect is hetzelfde.</figcaption>
   </figure>
 
@@ -639,6 +651,7 @@
       </div>
     </div>
     <p class="opdracht"><b>Opdracht.</b> Laat het model een paar zinnen afschrijven met 1 woord terugkijken. Kloppen ze? Zet het daarna op 2 woorden. De zinnen lopen beter, maar let op het label onder de zin: hoe vaak schrijft het model letterlijk een zin uit zijn trainingsdata over? Speel ook met de temperatuur: 0,2 is eentonig, 2,0 wordt rommelig. Je kunt zelf een woord kiezen door op een balk te klikken.</p>
+    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Met 1 woord terugkijken kloppen stukjes van twee woorden, maar de zin als geheel vaak niet. Met 2 woorden lopen de zinnen beter, maar het model schrijft vaker letterlijk een zin uit zijn trainingsdata over: met maar veertig zinnen kan het weinig anders. Bij lage temperatuur kiest het bijna altijd het waarschijnlijkste woord; bij hoge temperatuur ook onwaarschijnlijke woorden.</p></details>
     <figcaption>Dit model is echt getraind, hier in je browser, door te tellen welk woord volgt op welk woord (of welk paar woorden) in veertig korte zinnen over een kat, een hond en een tuin. Met één woord terug ontsporen de zinnen snel, omdat het model niet meer weet hoe de zin begon. Met twee woorden gaat het beter, maar met zo weinig voorbeelden kan het model weinig anders dan zinnen naschrijven. Dat is overfitting uit hoofdstuk 7.</figcaption>
   </figure>
 
@@ -728,6 +741,7 @@
       <div class="melding" id="att-msg"></div>
     </div>
     <p class="opdracht"><b>Opdracht.</b> «moe» is geselecteerd. Wissel tussen «moe» en «hoog» en kijk waar de markeerstift heen gaat. Klik daarna op de «het» na «omdat». Waarom twijfelt dat woord nog tussen paard en hek? Zet tot slot de weergave op Hele tabel. Waarom is de rechterbovenhelft leeg?</p>
+    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Bij «moe» gaat de aandacht vooral naar «paard», bij «hoog» naar «hek». De «het» na «omdat» twijfelt, omdat de aanwijzing pas later komt en het model niet vooruit mag kijken. De rechterbovenhelft van de tabel is leeg om dezelfde reden: daar staan de woorden die op dat moment nog niet bestaan.</p></details>
     <figcaption>Illustratie. De percentages zijn met de hand ingevuld om het principe te tonen; in een echt model zijn ze geleerd, verschillen ze per laag en zijn ze niet altijd zo netjes te lezen. Hoe geler een woord, hoe meer aandacht het krijgt van het geselecteerde woord. Gestreepte woorden komen later in de zin en zijn voor het geselecteerde woord nog niet zichtbaar.</figcaption>
   </figure>
 
@@ -774,6 +788,7 @@
       <div class="melding" id="tr-msg"></div>
     </div>
     <p class="opdracht"><b>Opdracht.</b> Klik de drie stadia door. Let op het middelste: het model kent het antwoord vermoedelijk wel, maar doet er iets anders mee.</p>
+    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Het basismodel in het midden zet de tekst voort zoals die op internet staat: na een quizvraag komen meer quizvragen. De kennis zit erin, het gedrag van een assistent nog niet. Pas na fine-tuning is het waarschijnlijkste vervolg op een vraag een antwoord.</p></details>
     <figcaption>Nagespeelde voorbeelden van het typische gedrag per stadium, geen uitvoer van een echt model.</figcaption>
   </figure>
 
@@ -800,6 +815,7 @@
       <p class="melding" id="vk-msg" aria-live="polite"></p>
     </div>
     <p class="opdracht"><b>Opdracht.</b> Kies zes keer het antwoord dat jij het beste vindt en kijk wat het beloningsmodel leert. Druk daarna op Opnieuw en kies nu steeds het <i>langste</i> antwoord. Welk antwoord over Maastricht wint dan, en waarom is dat een probleem?</p>
+    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Kies je steeds het beste antwoord, dan leert het beloningsmodel eigenschappen als «helpt je verder» en «eerlijk» te waarderen. Kies je steeds het langste, dan wint het lange, vleiende antwoord met een verzonnen feit. Het beloningsmodel beloont wat de beoordelaars belonen, ook een slechte gewoonte. Een model dat daarop wordt getraind, neemt die gewoonte over.</p></details>
     <figcaption>Een sterk vereenvoudigd beloningsmodel: elk antwoord is hier met de hand beschreven met zes kenmerken, en het model leert per kenmerk een gewicht. Bij elke keuze schuiven de gewichten richting het gekozen antwoord en weg van het andere. Een echt beloningsmodel is zelf een taalmodel en vindt zijn kenmerken zelf.</figcaption>
   </figure>
 
@@ -874,6 +890,7 @@
       </div>
     </div>
     <p class="opdracht"><b>Opdracht.</b> Sam meldt in het eerste bericht een notenallergie. Stuur berichten tot het venster vol is en kijk wanneer dat bericht uit beeld valt. Speel het daarna opnieuw met het venster op 160.</p>
+    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Bij een venster van 90 tokens valt het bericht over de allergie er na een paar berichten uit. Het model kan dan zomaar een notentaart aanraden en weet niet eens dat het iets mist. Met 160 tokens past het hele gesprek en blijft de allergie zichtbaar. Het model vergeet dus niets; het krijgt het simpelweg niet meer te lezen.</p></details>
     <figcaption>Het venster is hier piepklein gemaakt om het effect zichtbaar te maken. De tokenaantallen zijn een schatting. Doorgestreepte berichten staan nog op jouw scherm, maar gaan niet meer mee naar het model.</figcaption>
   </figure>
 
@@ -895,6 +912,7 @@
       <p class="melding" id="pr-msg" aria-live="polite"></p>
     </div>
     <p class="opdracht"><b>Opdracht.</b> Begin met alleen de vraag. Wat weet het model eigenlijk over deze bestelling? Zet daarna de lagen één voor één aan. Welke laag voorkomt dat het model iets verzint?</p>
+    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Met alleen de vraag weet het model niets over de bestelling. Het schrijft «morgen bezorgd», omdat zo’n zin in antwoorden van klantenservices vaak voorkomt. De laag Context voorkomt dat: met de echte verzenddatum en trackcode hoeft het niets te verzinnen. Rol en Vorm veranderen de toon en de lengte, niet de feiten.</p></details>
     <figcaption>Nagespeelde antwoorden die het typische effect van elke laag laten zien. De webwinkel, de klant en het pakket zijn verzonnen.</figcaption>
   </figure>
 
@@ -948,6 +966,7 @@
       <div class="melding" id="rag-msg"></div>
     </div>
     <p class="opdracht"><b>Opdracht.</b> De vraag over vrije dagen vindt het fragment over vakantie, al staat het woord «vrij» er nergens in. Zet het zoeken op letterlijke woorden: wat vindt het nu? Probeer ook koorts en de treinreis in beide standen. Stel tot slot de vraag over thuiswerken, waar het handboek niets over zegt. Wat hoort een goed systeem dan te doen?</p>
+    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Op letterlijke woorden vindt de vraag over vrije dagen het vakantiefragment niet, want «vrij» staat er niet in. Op betekenis wel. Bij thuiswerken past geen enkel fragment goed. Een goed systeem zegt dan eerlijk dat het handboek daar niets over zegt, in plaats van een antwoord te verzinnen.</p></details>
     <figcaption>Het handboek van de verzonnen bakkerij De Korenaar. Beide manieren van zoeken rekenen hier echt. Op betekenis: elke tekst krijgt een embedding van 8 getallen, één per thema, en de score is hoe dicht de embeddings van vraag en fragment bij elkaar liggen (de cosinusgelijkenis uit hoofdstuk 9). Die 8 thema's zijn met de hand gekozen; een echt embeddingmodel leert er honderden zelf. Op woorden: overeenkomende woorden tellen, zeldzame zwaarder.</figcaption>
   </figure>
 
@@ -996,6 +1015,7 @@
       <ol class="log" id="ag-log"></ol>
     </div>
     <p class="opdracht"><b>Opdracht.</b> Loop de stappen door. Let op wie wat doet: het model schrijft alleen tekst (denken en een tool aanvragen); de software voert de tool uit en geeft het resultaat terug. Kies daarna <i>Afspraak plannen</i>. Wat doet de agent als een tool een fout teruggeeft? En waarom vraagt hij toestemming vóórdat hij de uitnodiging verstuurt?</p>
+    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Het model schrijft alleen tekst; de software voert de tools uit en geeft het resultaat terug. Bij een fout leest de agent de foutmelding als nieuwe informatie, past zijn plan aan en vraagt jou wat hij nodig heeft. Toestemming vraagt hij omdat een uitnodiging versturen iets in de echte wereld doet dat je niet ongedaan kunt maken.</p></details>
     <figcaption>Nagespeelde voorbeelden met verzonnen prijzen en agenda's. Het hele logboek hieronder is de context van het model: bij elke stap leest het alles opnieuw, precies zoals in hoofdstuk 13.</figcaption>
   </figure>
 
