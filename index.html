@@ -968,6 +968,55 @@
   <h2>Het idee</h2>
   <p>Het geheugen zit niet in het model, maar in de invoer. Bij elk nieuw bericht stuurt de app <span class="mark">het hele gesprek tot nu toe opnieuw mee</span>: de systeemprompt, al jouw berichten, alle eerdere antwoorden. Het model leest alles van voor af aan en voorspelt wat erop volgt. Het ziet dus elke keer een compleet document en heeft geen idee dat het al eerder met je sprak.</p>
   <p>Die invoer heet de <b>context</b>, en de maximale lengte het <b>contextvenster</b>. Het wordt gemeten in tokens. Bij moderne modellen is dat ruim honderdduizend tot een miljoen tokens of meer: genoeg voor een dik boek. Past het gesprek er niet meer in, dan moet er iets uit. Meestal vallen de oudste berichten af of worden ze samengevat.</p>
+  <figure class="lab" style="box-shadow:none">
+    <div class="lab-body">
+      <svg class="diagram breed alleen-breed" viewBox="0 0 640 316" role="img" aria-label="Wat er in de context staat, van boven naar beneden: de systeemprompt, de eerdere berichten, opgezochte stukken uit documenten, resultaten van tools, jouw nieuwe vraag, en onderaan de ruimte voor het antwoord. Samen moeten ze in het contextvenster passen.">
+        <rect x="10" y="6" width="520" height="40" rx="6" class="f-surface s-ink" stroke-width="1.5"/>
+        <text x="24" y="31" class="lbl" style="font-weight:700">Systeemprompt</text>
+        <text x="200" y="30">instructies van de maker van de app</text>
+        <rect x="10" y="50" width="520" height="84" rx="6" class="f-surface s-ink" stroke-width="1.5"/>
+        <text x="24" y="97" class="lbl" style="font-weight:700">Eerdere berichten</text>
+        <text x="200" y="96">alles wat jij en het model eerder schreven</text>
+        <rect x="10" y="138" width="520" height="40" rx="6" style="fill:var(--accent-soft)" stroke="var(--ink)" stroke-width="1.5"/>
+        <text x="24" y="163" class="lbl" style="font-weight:700">Opgezochte stukken</text>
+        <text x="200" y="162">fragmenten uit documenten · hoofdstuk 14</text>
+        <rect x="10" y="182" width="520" height="40" rx="6" style="fill:var(--accent-soft)" stroke="var(--ink)" stroke-width="1.5"/>
+        <text x="24" y="207" class="lbl" style="font-weight:700">Toolresultaten</text>
+        <text x="200" y="206">wat tools teruggaven · hoofdstuk 15</text>
+        <rect x="10" y="226" width="520" height="40" rx="6" style="fill:var(--marker)" stroke="var(--ink)" stroke-width="1.5"/>
+        <text x="24" y="251" class="lbl" style="font-weight:700;fill:var(--on-marker)">Jouw nieuwe vraag</text>
+        <text x="200" y="250" style="fill:var(--on-marker)">het bericht dat je net stuurde</text>
+        <rect x="10" y="270" width="520" height="40" rx="6" class="f-none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <text x="24" y="295" class="lbl" style="font-weight:700">Ruimte voor antwoord</text>
+        <text x="200" y="294">hier schrijft het model nu, token voor token</text>
+        <path d="M540 6 h8 V310 h-8" class="s-ink f-none" stroke-width="1.8"/>
+        <text x="562" y="158" text-anchor="middle" transform="rotate(-90 562 158)" class="lbl" style="font-weight:700">contextvenster · maximaal zoveel tokens</text>
+        </svg>
+      <svg class="diagram alleen-smal" viewBox="0 0 340 316" role="img" aria-label="Wat er in de context staat, van boven naar beneden: de systeemprompt, de eerdere berichten, opgezochte stukken uit documenten, resultaten van tools, jouw nieuwe vraag, en onderaan de ruimte voor het antwoord. Samen moeten ze in het contextvenster passen.">
+        <rect x="6" y="6" width="276" height="40" rx="6" class="f-surface s-ink" stroke-width="1.5"/>
+        <text x="16" y="24" class="lbl" style="font-weight:700">Systeemprompt</text>
+        <text x="16" y="39">instructies van de app</text>
+        <rect x="6" y="50" width="276" height="84" rx="6" class="f-surface s-ink" stroke-width="1.5"/>
+        <text x="16" y="90" class="lbl" style="font-weight:700">Eerdere berichten</text>
+        <text x="16" y="105">jij en het model</text>
+        <rect x="6" y="138" width="276" height="40" rx="6" style="fill:var(--accent-soft)" stroke="var(--ink)" stroke-width="1.5"/>
+        <text x="16" y="156" class="lbl" style="font-weight:700">Opgezochte stukken</text>
+        <text x="16" y="171">RAG · hoofdstuk 14</text>
+        <rect x="6" y="182" width="276" height="40" rx="6" style="fill:var(--accent-soft)" stroke="var(--ink)" stroke-width="1.5"/>
+        <text x="16" y="200" class="lbl" style="font-weight:700">Toolresultaten</text>
+        <text x="16" y="215">agents · hoofdstuk 15</text>
+        <rect x="6" y="226" width="276" height="40" rx="6" style="fill:var(--marker)" stroke="var(--ink)" stroke-width="1.5"/>
+        <text x="16" y="244" class="lbl" style="font-weight:700;fill:var(--on-marker)">Jouw nieuwe vraag</text>
+        <text x="16" y="259" style="fill:var(--on-marker)">het laatste bericht</text>
+        <rect x="6" y="270" width="276" height="40" rx="6" class="f-none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <text x="16" y="288" class="lbl" style="font-weight:700">Ruimte voor antwoord</text>
+        <text x="16" y="303">wordt nu geschreven</text>
+        <path d="M292 6 h8 V310 h-8" class="s-ink f-none" stroke-width="1.8"/>
+        <text x="314" y="158" text-anchor="middle" transform="rotate(-90 314 158)" class="lbl" style="font-weight:700">het contextvenster</text>
+        </svg>
+    </div>
+    <figcaption>Wat het model bij elk bericht leest, als één doorlopend document. Alles moet samen in het venster passen, ook het antwoord dat nog geschreven wordt. RAG en tools uit de volgende hoofdstukken voegen er alleen stukken aan toe.</figcaption>
+  </figure>
   <p>Wat in de context staat, weegt zwaar. Dat is de reden dat een goede <b>prompt</b> zo veel uitmaakt: je schrijft het begin van een document en het model maakt het af. Geef je context, voorbeelden en een duidelijk doel, dan is het waarschijnlijkste vervolg een goed antwoord.</p>
 
   <aside class="block analogie"><h2>Vergelijk het met</h2>
