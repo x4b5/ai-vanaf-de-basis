@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="overslaan" href="#main" id="overslaan">Naar de inhoud</a>
 <div class="shell">
   <aside class="rail" id="rail">
     <div class="rail-top">
@@ -23,11 +24,12 @@
     <div class="voortgang" id="voortgang">
       <span id="voortgang-tekst">0 van 16 hoofdstukken afgerond</span>
       <div class="voortgang-bar"><span id="voortgang-bar"></span></div>
+      <button class="wis" id="voortgang-wis" type="button" hidden>Voortgang wissen</button>
     </div>
     <nav class="nav" id="nav" aria-label="Leerpad"></nav>
   </aside>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
 
 <!-- ======================= START ======================= -->
 <section class="view" data-view="start">

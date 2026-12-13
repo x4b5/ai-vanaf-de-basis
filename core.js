@@ -98,6 +98,7 @@
     const n = hoofdstukken.filter(c => klaar(c.id)).length;
     $('#voortgang-tekst').textContent = n + ' van ' + hoofdstukken.length + ' hoofdstukken afgerond';
     $('#voortgang-bar').style.width = (n / hoofdstukken.length * 100) + '%';
+    $('#voortgang-wis').hidden = Object.keys(state.quiz).length === 0;
     const eerste = hoofdstukken.find(c => !klaar(c.id));
     const knop = $('#start-knop');
     if (eerste && n > 0) { knop.href = '#' + eerste.id; knop.textContent = 'Ga verder bij hoofdstuk ' + eerste.nr; }
@@ -241,7 +242,12 @@
       titel: s.getAttribute('data-title'), vraag: s.getAttribute('data-vraag'), el: s
     }));
     hoofdstukken.forEach((c, i) => {
-      $('.kicker', c.el).textContent = 'Deel ' + c.deel + ' · ' + DELEN[c.deel][0] + ' · Hoofdstuk ' + c.nr + ' van ' + hoofdstukken.length;
+      // tijd: lopende tekst bij 180 woorden per minuut, drie minuten per opdracht, één per toetsvraag
+      const kopie = c.el.cloneNode(true);
+      $$('.lab-body, .quiz, details', kopie).forEach(x => x.parentNode.removeChild(x));
+      const aantal = kopie.textContent.split(/\s+/).filter(Boolean).length;
+      const min = Math.max(5, Math.round(aantal / 180 + $$('.opdracht', c.el).length * 3 + ((window.QUIZ || {})[c.id] || []).length));
+      $('.kicker', c.el).textContent = 'Deel ' + c.deel + ' · ' + DELEN[c.deel][0] + ' · Hoofdstuk ' + c.nr + ' van ' + hoofdstukken.length + ' · ± ' + min + ' minuten';
       const vorige = hoofdstukken[i - 1], volgende = hoofdstukken[i + 1];
       c.el.appendChild(h('div', { class: 'pager' }, [
         h('a', { class: 'btn', href: '#' + (vorige ? vorige.id : 'start'), text: vorige ? '← ' + vorige.nr + '. ' + vorige.titel : '← Naar het leerpad' }),
@@ -255,6 +261,25 @@
       $('#nav-toggle').setAttribute('aria-expanded', open ? 'true' : 'false');
     });
     window.addEventListener('hashchange', toon);
+    // overslaan-link: springt naar de inhoud zonder de hash (en dus het hoofdstuk) te veranderen
+    $('#overslaan').addEventListener('click', e => { e.preventDefault(); $('#main').focus(); });
+    $('#voortgang-wis').addEventListener('click', () => {
+      if (!window.confirm('Alle antwoorden en afgeronde hoofdstukken wissen?')) return;
+      state = { quiz: {} }; save();
+      $$('.quiz').forEach(bouwQuiz); bouwNav();
+    });
+    // bladeren met de pijltjestoetsen, behalve in invoervelden, schuiven en knoppengroepen
+    document.addEventListener('keydown', e => {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+      const t = e.target;
+      if (t.closest && t.closest('input, textarea, select, [contenteditable], .seg, .att, svg, canvas, .tabel-wrap, [role="radiogroup"]')) return;
+      const i = hoofdstukken.findIndex(c => c.id === huidige());
+      if (e.key === 'ArrowRight') location.hash = i < 0 ? hoofdstukken[0].id : (hoofdstukken[i + 1] ? hoofdstukken[i + 1].id : 'start');
+      else if (i >= 0) location.hash = i > 0 ? hoofdstukken[i - 1].id : 'start';
+    });
+    // bij printen: formuleblokken openklappen
+    window.addEventListener('beforeprint', () => $$('details.formule').forEach(d => { d.dataset.wasOpen = d.open ? '1' : ''; d.open = true; }));
+    window.addEventListener('afterprint', () => $$('details.formule').forEach(d => { d.open = d.dataset.wasOpen === '1'; }));
     const herteken = () => { const a = actief[huidige()]; if (a) a.forEach(l => l && l.redraw && l.redraw()); };
     if (window.matchMedia) {
       const mq = window.matchMedia('(prefers-color-scheme: dark)');

@@ -348,3 +348,21 @@ button.term:hover, button.term[aria-expanded="true"] { background: var(--accent-
 .term-uitleg a { font-family: var(--mono); font-size: 0.8rem; color: var(--accent); }
 .term-voorbeeld { text-decoration: underline dotted var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 @media print { button.term { text-decoration: none; } }
+
+/* bediening */
+.overslaan { position: absolute; left: 12px; top: -60px; z-index: 100; padding: 8px 14px; background: var(--ink); color: var(--paper); border-radius: 6px; font-weight: 600; }
+.overslaan:focus { top: 12px; }
+main:focus { outline: none; }
+.voortgang .wis { align-self: flex-start; font: inherit; font-size: 0.75rem; color: var(--muted); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+.voortgang .wis:hover { color: var(--ink); }
+
+@media print {
+  body { background: #fff; color: #000; }
+  .rail, .pager, .quiz, .overslaan, .term-uitleg, .lab .controls, .lab button, .lab input, .seg { display: none !important; }
+  .shell { display: block; }
+  main { padding: 0; max-width: none; }
+  .view[hidden] { display: none !important; }
+  figure, .block, details { break-inside: avoid; }
+  h1, h2 { break-after: avoid; }
+  a { color: inherit; }
+}
