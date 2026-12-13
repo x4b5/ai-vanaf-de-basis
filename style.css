@@ -424,3 +424,8 @@ main:focus { outline: none; }
 .cb-balk { height: 12px; border-radius: 3px; background: var(--accent-soft); overflow: hidden; }
 .cb-balk i { display: block; height: 100%; background: var(--accent); }
 .cb-ged { grid-column: 2 / -1; font-size: 0.82rem; color: var(--muted); }
+
+/* thema-knop */
+.thema-knop { margin-left: auto; width: 38px; height: 38px; display: inline-grid; place-items: center; font-size: 1.15rem; line-height: 1; border: 2px solid var(--ink); border-radius: 50%; background: var(--surface); color: var(--ink); cursor: pointer; }
+.thema-knop:hover { background: var(--accent-soft); }
+@media print { .thema-knop { display: none; } }

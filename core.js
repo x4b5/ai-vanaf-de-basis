@@ -334,7 +334,37 @@
       if (mq.addEventListener) mq.addEventListener('change', herteken);
     }
     new MutationObserver(herteken).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    themaKnop();
     toon();
+  }
+
+  /* licht of donker: volgt het systeem tot je zelf kiest; de keuze wordt onthouden */
+  const THEMA = 'ai-vanaf-de-basis-thema';
+  function themaKnop() {
+    const root = document.documentElement;
+    const systeemDonker = () => window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    let keuze = null;
+    try { keuze = localStorage.getItem(THEMA); } catch (e) { /* geen opslag */ }
+    if (keuze === 'light' || keuze === 'dark') root.setAttribute('data-theme', keuze);
+    const donker = () => root.getAttribute('data-theme') ? root.getAttribute('data-theme') === 'dark' : systeemDonker();
+    const knop = h('button', { class: 'thema-knop', type: 'button' });
+    const zet = () => {
+      const d = donker();
+      knop.setAttribute('aria-pressed', d ? 'true' : 'false');
+      knop.setAttribute('aria-label', 'Donkere weergave');
+      knop.title = d ? 'Naar lichte weergave' : 'Naar donkere weergave';
+      knop.textContent = d ? '☀' : '☾';
+    };
+    knop.addEventListener('click', () => {
+      const nieuw = donker() ? 'light' : 'dark';
+      root.setAttribute('data-theme', nieuw);
+      try { localStorage.setItem(THEMA, nieuw); } catch (e) { /* geen opslag */ }
+      zet();
+    });
+    if (window.matchMedia) { const mq = window.matchMedia('(prefers-color-scheme: dark)'); if (mq.addEventListener) mq.addEventListener('change', zet); }
+    const top = $('.rail-top');
+    top.insertBefore(knop, $('#nav-toggle'));
+    zet();
   }
 
   /* segmentknoppen: geeft gekozen waarde door */
