@@ -150,6 +150,9 @@ window.QUIZ = {
     { q: 'Wanneer krijgt het ene token veel aandacht van een ander token?',
       a: ['Als het in de zin direct naast dat andere token staat.', 'Als de vraag van het andere token goed past bij zijn sleutel.', 'Als het vaker in de trainingsdata voorkwam dan het andere token.'], c: 1,
       why: 'Precies. Elk token stelt een vraag en draagt een sleutel. Hoe beter vraag en sleutel passen, hoe meer aandacht en hoe meer van de waarde wordt opgehaald.' },
+    { q: 'Waarom heeft een transformer in elke laag meerdere attention-koppen?',
+      a: ['Zodat het sneller rekent: elke kop slaat een deel van de zin over.', 'Zodat elke kop een eigen taal verwerkt, zoals Nederlands of Engels.', 'Zodat het tegelijk op verschillende dingen let, zoals verwijzingen.'], c: 2,
+      why: 'Precies. Elke kop heeft eigen vragen en sleutels en leert tijdens het trainen op iets anders te letten.' },
   ],
   'training': [
     { q: 'Wat levert de voortraining op?',

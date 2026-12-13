@@ -1484,6 +1484,59 @@
     <figcaption>Een geschetst voorbeeld: in een echt model zijn vraag, sleutel en waarde lijsten getallen, en kijkt «moe» naar alle eerdere woorden tegelijk. Alleen drie van de eerdere woorden staan erin, en de percentages zijn verzonnen om het idee te laten zien.</figcaption>
   </figure>
 
+  <p><b>Meerdere koppen tegelijk.</b> Eén ronde van vragen en sleutels kan maar op één ding tegelijk letten. Daarom doet een transformer het in elke laag een aantal keren naast elkaar, telkens met eigen vragen en sleutels. Zo'n parallelle ronde heet een <b>attention-kop</b> (Engels: <i>head</i>). De ene kop leert bijvoorbeeld uitzoeken waar «het» naar verwijst, een andere wie wat doet, een derde let gewoon op het woord ervoor. Niemand deelt die taken uit; ze ontstaan tijdens het trainen. Op de borrel ben je dan niet alleen, maar met een groepje dat zich verspreidt, elk met een eigen vraag. Grote modellen hebben tientallen koppen per laag.</p>
+  <figure class="lab" style="box-shadow:none">
+    <div class="lab-body">
+      <svg class="diagram breed alleen-breed" viewBox="0 0 640 190" role="img" aria-label="De zin: het paard stopte, want het was moe. Twee attention-koppen kijken naar dezelfde zin en letten op iets anders. Kop 1, boven, zoekt waar woorden naar verwijzen: het tweede «het» kijkt naar «paard». Kop 2, onder, zoekt wie wat doet of is: «stopte» kijkt naar «paard» en «moe» kijkt naar «het».">
+      <defs><marker id="kop-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--a)"/></marker><marker id="kop-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--b)"/></marker></defs>
+      <rect x="105.4" y="86" width="42.8" height="28" rx="5" class="f-surface s-ink" stroke-width="1.2"/>
+      <text x="126.8" y="105" text-anchor="middle" class="lbl" style="font-size:15px">Het</text>
+      <rect x="160.2" y="86" width="62" height="28" rx="5" class="f-surface s-ink" stroke-width="1.2"/>
+      <text x="191.2" y="105" text-anchor="middle" class="lbl" style="font-size:15px">paard</text>
+      <rect x="234.2" y="86" width="71.6" height="28" rx="5" class="f-surface s-ink" stroke-width="1.2"/>
+      <text x="270" y="105" text-anchor="middle" class="lbl" style="font-size:15px">stopte</text>
+      <rect x="317.8" y="86" width="52.4" height="28" rx="5" class="f-surface s-ink" stroke-width="1.2"/>
+      <text x="344" y="105" text-anchor="middle" class="lbl" style="font-size:15px">want</text>
+      <rect x="382.2" y="86" width="42.8" height="28" rx="5" class="f-surface s-ink" stroke-width="1.2"/>
+      <text x="403.6" y="105" text-anchor="middle" class="lbl" style="font-size:15px">het</text>
+      <rect x="437" y="86" width="42.8" height="28" rx="5" class="f-surface s-ink" stroke-width="1.2"/>
+      <text x="458.4" y="105" text-anchor="middle" class="lbl" style="font-size:15px">was</text>
+      <rect x="491.8" y="86" width="42.8" height="28" rx="5" class="f-surface s-ink" stroke-width="1.2"/>
+      <text x="513.2" y="105" text-anchor="middle" class="lbl" style="font-size:15px">moe</text>
+      <path d="M403.6 84 C403.6 34 191.2 34 191.2 82" class="f-none" stroke-width="2" style="stroke:var(--a)" marker-end="url(#kop-a)"/>
+      <path d="M270 116 C270 146 191.2 146 191.2 118" class="f-none" stroke-width="2" style="stroke:var(--b)" marker-end="url(#kop-b)"/>
+      <path d="M513.2 116 C513.2 146 403.6 146 403.6 118" class="f-none" stroke-width="2" style="stroke:var(--b)" marker-end="url(#kop-b)"/>
+      <text x="14" y="22" class="lbl" style="fill:var(--a);font-weight:700">Kop 1: waar verwijst «het» naar?</text>
+      <text x="626" y="178" text-anchor="end" class="axl">elke kop: eigen vragen en sleutels</text>
+      <text x="14" y="178" class="lbl" style="fill:var(--b);font-weight:700">Kop 2: wie doet of is wat?</text>
+      </svg>
+      <svg class="diagram alleen-smal" viewBox="0 0 340 190" role="img" aria-label="De zin: het paard stopte, want het was moe. Twee attention-koppen kijken naar dezelfde zin en letten op iets anders. Kop 1, boven, zoekt waar woorden naar verwijzen: het tweede «het» kijkt naar «paard». Kop 2, onder, zoekt wie wat doet of is: «stopte» kijkt naar «paard» en «moe» kijkt naar «het».">
+      <defs><marker id="kop-a-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--a)"/></marker><marker id="kop-b-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--b)"/></marker></defs>
+      <rect x="16.35" y="86" width="33.7" height="28" rx="5" class="f-surface s-ink" stroke-width="1.2"/>
+      <text x="33.2" y="105" text-anchor="middle" class="lbl" style="font-size:12px">Het</text>
+      <rect x="54.05" y="86" width="49.5" height="28" rx="5" class="f-surface s-ink" stroke-width="1.2"/>
+      <text x="78.8" y="105" text-anchor="middle" class="lbl" style="font-size:12px">paard</text>
+      <rect x="107.55" y="86" width="57.4" height="28" rx="5" class="f-surface s-ink" stroke-width="1.2"/>
+      <text x="136.25" y="105" text-anchor="middle" class="lbl" style="font-size:12px">stopte</text>
+      <rect x="168.95" y="86" width="41.6" height="28" rx="5" class="f-surface s-ink" stroke-width="1.2"/>
+      <text x="189.75" y="105" text-anchor="middle" class="lbl" style="font-size:12px">want</text>
+      <rect x="214.55" y="86" width="33.7" height="28" rx="5" class="f-surface s-ink" stroke-width="1.2"/>
+      <text x="231.4" y="105" text-anchor="middle" class="lbl" style="font-size:12px">het</text>
+      <rect x="252.25" y="86" width="33.7" height="28" rx="5" class="f-surface s-ink" stroke-width="1.2"/>
+      <text x="269.1" y="105" text-anchor="middle" class="lbl" style="font-size:12px">was</text>
+      <rect x="289.95" y="86" width="33.7" height="28" rx="5" class="f-surface s-ink" stroke-width="1.2"/>
+      <text x="306.8" y="105" text-anchor="middle" class="lbl" style="font-size:12px">moe</text>
+      <path d="M231.4 84 C231.4 34 78.8 34 78.8 82" class="f-none" stroke-width="2" style="stroke:var(--a)" marker-end="url(#kop-a-s)"/>
+      <path d="M136.25 116 C136.25 146 78.8 146 78.8 118" class="f-none" stroke-width="2" style="stroke:var(--b)" marker-end="url(#kop-b-s)"/>
+      <path d="M306.8 116 C306.8 146 231.4 146 231.4 118" class="f-none" stroke-width="2" style="stroke:var(--b)" marker-end="url(#kop-b-s)"/>
+      <text x="8" y="22" class="lbl" style="fill:var(--a);font-weight:700">Kop 1: waar verwijst «het» naar?</text>
+      <text x="332" y="178" text-anchor="end" class="axl"></text>
+      <text x="8" y="178" class="lbl" style="fill:var(--b);font-weight:700">Kop 2: wie doet of is wat?</text>
+      </svg>
+    </div>
+    <figcaption>Een geschetst voorbeeld met twee koppen. In een echt model kijkt elke kop naar alle eerdere woorden tegelijk, met een eigen verdeling van de aandacht. Wat een kop precies doet, is niet altijd zo netjes te benoemen.</figcaption>
+  </figure>
+
   <p>Attention loste ook het snelheidsprobleem op. Tijdens het trainen staat de hele tekst al vast. Elk token kijkt alleen terug, maar hoeft niet te wachten tot zijn voorganger klaar is: alle posities worden tegelijk uitgerekend. Dat is precies waar moderne rekenchips goed in zijn. Daardoor werd het mogelijk om op veel meer tekst te trainen dan voorheen.</p>
 
   <aside class="block echt"><h2>Probeer het bij een echte chatbot</h2>
@@ -1504,6 +1557,7 @@
     <li>Een transformer stapelt vele lagen van attention plus een rekenlaag.</li>
     <li>De verdeling van aandacht is geleerd, niet geprogrammeerd.</li>
     <li>Elk token stelt een vraag en draagt een sleutel; hoe beter die passen, hoe meer van de waarde van het andere token wordt opgehaald.</li>
+    <li>Dat gebeurt in elke laag met meerdere koppen tegelijk. Elke kop leert op iets anders te letten.</li>
   </ul></div>
   <div class="quiz" data-quiz="attention"></div>
 </section>
