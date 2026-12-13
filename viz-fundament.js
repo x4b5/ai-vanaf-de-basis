@@ -369,6 +369,68 @@
     return { stop, redraw() { kaart = null; render(); } };
   });
 
+  /* ---------- 3c: lepel of hele pan (batches bij gelijk rekenwerk) ---------- */
+  lab('leren', () => {
+    const root = $('#batch-plot');
+    if (!root) return null;
+    // 240 verzonnen huizen rond dezelfde lijn; het startpunt ligt vast, alleen de helling leert
+    const r0 = rng(7), gauss = () => { let u = 0; while (!u) u = r0(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * r0()); };
+    const B = 0.65, NB = 240, BX = [], BY = [];
+    for (let i = 0; i < NB; i++) { const x = 0.4 + r0() * 1.2; BX.push(x); BY.push(2.45 * x + B + gauss() * 0.35); }
+    let sxy = 0, sxx = 0; BX.forEach((x, i) => { sxy += x * (BY[i] - B); sxx += x * x; });
+    const WOPT = sxy / sxx, BUDGET = 480, LR = 0.1, START = 0.4;
+    const RUNS = [{ bs: 1, kl: 's-b', naam: 'batch van 1' }, { bs: 8, kl: 's-a', naam: 'batch van 8' }, { bs: NB, kl: 's-loss', naam: 'alle 240' }];
+    const S = smal();
+    const p = plot(root, { W: S ? 360 : 560, H: S ? 280 : 300, xmin: 0, xmax: BUDGET, ymin: 0, ymax: 3.5, xt: S ? [0, 240, 480] : [0, 120, 240, 360, 480], yt: [0, 1, 2, 3],
+      fy: t => (t * 1000).toLocaleString('nl-NL'), xl: S ? 'voorbeelden bekeken' : 'voorbeelden bekeken (het rekenwerk)', yl: 'helling (€ per m²)', m: { l: 58, r: 16 },
+      label: 'Drie trainingen met hetzelfde rekenwerk. Horizontaal het aantal bekeken voorbeelden, verticaal de helling. Een gestippelde lijn toont de beste helling.' });
+    svg('line', { x1: p.sx(0), x2: p.sx(BUDGET), y1: p.sy(WOPT), y2: p.sy(WOPT), class: 's-good', 'stroke-width': 2, 'stroke-dasharray': '6 4' }, p.s);
+    const lijnen = RUNS.map(R => svg('polyline', { class: R.kl + ' f-none', 'stroke-width': R.bs === 1 ? 1.4 : 2.5, 'stroke-linejoin': 'round' }, p.s));
+    const stippen = svg('g', { class: 'f-loss' }, p.s);
+    const uitleg = RUNS.map(R => $('#batch-' + R.bs));
+    const knop = $('#batch-start'), msg = $('#batch-msg');
+    let paden, t, timer = null, ronde = 0;
+    function bereken() {
+      const r = rng(11 + ronde * 101);
+      paden = RUNS.map(R => {
+        let w = START, gezien = 0; const pad = [[0, w]];
+        while (gezien + R.bs <= BUDGET) {
+          let g = 0;
+          for (let k = 0; k < R.bs; k++) { const i = R.bs === NB ? k : Math.floor(r() * NB); g += 2 * (w * BX[i] + B - BY[i]) * BX[i]; }
+          w -= LR * g / R.bs; gezien += R.bs; pad.push([gezien, w]);
+        }
+        return pad;
+      });
+    }
+    function teken() {
+      paden.forEach((pad, j) => {
+        const zicht = pad.filter(q => q[0] <= t);
+        lijnen[j].setAttribute('points', zicht.map(q => p.sx(q[0]).toFixed(1) + ',' + p.sy(Math.max(0, Math.min(3.5, q[1]))).toFixed(1)).join(' '));
+        const laatst = zicht[zicht.length - 1];
+        uitleg[j].textContent = (zicht.length - 1) + ' stappen · ' + euro(laatst[1] * 1000);
+      });
+      stippen.textContent = '';
+      paden[2].filter(q => q[0] <= t).forEach(q => svg('circle', { cx: p.sx(q[0]), cy: p.sy(q[1]), r: 4.5 }, stippen));
+      let tekst, soort = '';
+      if (t === 0) tekst = 'Alle drie beginnen met dezelfde, veel te vlakke helling en mogen 480 keer een voorbeeld bekijken. Wie komt het dichtst bij de beste helling?';
+      else if (t < BUDGET) tekst = 'Alle 240 voorbeelden per stap kost veel rekenwerk: na 240 keer kijken heeft die training pas één stap gezet. Kleine batches zetten in dezelfde tijd tientallen stappen.';
+      else { tekst = 'Rekenwerk op. Met alle 240 per stap zijn er maar 2 nauwkeurige stappen gezet, en die helling is nog veel te vlak. Een batch van 8 zit netjes bij de beste helling. Een batch van 1 komt er ook, maar blijft zenuwachtig heen en weer springen: één voorbeeld is een grove schatting.'; soort = ' goed'; }
+      msg.className = 'melding' + soort; msg.textContent = tekst;
+    }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } knop.textContent = t >= BUDGET ? 'Nog een keer, met andere batches' : 'Start de race'; }
+    function begin() {
+      stop();
+      if (t >= BUDGET) { ronde++; bereken(); }
+      t = 0; teken();
+      if (reduced()) { t = BUDGET; teken(); stop(); return; }
+      knop.textContent = 'Bezig…';
+      timer = setInterval(() => { t = Math.min(BUDGET, t + 6); teken(); if (t >= BUDGET) stop(); }, 40);
+    }
+    knop.addEventListener('click', () => { if (!timer) begin(); });
+    bereken(); t = 0; teken(); stop();
+    return { stop };
+  });
+
   /* ---------- 4: neuron ---------- */
   lab('neuron', () => {
     // twee indelingen: breed (naast elkaar) en smal (compacter, namen boven de bolletjes)

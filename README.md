@@ -13,7 +13,7 @@ Wie de wiskunde wil zien, klapt het blok *De formule erachter* open.
 
 | Deel | Labs |
 |---|---|
-| 1 · Het fundament | spamfilter met één en met twee kenmerken, een lijn door huizenprijzen, gradient descent in één en twee dimensies, een neuron met schuifjes, een netwerk dat je traint, backpropagation stap voor stap, overfitting met 10 of 40 oefenpunten |
+| 1 · Het fundament | spamfilter met één en met twee kenmerken, een lijn door huizenprijzen, gradient descent in één en twee dimensies, een race tussen batchgroottes bij gelijk rekenwerk, een neuron met schuifjes, een netwerk dat je traint, backpropagation stap voor stap, overfitting met 10 of 40 oefenpunten |
 | 2 · Taalmodellen | tokens tellen, zelf een woordenlijst laten ontstaan (BPE), een woordkaart met embeddings, betekenis uit buurwoorden, een mini-taalmodel dat één of twee woorden terugkijkt, attention als tabel, zelf beoordelaar zijn voor een beloningsmodel |
 | 3 · Erbovenop bouwen | het contextvenster dat volloopt, een prompt in lagen opbouwen, zoeken op woorden tegenover zoeken op betekenis (RAG), een agent die denkt, doet, kijkt en een fout herstelt, en een oefening: welke techniek past bij welk probleem? |
 

@@ -407,6 +407,25 @@
   <p>Bij een echt model gebeurt dit in miljoenen richtingen tegelijk. Dat landschap kun je niet meer tekenen, maar de wiskunde werkt er precies hetzelfde.</p>
   <p>Nog één praktische truc. Om de helling precies te kennen, zou je de loss over álle voorbeelden moeten uitrekenen. Bij miljoenen voorbeelden duurt dat veel te lang voor één stapje. Daarom kijkt een trainer telkens naar een klein, willekeurig groepje voorbeelden: een <b>batch</b>. Dat geeft een schatting van de helling. Die is niet perfect, maar goed genoeg om een stap te zetten. Zoals een kok die één lepel soep proeft in plaats van de hele pan. Is elk voorbeeld één keer aan de beurt geweest, dan heet dat een <b>epoch</b>. Kleine modellen gaan vaak vele epochs door dezelfde data; grote taalmodellen zien de meeste tekst maar één of een paar keer.</p>
 
+  <figure class="lab">
+    <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>Lepel of hele pan?</h2></div>
+    <div class="lab-body">
+      <p class="batch-intro">Drie trainingen leren de helling uit 240 huizen. Ze krijgen hetzelfde rekenwerk: 480 keer een huis bekijken. Het enige verschil is hoeveel huizen ze per stap bekijken.</p>
+      <div id="batch-plot"></div>
+      <div class="legenda batch-leg">
+        <span><i class="streep b"></i>batch van 1: <b class="num" id="batch-1"></b></span>
+        <span><i class="streep a"></i>batch van 8: <b class="num" id="batch-8"></b></span>
+        <span><i class="streep loss"></i>alle 240: <b class="num" id="batch-240"></b></span>
+        <span><i class="streep goed"></i>gestippeld: de beste helling</span>
+      </div>
+      <div class="row"><button class="btn primair" type="button" id="batch-start">Start de race</button></div>
+      <div class="melding" id="batch-msg" aria-live="polite"></div>
+    </div>
+    <p class="opdracht"><b>Opdracht.</b> Start de race en kijk naar de rode lijn: waarom zet die training maar twee stappen? Vergelijk daarna de oranje en de blauwe lijn aan het eind. Welke zou je kiezen, en waarom niet de kleinste batch?</p>
+    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Wie per stap alle 240 huizen bekijkt, heeft na 480 keer kijken maar twee stappen gezet. Die stappen zijn nauwkeurig, maar het zijn er te weinig. Met één huis per stap zet je 480 stappen, maar elke stap is op één voorbeeld gebaseerd en dus grillig: de lijn blijft rond de beste helling heen en weer springen. Een batch van 8 is het compromis: genoeg stappen, en elke stap redelijk betrouwbaar. Echte trainers kiezen batches van honderden tot duizenden voorbeelden, omdat rekenchips zo'n groepje tegelijk kunnen verwerken.</p></details>
+    <figcaption>Verzonnen huizen. Het leertempo is voor alle drie gelijk (0,1) en het startpunt van de lijn staat vast, zodat alleen de helling leert. Bij «Nog een keer» kiest het toeval andere batches.</figcaption>
+  </figure>
+
   <details class="formule"><summary>De formule erachter</summary><div class="f-body">
     <p>De gradiënt is de afgeleide van de loss naar een knop: hoeveel de loss verandert als de knop een heel klein beetje verandert. De update voor knop <code>w</code>, met leertempo <code>η</code>:</p>
     <div class="f">w nieuw = w oud − η · (gradiënt van de loss bij w)</div>
