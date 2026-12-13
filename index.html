@@ -832,7 +832,7 @@
             <input type="range" id="gen-d" min="1" max="9" step="1" value="1"></label>
           <label class="row schakel" for="gen-test"><input type="checkbox" id="gen-test" checked> Toon de tentamenvragen</label>
           <span class="sub">Hoeveel oefenpunten?</span>
-          <div class="seg" id="gen-n" aria-label="Aantal oefenvragen"><button type="button" data-v="10" aria-pressed="true">10 oefenpunten</button><button type="button" data-v="40" aria-pressed="false">40 oefenpunten</button></div>
+          <div class="seg" id="gen-n" role="group" aria-label="Aantal oefenvragen"><button type="button" data-v="10" aria-pressed="true">10 oefenpunten</button><button type="button" data-v="40" aria-pressed="false">40 oefenpunten</button></div>
         </div>
         <div class="stack">
           <div class="readout"><span class="ctl-l"><span>Fout op oefenvragen</span><b class="num" id="gen-tr"></b></span><div class="meter blauw" id="gen-tr-m"><span></span></div></div>
@@ -1115,7 +1115,7 @@
   <figure class="lab">
     <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>Ken een woord aan zijn buren</h2></div>
     <div class="lab-body">
-      <div class="seg" id="cb-woorden" aria-label="Kies een woord"></div>
+      <div class="seg" id="cb-woorden" role="group" aria-label="Kies een woord"></div>
       <div class="readout"><span class="sub">De buurwoorden: wat staat er binnen twee plaatsen naast dit woord, in veertig zinnetjes?</span><div class="row cb-chips" id="cb-buur"></div></div>
       <div class="readout"><span class="sub">Welke woorden hebben het meest hetzelfde gezelschap?</span><ol class="cb-lijst" id="cb-lijkt"></ol></div>
       <p class="melding" id="cb-msg" aria-live="polite"></p>
