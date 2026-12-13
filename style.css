@@ -568,3 +568,7 @@ details.spiek-hfst[open] summary::after { transform: rotate(180deg); }
 .spiek-ul-l { display: block; margin: 0 16px 4px 42px; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--good); }
 .recept { grid-template-columns: repeat(2, 1fr); }
 @media (min-width: 900px) { .recept { grid-template-columns: repeat(3, 1fr); } }
+
+/* leesvoortgang in het hoofdstuk */
+.leesbalk { position: fixed; top: 0; left: 0; right: 0; height: 3px; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; z-index: 60; pointer-events: none; }
+@media print { .leesbalk { display: none; } }
