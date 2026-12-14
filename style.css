@@ -679,6 +679,11 @@ details.mythe summary .k-l, .spiek-vraag .k-l, .eigen-kern .k-l, .spiek-eigen .k
 table.keuze thead th { font-size: 0.85rem; font-weight: 600; color: var(--ink); }
 .op-pagina .lab-mini { background: none; color: var(--accent); padding: 0; font-size: 0.75rem; font-weight: 600; }
 
+/* lijniconen voor de bediening: één maat, kleur van de tekst eromheen */
+.tk { width: 18px; height: 18px; display: block; flex: none; }
+.vink .tk, .k-klaar .tk, .k-pijl .tk { display: inline-block; vertical-align: middle; }
+.vink .tk, .k-klaar .tk { width: 16px; height: 16px; margin-top: -2px; }
+
 /* kantlijn */
 .rail { border-right: 1px solid var(--line); background: var(--page); }
 .voortgang-bar { border: 0; background: var(--paper); height: 6px; }
@@ -725,7 +730,7 @@ details.formule { border-width: 1px; }
 details.mythe, details.mythe[open], .view > .koppel, .tussenstop, .herhaal, .block.eigen, details.spiek-hfst[open], .naar-boven {
   border: 1px solid var(--line); box-shadow: none; border-radius: 6px;
 }
-.naar-boven { border-radius: 50%; }
+.naar-boven { border-radius: 50%; display: inline-grid; place-items: center; }
 .term-uitleg { border: 1px solid var(--line); box-shadow: 0 8px 28px rgba(0, 0, 0, .14); }
 
 /* startpagina */
