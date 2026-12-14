@@ -20,7 +20,13 @@ window.QUIZ = {
       why: 'Ja. Bij de lijn waren het er twee: helling en startpunt. Ze heten ook gewichten.' },
     { q: 'De loss van model A is 12, die van model B is 3, gemeten op dezelfde voorbeelden. Wat weet je?',
       a: ['Model B past beter bij deze voorbeelden: het zit er minder ver naast.', 'Model A is vier keer zo nauwkeurig, want 12 is vier keer 3.', 'Model B heeft meer parameters dan model A.'], c: 0,
-      why: 'Klopt. De loss meet hoe ver het model ernaast zit, dus lager is beter.' }
+      why: 'Klopt. De loss meet hoe ver het model ernaast zit, dus lager is beter.' },
+    { q: 'Een model heeft helling 2.500 en startpunt 50.000. Wat voorspelt het voor een huis van 100 m²?',
+      a: ['€ 250.000: alleen de helling maal 100 m².', '€ 2.550.000: helling plus startpunt, maal 100.', '€ 300.000: 2.500 maal 100, plus 50.000.'], c: 2,
+      why: 'Ja. Eerst helling maal oppervlakte (250.000), dan het startpunt erbij. Zo kwam ook het diagram bovenaan dit hoofdstuk op € 300.000.' },
+    { q: 'Voor welk probleem is een model de oplossing?',
+      a: ['Je wilt de prijs opzoeken van een huis dat al op je lijst staat.', 'Je wilt een lange lijst verkochte huizen netjes sorteren op prijs.', 'Je wilt iets voorspellen voor een huis dat niet op je lijst staat.'], c: 2,
+      why: 'Precies. Opzoeken werkt alleen voor wat je al kent. Een model legt het verband vast, zodat je ook voor nieuwe gevallen kunt voorspellen.' }
   ],
   'leren': [
     { q: 'Wat vertelt de gradiënt?',
@@ -48,7 +54,10 @@ window.QUIZ = {
       why: 'Precies. En doordat ze niet recht is, kunnen netwerken van neuronen ook kromme verbanden leren.' },
     { q: 'Je zette alle gewichten op 0. Waar hing de uitvoer toen nog van af?',
       a: ['Alleen nog van de bias, het eigen getal van het neuron.', 'Alleen nog van de warmte, omdat die als eerste invoer binnenkomt.', 'Van niets meer: de uitvoer stond vast op 50%, wat de bias ook was.'], c: 0,
-      why: 'Klopt. Alle invoeren vallen weg, dus alleen de bias blijft over. De uitvoer is 50% als ook de bias 0 is.' }
+      why: 'Klopt. Alle invoeren vallen weg, dus alleen de bias blijft over. De uitvoer is 50% als ook de bias 0 is.' },
+    { q: 'Een neuron krijgt de bijdragen 1,6 (warmte), −1,0 (regen) en 1,5 (vrienden), en heeft een bias van −1. Wat is de som?',
+      a: ['4,1: alle getallen bij elkaar, de mintekens tellen niet.', '2,1: de bias telt niet mee, die komt pas na de som.', '1,1: alle bijdragen plus de bias, mintekens meegerekend.'], c: 2,
+      why: 'Klopt: 1,6 − 1,0 + 1,5 − 1 = 1,1. Daarna maakt de activatiefunctie er 75% zin van, zoals in het rekenvoorbeeld.' }
   ],
   'netwerk': [
     { q: 'Waarom kon één neuron de cirkel niet leren?',
