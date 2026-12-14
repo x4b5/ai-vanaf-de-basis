@@ -9,8 +9,31 @@
     const e = document.createElementNS(NS, tag);
     if (attrs) for (const k in attrs) { if (k === 'text') e.textContent = attrs[k]; else e.setAttribute(k, attrs[k]); }
     if (parent) parent.appendChild(e);
+    if (tag === 'svg' && attrs && /\b(plot|diagram)\b/.test(attrs.class || '')) bewaakLetters(e);
     return e;
   }
+
+  /* Letters in een tekening krimpen mee als de tekening smaller wordt getoond dan hij getekend is.
+     --min-letter is de lettergrootte die op het scherm precies MIN_LETTER punten toont; de stijl gebruikt hem als ondergrens. */
+  const MIN_LETTER = 11, MAX_KRIMP = 1.5;
+  function zetMinLetter(s) {
+    const vb = s.viewBox && s.viewBox.baseVal, breed = s.getBoundingClientRect().width;
+    if (!vb || !vb.width || !breed) return; // verborgen: de wachter meldt zich weer zodra de tekening zichtbaar wordt
+    const krimp = Math.min(MAX_KRIMP, Math.max(1, vb.width / breed));
+    s.style.setProperty('--min-letter', (MIN_LETTER * krimp).toFixed(2) + 'px');
+  }
+  const TEKENING = 'svg.plot, svg.diagram';
+  const letterWachter = window.ResizeObserver ? new ResizeObserver(lijst => lijst.forEach(x => {
+    if (x.target.matches(TEKENING)) zetMinLetter(x.target);
+    else Array.from(x.target.children).filter(k => k.matches(TEKENING)).forEach(zetMinLetter);
+  })) : null;
+  /* Een grafiek wordt bij elke schuifbeweging opnieuw gemaakt. Daarom meten we hem meteen, en bewaakt de wachter
+     het vaste vak eromheen: dat blijft bestaan, en twee keer aanmelden telt als één keer. */
+  function bewaakLetters(s) {
+    zetMinLetter(s);
+    if (letterWachter) letterWachter.observe(s.parentElement || s);
+  }
+
   function h(tag, attrs, kids) {
     const e = document.createElement(tag);
     if (attrs) for (const k in attrs) {
@@ -94,7 +117,17 @@
     'agents': '<path d="M19 8 A8 8 0 1 0 20 13"/><path d="M19.5 3.5 L19 8 L14.5 7.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/>',
     'overzicht': '<path d="M4 19 C8 4, 15 21, 20 5"/><circle cx="4" cy="19" r="2" fill="currentColor"/><circle cx="20" cy="5" r="2" fill="currentColor"/>'
   };
-  const icoon = id => ICOON[id] ? h('span', { class: 'k-icoon', 'aria-hidden': 'true', html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + ICOON[id] + '</svg>' }) : null;
+  const LIJN = ' viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">';
+  const icoon = id => ICOON[id] ? h('span', { class: 'k-icoon', 'aria-hidden': 'true', html: '<svg stroke-width="1.8"' + LIJN + ICOON[id] + '</svg>' }) : null;
+  /* lijniconen voor de bediening, in dezelfde stijl. Getekend en geen letterteken, zodat ze op elk toestel hetzelfde tonen. */
+  const TEKEN = {
+    zon: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M2.5 12h2M19.5 12h2M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
+    maan: '<path d="M20 14.2A8 8 0 0 1 9.8 4 8 8 0 1 0 20 14.2z"/>',
+    vink: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    omhoog: '<path d="M12 19V5M6 11l6-6 6 6"/>',
+    rechts: '<path d="M5 12h14M13 6l6 6-6 6"/>'
+  };
+  const teken = id => '<svg class="tk" stroke-width="2"' + LIJN + TEKEN[id] + '</svg>';
   function bouwNav() {
     const nav = $('#nav'), route = $('#route');
     nav.textContent = ''; route.textContent = '';
@@ -106,9 +139,9 @@
         const af = klaar(c.id);
         ol.appendChild(h('li', null, [h('a', { href: '#' + c.id, 'data-nav': c.id }, [
           h('span', { class: 'nr', text: String(c.nr) }), h('span', { text: c.titel }),
-          h('span', { class: 'vink', text: af ? '✓' : '', 'aria-label': af ? 'afgerond' : '' })])]));
+          h('span', { class: 'vink', html: af ? teken('vink') : '', 'aria-label': af ? 'afgerond' : '' })])]));
         kaarten.appendChild(h('a', { class: 'kaart', href: '#' + c.id }, [
-          h('span', { class: 'k-top' }, [h('span', { text: 'Hoofdstuk ' + c.nr }), h('span', { class: af ? 'k-klaar' : '', text: af ? '✓ afgerond' : '' })]),
+          h('span', { class: 'k-top' }, [h('span', { text: 'Hoofdstuk ' + c.nr }), h('span', { class: af ? 'k-klaar' : '', html: af ? teken('vink') + ' afgerond' : '' })]),
           h('span', { class: 'k-vraag', text: c.vraag }), h('span', { class: 'k-titel', text: c.titel }), icoon(c.id)]));
       });
       nav.appendChild(h('div', { class: 'nav-part' }, [h('h2', { text: 'Deel ' + d + ' · ' + DELEN[d][0] }), ol]));
@@ -387,7 +420,7 @@
       ol.appendChild(h('li', null, [
         h('a', { class: 'k-nr', href: '#' + c.id, text: 'Hoofdstuk ' + c.nr, 'aria-label': 'Hoofdstuk ' + c.nr + ': ' + c.titel }),
         h('p', { class: 'k-prob' }, [h('span', { class: 'k-l', text: 'Probleem' }), h('span', { text: c.vraag })]),
-        h('span', { class: 'k-pijl', 'aria-hidden': 'true', text: '→' }),
+        h('span', { class: 'k-pijl', 'aria-hidden': 'true', html: teken('rechts') }),
         h('p', { class: 'k-opl' }, [h('span', { class: 'k-l', text: 'Oplossing' }), h('span', { text: OPLOSSING[c.id] })])
       ]));
     });
@@ -677,7 +710,7 @@
       balk.style.transform = 'scaleX(' + f.toFixed(4) + ')';
     };
     // knop «naar boven» verschijnt pas als je een flink stuk gelezen hebt
-    const boven = h('button', { type: 'button', class: 'naar-boven', 'aria-label': 'Naar het begin van dit hoofdstuk', text: '↑' });
+    const boven = h('button', { type: 'button', class: 'naar-boven', 'aria-label': 'Naar het begin van dit hoofdstuk', html: teken('omhoog') });
     boven.hidden = true;
     boven.addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' });
@@ -789,6 +822,7 @@
     }
     new MutationObserver(herteken).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     themaKnop();
+    $$('svg.plot, svg.diagram').forEach(bewaakLetters);
     toon();
   }
 
@@ -823,7 +857,7 @@
       knop.setAttribute('aria-pressed', d ? 'true' : 'false');
       knop.setAttribute('aria-label', 'Donkere weergave');
       knop.title = d ? 'Naar lichte weergave' : 'Naar donkere weergave';
-      knop.textContent = d ? '☀' : '☾';
+      knop.innerHTML = teken(d ? 'zon' : 'maan');
     };
     knop.addEventListener('click', () => {
       const nieuw = donker() ? 'light' : 'dark';

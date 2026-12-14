@@ -390,7 +390,7 @@
     const RUNS = [{ bs: 1, kl: 's-b', naam: 'batch van 1' }, { bs: 8, kl: 's-a', naam: 'batch van 8' }, { bs: NB, kl: 's-loss', naam: 'alle 240' }];
     const S = smal();
     const p = plot(root, { W: S ? 360 : 560, H: S ? 280 : 300, xmin: 0, xmax: BUDGET, ymin: 0, ymax: 3.5, xt: S ? [0, 240, 480] : [0, 120, 240, 360, 480], yt: [0, 1, 2, 3],
-      fy: t => (t * 1000).toLocaleString('nl-NL'), xl: S ? 'voorbeelden bekeken' : 'voorbeelden bekeken (het rekenwerk)', yl: 'helling (€ per m²)', m: { l: 58, r: 16 },
+      fy: t => (t * 1000).toLocaleString('nl-NL'), xl: S ? 'voorbeelden bekeken' : 'voorbeelden bekeken (het rekenwerk)', yl: 'helling (€ per m²)', m: { l: S ? 70 : 58, r: 16 },
       label: 'Drie trainingen met hetzelfde rekenwerk. Horizontaal het aantal bekeken voorbeelden, verticaal de helling. Een gestippelde lijn toont de beste helling.' });
     svg('line', { x1: p.sx(0), x2: p.sx(BUDGET), y1: p.sy(WOPT), y2: p.sy(WOPT), class: 's-good', 'stroke-width': 2, 'stroke-dasharray': '6 4' }, p.s);
     const lijnen = RUNS.map(R => svg('polyline', { class: R.kl + ' f-none', 'stroke-width': R.bs === 1 ? 1.4 : 2.5, 'stroke-linejoin': 'round' }, p.s));
@@ -580,7 +580,7 @@
       iy.forEach((y, i) => { svg('circle', { cx: 40, cy: y, r: 12, class: 'f-surface s-ink', 'stroke-width': 1.5 }, s); svg('text', { x: 40, y: y + 4, 'text-anchor': 'middle', text: i ? 'y' : 'x' }, s); });
       hy.forEach((y, j) => {
         svg('circle', { cx: 160, cy: y, r: H > 4 ? 8 : 10, class: 'f-surface s-ink', 'stroke-width': 1.5 }, s);
-        svg('text', { x: 160, y: y + 3.5, 'text-anchor': 'middle', text: j + 1, style: 'font-size:' + (H > 4 ? 9.5 : 11) + 'px;fill:var(--ink)' }, s);
+        svg('text', { x: 160, y: y + 3.5, 'text-anchor': 'middle', text: j + 1, style: '--fs:' + (H > 4 ? 9.5 : 11) + 'px;fill:var(--ink)' }, s);
       });
       svg('circle', { cx: 270, cy: 75, r: 12, class: 'f-ink' }, s);
       svg('text', { x: 40, y: 146, 'text-anchor': 'middle', text: 'invoer' }, s);
