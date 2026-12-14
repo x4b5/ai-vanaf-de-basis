@@ -105,7 +105,7 @@
       lijst.forEach(c => {
         const af = klaar(c.id);
         ol.appendChild(h('li', null, [h('a', { href: '#' + c.id, 'data-nav': c.id }, [
-          h('span', { class: 'nr', text: String(c.nr).padStart(2, '0') }), h('span', { text: c.titel }),
+          h('span', { class: 'nr', text: String(c.nr) }), h('span', { text: c.titel }),
           h('span', { class: 'vink', text: af ? '✓' : '', 'aria-label': af ? 'afgerond' : '' })])]));
         kaarten.appendChild(h('a', { class: 'kaart', href: '#' + c.id }, [
           h('span', { class: 'k-top' }, [h('span', { text: 'Hoofdstuk ' + c.nr }), h('span', { class: af ? 'k-klaar' : '', text: af ? '✓ afgerond' : '' })]),

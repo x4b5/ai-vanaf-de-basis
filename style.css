@@ -1,39 +1,43 @@
-/* Layout-idee: een ruitjesschrift. Links de inhoudsopgave als kantlijn, rechts één hoofdstuk per keer;
-   tekst in een smalle leeskolom, elk "lab" als ingeplakt werkblad met balpenblauw als enige felle kleur. */
+/* Ontwerp: een tijdschriftartikel over techniek. Wit papier, bijna zwarte inkt, ultramarijn als enige
+   felle kleur en geel alleen als markeerstift. Koppen in Spectral, tekst in Inter. */
 :root {
-  --paper: #f1f3f6;
-  --grid: #e1e6ee;
+  --page: #ffffff;
+  --paper: #f4f4f6;
+  --grid: #e6e5e2;
   --surface: #ffffff;
-  --ink: #17213b;
-  --muted: #5b6684;
-  --line: #cfd6e3;
-  --accent: #2545d3;
-  --accent-soft: #e4e9fc;
+  --ink: #14110f;
+  --muted: #5c5853;
+  --line: #dedad4;
+  --accent: #1d2bd8;
+  --accent-soft: #e7e9fc;
   --on-accent: #ffffff;
-  --marker: #ffe169;
-  --on-marker: #17213b;
+  --marker: #ffd84a;
+  --on-marker: #14110f;
+  --note: #fff7d6;
   --a: #2545d3;
   --b: #e8590c;
   --loss: #c0285a;
   --loss-soft: #fbe6ed;
   --good: #0f7f5a;
   --good-soft: #dff4ea;
-  --display: "Bricolage Grotesque", "Trebuchet MS", "Segoe UI", sans-serif;
-  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --display: "Spectral", Georgia, "Times New Roman", serif;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper: #0f1528; --grid: #182038; --surface: #171f38; --ink: #e9edf8; --muted: #a0abc8; --line: #2c3759;
-    --accent: #93a6ff; --accent-soft: #232e58; --on-accent: #0f1528; --marker: #f5cf3d; --on-marker: #17213b;
+    --page: #0d0e18; --paper: #161827; --grid: #1a1c2c; --surface: #12131f; --ink: #ecebe7; --muted: #a9a7b8; --line: #2b2d42;
+    --accent: #8f9bff; --accent-soft: #22264a; --on-accent: #0d0e18; --marker: #f5cf3d; --on-marker: #14110f;
+    --note: #2a2614;
     --a: #7f95ff; --b: #ff9450; --loss: #ff7da4; --loss-soft: #3a1c2a; --good: #5fd3a6; --good-soft: #16352b;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --paper: #0f1528; --grid: #182038; --surface: #171f38; --ink: #e9edf8; --muted: #a0abc8; --line: #2c3759;
-  --accent: #93a6ff; --accent-soft: #232e58; --on-accent: #0f1528; --marker: #f5cf3d; --on-marker: #17213b;
+  --page: #0d0e18; --paper: #161827; --grid: #1a1c2c; --surface: #12131f; --ink: #ecebe7; --muted: #a9a7b8; --line: #2b2d42;
+  --accent: #8f9bff; --accent-soft: #22264a; --on-accent: #0d0e18; --marker: #f5cf3d; --on-marker: #14110f;
+  --note: #2a2614;
   --a: #7f95ff; --b: #ff9450; --loss: #ff7da4; --loss-soft: #3a1c2a; --good: #5fd3a6; --good-soft: #16352b;
   color-scheme: dark;
 }
@@ -643,3 +647,97 @@ details.spiek-hfst[open] summary::after { transform: rotate(180deg); }
 }
 #herhaal { scroll-margin-top: 16px; }
 .nav-toggle .zoek-ico { vertical-align: -2px; margin-left: 4px; }
+
+/* ================= ontwerp ================= */
+/* Rustiger en zonder sjabloontrucs: geen ruitjespapier, geen verschoven schaduwen,
+   geen gespatieerde mono-hoofdletters, geen gekleurde randjes aan kaarten. */
+body { background: var(--page); background-image: none; line-height: 1.6; }
+h1, h2, h3 { font-weight: 600; letter-spacing: -0.01em; }
+.brand-name { font-weight: 600; letter-spacing: -0.01em; }
+.hero h1 { font-size: clamp(2.2rem, 5vw, 3.25rem); line-height: 1.05; font-weight: 600; letter-spacing: -0.02em; }
+.hero h1 em { background: none; color: inherit; padding: 0; font-style: normal; }
+.ch-head h1 { font-size: clamp(2rem, 4.4vw, 2.9rem); line-height: 1.05; font-weight: 600; letter-spacing: -0.02em; }
+.groot, .h-score { font-weight: 600; }
+
+/* labels zijn gewone zinnen */
+.kicker, .nav-part h2, .zoek-l, .lab-tag, .sub, .analogie h2, .echt h2, .route-deel > h3 span, .vooruit .k-l,
+details.mythe summary .k-l, .spiek-vraag .k-l, .eigen-kern .k-l, .spiek-eigen .k-l, .spiek-beeld .k-l, .spiek-ul-l,
+.tussenstop .k-l, .keten .k-nr, .keten .k-l, .h-stand, .p-kop, .log .fase, .keus-knop .sub, table.keuze thead th,
+.hash-uit .lbl-k, .op-pagina .lab-mini, .recept .stap, .nav .nr, .kaart .k-top, .q-n {
+  font-family: var(--body); text-transform: none; letter-spacing: 0;
+}
+.kicker { font-size: 0.95rem; color: var(--muted); }
+.nav-part h2 { font-size: 0.82rem; font-weight: 600; color: var(--muted); }
+.zoek-l { font-size: 0.82rem; }
+.nav .nr { font-size: 0.82rem; }
+.sub, .keus-knop .sub, .p-kop, .log .fase, .hash-uit .lbl-k, .h-stand, .keten .k-l, .keten .k-nr { font-size: 0.8rem; font-weight: 600; }
+table.keuze thead th { font-size: 0.85rem; font-weight: 600; color: var(--ink); }
+.op-pagina .lab-mini { background: none; color: var(--accent); padding: 0; font-size: 0.75rem; font-weight: 600; }
+
+/* kantlijn */
+.rail { border-right: 1px solid var(--line); background: var(--page); }
+.voortgang-bar { border: 0; background: var(--paper); height: 6px; }
+.nav a[aria-current="page"] { background: var(--accent-soft); color: var(--ink); font-weight: 600; }
+.nav a[aria-current="page"] .nr { color: var(--accent); opacity: 1; }
+.thema-knop { border: 1px solid var(--line); }
+.zoek input { border-color: var(--line); }
+
+/* knoppen en velden: dunnere lijnen */
+.btn { border-width: 1.5px; }
+.seg { border-width: 1.5px; }
+input[type="text"], .tekstveld, .koppel select, .block.eigen textarea, .ob-order input[type=number] { border-width: 1px; border-color: var(--line); }
+
+/* labs: een paneel, geen sticker */
+.lab { border: 1px solid var(--line); border-radius: 6px; box-shadow: none; }
+.lab-head { flex-direction: column; align-items: flex-start; gap: 2px; border-bottom: 1px solid var(--line); padding: 14px 18px 12px; }
+.lab-tag { background: none; color: var(--accent); padding: 0; font-size: 0.88rem; font-weight: 600; border-radius: 0; }
+.lab-head h2 { font-size: 1.25rem; }
+.opdracht { background: var(--paper); }
+details.antwoord { border-style: solid; border-color: var(--line); }
+details.antwoord[open] summary { border-bottom-style: solid; }
+.blok, .vlag, .ob-boek, .hash-uit { border-width: 1px; border-color: var(--line); }
+
+/* blokken in de tekst */
+.probleem { background: none; border: 0; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line); border-radius: 0; padding: 16px 0 18px; }
+.probleem h2 { font-size: 1.05rem; }
+.probleem p { font-size: 1.12rem; line-height: 1.55; }
+.analogie { background: var(--note); color: var(--ink); transform: none; box-shadow: none; }
+.analogie h2 { font-size: 0.95rem; font-weight: 600; }
+.onthoud { border: 1px solid var(--line); }
+.echt { border: 1px solid var(--line); }
+.echt h2 { color: var(--accent); font-size: 0.95rem; }
+.echt-vraag { border-left: 1px solid var(--line); }
+.let-op { border-left: 0; border: 1px solid var(--line); }
+.melding { border-left: 0; }
+.melding.fout { background: var(--loss-soft); }
+.melding.goed { background: var(--good-soft); }
+.vooruit { border-left: 0; }
+.keten .k-prob, .keten .k-opl { border-left: 0; }
+details.formule { border-width: 1px; }
+
+/* geen verschoven schaduwen meer */
+.quiz { border: 1px solid var(--line); border-radius: 6px; }
+details.mythe, details.mythe[open], .view > .koppel, .tussenstop, .herhaal, .block.eigen, details.spiek-hfst[open], .naar-boven {
+  border: 1px solid var(--line); box-shadow: none; border-radius: 6px;
+}
+.naar-boven { border-radius: 50%; }
+.term-uitleg { border: 1px solid var(--line); box-shadow: 0 8px 28px rgba(0, 0, 0, .14); }
+
+/* startpagina */
+.hero-viz { border: 1px solid var(--line); border-radius: 6px; box-shadow: none; }
+.recept li { background: none; border: 0; border-top: 2px solid var(--ink); border-radius: 0; padding: 10px 0 0; }
+.recept .stap { font-size: 0.85rem; }
+.kaart { border: 1px solid var(--line); }
+.kaart:hover { border-color: var(--accent); box-shadow: none; transform: none; }
+.kaart .k-vraag { font-weight: 600; }
+.kaart .k-top { font-size: 0.8rem; }
+
+@media (max-width: 900px) {
+  .rail { border-bottom: 1px solid var(--line); }
+}
+
+/* AI: koppen in een schreefletter, als in een tijdschrift */
+.hero h1, .ch-head h1 { font-weight: 600; letter-spacing: -0.015em; }
+.view > h2, .block h2, .lab-head h2, .quiz > h2 { font-weight: 600; }
+.hero { border-bottom: 1px solid var(--line); padding-bottom: 32px; }
+.hero-viz { border: 0; padding: 0; }
