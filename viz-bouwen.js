@@ -80,7 +80,7 @@
       });
       $('#ctx-max-out').textContent = max + ' tokens';
       $('#ctx-vol').textContent = som + ' van ' + max + ' tokens';
-      $('#ctx-meter span').style.width = (som / max * 100) + '%';
+      $('#ctx-meter span').style.transform = 'scaleX(' + Math.min(1, som / max) + ')';
       volgende.disabled = getoond >= B.length;
       const st = $('#ctx-status'), ziet = eerste === 0, eind = getoond >= B.length;
       st.className = 'melding ' + (ziet ? 'goed' : 'fout');

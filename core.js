@@ -150,7 +150,7 @@
     });
     const n = hoofdstukken.filter(c => klaar(c.id)).length;
     $('#voortgang-tekst').textContent = n + ' van ' + hoofdstukken.length + ' hoofdstukken afgerond';
-    $('#voortgang-bar').style.width = (n / hoofdstukken.length * 100) + '%';
+    $('#voortgang-bar').style.transform = 'scaleX(' + (n / hoofdstukken.length) + ')';
     $('#voortgang-wis').hidden = Object.keys(state.quiz).length === 0 && Object.keys(state.eigen || {}).length === 0;
     zetStartKnop();
     markeerNav();
@@ -766,7 +766,7 @@
         h('a', { class: 'btn primair', href: '#' + (volgende ? volgende.id : 'start'), text: volgende ? volgende.nr + '. ' + volgende.titel + ' →' : 'Terug naar het leerpad' })]));
     });
     const totaal = hoofdstukken.reduce((t, c) => t + (c.min || 0), 0), sk = $('[data-view="start"] .kicker');
-    if (sk) sk.textContent = 'Zestien hoofdstukken · samen ' + duur(totaal) + ' · geen voorkennis nodig';
+    if (sk) sk.textContent = hoofdstukken.length + ' hoofdstukken · samen ' + duur(totaal) + ' · geen voorkennis nodig';
     $$('.quiz').forEach(bouwQuiz);
     spiekbriefje();
     termen();

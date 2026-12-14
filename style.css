@@ -22,6 +22,7 @@
   --loss-soft: #fbe6ed;
   --good: #0f7f5a;
   --good-soft: #dff4ea;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --display: "Spectral", Georgia, "Times New Roman", serif;
   --body: "Inter", "Segoe UI", system-ui, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
@@ -77,7 +78,7 @@ code, .mono { font-family: var(--mono); font-size: 0.92em; }
 .rail .nav-toggle { display: none; }
 .voortgang { display: flex; flex-direction: column; gap: 6px; font-size: 0.82rem; color: var(--muted); }
 .voortgang-bar { height: 8px; border: 1.5px solid var(--ink); border-radius: 99px; overflow: hidden; background: var(--paper); }
-.voortgang-bar span { display: block; height: 100%; width: 0; background: var(--accent); transition: width .3s; }
+.voortgang-bar span { display: block; height: 100%; width: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left center; transition: transform .3s var(--ease); }
 .nav { display: flex; flex-direction: column; gap: 16px; }
 .nav-part h2 { font-family: var(--mono); font-weight: 600; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
 .nav-part ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1px; }
@@ -162,7 +163,7 @@ input[type="text"] { width: 100%; font: inherit; padding: 10px 12px; border: 2px
 .seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 
 .meter { height: 14px; border: 1.5px solid var(--ink); border-radius: 3px; background: var(--paper); overflow: hidden; }
-.meter span { display: block; height: 100%; width: 0; background: var(--loss); transition: width .15s; }
+.meter span { display: block; height: 100%; width: 100%; background: var(--loss); transform: scaleX(0); transform-origin: left center; transition: transform .15s var(--ease); }
 .meter.goed span { background: var(--good); }
 .meter.blauw span { background: var(--accent); }
 .readout { display: flex; flex-direction: column; gap: 4px; font-size: 0.95rem; }
@@ -434,7 +435,7 @@ main:focus { outline: none; }
 .beloning > .sub { margin: 0 0 4px; font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
 .b-rij { display: grid; grid-template-columns: minmax(0, 11rem) 1fr 3.2rem; gap: 10px; align-items: center; font-size: 0.88rem; }
 .b-balk { position: relative; height: 14px; background: linear-gradient(90deg, transparent calc(50% - 1px), var(--ink) calc(50% - 1px), var(--ink) calc(50% + 1px), transparent calc(50% + 1px)); }
-.b-balk i { position: absolute; top: 1px; bottom: 1px; border-radius: 2px; transition: width .3s, left .3s; }
+.b-balk i { position: absolute; top: 1px; bottom: 1px; border-radius: 2px; transition: width .3s var(--ease), left .3s var(--ease); }
 .b-balk i.plus { background: var(--good); }
 .b-balk i.min { background: var(--loss); }
 .b-getal { font-family: var(--mono); font-size: 0.8rem; text-align: right; font-variant-numeric: tabular-nums; }
@@ -573,7 +574,7 @@ details.spiek-hfst ul { margin: 0; padding: 0 16px 6px 42px; display: flex; flex
 @media print { .spiek .row, .spiek-link { display: none; } details.spiek-hfst { break-inside: avoid; box-shadow: none; } }
 details.spiek-hfst summary { list-style: none; }
 details.spiek-hfst summary::-webkit-details-marker { display: none; }
-details.spiek-hfst summary::after { content: '▾'; margin-left: auto; color: var(--muted); font-family: var(--body); transition: transform .15s; }
+details.spiek-hfst summary::after { content: '▾'; margin-left: auto; color: var(--muted); font-family: var(--body); transition: transform .15s var(--ease); }
 details.spiek-hfst[open] summary::after { transform: rotate(180deg); }
 @media (prefers-reduced-motion: reduce) { details.spiek-hfst summary::after { transition: none; } }
 .spiek-vraag { margin: 0 16px 8px 42px; font-style: italic; color: var(--muted); font-size: 0.95rem; }
@@ -671,7 +672,7 @@ details.mythe summary .k-l, .spiek-vraag .k-l, .eigen-kern .k-l, .spiek-eigen .k
 .hash-uit .lbl-k, .op-pagina .lab-mini, .recept .stap, .nav .nr, .kaart .k-top, .q-n {
   font-family: var(--body); text-transform: none; letter-spacing: 0;
 }
-.kicker { font-size: 0.95rem; color: var(--muted); }
+.kicker { font-size: 0.95rem; color: var(--muted); text-wrap: balance; }
 .nav-part h2 { font-size: 0.82rem; font-weight: 600; color: var(--muted); }
 .zoek-l { font-size: 0.82rem; }
 .nav .nr { font-size: 0.82rem; }
