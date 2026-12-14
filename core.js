@@ -565,7 +565,9 @@
     const r = knop.getBoundingClientRect(), bw = uitlegBox.offsetWidth;
     const links = Math.max(window.scrollX + 8, Math.min(r.left + window.scrollX, window.scrollX + document.documentElement.clientWidth - bw - 8));
     uitlegBox.style.left = links + 'px';
-    uitlegBox.style.top = (r.bottom + window.scrollY + 6) + 'px';
+    // past de uitleg niet meer onder het woord, en wel erboven, dan erboven
+    const bh = uitlegBox.offsetHeight, onder = r.bottom + 6 + bh <= window.innerHeight - 8, boven = r.top - 6 - bh >= 8;
+    uitlegBox.style.top = ((onder || !boven ? r.bottom + 6 : r.top - 6 - bh) + window.scrollY) + 'px';
     knop.setAttribute('aria-expanded', 'true');
     uitlegKnop = knop;
   }

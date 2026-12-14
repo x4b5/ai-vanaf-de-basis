@@ -87,7 +87,8 @@
       });
     }
     leg(GEWOON, false, 84); leg(SPAM, true, 150);
-    svg('text', { x: 6, y: 232, class: 'axl', text: 'score per' }, s); svg('text', { x: 6, y: 246, class: 'axl', text: 'stand' }, s);
+    if (smal()) svg('text', { x: 6, y: 240, class: 'axl', text: 'score' }, s);
+    else { svg('text', { x: 6, y: 232, class: 'axl', text: 'score per' }, s); svg('text', { x: 6, y: 246, class: 'axl', text: 'stand' }, s); }
     svg('line', { x1: x0 - 22, x2: x1 + 22, y1: 252, y2: 252, class: 'gr' }, s);
     const staven = [];
     for (let v = 0; v <= 10; v++) {
@@ -108,7 +109,10 @@
       $('#spam-score').textContent = sc + ' van 20';
       drempel.setAttribute('x1', xd); drempel.setAttribute('x2', xd);
       zone.setAttribute('x', xd); zone.setAttribute('width', Math.max(0, x1 + 22 - xd));
-      zoneTekst.setAttribute('x', Math.min(xd + 8, x1 - 90));
+      // past de hele tekst niet meer rechts van de lijn, dan alleen «spam», zodat de lijn er nooit doorheen loopt
+      const ruim = xd + 8 + 112 <= W - 4;
+      zoneTekst.textContent = ruim ? 'model zegt: spam' : 'spam';
+      zoneTekst.setAttribute('x', xd + 8);
       zoneTekst.setAttribute('visibility', t >= 10 ? 'hidden' : 'visible');
       punten.forEach(p => p.kruis.setAttribute('visibility', ((p.v > t) !== p.spam) ? 'visible' : 'hidden'));
       const best = Math.max.apply(null, Object.keys(gezien).map(k => score(+k)));
