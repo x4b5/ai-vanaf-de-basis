@@ -674,9 +674,9 @@
         </div>
         <div class="stack">
           <span class="sub">Welke punten?</span>
-          <div class="seg" id="net-data"><button type="button" data-v="groepen" aria-pressed="false">Twee groepen</button><button type="button" data-v="cirkel" aria-pressed="true">Cirkel</button><button type="button" data-v="vlakken" aria-pressed="false">Vier vlakken</button></div>
+          <div class="seg" id="net-data" role="group" aria-label="Welke punten?"><button type="button" data-v="groepen" aria-pressed="false">Twee groepen</button><button type="button" data-v="cirkel" aria-pressed="true">Cirkel</button><button type="button" data-v="vlakken" aria-pressed="false">Vier vlakken</button></div>
           <span class="sub">Neuronen in de verborgen laag</span>
-          <div class="seg" id="net-h"><button type="button" data-v="0" aria-pressed="true">Geen: één neuron</button><button type="button" data-v="2" aria-pressed="false">2</button><button type="button" data-v="4" aria-pressed="false">4</button><button type="button" data-v="8" aria-pressed="false">8</button></div>
+          <div class="seg" id="net-h" role="group" aria-label="Neuronen in de verborgen laag"><button type="button" data-v="0" aria-pressed="true">Geen: één neuron</button><button type="button" data-v="2" aria-pressed="false">2</button><button type="button" data-v="4" aria-pressed="false">4</button><button type="button" data-v="8" aria-pressed="false">8</button></div>
           <div id="net-diagram"></div>
           <div class="row"><button class="btn primair" type="button" id="net-run">Start training</button><button class="btn" type="button" id="net-reset">Opnieuw</button></div>
           <div class="readout"><span><b class="groot" id="net-acc">–</b> goed ingedeeld</span>
@@ -1450,7 +1450,7 @@
     <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>Een taalmodel van veertig zinnetjes</h2></div>
     <div class="lab-body">
       <div class="row"><span class="sub">Het model kijkt terug</span>
-        <div class="seg" id="vw-terug"><button type="button" data-v="1" aria-pressed="true">1 woord</button><button type="button" data-v="2" aria-pressed="false">2 woorden</button></div></div>
+        <div class="seg" id="vw-terug" role="group" aria-label="Het model kijkt terug"><button type="button" data-v="1" aria-pressed="true">1 woord</button><button type="button" data-v="2" aria-pressed="false">2 woorden</button></div></div>
       <div class="zin" id="vw-zin" aria-live="polite"></div>
       <div id="vw-stand"></div>
       <div class="cols">
@@ -1634,9 +1634,9 @@
     <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>Waar kijkt een woord naar?</h2></div>
     <div class="lab-body">
       <div class="row"><span class="sub">Laatste deel van de zin</span>
-        <div class="seg" id="att-variant"><button type="button" data-v="moe" aria-pressed="true">… te moe was</button><button type="button" data-v="hoog" aria-pressed="false">… te hoog was</button></div></div>
+        <div class="seg" id="att-variant" role="group" aria-label="Laatste deel van de zin"><button type="button" data-v="moe" aria-pressed="true">… te moe was</button><button type="button" data-v="hoog" aria-pressed="false">… te hoog was</button></div></div>
       <div class="row"><span class="sub">Weergave</span>
-        <div class="seg" id="att-weergave"><button type="button" data-v="zin" aria-pressed="true">Eén woord</button><button type="button" data-v="tabel" aria-pressed="false">Hele tabel</button></div></div>
+        <div class="seg" id="att-weergave" role="group" aria-label="Weergave"><button type="button" data-v="zin" aria-pressed="true">Eén woord</button><button type="button" data-v="tabel" aria-pressed="false">Hele tabel</button></div></div>
       <div class="att" id="att-zin"></div>
       <div class="tabel-wrap" id="att-tabel-wrap" hidden><table class="att-tabel" id="att-tabel"><caption class="sub">Elke rij is een woord; de vakjes zeggen hoeveel procent aandacht het aan de woorden bovenaan geeft</caption></table></div>
       <div class="melding" id="att-msg"></div>
@@ -1793,7 +1793,7 @@
   <figure class="lab">
     <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>Hetzelfde model in drie stadia</h2></div>
     <div class="lab-body">
-      <div class="seg" id="tr-fase"><button type="button" data-v="0" aria-pressed="false">Willekeurige start</button><button type="button" data-v="1" aria-pressed="false">Na voortraining</button><button type="button" data-v="2" aria-pressed="true">Na fine-tuning</button></div>
+      <div class="seg" id="tr-fase" role="group" aria-label="Stadium van de training"><button type="button" data-v="0" aria-pressed="false">Willekeurige start</button><button type="button" data-v="1" aria-pressed="false">Na voortraining</button><button type="button" data-v="2" aria-pressed="true">Na fine-tuning</button></div>
       <div class="readout"><span class="sub">Invoer</span><span class="mono">Wat is de hoofdstad van Frankrijk?</span></div>
       <div class="readout"><span class="sub">Het model schrijft verder</span><div class="uitvoer" id="tr-uit"></div></div>
       <div class="melding" id="tr-msg"></div>
@@ -2165,7 +2165,7 @@
         <button class="btn" type="button" data-rag="Hoe laat gaat de winkel open op zaterdag?">Zaterdag</button>
         <button class="btn" type="button" data-rag="Mag ik thuiswerken?">Thuiswerken</button></div>
       <div class="row"><span class="sub">Stap 2 · Zoeken</span>
-        <div class="seg" id="rag-modus"><button type="button" data-v="betekenis" aria-pressed="true">Op betekenis</button><button type="button" data-v="woorden" aria-pressed="false">Op letterlijke woorden</button></div></div>
+        <div class="seg" id="rag-modus" role="group" aria-label="Zoeken"><button type="button" data-v="betekenis" aria-pressed="true">Op betekenis</button><button type="button" data-v="woorden" aria-pressed="false">Op letterlijke woorden</button></div></div>
       <div class="vraagvec" id="rag-vraagvec"></div>
       <span class="sub">Hoe goed past elk fragment bij de vraag?</span>
       <div class="bronnen" id="rag-bronnen"></div>
@@ -2186,7 +2186,7 @@
     <div class="lab-body">
       <p class="knip-vraag"><span class="sub">De vraag</span> <b>«Mag ik in december vrij nemen?»</b></p>
       <div class="row"><span class="sub">Knip het handboek</span>
-        <div class="seg" id="knip-maat"><button type="button" data-v="zin" aria-pressed="true">Per zin</button><button type="button" data-v="alinea" aria-pressed="false">Per alinea</button><button type="button" data-v="alles" aria-pressed="false">Hele handboek</button></div></div>
+        <div class="seg" id="knip-maat" role="group" aria-label="Knip het handboek"><button type="button" data-v="zin" aria-pressed="true">Per zin</button><button type="button" data-v="alinea" aria-pressed="false">Per alinea</button><button type="button" data-v="alles" aria-pressed="false">Hele handboek</button></div></div>
       <div class="knip-grid">
         <div><span class="sub">Het handboek, in fragmenten</span><div class="knip-doc" id="knip-doc"></div></div>
         <div class="knip-uit">
@@ -2309,7 +2309,7 @@
     <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>Kijk mee in de lus van een agent</h2></div>
     <div class="lab-body">
       <div class="row"><span class="sub">Taak</span>
-        <div class="seg" id="ag-scenario"><button type="button" data-v="trein" aria-pressed="true">Treinkaartjes</button><button type="button" data-v="afspraak" aria-pressed="false">Afspraak plannen</button></div></div>
+        <div class="seg" id="ag-scenario" role="group" aria-label="Taak"><button type="button" data-v="trein" aria-pressed="true">Treinkaartjes</button><button type="button" data-v="afspraak" aria-pressed="false">Afspraak plannen</button></div></div>
       <div class="cols">
         <div id="ag-diagram"></div>
         <div class="stack">
@@ -2333,7 +2333,7 @@
     <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>Wie geeft hier de opdracht?</h2></div>
     <div class="lab-body">
       <div class="row"><span class="sub">Agent</span>
-        <div class="seg" id="inj-modus"><button type="button" data-v="zonder" aria-pressed="true">Zonder voorzorg</button><button type="button" data-v="met" aria-pressed="false">Met voorzorg</button></div></div>
+        <div class="seg" id="inj-modus" role="group" aria-label="Agent"><button type="button" data-v="zonder" aria-pressed="true">Zonder voorzorg</button><button type="button" data-v="met" aria-pressed="false">Met voorzorg</button></div></div>
       <ol class="log" id="inj-log"></ol>
       <div class="melding" id="inj-msg" aria-live="polite"></div>
     </div>
