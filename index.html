@@ -725,7 +725,88 @@
     <li><b>Bijstellen:</b> draai elk gewicht een klein stukje tegen zijn schuld in.</li>
   </ol>
   <p>Eén keer vooruit en één keer terug levert de richting voor alle gewichten tegelijk. Dit algoritme werd in 1986 breed bekend en maakte het trainen van netwerken met meerdere lagen praktisch mogelijk.</p>
-
+  <p><b>Hoe reken je de schuld uit voor een gewicht dat diep verstopt zit?</b> Denk aan een rij tandwielen. Draai je aan het eerste wiel, dan draait het volgende bijvoorbeeld drie keer zo ver mee, het wiel daarna half zo ver, en zo verder. Hoeveel het laatste wiel beweegt, vind je door die verhoudingen met elkaar te vermenigvuldigen. Je hoeft het hele apparaat daarvoor niet opnieuw te laten draaien.</p>
+  <figure class="lab" style="box-shadow:none">
+    <div class="lab-body">
+      <svg class="diagram breed alleen-breed" viewBox="0 0 640 318" role="img" aria-label="Tandwielen als netwerk. Gewicht w drijft neuron h aan met verhouding 3, gewicht v drijft h aan met verhouding 1. Neuron h drijft uitvoer o aan met verhouding 0,5, en o beïnvloedt de fout met verhouding 2. Draai je w een tikje van 0,01, dan beweegt h 0,03, o 0,015 en de fout 0,03. Schuld van w: 3 maal 0,5 maal 2 is 3. Schuld van v: 1 maal 0,5 maal 2 is 1. Het stuk 0,5 maal 2 is voor beide hetzelfde en reken je één keer uit.">
+      <defs><marker id="wl-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+      <path d="M93.5 57.2 L99.8 58.6 L99.8 65.4 L93.5 66.8 L91.8 71.9 L96.1 76.8 L92.1 82.3 L86.2 79.7 L81.8 82.9 L82.4 89.3 L76.0 91.4 L72.7 85.8 L67.3 85.8 L64.0 91.4 L57.6 89.3 L58.2 82.9 L53.8 79.7 L47.9 82.3 L43.9 76.8 L48.2 71.9 L46.5 66.8 L40.2 65.4 L40.2 58.6 L46.5 57.2 L48.2 52.1 L43.9 47.2 L47.9 41.7 L53.8 44.3 L58.2 41.1 L57.6 34.7 L64.0 32.6 L67.3 38.2 L72.7 38.2 L76.0 32.6 L82.4 34.7 L81.8 41.1 L86.2 44.3 L92.1 41.7 L96.1 47.2 L91.8 52.1Z" class="f-surface s-ink" stroke-width="1.5"/>
+      <circle cx="70" cy="62" r="13.5" class="f-paper s-ink" stroke-width="1"/>
+      <text x="70" y="67" text-anchor="middle" class="lbl" style="font-weight:700;font-style:italic">w</text>
+      <path d="M93.5 163.2 L99.8 164.6 L99.8 171.4 L93.5 172.8 L91.8 177.9 L96.1 182.8 L92.1 188.3 L86.2 185.7 L81.8 188.9 L82.4 195.3 L76.0 197.4 L72.7 191.8 L67.3 191.8 L64.0 197.4 L57.6 195.3 L58.2 188.9 L53.8 185.7 L47.9 188.3 L43.9 182.8 L48.2 177.9 L46.5 172.8 L40.2 171.4 L40.2 164.6 L46.5 163.2 L48.2 158.1 L43.9 153.2 L47.9 147.7 L53.8 150.3 L58.2 147.1 L57.6 140.7 L64.0 138.6 L67.3 144.2 L72.7 144.2 L76.0 138.6 L82.4 140.7 L81.8 147.1 L86.2 150.3 L92.1 147.7 L96.1 153.2 L91.8 158.1Z" class="f-surface s-ink" stroke-width="1.5"/>
+      <circle cx="70" cy="168" r="13.5" class="f-paper s-ink" stroke-width="1"/>
+      <text x="70" y="173" text-anchor="middle" class="lbl" style="font-weight:700;font-style:italic">v</text>
+      <path d="M283.5 110.2 L289.8 111.6 L289.8 118.4 L283.5 119.8 L281.8 124.9 L286.1 129.8 L282.1 135.3 L276.2 132.7 L271.8 135.9 L272.4 142.3 L266.0 144.4 L262.7 138.8 L257.3 138.8 L254.0 144.4 L247.6 142.3 L248.2 135.9 L243.8 132.7 L237.9 135.3 L233.9 129.8 L238.2 124.9 L236.5 119.8 L230.2 118.4 L230.2 111.6 L236.5 110.2 L238.2 105.1 L233.9 100.2 L237.9 94.7 L243.8 97.3 L248.2 94.1 L247.6 87.7 L254.0 85.6 L257.3 91.2 L262.7 91.2 L266.0 85.6 L272.4 87.7 L271.8 94.1 L276.2 97.3 L282.1 94.7 L286.1 100.2 L281.8 105.1Z" class="f-surface s-ink" stroke-width="1.5"/>
+      <circle cx="260" cy="115" r="13.5" class="f-paper s-ink" stroke-width="1"/>
+      <text x="260" y="120" text-anchor="middle" class="lbl" style="font-weight:700;font-style:italic">h</text>
+      <path d="M443.5 110.2 L449.8 111.6 L449.8 118.4 L443.5 119.8 L441.8 124.9 L446.1 129.8 L442.1 135.3 L436.2 132.7 L431.8 135.9 L432.4 142.3 L426.0 144.4 L422.7 138.8 L417.3 138.8 L414.0 144.4 L407.6 142.3 L408.2 135.9 L403.8 132.7 L397.9 135.3 L393.9 129.8 L398.2 124.9 L396.5 119.8 L390.2 118.4 L390.2 111.6 L396.5 110.2 L398.2 105.1 L393.9 100.2 L397.9 94.7 L403.8 97.3 L408.2 94.1 L407.6 87.7 L414.0 85.6 L417.3 91.2 L422.7 91.2 L426.0 85.6 L432.4 87.7 L431.8 94.1 L436.2 97.3 L442.1 94.7 L446.1 100.2 L441.8 105.1Z" class="f-surface s-ink" stroke-width="1.5"/>
+      <circle cx="420" cy="115" r="13.5" class="f-paper s-ink" stroke-width="1"/>
+      <text x="420" y="120" text-anchor="middle" class="lbl" style="font-weight:700;font-style:italic">o</text>
+      <rect x="528" y="91" width="96" height="48" rx="8" class="f-paper" stroke-width="2" style="stroke:var(--loss)"/>
+      <text x="576" y="121" text-anchor="middle" class="lbl" style="font-weight:700">fout</text>
+      <path d="M102 70 L226 106" class="s-ink f-none" stroke-width="1.6" marker-end="url(#wl-p)"/>
+      <text x="164" y="78" text-anchor="middle" style="fill:var(--ink);font-weight:700;font-size:14px">× 3</text>
+      <path d="M102 160 L226 125" class="s-ink f-none" stroke-width="1.6" marker-end="url(#wl-p)"/>
+      <text x="164" y="162.5" text-anchor="middle" style="fill:var(--ink);font-weight:700;font-size:14px">× 1</text>
+      <path d="M292 115 L386 115" class="s-ink f-none" stroke-width="1.6" marker-end="url(#wl-p)"/>
+      <text x="339" y="107" text-anchor="middle" style="fill:var(--ink);font-weight:700;font-size:14px">× 0,5</text>
+      <path d="M452 115 L524 115" class="s-ink f-none" stroke-width="1.6" marker-end="url(#wl-p)"/>
+      <text x="488" y="107" text-anchor="middle" style="fill:var(--ink);font-weight:700;font-size:14px">× 2</text>
+      <text x="70" y="108" text-anchor="middle">gewicht</text>
+      <text x="70" y="123" text-anchor="middle" style="fill:var(--ink);font-weight:700">+0,01</text>
+      <text x="260" y="164" text-anchor="middle">neuron</text>
+      <text x="260" y="179" text-anchor="middle" style="fill:var(--ink);font-weight:700">+0,03</text>
+      <text x="420" y="164" text-anchor="middle">uitvoer</text>
+      <text x="420" y="179" text-anchor="middle" style="fill:var(--ink);font-weight:700">+0,015</text>
+      <text x="576" y="164" text-anchor="middle">loss</text>
+      <text x="576" y="179" text-anchor="middle" style="fill:var(--ink);font-weight:700">+0,03</text>
+      <path d="M10 222 H630" class="s-muted f-none" stroke-width="1" stroke-dasharray="3 4"/>
+      <text x="20" y="248" class="lbl" style="font-size:14px">schuld van <tspan style="font-style:italic;font-weight:700">w</tspan>:  3 × <tspan style="font-weight:700;fill:var(--accent)">0,5 × 2</tspan> = <tspan style="font-weight:700">3</tspan></text>
+      <text x="20" y="274" class="lbl" style="font-size:14px">schuld van <tspan style="font-style:italic;font-weight:700">v</tspan>:  1 × <tspan style="font-weight:700;fill:var(--accent)">0,5 × 2</tspan> = <tspan style="font-weight:700">1</tspan></text>
+      <text x="20" y="302">het blauwe stuk reken je één keer uit en gebruik je voor allebei</text>
+      </svg>
+      <svg class="diagram alleen-smal" viewBox="0 0 340 318" role="img" aria-label="Tandwielen als netwerk. Gewicht w drijft neuron h aan met verhouding 3, gewicht v drijft h aan met verhouding 1. Neuron h drijft uitvoer o aan met verhouding 0,5, en o beïnvloedt de fout met verhouding 2. Draai je w een tikje van 0,01, dan beweegt h 0,03, o 0,015 en de fout 0,03. Schuld van w: 3 maal 0,5 maal 2 is 3. Schuld van v: 1 maal 0,5 maal 2 is 1. Het stuk 0,5 maal 2 is voor beide hetzelfde en reken je één keer uit.">
+      <defs><marker id="wl-p-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+      <path d="M51.2 46.5 L55.9 47.5 L55.9 52.5 L51.2 53.5 L50.0 57.3 L53.1 60.8 L50.2 64.9 L45.9 63.0 L42.7 65.3 L43.1 70.0 L38.4 71.6 L36.0 67.5 L32.0 67.5 L29.6 71.6 L24.9 70.0 L25.3 65.3 L22.1 63.0 L17.8 64.9 L14.9 60.8 L18.0 57.3 L16.8 53.5 L12.1 52.5 L12.1 47.5 L16.8 46.5 L18.0 42.7 L14.9 39.2 L17.8 35.1 L22.1 37.0 L25.3 34.7 L24.9 30.0 L29.6 28.4 L32.0 32.5 L36.0 32.5 L38.4 28.4 L43.1 30.0 L42.7 34.7 L45.9 37.0 L50.2 35.1 L53.1 39.2 L50.0 42.7Z" class="f-surface s-ink" stroke-width="1.5"/>
+      <circle cx="34" cy="50" r="9.9" class="f-paper s-ink" stroke-width="1"/>
+      <text x="34" y="55" text-anchor="middle" class="lbl" style="font-weight:700;font-style:italic">w</text>
+      <path d="M51.2 146.5 L55.9 147.5 L55.9 152.5 L51.2 153.5 L50.0 157.3 L53.1 160.8 L50.2 164.9 L45.9 163.0 L42.7 165.3 L43.1 170.0 L38.4 171.6 L36.0 167.5 L32.0 167.5 L29.6 171.6 L24.9 170.0 L25.3 165.3 L22.1 163.0 L17.8 164.9 L14.9 160.8 L18.0 157.3 L16.8 153.5 L12.1 152.5 L12.1 147.5 L16.8 146.5 L18.0 142.7 L14.9 139.2 L17.8 135.1 L22.1 137.0 L25.3 134.7 L24.9 130.0 L29.6 128.4 L32.0 132.5 L36.0 132.5 L38.4 128.4 L43.1 130.0 L42.7 134.7 L45.9 137.0 L50.2 135.1 L53.1 139.2 L50.0 142.7Z" class="f-surface s-ink" stroke-width="1.5"/>
+      <circle cx="34" cy="150" r="9.9" class="f-paper s-ink" stroke-width="1"/>
+      <text x="34" y="155" text-anchor="middle" class="lbl" style="font-weight:700;font-style:italic">v</text>
+      <path d="M157.2 96.5 L161.9 97.5 L161.9 102.5 L157.2 103.5 L156.0 107.3 L159.1 110.8 L156.2 114.9 L151.9 113.0 L148.7 115.3 L149.1 120.0 L144.4 121.6 L142.0 117.5 L138.0 117.5 L135.6 121.6 L130.9 120.0 L131.3 115.3 L128.1 113.0 L123.8 114.9 L120.9 110.8 L124.0 107.3 L122.8 103.5 L118.1 102.5 L118.1 97.5 L122.8 96.5 L124.0 92.7 L120.9 89.2 L123.8 85.1 L128.1 87.0 L131.3 84.7 L130.9 80.0 L135.6 78.4 L138.0 82.5 L142.0 82.5 L144.4 78.4 L149.1 80.0 L148.7 84.7 L151.9 87.0 L156.2 85.1 L159.1 89.2 L156.0 92.7Z" class="f-surface s-ink" stroke-width="1.5"/>
+      <circle cx="140" cy="100" r="9.9" class="f-paper s-ink" stroke-width="1"/>
+      <text x="140" y="105" text-anchor="middle" class="lbl" style="font-weight:700;font-style:italic">h</text>
+      <path d="M249.2 96.5 L253.9 97.5 L253.9 102.5 L249.2 103.5 L248.0 107.3 L251.1 110.8 L248.2 114.9 L243.9 113.0 L240.7 115.3 L241.1 120.0 L236.4 121.6 L234.0 117.5 L230.0 117.5 L227.6 121.6 L222.9 120.0 L223.3 115.3 L220.1 113.0 L215.8 114.9 L212.9 110.8 L216.0 107.3 L214.8 103.5 L210.1 102.5 L210.1 97.5 L214.8 96.5 L216.0 92.7 L212.9 89.2 L215.8 85.1 L220.1 87.0 L223.3 84.7 L222.9 80.0 L227.6 78.4 L230.0 82.5 L234.0 82.5 L236.4 78.4 L241.1 80.0 L240.7 84.7 L243.9 87.0 L248.2 85.1 L251.1 89.2 L248.0 92.7Z" class="f-surface s-ink" stroke-width="1.5"/>
+      <circle cx="232" cy="100" r="9.9" class="f-paper s-ink" stroke-width="1"/>
+      <text x="232" y="105" text-anchor="middle" class="lbl" style="font-weight:700;font-style:italic">o</text>
+      <rect x="282" y="80" width="52" height="40" rx="8" class="f-paper" stroke-width="2" style="stroke:var(--loss)"/>
+      <text x="308" y="105" text-anchor="middle" class="lbl" style="font-weight:700;font-size:12px">fout</text>
+      <path d="M58 58 L114 90" class="s-ink f-none" stroke-width="1.6" marker-end="url(#wl-p-s)"/>
+      <text x="86" y="64" text-anchor="middle" style="fill:var(--ink);font-weight:700;font-size:12px">× 3</text>
+      <path d="M58 142 L114 110" class="s-ink f-none" stroke-width="1.6" marker-end="url(#wl-p-s)"/>
+      <text x="86" y="146" text-anchor="middle" style="fill:var(--ink);font-weight:700;font-size:12px">× 1</text>
+      <path d="M164 100 L206 100" class="s-ink f-none" stroke-width="1.6" marker-end="url(#wl-p-s)"/>
+      <text x="185" y="92" text-anchor="middle" style="fill:var(--ink);font-weight:700;font-size:12px">× 0,5</text>
+      <path d="M256 100 L278 100" class="s-ink f-none" stroke-width="1.6" marker-end="url(#wl-p-s)"/>
+      <text x="267" y="88" text-anchor="middle" style="fill:var(--ink);font-weight:700;font-size:12px">× 2</text>
+      <text x="34" y="70" text-anchor="middle"></text>
+      <text x="34" y="85" text-anchor="middle" style="fill:var(--ink);font-weight:700">+0,01</text>
+      <text x="140" y="138" text-anchor="middle"></text>
+      <text x="140" y="153" text-anchor="middle" style="fill:var(--ink);font-weight:700">+0,03</text>
+      <text x="232" y="138" text-anchor="middle"></text>
+      <text x="232" y="153" text-anchor="middle" style="fill:var(--ink);font-weight:700">+0,015</text>
+      <text x="308" y="138" text-anchor="middle"></text>
+      <text x="308" y="153" text-anchor="middle" style="fill:var(--ink);font-weight:700">+0,03</text>
+      <path d="M6 196 H334" class="s-muted f-none" stroke-width="1" stroke-dasharray="3 4"/>
+      <text x="10" y="222" class="lbl" style="font-size:13px">schuld van <tspan style="font-style:italic;font-weight:700">w</tspan>: 3 × <tspan style="font-weight:700;fill:var(--accent)">0,5 × 2</tspan> = <tspan style="font-weight:700">3</tspan></text>
+      <text x="10" y="246" class="lbl" style="font-size:13px">schuld van <tspan style="font-style:italic;font-weight:700">v</tspan>: 1 × <tspan style="font-weight:700;fill:var(--accent)">0,5 × 2</tspan> = <tspan style="font-weight:700">1</tspan></text>
+      <text x="10" y="284">het blauwe stuk reken je één keer uit</text><text x="10" y="300">en gebruik je voor allebei</text>
+      </svg>
+    </div>
+    <figcaption>Een verzonnen keten met ronde getallen. De verhouding per stap is hoe sterk het volgende onderdeel meebeweegt als je dit onderdeel een tikje draait. Vermenigvuldig ze langs de weg en je hebt de schuld van een gewicht: zijn gradiënt.</figcaption>
+  </figure>
+  <p>Daar zit ook de winst. Het stuk van <i>h</i> naar de fout is voor elk gewicht dat op <i>h</i> uitkomt hetzelfde. Wie van achter naar voren rekent, rekent dat stuk één keer uit en gebruikt het voor alle gewichten ervoor. In een netwerk met miljarden gewichten scheelt dat miljarden keren doorrekenen.</p>
+  
   <aside class="block analogie"><h2>Vergelijk het met</h2>
     <p>Een gast stuurt de soep terug: veel te zout. De ober geeft het door aan de chef. De chef proeft en ziet dat de bouillon de boosdoener was, niet de groenten. De kok van de bouillon krijgt de meeste kritiek en past zijn recept flink aan; de groentesnijder hoeft bijna niets te veranderen. De klacht reist de keten terug, en iedereen stelt bij naar zijn aandeel.</p></aside>
 
@@ -792,6 +873,7 @@
   <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
     <li>Backpropagation verdeelt de fout van de uitvoer terug over alle gewichten.</li>
     <li>Het levert in één keer de gradiënt voor elk gewicht, hoe diep het ook zit.</li>
+    <li>De schuld van een diep gewicht is het product van de verhoudingen langs de weg. Het gedeelde stuk achteraan reken je één keer uit voor alle gewichten.</li>
     <li>Trainen is een lus: vooruit, fout meten, terug, bijstellen. Miljoenen keren.</li></ul></div>
   <div class="quiz" data-quiz="backpropagation"></div>
 </section>

@@ -86,6 +86,9 @@ window.QUIZ = {
     { q: 'Krijgt de verbinding die het dichtst bij de uitvoer zit altijd de meeste schuld?',
       a: ['Ja, want de fout wordt aan het eind gemeten en wordt bij elke laag terug kleiner.', 'Nee. Een verbinding krijgt schuld naar hoeveel ze aan de fout bijdroeg, waar ze ook zit.', 'Nee. Juist de verbindingen bij de invoer krijgen de meeste schuld, omdat alles daar begint.'], c: 1,
       why: 'Precies. In het restaurant was de bouillon de boosdoener, niet de ober. Backpropagation rekent per verbinding uit hoe sterk de fout ervan afhangt.' },
+    { q: 'Gewicht w beïnvloedt neuron h met verhouding 3, h de uitvoer met 0,5, en de uitvoer de fout met 2. Hoeveel schuld krijgt w?',
+      a: ['5,5: je telt de verhoudingen langs de weg bij elkaar op.', '2: alleen de laatste stap telt, want die zit het dichtst bij de fout.', '3: je vermenigvuldigt de verhoudingen, 3 × 0,5 × 2.'], c: 2,
+      why: 'Precies. Effecten langs een keten vermenigvuldigen zich, zoals bij tandwielen. Dat is de kettingregel waar backpropagation op draait.' }
   ],
   'generaliseren': [
     { q: 'Een model scoort 99% op de trainingsdata en 60% op nieuwe data. Wat is er aan de hand?',
