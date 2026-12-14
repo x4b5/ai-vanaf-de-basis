@@ -216,7 +216,7 @@
       $('#model-w-out').textContent = euro(+sw.value) + ' per m²';
       $('#model-b-out').textContent = euro(+sb.value);
       const L = loss(w, b), m = mae(w, b) * 100000;
-      $('#model-meter span').style.width = Math.min(100, Math.sqrt(L) / 2 * 100) + '%';
+      $('#model-meter span').style.transform = 'scaleX(' + Math.min(1, Math.sqrt(L) / 2) + ')';
       $('#model-mae').textContent = euro(m);
       $('#model-pred').textContent = euro((w + b) * 100000);
       const ok = $('#model-ok'); ok.textContent = '';
@@ -833,8 +833,8 @@
       for (let i = 0; i <= 200; i++) { const x = -1.05 + i * 2.1 / 200, y = Math.max(-4, Math.min(4, evalp(a.co, x))); pad += (i ? 'L' : 'M') + p.sx(x).toFixed(1) + ' ' + p.sy(y).toFixed(1); }
       kromme.setAttribute('d', pad);
       gTest.setAttribute('visibility', cb.checked ? 'visible' : 'hidden');
-      $('#gen-tr').textContent = nl(a.tr, 2); $('#gen-tr-m span').style.width = Math.min(100, a.tr / 0.5 * 100) + '%';
-      $('#gen-te').textContent = cb.checked ? nl(a.te, 2) : 'verborgen'; $('#gen-te-m span').style.width = cb.checked ? Math.min(100, a.te / 0.5 * 100) + '%' : '0%';
+      $('#gen-tr').textContent = nl(a.tr, 2); $('#gen-tr-m span').style.transform = 'scaleX(' + Math.min(1, a.tr / 0.5) + ')';
+      $('#gen-te').textContent = cb.checked ? nl(a.te, 2) : 'verborgen'; $('#gen-te-m span').style.transform = 'scaleX(' + (cb.checked ? Math.min(1, a.te / 0.5) : 0) + ')';
       const msg = $('#gen-msg'); let t, soort = '';
       if (!cb.checked) t = 'Zonder tentamen zie je alleen de oefenfout. Die daalt bij elke stap, dus het lijkt alsof buigzamer altijd beter is.';
       else if (d === best) { t = 'Hier is de fout op het tentamen het kleinst. Het model volgt het patroon en negeert de toevallige afwijkingen.'; soort = ' goed'; }
