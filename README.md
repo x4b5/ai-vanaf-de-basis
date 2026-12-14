@@ -17,7 +17,7 @@ Wie de wiskunde wil zien, klapt het blok *De formule erachter* open.
 | 2 · Taalmodellen | tokens tellen, zelf een woordenlijst laten ontstaan (BPE), een woordkaart met embeddings, betekenis uit buurwoorden, een mini-taalmodel dat één of twee woorden terugkijkt, attention als tabel, zelf beoordelaar zijn voor een beloningsmodel |
 | 3 · Erbovenop bouwen | het contextvenster dat volloopt, een prompt in lagen opbouwen, zoeken op woorden tegenover zoeken op betekenis (RAG), hoe groot je documenten in stukken knipt, een agent die denkt, doet, kijkt en een fout herstelt, een verborgen opdracht in een mail (prompt-injectie), en een oefening: welke techniek past bij welk probleem? |
 
-Het slothoofdstuk laat je problemen aan hun oplossing koppelen, zet alle vijftien onder elkaar, ontkracht zes veelgehoorde
+Het slothoofdstuk laat je problemen aan hun oplossing koppelen, zet alle vijftien onder elkaar, ontkracht zeven veelgehoorde
 misverstanden over AI, zet alle samenvattingen op een rij als spiekbriefje, wijst bronnen aan om verder te leren en heeft een herhaaltoets die vragen die je
 eerder fout had vaker terug laat komen.
 
