@@ -2188,14 +2188,9 @@
       <div class="row"><span class="sub">Knip het handboek</span>
         <div class="seg" id="knip-maat" role="group" aria-label="Knip het handboek"><button type="button" data-v="zin" aria-pressed="true">Per zin</button><button type="button" data-v="alinea" aria-pressed="false">Per alinea</button><button type="button" data-v="alles" aria-pressed="false">Hele handboek</button></div></div>
       <div class="knip-grid">
-        <div><span class="sub">Het handboek, in fragmenten</span><div class="knip-doc" id="knip-doc"></div></div>
-        <div class="knip-uit">
-          <span class="sub">Dit gaat naar het model</span>
-          <pre class="prompt" id="knip-prompt"></pre>
-          <span class="sub">Antwoord van het model</span>
-          <div class="bericht knip-antw" id="knip-antw"></div>
-          <div class="melding" id="knip-msg" aria-live="polite"></div>
-        </div>
+        <div class="knip-d"><span class="sub">Het handboek, in fragmenten</span><div class="knip-doc" id="knip-doc"></div></div>
+        <div class="knip-pr"><span class="sub">Dit gaat naar het model</span><pre class="prompt" id="knip-prompt"></pre></div>
+        <div class="knip-res"><span class="sub">Antwoord van het model</span><div class="bericht knip-antw" id="knip-antw"></div><div class="melding" id="knip-msg" aria-live="polite"></div></div>
       </div>
     </div>
     <p class="opdracht"><b>Opdracht.</b> Begin bij «Per zin». Welke twee zinnen vindt het systeem, en klopt het antwoord voor december? Kies daarna «Per alinea» en «Hele handboek». Waarom past het hele handboek minder goed bij de vraag dan de alinea, terwijl het antwoord er toch in staat?</p>
@@ -2319,6 +2314,7 @@
         </div>
       </div>
       <ol class="log" id="ag-log"></ol>
+      <div class="row"><button class="btn primair" type="button" id="ag-volgende2">Volgende stap</button></div>
     </div>
     <p class="opdracht"><b>Opdracht.</b> Loop de stappen door. Let op wie wat doet: het model schrijft alleen tekst (denken en een tool aanvragen); de software voert de tool uit en geeft het resultaat terug. Kies daarna <i>Afspraak plannen</i>. Wat doet de agent als een tool een fout teruggeeft? En waarom vraagt hij toestemming vóórdat hij de uitnodiging verstuurt?</p>
     <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Het model schrijft alleen tekst; de software voert de tools uit en geeft het resultaat terug. Bij een fout leest de agent de foutmelding als nieuwe informatie, past zijn plan aan en vraagt jou wat hij nodig heeft. Toestemming vraagt hij omdat een uitnodiging versturen iets in de echte wereld doet dat je niet ongedaan kunt maken.</p></details>

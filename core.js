@@ -503,7 +503,7 @@
       box.appendChild(h('div', { class: 'q' }, [
         h('p', { class: 'h-stand', text: 'Vraag ' + (nr + 1) + ' van ' + reeks.length + ' · uit hoofdstuk ' + c.nr + ', ' + c.titel }),
         h('p', { class: 'q-t' }, [h('span', { class: 'q-n', text: (nr + 1) + '.' }), h('span', { text: q.q })]), opts, fb, verder]));
-      if (nr > 0) knoppen[0].focus();
+      if (nr > 0) { box.scrollIntoView({ block: 'start' }); knoppen[0].focus({ preventScroll: true }); }
     }
     function eind() {
       box.textContent = '';
@@ -672,7 +672,17 @@
     });
     document.body.appendChild(boven);
     const zetBalk = zet;
-    zet = () => { zetBalk(); boven.hidden = window.scrollY < 1600; };
+    // op een smal scherm alleen tijdens terugscrollen, zodat de knop geen tekst afdekt terwijl je leest
+    let vorige = window.scrollY;
+    zet = () => {
+      zetBalk();
+      const y = window.scrollY;
+      if (y < 1600) boven.hidden = true;
+      else if (!window.matchMedia('(max-width: 640px)').matches) boven.hidden = false;
+      else if (y < vorige - 2) boven.hidden = false;
+      else if (y > vorige + 2 && document.activeElement !== boven) boven.hidden = true;
+      vorige = y;
+    };
     const plan = () => { if (!wacht) { wacht = true; requestAnimationFrame(zet); } };
     window.addEventListener('scroll', plan, { passive: true });
     window.addEventListener('resize', plan);

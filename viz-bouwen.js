@@ -375,8 +375,18 @@
       $('#ag-n').textContent = n; $('#ag-max').textContent = STAPPEN.length;
       const tl = $('#ag-tools'); tl.textContent = ''; SC.tools.forEach((t, i) => { if (i) tl.appendChild(h('br')); tl.appendChild(document.createTextNode(t)); });
       $('#ag-volgende').disabled = n >= STAPPEN.length;
+      $('#ag-volgende2').disabled = n >= STAPPEN.length;
     }
-    $('#ag-volgende').addEventListener('click', () => { if (n < STAPPEN.length) { n++; render(); } });
+    // na elke stap: de nieuwe regel en de knop eronder in beeld, ook op een klein scherm
+    const stap = () => {
+      if (n >= STAPPEN.length) return;
+      n++; render();
+      const k2 = $('#ag-volgende2');
+      k2.scrollIntoView({ block: 'nearest', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      if (!k2.disabled) k2.focus({ preventScroll: true });
+    };
+    $('#ag-volgende').addEventListener('click', stap);
+    $('#ag-volgende2').addEventListener('click', stap);
     $('#ag-reset').addEventListener('click', () => { n = 1; render(); });
     seg($('#ag-scenario'), v => { SC = SCENARIO[v]; STAPPEN = SC.stappen; n = 1; render(); });
     n = 1; render();

@@ -307,8 +307,12 @@ div.kans:hover { background: none; }
 .bron .strook i { height: 9px; }
 .knip-vraag { margin: 0; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
 .knip-vraag b { font-family: var(--display); font-weight: 700; font-size: 1.05rem; }
-.knip-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
-@media (min-width: 760px) { .knip-grid { grid-template-columns: 1.05fr 1fr; } }
+.knip-grid { display: flex; flex-direction: column; gap: 16px; }
+.knip-res { order: -1; }
+@media (min-width: 760px) {
+  .knip-grid { display: grid; grid-template-columns: 1.05fr 1fr; grid-template-areas: "doc pr" "doc res"; align-items: start; }
+  .knip-d { grid-area: doc; } .knip-pr { grid-area: pr; } .knip-res { grid-area: res; order: 0; }
+}
 .knip-grid > div { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .knip-doc { display: flex; flex-direction: column; border: 1.5px solid var(--line); border-radius: 6px; background: var(--paper); padding: 4px 0; }
 .knip-frag { position: relative; padding: 8px 12px; font-size: 0.88rem; line-height: 1.45; display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: start; }
@@ -626,3 +630,10 @@ details.spiek-hfst[open] summary::after { transform: rotate(180deg); }
 .naar-boven[hidden] { display: none; }
 @media print { .naar-boven { display: none; } }
 @media print { details.spiek-hfst[open] { box-shadow: none; } details.spiek-hfst summary::after { content: none; } }
+
+/* mobiel: velden van 16px voorkomen dat iOS inzoomt; herhaaltoets scrolt netjes naar de vraag */
+@media (max-width: 640px) {
+  input[type="text"], input[type="search"], textarea { font-size: 16px; }
+}
+#herhaal { scroll-margin-top: 16px; }
+

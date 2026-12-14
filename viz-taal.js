@@ -139,11 +139,18 @@
       svg('circle', { cx: sx(p[0]), cy: sy(p[1]), r: 5.5, class: 'f-a' }, g);
       svg('text', { x: sx(p[0]), y: sy(p[1]) + 20, 'text-anchor': 'middle', class: 'lbl halo', text: w }, g);
       svg('rect', { x: sx(p[0]) - 30, y: sy(p[1]) - 12, width: 60, height: 38, fill: 'transparent' }, g);
-      g.addEventListener('click', () => kies(w));
       g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); kies(w); } });
       knopen[w] = ring;
     });
     const afstand = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+    // tikken of klikken: het woord waarvan de stip het dichtst bij het tikpunt ligt (de klikvlakken overlappen)
+    s.addEventListener('click', e => {
+      const m = s.getScreenCTM(); if (!m) return;
+      const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
+      let best = null, bd = 1e9;
+      Object.keys(WOORDEN).forEach(w => { const d = Math.hypot(sx(WOORDEN[w][0]) - pt.x, sy(WOORDEN[w][1]) + 6 - pt.y); if (d < bd) { bd = d; best = w; } });
+      if (best && bd < 40) kies(best);
+    });
     const dichtbij = (punt, sla) => Object.keys(WOORDEN).filter(w => sla.indexOf(w) < 0).sort((a, b) => afstand(WOORDEN[a], punt) - afstand(WOORDEN[b], punt));
     const wis = () => { laag.textContent = ''; Object.keys(knopen).forEach(k => knopen[k].setAttribute('visibility', 'hidden')); };
     const msg = $('#emb-msg');

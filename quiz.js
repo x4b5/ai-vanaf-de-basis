@@ -246,6 +246,6 @@ window.QUIZ = {
       why: 'Klopt. Het is een kwestie van instructie. Begin altijd met de eenvoudigste oplossing.' },
     { q: 'Welke zin vat een taalmodel het best samen?',
       a: ['Een enorme database met teksten, waarin het model het best passende antwoord opzoekt.', 'Een groot neuraal netwerk, getraind met gradient descent, dat het volgende token voorspelt.', 'Een verzameling door taalkundigen geschreven regels over grammatica en betekenis.'], c: 1,
-      why: 'Precies. En daarmee heb je het hele leerpad in één zin. Goed gedaan.' }
+      why: 'Precies. En daarmee heb je het hele leerpad in één zin.' }
   ]
 };
