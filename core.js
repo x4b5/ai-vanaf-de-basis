@@ -688,9 +688,12 @@
     }));
     hoofdstukken.forEach((c, i) => {
       // tijd: lopende tekst bij 180 woorden per minuut, drie minuten per opdracht, één per toetsvraag
-      const kopie = c.el.cloneNode(true);
-      $$('.lab-body, .quiz, details', kopie).forEach(x => x.parentNode.removeChild(x));
-      const aantal = kopie.textContent.split(/\s+/).filter(Boolean).length;
+      // woorden tellen zonder het hoofdstuk te kopiëren: labs, toetsen, uitklapblokken en tekeningen overslaan
+      let aantal = 0;
+      const loper = document.createTreeWalker(c.el, NodeFilter.SHOW_TEXT, {
+        acceptNode: n => n.parentElement.closest('.lab-body, .quiz, details, svg') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
+      });
+      while (loper.nextNode()) aantal += loper.currentNode.nodeValue.split(/\s+/).filter(Boolean).length;
       const min = Math.max(5, Math.round(aantal / 180 + $$('.opdracht', c.el).length * 3 + ((window.QUIZ || {})[c.id] || []).length));
       c.min = min;
       const kicker = $('.kicker', c.el);
