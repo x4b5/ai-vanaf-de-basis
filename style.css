@@ -636,6 +636,9 @@ details.spiek-hfst[open] summary::after { transform: rotate(180deg); }
   input[type="text"], input[type="search"], textarea { font-size: 16px; }
   input[type="range"] { height: 36px; }
   .f { white-space: normal; overflow-wrap: anywhere; }
+  .echt .kopieer { min-height: 36px; padding: 6px 12px; }
+  .voortgang .wis { padding: 10px 0; }
+  .kans { min-height: 36px; }
   .thema-kop span { writing-mode: vertical-rl; transform: rotate(180deg); justify-self: center; text-overflow: clip; line-height: 1.1; }
 }
 #herhaal { scroll-margin-top: 16px; }
