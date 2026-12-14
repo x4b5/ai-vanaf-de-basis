@@ -433,10 +433,21 @@
       const q = plat(inp.value.trim());
       uit.textContent = '';
       if (q.length < 3) return;
-      const per = new Map();
-      blokken.forEach(b => { const i = b.p.indexOf(q); if (i >= 0 && !per.has(b.c.id)) per.set(b.c.id, { b, i }); });
+      // per hoofdstuk (en de woordenlijst apart) de beste treffer: begin van een woord gaat voor, een kop of term nog meer
+      const per = new Map(), letter = /[a-z0-9]/;
+      blokken.forEach((b, volg) => {
+        let i = b.p.indexOf(q), woord = -1;
+        for (let j = i; j >= 0; j = b.p.indexOf(q, j + 1)) if (!j || !letter.test(b.p[j - 1])) { woord = j; break; }
+        if (i < 0) return;
+        const kop = /^(H1|H2|DT)$/.test(b.el.tagName), lijst = b.c.id === 'overzicht' && !!b.el.closest('dl');
+        const rang = woord >= 0 ? (kop ? 0 : 1) : 3, sleutel = lijst ? 'woordenlijst' : b.c.id;
+        if (woord >= 0) i = woord;
+        const oud = per.get(sleutel);
+        if (!oud || rang < oud.rang) per.set(sleutel, { b, i, rang, volg });
+      });
       if (!per.size) { uit.appendChild(h('li', { class: 'leeg', text: 'Niets gevonden.' })); return; }
-      [...per.values()].slice(0, 10).forEach(({ b, i }) => {
+      const alles = [...per.values()], heel = alles.filter(x => x.rang < 3);
+      (heel.length ? heel : alles).sort((x, y) => x.rang - y.rang || x.volg - y.volg).slice(0, 10).forEach(({ b, i }) => {
         let van = Math.max(0, i - 40), tot = Math.min(b.t.length, i + q.length + 60);
         if (van > 0) { const sp = b.t.indexOf(' ', van); if (sp >= 0 && sp < i) van = sp + 1; }
         if (tot < b.t.length) { const sp = b.t.lastIndexOf(' ', tot); if (sp > i + q.length) tot = sp; }
