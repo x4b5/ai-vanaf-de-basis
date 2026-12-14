@@ -290,11 +290,14 @@
     let kaart = null, w, b, n, pad, timer = null, k = 0;
     const grad = (w, b) => { let gw = 0, gb = 0; X.forEach((x, i) => { const e = w * x + b - Y[i]; gw += 2 * e * x / N; gb += 2 * e / N; }); return [gw, gb]; };
     const weg = () => !isFinite(w) || Math.abs(w) > 40 || Math.abs(b) > 40;
+    // de loss is een kwadratische vorm in w en b: met zes sommen vooraf kost elke pixel maar een paar vermenigvuldigingen
+    const SXX = X.reduce((t, x) => t + x * x, 0) / N, SX = mx, SXY = X.reduce((t, x, i) => t + x * Y[i], 0) / N, SY = my, SYY = Y.reduce((t, y) => t + y * y, 0) / N;
+    const snel = (w, b) => w * w * SXX + b * b + 2 * w * b * SX - 2 * w * SXY - 2 * b * SY + SYY;
     function bouwKaart() {
       const A = hex(cssv('--accent')), P = hex(cssv('--surface')), I = hex(cssv('--ink')), img = ctx.createImageData(CW, CH), BANDEN = 14;
       const lmin = Math.log(LOPT), lmax = Math.log(Math.max(loss(W0, B0), loss(W0, B1), loss(W1, B0), loss(W1, B1))), band = new Int16Array(CW * CH).fill(-1);
       for (let y = M.t; y < CH - M.b; y++) for (let x = M.l; x < CW - M.r; x++) {
-        const t = Math.min(1, Math.max(0, (Math.log(loss(vw(x), vb(y))) - lmin) / (lmax - lmin)));
+        const t = Math.min(1, Math.max(0, (Math.log(snel(vw(x), vb(y))) - lmin) / (lmax - lmin)));
         band[y * CW + x] = Math.floor(Math.pow(t, 0.8) * BANDEN);
       }
       for (let y = 0; y < CH; y++) for (let x = 0; x < CW; x++) {
