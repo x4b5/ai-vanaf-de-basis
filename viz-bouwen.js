@@ -190,6 +190,74 @@
     render();
   });
 
+  /* ---------- 14b: hoe groot knip je? ---------- */
+  lab('rag', () => {
+    if (!$('#knip-doc')) return;
+    // drie alinea’s; per zin een vaste score voor de vraag «Mag ik in december vrij nemen?»
+    const ALINEA = [
+      { kop: 'Vakantie', s: 0.81, zinnen: [
+        ['Medewerkers met een volledig dienstverband hebben recht op 25 vakantiedagen per jaar.', 0.71],
+        ['Vakantie vraag je minimaal vier weken vooraf aan bij je leidinggevende.', 0.74],
+        ['In december ligt dat anders.', 0.52],
+        ['Dan bakken we dag en nacht voor de kerstbestellingen.', 0.38],
+        ['Vrij nemen kan in die weken alleen met toestemming van de eigenaar.', 0.66]] },
+      { kop: 'Ziekmelden', s: 0.13, zinnen: [
+        ['Ben je ziek? Bel vóór 6.30 uur naar de winkel waar je werkt.', 0.12],
+        ['Meld je ook weer beter zodra je kunt werken.', 0.09]] },
+      { kop: 'Personeelskorting', s: 0.11, zinnen: [
+        ['Medewerkers krijgen 30 procent korting op brood en gebak.', 0.1],
+        ['De korting geldt niet voor bestellingen van taarten.', 0.06]] }
+    ];
+    const ALLES = 0.48;
+    const UIT = {
+      zin: { goed: false,
+        antw: 'Ja, dat mag. Je hebt recht op 25 vakantiedagen per jaar. Vraag ze minimaal vier weken vooraf aan bij je leidinggevende.',
+        msg: 'Fout, en het klinkt heel overtuigend. De twee best passende zinnen gaan over vakantie in het algemeen. De uitzondering voor december stond in een ander fragment. En de zin «Vrij nemen kan in die weken…» zegt los niet meer welke weken bedoeld zijn.' },
+      alinea: { goed: true,
+        antw: 'In december alleen met toestemming van de eigenaar. Dan bakt de bakkerij dag en nacht voor de kerstbestellingen. De rest van het jaar vraag je vakantie vier weken vooraf aan bij je leidinggevende.',
+        msg: 'Goed. De regel en zijn uitzondering zitten in hetzelfde fragment, dus het model ziet ze samen. De andere alinea’s passen te slecht bij de vraag en blijven buiten de prompt.' },
+      alles: { goed: true,
+        antw: 'In december alleen met toestemming van de eigenaar, want dan is het de drukste tijd door de kerstbestellingen.',
+        msg: 'Goed, maar het hele handboek gaat ook mee, ook over ziekte en korting. Het past daardoor minder goed bij de vraag dan de alinea alleen. Hier zijn het maar drie alinea’s. Een echt handboek van 300 bladzijden is zo’n 150.000 tokens: bij elke vraag opnieuw betalen, en het ene belangrijke zinnetje raakt tussen de rest verstopt.' }
+    };
+    const tokens = t => Math.round(t.length / 4);
+    const pct = x => Math.round(x * 100) + '%';
+
+    function fragmenten(maat) {
+      if (maat === 'zin') {
+        const f = [];
+        ALINEA.forEach(a => a.zinnen.forEach(z => f.push({ tekst: [z[0]], s: z[1] })));
+        return f;
+      }
+      if (maat === 'alinea') return ALINEA.map(a => ({ kop: a.kop, tekst: a.zinnen.map(z => z[0]), s: a.s }));
+      return [{ tekst: ALINEA.map(a => a.kop + '. ' + a.zinnen.map(z => z[0]).join(' ')), s: ALLES }];
+    }
+
+    function render(maat) {
+      const fr = fragmenten(maat);
+      const top = Math.max.apply(null, fr.map(f => f.s));
+      const gekozen = fr.slice().sort((a, b) => b.s - a.s).filter(f => f.s >= 0.6 * top).slice(0, 2);
+      const doc = $('#knip-doc'); doc.textContent = '';
+      fr.forEach(f => {
+        const k = gekozen.indexOf(f);
+        const tekst = h('div');
+        if (f.kop) tekst.appendChild(h('p', { class: 'kop', text: f.kop }));
+        f.tekst.forEach(t => tekst.appendChild(h('p', { text: t })));
+        doc.appendChild(h('div', { class: 'knip-frag' + (k >= 0 ? ' gekozen' : '') }, [tekst,
+          h('span', { class: 'knip-score', text: pct(f.s) + (k >= 0 ? ' · bron ' + (k + 1) : '') })]));
+      });
+      const bron = gekozen.map((f, k) => '[Bron ' + (k + 1) + (f.kop ? ' · ' + f.kop : '') + ']\n' + f.tekst.join(maat === 'alles' ? '\n' : ' ')).join('\n\n');
+      $('#knip-prompt').textContent = 'Beantwoord de vraag alleen met de bronnen hieronder.\n\n' + bron + '\n\nVraag: Mag ik in december vrij nemen?';
+      const n = tokens(gekozen.map(f => f.tekst.join(' ')).join(' '));
+      const u = UIT[maat];
+      $('#knip-antw').textContent = u.antw;
+      const msg = $('#knip-msg');
+      msg.className = 'melding ' + (u.goed ? 'goed' : 'fout');
+      msg.textContent = u.msg + ' Bronnen in de prompt: ongeveer ' + n + ' tokens.';
+    }
+    render(seg($('#knip-maat'), render) || 'zin');
+  });
+
   /* ---------- 15: agent ---------- */
   lab('agents', () => {
     const SCENARIO = {

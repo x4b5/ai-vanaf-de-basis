@@ -1998,6 +1998,32 @@
     <figcaption>Het handboek van de verzonnen bakkerij De Korenaar. Beide manieren van zoeken rekenen hier echt. Op betekenis: elke tekst krijgt een embedding van 8 getallen, één per thema, en de score is hoe dicht de embeddings van vraag en fragment bij elkaar liggen (de cosinusgelijkenis uit hoofdstuk 9). Die 8 thema’s zijn met de hand gekozen; een echt embeddingmodel leert er honderden zelf. Op woorden: overeenkomende woorden tellen, zeldzame zwaarder.</figcaption>
   </figure>
 
+  <h2>Waar knip je?</h2>
+  <p>In de eerste stap knip je de documenten in fragmenten. Dat lijkt een klusje, maar het bepaalt wat het model later te zien krijgt. Knip je te klein, dan verliest een fragment zijn samenhang: een zin als «In december ligt dat anders» zegt los niets. Knip je te groot, dan gaat elk fragment over van alles. Het past dan nergens echt goed bij, en elke vraag kost veel tokens.</p>
+
+  <figure class="lab">
+    <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>Hoe groot knip je?</h2></div>
+    <div class="lab-body">
+      <p class="knip-vraag"><span class="sub">De vraag</span> <b>«Mag ik in december vrij nemen?»</b></p>
+      <div class="row"><span class="sub">Knip het handboek</span>
+        <div class="seg" id="knip-maat"><button type="button" data-v="zin" aria-pressed="true">Per zin</button><button type="button" data-v="alinea" aria-pressed="false">Per alinea</button><button type="button" data-v="alles" aria-pressed="false">Hele handboek</button></div></div>
+      <div class="knip-grid">
+        <div><span class="sub">Het handboek, in fragmenten</span><div class="knip-doc" id="knip-doc"></div></div>
+        <div class="knip-uit">
+          <span class="sub">Dit gaat naar het model</span>
+          <pre class="prompt" id="knip-prompt"></pre>
+          <span class="sub">Antwoord van het model</span>
+          <div class="bericht knip-antw" id="knip-antw"></div>
+          <div class="melding" id="knip-msg" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+    <p class="opdracht"><b>Opdracht.</b> Begin bij «Per zin». Welke twee zinnen vindt het systeem, en klopt het antwoord voor december? Kies daarna «Per alinea» en «Hele handboek». Waarom past het hele handboek minder goed bij de vraag dan de alinea, terwijl het antwoord er toch in staat?</p>
+    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Per zin vindt het systeem de twee algemene vakantiezinnen. Het antwoord klinkt goed, maar klopt niet voor december: de uitzondering stond in een ander fragment. Ook de zin «Vrij nemen kan in die weken alleen met toestemming» helpt los niet, want hij zegt niet meer welke weken. Per alinea blijft de regel bij elkaar en klopt het antwoord. Het hele handboek bevat het antwoord ook, maar gaat over vakantie, ziekte en korting tegelijk. Zijn embedding ligt daardoor nergens dichtbij. Bij een echt handboek zou je bovendien bij elke vraag honderden bladzijden meesturen.</p></details>
+    <figcaption>Een stuk uit het handboek van De Korenaar, met een uitzondering voor december erbij. Het systeem neemt de fragmenten die het best passen, hoogstens twee. De scores zijn voor dit voorbeeld met de hand vastgezet, zodat je alleen het effect van het knippen ziet; hoe zo’n score ontstaat, zag je in het lab hierboven. De antwoorden zijn uitgeschreven voorbeelden van wat een model met deze fragmenten zou zeggen.</figcaption>
+  </figure>
+  <p>Er bestaat geen perfecte maat. In de praktijk knippen systemen op natuurlijke grenzen zoals alinea’s en kopjes. Ze laten fragmenten vaak een stukje overlappen, of zetten de kop van de paragraaf boven elk fragment. Zo blijft «die weken» verbonden met december.</p>
+
   <aside class="block echt"><h2>Probeer het bij een echte chatbot</h2>
     <p>Geef een chatbot een eigen tekst, bijvoorbeeld een pdf of een lang artikel, en stel er een vraag over.</p>
     <div class="echt-vraag"><p>Beantwoord mijn vraag alleen met deze tekst. Citeer de zin waarop je je baseert, en zeg het eerlijk als het antwoord er niet in staat.</p></div>
@@ -2006,7 +2032,8 @@
   <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
     <li>RAG haalt bij elke vraag relevante fragmenten op en zet ze in de context.</li>
     <li>Het zoeken gebeurt met embeddings: fragmenten waarvan de betekenis dicht bij de vraag ligt. Vaak combineren systemen dat met gewoon zoeken op woorden.</li>
-    <li>De kwaliteit van het antwoord hangt af van wat er gevonden wordt. Verkeerde fragmenten geven verkeerde antwoorden.</li></ul></div>
+    <li>De kwaliteit van het antwoord hangt af van wat er gevonden wordt. Verkeerde fragmenten geven verkeerde antwoorden.</li>
+    <li>Hoe je knipt telt mee: te kleine fragmenten verliezen hun samenhang, te grote passen nergens goed bij en kosten veel tokens.</li></ul></div>
   <div class="quiz" data-quiz="rag"></div>
 </section>
 

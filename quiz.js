@@ -203,7 +203,10 @@ window.QUIZ = {
       why: 'Klopt. Daarom is RAG snel bij te werken: je vervangt een document en klaar.' },
     { q: 'Bij de vraag over thuiswerken vond het systeem geen passend fragment. Wat is dan het beste gedrag?',
       a: ['Toch een antwoord geven dat aannemelijk klinkt, zodat de gebruiker verder kan.', 'Zeggen dat de bronnen hier niets over vermelden.', 'Het fragment gebruiken dat er het meest op lijkt, ook al gaat het over iets anders.'], c: 1,
-      why: 'Juist. Een goed RAG-systeem instrueert het model om alleen de bronnen te gebruiken en het te melden als het antwoord er niet in staat.' }
+      why: 'Juist. Een goed RAG-systeem instrueert het model om alleen de bronnen te gebruiken en het te melden als het antwoord er niet in staat.' },
+    { q: 'Een systeem knipt het handboek per zin. Op «Mag ik in december vrij nemen?» geeft het de gewone vakantieregel en mist het de uitzondering voor december. Wat is de waarschijnlijkste oorzaak?',
+      a: ['Het model is te klein om een uitzondering op een regel te begrijpen.', 'Het systeem zocht op letterlijke woorden, en «vrij» staat niet in de regel.', 'De uitzondering stond los van de zinnen die zeiden waar ze over ging.'], c: 2,
+      why: 'Precies. Een los zinnetje als «In december ligt dat anders» zegt niet meer waarop het slaat. Knippen op alinea’s of kopjes houdt een regel en zijn uitzondering bij elkaar.' }
   ],
   'agents': [
     { q: 'Het model «gebruikt» de rekenmachine. Wat gebeurt er feitelijk?',

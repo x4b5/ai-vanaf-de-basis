@@ -305,6 +305,23 @@ div.kans:hover { background: none; }
 .thema-kop span { font-family: var(--mono); font-size: 0.66rem; color: var(--muted); text-align: center; overflow: hidden; text-overflow: ellipsis; }
 .strook i { display: block; height: 16px; border-radius: 2px; background: var(--accent); opacity: calc(0.08 + var(--v, 0) * 0.92); }
 .bron .strook i { height: 9px; }
+.knip-vraag { margin: 0; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.knip-vraag b { font-family: var(--display); font-weight: 700; font-size: 1.05rem; }
+.knip-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 760px) { .knip-grid { grid-template-columns: 1.05fr 1fr; } }
+.knip-grid > div { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.knip-doc { display: flex; flex-direction: column; border: 1.5px solid var(--line); border-radius: 6px; background: var(--paper); padding: 4px 0; }
+.knip-frag { position: relative; padding: 8px 12px; font-size: 0.88rem; line-height: 1.45; display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: start; }
+.knip-frag + .knip-frag { border-top: 1.5px dashed var(--muted); }
+.knip-frag + .knip-frag::before { content: "✂"; position: absolute; top: 0; left: 10px; transform: translateY(-55%); font-size: 0.95rem; line-height: 1; background: var(--paper); color: var(--muted); padding: 0 3px; }
+.knip-frag p { margin: 0; }
+.knip-frag p + p { margin-top: 4px; }
+.knip-frag .kop { font-family: var(--display); font-weight: 700; }
+.knip-frag .knip-score { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); white-space: nowrap; padding-top: 2px; }
+.knip-frag.gekozen { background: var(--accent-soft); box-shadow: inset 4px 0 0 var(--accent); }
+.knip-frag.gekozen .knip-score { color: var(--ink); font-weight: 700; }
+
+.knip-antw { max-width: none; }
 .bronnen { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
 pre.prompt { margin: 0; font-family: var(--mono); font-size: 0.82rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 6px; padding: 12px; }
 .log { display: flex; flex-direction: column; gap: 8px; list-style: none; margin: 0; padding: 0; }
