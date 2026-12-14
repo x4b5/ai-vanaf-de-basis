@@ -133,12 +133,15 @@
     svg('rect', { x: 1, y: 1, width: W - 2, height: H - 2, rx: 6, class: 'f-none s-muted', 'stroke-dasharray': '2 5' }, s);
     const laag = svg('g', {}, s);
     const knopen = {};
+    // op een smal scherm raken deze namen hun linkerbuur (Frankrijk, Parijs); ze beginnen daarom bij hun stip in plaats van eronder
+    const OPZIJ = smal() ? { Nederland: 1, Amsterdam: 1 } : {};
     Object.keys(WOORDEN).forEach(w => {
       const p = WOORDEN[w], g = svg('g', { class: 'klik', tabindex: 0, role: 'button', 'aria-label': w }, s);
       const ring = svg('circle', { cx: sx(p[0]), cy: sy(p[1]), r: 12, class: 'f-marker', visibility: 'hidden' }, g);
       svg('circle', { cx: sx(p[0]), cy: sy(p[1]), r: 5.5, class: 'f-a' }, g);
       // «poes» ligt zo dicht bij «kat» dat zijn naam boven de stip moet, anders valt hij op de ring van kat
-      svg('text', { x: sx(p[0]), y: sy(p[1]) + (w === 'poes' ? -11 : 20), 'text-anchor': 'middle', class: 'lbl halo', text: w }, g);
+      const kant = OPZIJ[w] || 0;
+      svg('text', { x: sx(p[0]) - kant * 10, y: sy(p[1]) + (w === 'poes' ? -11 : 20), 'text-anchor': kant < 0 ? 'end' : kant > 0 ? 'start' : 'middle', class: 'lbl halo', text: w }, g);
       svg('rect', { x: sx(p[0]) - 30, y: sy(p[1]) - 12, width: 60, height: 38, fill: 'transparent' }, g);
       g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); kies(w); } });
       knopen[w] = ring;

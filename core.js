@@ -9,8 +9,31 @@
     const e = document.createElementNS(NS, tag);
     if (attrs) for (const k in attrs) { if (k === 'text') e.textContent = attrs[k]; else e.setAttribute(k, attrs[k]); }
     if (parent) parent.appendChild(e);
+    if (tag === 'svg' && attrs && /\b(plot|diagram)\b/.test(attrs.class || '')) bewaakLetters(e);
     return e;
   }
+
+  /* Letters in een tekening krimpen mee als de tekening smaller wordt getoond dan hij getekend is.
+     --min-letter is de lettergrootte die op het scherm precies MIN_LETTER punten toont; de stijl gebruikt hem als ondergrens. */
+  const MIN_LETTER = 11, MAX_KRIMP = 1.5;
+  function zetMinLetter(s) {
+    const vb = s.viewBox && s.viewBox.baseVal, breed = s.getBoundingClientRect().width;
+    if (!vb || !vb.width || !breed) return; // verborgen: de wachter meldt zich weer zodra de tekening zichtbaar wordt
+    const krimp = Math.min(MAX_KRIMP, Math.max(1, vb.width / breed));
+    s.style.setProperty('--min-letter', (MIN_LETTER * krimp).toFixed(2) + 'px');
+  }
+  const TEKENING = 'svg.plot, svg.diagram';
+  const letterWachter = window.ResizeObserver ? new ResizeObserver(lijst => lijst.forEach(x => {
+    if (x.target.matches(TEKENING)) zetMinLetter(x.target);
+    else Array.from(x.target.children).filter(k => k.matches(TEKENING)).forEach(zetMinLetter);
+  })) : null;
+  /* Een grafiek wordt bij elke schuifbeweging opnieuw gemaakt. Daarom meten we hem meteen, en bewaakt de wachter
+     het vaste vak eromheen: dat blijft bestaan, en twee keer aanmelden telt als één keer. */
+  function bewaakLetters(s) {
+    zetMinLetter(s);
+    if (letterWachter) letterWachter.observe(s.parentElement || s);
+  }
+
   function h(tag, attrs, kids) {
     const e = document.createElement(tag);
     if (attrs) for (const k in attrs) {
@@ -789,6 +812,7 @@
     }
     new MutationObserver(herteken).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     themaKnop();
+    $$('svg.plot, svg.diagram').forEach(bewaakLetters);
     toon();
   }
 
