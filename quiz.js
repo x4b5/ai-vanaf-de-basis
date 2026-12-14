@@ -22,7 +22,7 @@ window.QUIZ = {
       a: ['Model B past beter bij deze voorbeelden: het zit er minder ver naast.', 'Model A is vier keer zo nauwkeurig, want 12 is vier keer 3.', 'Model B heeft meer parameters dan model A.'], c: 0,
       why: 'Klopt. De loss meet hoe ver het model ernaast zit, dus lager is beter.' },
     { q: 'Een model heeft helling 2.500 en startpunt 50.000. Wat voorspelt het voor een huis van 100 m²?',
-      a: ['€ 250.000: alleen de helling maal 100 m².', '€ 2.550.000: helling plus startpunt, maal 100.', '€ 300.000: 2.500 maal 100, plus 50.000.'], c: 2,
+      a: ['€ 250.000: alleen de helling maal 100 m².', '€ 5.250.000: helling plus startpunt, maal 100.', '€ 300.000: 2.500 maal 100, plus 50.000.'], c: 2,
       why: 'Ja. Eerst helling maal oppervlakte (250.000), dan het startpunt erbij. Zo kwam ook het diagram bovenaan dit hoofdstuk op € 300.000.' },
     { q: 'Voor welk probleem is een model de oplossing?',
       a: ['Je wilt de prijs opzoeken van een huis dat al op je lijst staat.', 'Je wilt een lange lijst verkochte huizen netjes sorteren op prijs.', 'Je wilt iets voorspellen voor een huis dat niet op je lijst staat.'], c: 2,
@@ -56,7 +56,7 @@ window.QUIZ = {
       a: ['Alleen nog van de bias, het eigen getal van het neuron.', 'Alleen nog van de warmte, omdat die als eerste invoer binnenkomt.', 'Van niets meer: de uitvoer stond vast op 50%, wat de bias ook was.'], c: 0,
       why: 'Klopt. Alle invoeren vallen weg, dus alleen de bias blijft over. De uitvoer is 50% als ook de bias 0 is.' },
     { q: 'Een neuron krijgt de bijdragen 1,6 (warmte), −1,0 (regen) en 1,5 (vrienden), en heeft een bias van −1. Wat is de som?',
-      a: ['4,1: alle getallen bij elkaar, de mintekens tellen niet.', '2,1: de bias telt niet mee, die komt pas na de som.', '1,1: alle bijdragen plus de bias, mintekens meegerekend.'], c: 2,
+      a: ['5,1: alle getallen bij elkaar, de mintekens tellen niet.', '2,1: de bias telt niet mee, die komt pas na de som.', '1,1: alle bijdragen plus de bias, mintekens meegerekend.'], c: 2,
       why: 'Klopt: 1,6 − 1,0 + 1,5 − 1 = 1,1. Daarna maakt de activatiefunctie er 75% zin van, zoals in het rekenvoorbeeld.' }
   ],
   'netwerk': [
@@ -214,7 +214,7 @@ window.QUIZ = {
       a: ['Toch een antwoord geven dat aannemelijk klinkt, zodat de gebruiker verder kan.', 'Zeggen dat de bronnen hier niets over vermelden.', 'Het fragment gebruiken dat er het meest op lijkt, ook al gaat het over iets anders.'], c: 1,
       why: 'Juist. Een goed RAG-systeem instrueert het model om alleen de bronnen te gebruiken en het te melden als het antwoord er niet in staat.' },
     { q: 'Een systeem knipt het handboek per zin. Op «Mag ik in december vrij nemen?» geeft het de gewone vakantieregel en mist het de uitzondering voor december. Wat is de waarschijnlijkste oorzaak?',
-      a: ['Het model is te klein om een uitzondering op een regel te begrijpen.', 'Het systeem zocht op letterlijke woorden, en «vrij» staat niet in de regel.', 'De uitzondering stond los van de zinnen die zeiden waar ze over ging.'], c: 2,
+      a: ['Het model is te klein om een uitzondering op een regel te begrijpen.', 'Het systeem zocht op letterlijke woorden, en «vrij» staat niet in de regel.', 'Door het knippen raakte de uitzondering los van de zinnen eromheen, zodat niet meer te zien was waar ze over ging.'], c: 2,
       why: 'Precies. Een los zinnetje als «In december ligt dat anders» zegt niet meer waarop het slaat. Knippen op alinea’s of kopjes houdt een regel en zijn uitzondering bij elkaar.' }
   ],
   'agents': [
