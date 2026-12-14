@@ -57,7 +57,7 @@
     <div class="hero-tekst">
       <p class="kicker">Zestien hoofdstukken · geen voorkennis nodig</p>
       <h1>AI is een machine met <em>knoppen</em> die zichzelf afstelt.</h1>
-      <p class="lede">Dat ene idee bouw je hier stap voor stap op. Van één knop en één lijn tot de miljarden knoppen in ChatGPT en Claude, en wat RAG en agents daar bovenop doen.</p>
+      <p class="lede">Dat ene idee bouw je hier stap voor stap op. Van één knop en één lijn tot de miljarden knoppen in ChatGPT en Claude, en wat RAG en agents daarbovenop doen.</p>
       <div class="row"><a class="btn primair" href="#regels-of-leren" id="start-knop">Begin bij hoofdstuk 1</a></div>
     </div>
     <div class="hero-viz">
@@ -96,7 +96,7 @@
   <p>Draai het om. Geef de computer geen regels, maar <span class="mark">voorbeelden met het goede antwoord erbij</span>: duizend mails waarvan je weet of ze spam zijn. Laat de computer vervolgens zelf een regel zoeken die bij die voorbeelden past. Dat zoeken noemen we <b>leren</b>, en het vakgebied heet <b>machine learning</b>.</p>
   <figure class="lab" style="box-shadow:none">
     <div class="lab-body">
-      <svg class="diagram breed alleen-breed" viewBox="0 0 640 282" role="img" aria-label="Twee schema's. Gewone software: regels en gegevens gaan de computer in, antwoorden komen eruit. Machine learning: voorbeelden en de goede antwoorden gaan erin, en de regels, het model, komen eruit.">
+      <svg class="diagram breed alleen-breed" viewBox="0 0 640 282" role="img" aria-label="Twee schema’s. Gewone software: regels en gegevens gaan de computer in, antwoorden komen eruit. Machine learning: voorbeelden en de goede antwoorden gaan erin, en de regels, het model, komen eruit.">
         <defs><marker id="pijl-rl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-ink"/></marker></defs>
         <text x="10" y="20" class="big">Gewone software</text>
         <rect x="10" y="34" width="170" height="40" rx="6" class="f-surface s-ink" stroke-width="1.5"/><text x="95" y="59" text-anchor="middle" class="lbl">Regels</text>
@@ -117,7 +117,7 @@
         <rect x="460" y="192" width="170" height="52" rx="6" style="fill:var(--marker)" stroke="var(--ink)" stroke-width="2.5"/>
         <text x="545" y="215" text-anchor="middle" class="lbl" style="font-weight:700;fill:var(--on-marker)">Regels</text><text x="545" y="232" text-anchor="middle" style="fill:var(--on-marker)">het model</text>
         </svg>
-      <svg class="diagram alleen-smal" viewBox="0 0 340 282" role="img" aria-label="Twee schema's. Gewone software: regels en gegevens gaan de computer in, antwoorden komen eruit. Machine learning: voorbeelden en de goede antwoorden gaan erin, en de regels, het model, komen eruit.">
+      <svg class="diagram alleen-smal" viewBox="0 0 340 282" role="img" aria-label="Twee schema’s. Gewone software: regels en gegevens gaan de computer in, antwoorden komen eruit. Machine learning: voorbeelden en de goede antwoorden gaan erin, en de regels, het model, komen eruit.">
         <defs><marker id="pijl-rls" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-ink"/></marker></defs>
         <text x="6" y="20" class="big">Gewone software</text>
         <rect x="6" y="34" width="112" height="40" rx="6" class="f-surface s-ink" stroke-width="1.5"/><text x="62" y="59" text-anchor="middle" class="lbl">Regels</text>
@@ -183,7 +183,7 @@
       <div id="spam-plot"></div>
       <div class="legenda"><span><i class="stip"></i>gewone mail</span><span><i class="stip b"></i>spam</span><span><i class="stip open"></i>met kruis: verkeerd ingedeeld</span></div>
       <div class="cols">
-        <label class="ctl" for="spam-t"><span>Regel: het is spam bij meer dan <output id="spam-t-out">1</output> uitroeptekens</span>
+        <label class="ctl" for="spam-t"><span>Regel: het is spam bij meer dan <output id="spam-t-out">1</output> <span id="spam-t-mv">uitroepteken</span></span>
           <input type="range" id="spam-t" min="0" max="10" step="1" value="1"></label>
         <div class="readout"><span class="groot" id="spam-score">–</span><span>mails goed ingedeeld</span>
           <div class="row"><button class="btn primair" type="button" id="spam-zoek">Laat de computer zoeken</button></div></div>
@@ -292,7 +292,7 @@
   <p>Om te weten hoe goed de knoppen staan, meet je bij elk voorbeeld hoe ver de lijn ernaast zit. Al die missers samen vormen één getal: de <b>foutscore</b>. In het Engels <b>loss</b>, een woord dat je overal zult tegenkomen. <span class="mark">Een lage loss betekent: het model past goed bij de voorbeelden.</span></p>
 
   <aside class="block analogie"><h2>Vergelijk het met</h2>
-    <p>Een mengpaneel in een geluidsstudio. De muziek gaat erin, de schuiven bepalen wat eruit komt. De techniek achter de schuiven is steeds dezelfde; het is de stand van de schuiven die het geluid goed of slecht maakt. Een taalmodel is zo'n paneel met miljarden schuiven.</p></aside>
+    <p>Een mengpaneel in een geluidsstudio. De muziek gaat erin, de schuiven bepalen wat eruit komt. De techniek achter de schuiven is steeds dezelfde; het is de stand van de schuiven die het geluid goed of slecht maakt. Een taalmodel is zo’n paneel met miljarden schuiven.</p></aside>
 
   <figure class="lab">
     <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>Leg zelf de lijn</h2></div>
@@ -319,7 +319,7 @@
     <figcaption>Twaalf verzonnen huizen. De lijn is het model; de twee schuiven zijn de parameters.</figcaption>
   </figure>
 
-  <p>Je hebt net met de hand een model getraind. Met twee knoppen is dat te doen. Maar een model dat foto's herkent heeft miljoenen knoppen, en een taalmodel miljarden. Daarvoor moet het draaien automatisch gaan. Dat is het volgende hoofdstuk.</p>
+  <p>Je hebt net met de hand een model getraind. Met twee knoppen is dat te doen. Maar een model dat foto’s herkent heeft miljoenen knoppen, en een taalmodel miljarden. Daarvoor moet het draaien automatisch gaan. Dat is het volgende hoofdstuk.</p>
 
   <details class="formule"><summary>De formule erachter</summary><div class="f-body">
     <p>De lijn als formule, met <code>x</code> de oppervlakte, <code>w</code> de helling (van <i>weight</i>) en <code>b</code> het startpunt (van <i>bias</i>):</p>
@@ -353,7 +353,7 @@
     <li>Draai elke knop een klein stukje die kant op.</li>
     <li>Herhaal dit duizenden tot miljoenen keren.</li>
   </ol>
-  <p>Hoe groot zo'n stukje is, bepaalt het <b>leertempo</b> (<i>learning rate</i>). Te klein, en het leren duurt eindeloos. Te groot, en je springt over het dal heen.</p>
+  <p>Hoe groot zo’n stukje is, bepaalt het <b>leertempo</b> (<i>learning rate</i>). Te klein, en het leren duurt eindeloos. Te groot, en je springt over het dal heen.</p>
 
   <aside class="block analogie"><h2>Vergelijk het met</h2>
     <p>Je staat op een berg in dichte mist en wilt naar het dal. Je ziet geen meter voor je uit. Wat je wel kunt: met je voet voelen welke kant de grond afloopt, en daar een stap zetten. Doe dat lang genoeg en je komt beneden. Je hebt nooit een kaart gehad.</p></aside>
@@ -405,7 +405,7 @@
     <figcaption>Dezelfde twaalf huizen, nu met beide knoppen vrij. De kaart is echt uitgerekend: voor elke pixel de loss van die stand. Het dal is lang en smal, omdat de twee knoppen elkaar deels kunnen vervangen: een iets steilere lijn met een lager startpunt past bijna net zo goed.</figcaption>
   </figure>
 
-  <p>Het smalle dal is geen toeval van dit voorbeeld. Echte landschappen zitten vol met zulke ravijnen. Daarom gebruiken echte trainers slimmere varianten van gradient descent, die per knop de stapgrootte aanpassen en vaart houden in de goede richting. Het netwerk in hoofdstuk 5 traint met zo'n variant, Adam geheten. Het principe blijft gelijk: voel de helling, zet een stap omlaag.</p>
+  <p>Het smalle dal is geen toeval van dit voorbeeld. Echte landschappen zitten vol met zulke ravijnen. Daarom gebruiken echte trainers slimmere varianten van gradient descent, die per knop de stapgrootte aanpassen en vaart houden in de goede richting. Het netwerk in hoofdstuk 5 traint met zo’n variant, Adam geheten. Het principe blijft gelijk: voel de helling, zet een stap omlaag.</p>
   <p>Bij een echt model gebeurt dit in miljoenen richtingen tegelijk. Dat landschap kun je niet meer tekenen, maar de wiskunde werkt er precies hetzelfde.</p>
   <p>Nog één praktische truc. Om precies te weten welke kant het omlaag gaat, zou je de loss over álle voorbeelden moeten uitrekenen. Bij miljoenen voorbeelden duurt dat veel te lang voor één stapje. Daarom kijkt een trainer telkens naar een klein, willekeurig groepje voorbeelden: een <b>batch</b>. Dat geeft een schatting van die richting. Die is niet perfect, maar goed genoeg om een stap te zetten. Zoals een kok die één lepel soep proeft in plaats van de hele pan.</p>
   <p>Eén ronde waarin elk voorbeeld één keer aan de beurt is geweest, heet een <b>epoch</b>. In het lab hieronder is 480 keer kijken dus twee epochs. Kleine modellen doorlopen dezelfde data vaak tientallen keren; grote taalmodellen zien de meeste tekst maar één of een paar keer.</p>
@@ -491,7 +491,7 @@
     <div class="f">som z = w₁·x₁ + w₂·x₂ + w₃·x₃ + b</div>
     <p>De activatiefunctie in dit lab is de sigmoïde, een S-vormige kromme:</p>
     <div class="f">uitvoer = 1 / (1 + e<sup>−z</sup>)</div>
-    <p>Moderne netwerken gebruiken vaak een nog eenvoudigere activatie, ReLU: alles onder nul wordt nul, de rest blijft wat het is. Het principe is gelijk: zonder zo'n bocht of knik zou een netwerk alleen rechte verbanden kunnen leren.</p>
+    <p>Moderne netwerken gebruiken vaak een nog eenvoudigere activatie, ReLU: alles onder nul wordt nul, de rest blijft wat het is. Het principe is gelijk: zonder zo’n bocht of knik zou een netwerk alleen rechte verbanden kunnen leren.</p>
   </div></details>
 
   <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
@@ -516,7 +516,7 @@
     <li>De <b>verborgen lagen</b> zitten ertussen. Verborgen, omdat je hun uitkomsten normaal niet te zien krijgt.</li>
     <li>De <b>uitvoerlaag</b> geeft het antwoord.</li>
   </ul>
-  <p>Hoe meer lagen, hoe abstracter de patronen. Bij een netwerk dat foto's herkent reageren de eerste lagen op randen en vlekken, de middelste op vormen als ogen en wielen, de laatste op hele objecten. Niemand heeft dat zo geprogrammeerd; het ontstaat tijdens het trainen. Netwerken met veel lagen heten <b>diep</b>, vandaar <i>deep learning</i>.</p>
+  <p>Hoe meer lagen, hoe abstracter de patronen. Bij een netwerk dat foto’s herkent reageren de eerste lagen op randen en vlekken, de middelste op vormen als ogen en wielen, de laatste op hele objecten. Niemand heeft dat zo geprogrammeerd; het ontstaat tijdens het trainen. Netwerken met veel lagen heten <b>diep</b>, vandaar <i>deep learning</i>.</p>
   <figure class="lab" style="box-shadow:none">
     <div class="lab-body">
       <svg class="diagram breed alleen-breed" viewBox="0 0 640 176" role="img" aria-label="Vier stappen van links naar rechts: de invoer is een raster losse pixels, de eerste lagen herkennen randen, de middelste lagen vormen zoals een oog of een oor, de laatste lagen een hele kat.">
@@ -704,7 +704,7 @@
     <p class="lede">Een model dat zijn voorbeelden perfect kent, kan toch waardeloos zijn. Wat telt is hoe het presteert op gevallen die het nooit zag. Dat heet generaliseren.</p></header>
 
   <div class="block probleem"><h2>Voor welk probleem is dit de oplossing?</h2>
-    <p>Trainen maakt de loss op de voorbeelden steeds kleiner. Het lijkt logisch om daarmee door te gaan tot hij nul is. Maar een model met genoeg knoppen kan elke lijst voorbeelden gewoon <i>onthouden</i>, inclusief toevalligheden en meetfouten. Zo'n model scoort perfect op wat het kent en slaat de plank mis bij alles wat nieuw is. En voor nieuwe gevallen had je het juist nodig.</p></div>
+    <p>Trainen maakt de loss op de voorbeelden steeds kleiner. Het lijkt logisch om daarmee door te gaan tot hij nul is. Maar een model met genoeg knoppen kan elke lijst voorbeelden gewoon <i>onthouden</i>, inclusief toevalligheden en meetfouten. Zo’n model scoort perfect op wat het kent en slaat de plank mis bij alles wat nieuw is. En voor nieuwe gevallen had je het juist nodig.</p></div>
 
   <h2>Het idee</h2>
   <p>Houd een deel van je voorbeelden achter. Heb je 100 huizen, laat het model dan leren van 80 en test het op de andere 20. Het model traint op de <b>trainingsdata</b> en krijgt de <b>testdata</b> nooit te zien. Na afloop meet je de fout op die testdata. <span class="mark">Alleen dat cijfer zegt iets over de echte wereld.</span> Maar let op: kies je met de testdata welk model het beste is, dan heb je ze eigenlijk al gebruikt. Daarom houden ontwikkelaars vaak nog een aparte stapel achter om mee te kiezen, de <b>validatiedata</b>, en meten ze pas helemaal aan het eind op de testdata.</p>
@@ -893,7 +893,7 @@
     <p>Per letter werken kan altijd, maar dan wordt elke tekst heel lang en moet het model uit losse letters betekenis opbouwen. Dat maakt leren onnodig zwaar.</p></div>
 
   <h2>Het idee</h2>
-  <p>Kies de middenweg: <span class="mark">stukjes van woorden</span>. Veelvoorkomende woorden krijgen een eigen stukje. Zeldzame woorden worden opgebouwd uit kleinere stukjes die het model wel kent. Zo'n stukje heet een <b>token</b>, en elk token heeft een vast nummer in de woordenlijst van het model.</p>
+  <p>Kies de middenweg: <span class="mark">stukjes van woorden</span>. Veelvoorkomende woorden krijgen een eigen stukje. Zeldzame woorden worden opgebouwd uit kleinere stukjes die het model wel kent. Zo’n stukje heet een <b>token</b>, en elk token heeft een vast nummer in de woordenlijst van het model.</p>
   <p>Met enkele tienduizenden tot ruim honderdduizend tokens kun je elke denkbare tekst schrijven, ook woorden die nog niet bestaan. De woordenlijst wordt niet met de hand gemaakt: een algoritme telt in een enorme berg tekst welke lettercombinaties vaak samen voorkomen en maakt daar tokens van.</p>
   <p>Praktisch gevolg: alles bij taalmodellen wordt in tokens gemeten. De lengte van je vraag, het maximum dat een model kan lezen, en de prijs die bedrijven rekenen. Als vuistregel is een token iets korter dan een gemiddeld woord.</p>
   <p>Die vuistregel komt uit het Engels. Tokenizers worden vooral op Engelse tekst getraind, dus Nederlandse woorden vallen vaker in meer stukjes uiteen. Dezelfde tekst kost in het Nederlands daardoor meestal meer tokens dan in het Engels: hij neemt een groter deel in van wat het model in één keer kan lezen (hoofdstuk 13) en is duurder.</p>
@@ -941,7 +941,7 @@
   </figure>
 
   <h2>En plaatjes?</h2>
-  <p>Veel chatbots kunnen ook foto's lezen. Ook dat begint met knippen. Een plaatje wordt verdeeld in een raster van kleine vierkantjes, bijvoorbeeld van 16 bij 16 pixels. Elk vierkantje wordt een token met een eigen lijst getallen, net als een woorddeel. Daarna verwerkt het model beeldtokens en teksttokens samen, als één rij. Zo kan het een vraag over een foto beantwoorden.</p>
+  <p>Veel chatbots kunnen ook foto’s lezen. Ook dat begint met knippen. Een plaatje wordt verdeeld in een raster van kleine vierkantjes, bijvoorbeeld van 16 bij 16 pixels. Elk vierkantje wordt een token met een eigen lijst getallen, net als een woorddeel. Daarna verwerkt het model beeldtokens en teksttokens samen, als één rij. Zo kan het een vraag over een foto beantwoorden.</p>
   <figure class="lab" style="box-shadow:none">
     <div class="lab-body">
       <svg class="diagram breed alleen-breed" viewBox="0 0 640 126" role="img" aria-label="Een foto van een landschap met lucht, zon en gras wordt in een raster van 4 bij 4 vierkantjes geknipt. De vierkantjes gaan rij voor rij als beeldtokens achter elkaar, gevolgd door de teksttokens van de vraag: wat zie je?">
@@ -1041,7 +1041,7 @@
     <p>Stel dat kat nummer 4.107 is en poes nummer 31.850. Die nummers zijn volgnummers, net als huisnummers. Voor het model liggen kat en poes even ver uit elkaar als kat en belastingaangifte. Alles wat het over katten leert, zou het voor poezen helemaal opnieuw moeten leren. Je hebt een manier nodig om vast te leggen <i>dat woorden op elkaar lijken</i>, en waarin.</p></div>
 
   <h2>Het idee</h2>
-  <p>Geef elk token geen enkel nummer, maar <span class="mark">een lijstje getallen dat werkt als coördinaten</span>. Net zoals twee getallen een plek op een landkaart aanwijzen. Zo'n lijstje heet een <b>embedding</b> of <b>vector</b>. Woorden die in vergelijkbare zinnen voorkomen, krijgen coördinaten dicht bij elkaar.</p>
+  <p>Geef elk token geen enkel nummer, maar <span class="mark">een lijstje getallen dat werkt als coördinaten</span>. Net zoals twee getallen een plek op een landkaart aanwijzen. Zo’n lijstje heet een <b>embedding</b> of <b>vector</b>. Woorden die in vergelijkbare zinnen voorkomen, krijgen coördinaten dicht bij elkaar.</p>
   <figure class="lab" style="box-shadow:none">
     <div class="lab-body">
       <svg class="diagram breed alleen-breed" viewBox="0 0 640 192" role="img" aria-label="Links: als volgnummer op één lijn staat kat op 4.107, belasting op 18.000 en poes op 31.850, zodat kat dichter bij belasting ligt dan bij poes. Rechts: als embedding met twee coördinaten liggen kat en poes vlak naast elkaar, hond iets verder, en belasting ver weg in een andere hoek.">
@@ -1514,7 +1514,7 @@
     <figcaption>Een geschetst voorbeeld: in een echt model zijn vraag, sleutel en waarde lijsten getallen, en kijkt «moe» naar alle eerdere woorden tegelijk. Alleen drie van de eerdere woorden staan erin, en de percentages zijn verzonnen om het idee te laten zien.</figcaption>
   </figure>
 
-  <p><b>Meerdere koppen tegelijk.</b> Eén ronde geeft elk woord maar één verdeling van aandacht. Daarom doet een transformer het in elke laag een aantal keren naast elkaar, telkens met eigen vragen, sleutels en waarden. Zo'n parallelle ronde heet een <b>attention-kop</b> (Engels: <i>head</i>). De ene kop leert bijvoorbeeld uitzoeken waar «het» naar verwijst, een andere wie wat doet, een derde let gewoon op het woord ervoor. Niemand deelt die taken uit; ze ontstaan tijdens het trainen. Daarna worden de uitkomsten van alle koppen samengevoegd tot één nieuwe embedding. Op de borrel loop je dan niet met één vraag rond: je stuurt een paar collega's op pad, elk met een eigen vraag, en daarna leggen jullie samen wat jullie hoorden. Grote modellen hebben tientallen koppen per laag.</p>
+  <p><b>Meerdere koppen tegelijk.</b> Eén ronde geeft elk woord maar één verdeling van aandacht. Daarom doet een transformer het in elke laag een aantal keren naast elkaar, telkens met eigen vragen, sleutels en waarden. Zo’n parallelle ronde heet een <b>attention-kop</b> (Engels: <i>head</i>). De ene kop leert bijvoorbeeld uitzoeken waar «het» naar verwijst, een andere wie wat doet, een derde let gewoon op het woord ervoor. Niemand deelt die taken uit; ze ontstaan tijdens het trainen. Daarna worden de uitkomsten van alle koppen samengevoegd tot één nieuwe embedding. Op de borrel loop je dan niet met één vraag rond: je stuurt een paar collega’s op pad, elk met een eigen vraag, en daarna leggen jullie samen wat jullie hoorden. Grote modellen hebben tientallen koppen per laag.</p>
   <figure class="lab" style="box-shadow:none">
     <div class="lab-body">
       <svg class="diagram breed alleen-breed" viewBox="0 0 640 190" role="img" aria-label="De zin: het paard stopte, want het was moe. Twee attention-koppen kijken naar dezelfde zin en letten op iets anders. Kop 1, boven, zoekt waar woorden naar verwijzen: het tweede «het» kijkt naar «paard». Kop 2, onder, zoekt wie wat doet of is: «stopte» kijkt naar «paard» en «moe» kijkt naar «het».">
@@ -1995,7 +1995,7 @@
     </div>
     <p class="opdracht"><b>Opdracht.</b> De vraag over vrije dagen vindt het fragment over vakantie, al staat het woord «vrij» er nergens in. Zet het zoeken op letterlijke woorden: wat vindt het nu? Probeer ook koorts en de treinreis in beide standen. Stel tot slot de vraag over thuiswerken, waar het handboek niets over zegt. Wat hoort een goed systeem dan te doen?</p>
     <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Op letterlijke woorden vindt de vraag over vrije dagen het vakantiefragment niet, want «vrij» staat er niet in. Op betekenis wel. Bij thuiswerken past geen enkel fragment goed. Een goed systeem zegt dan eerlijk dat het handboek daar niets over zegt, in plaats van een antwoord te verzinnen.</p></details>
-    <figcaption>Het handboek van de verzonnen bakkerij De Korenaar. Beide manieren van zoeken rekenen hier echt. Op betekenis: elke tekst krijgt een embedding van 8 getallen, één per thema, en de score is hoe dicht de embeddings van vraag en fragment bij elkaar liggen (de cosinusgelijkenis uit hoofdstuk 9). Die 8 thema's zijn met de hand gekozen; een echt embeddingmodel leert er honderden zelf. Op woorden: overeenkomende woorden tellen, zeldzame zwaarder.</figcaption>
+    <figcaption>Het handboek van de verzonnen bakkerij De Korenaar. Beide manieren van zoeken rekenen hier echt. Op betekenis: elke tekst krijgt een embedding van 8 getallen, één per thema, en de score is hoe dicht de embeddings van vraag en fragment bij elkaar liggen (de cosinusgelijkenis uit hoofdstuk 9). Die 8 thema’s zijn met de hand gekozen; een echt embeddingmodel leert er honderden zelf. Op woorden: overeenkomende woorden tellen, zeldzame zwaarder.</figcaption>
   </figure>
 
   <aside class="block echt"><h2>Probeer het bij een echte chatbot</h2>
@@ -2019,24 +2019,24 @@
     <p>Een model is een tekstvoorspeller. Het kan niet op internet kijken, geen bestand openen en geen mail versturen. Zelfs rekenen doet het op gevoel: het voorspelt hoe de uitkomst van een som er waarschijnlijk uitziet, wat bij grote getallen misgaat. En het krijgt één kans: het schrijft een antwoord en is klaar, zonder te kunnen controleren of het klopt.</p></div>
 
   <h2>Het idee</h2>
-  <p>Vertel het model in de prompt welk gereedschap er beschikbaar is: een zoekfunctie, een rekenmachine, toegang tot een agenda. Elk stuk gereedschap heet een <b>tool</b>. Het model kan zo'n tool niet zelf uitvoeren, maar het kan wel <span class="mark">opschrijven dat het hem wil gebruiken</span>, in een afgesproken vorm. De software eromheen herkent dat, voert de tool echt uit en plakt het resultaat terug in de context. Het model leest verder en besluit wat de volgende stap is.</p>
+  <p>Vertel het model in de prompt welk gereedschap er beschikbaar is: een zoekfunctie, een rekenmachine, toegang tot een agenda. Elk stuk gereedschap heet een <b>tool</b>. Het model kan zo’n tool niet zelf uitvoeren, maar het kan wel <span class="mark">opschrijven dat het hem wil gebruiken</span>, in een afgesproken vorm. De software eromheen herkent dat, voert de tool echt uit en plakt het resultaat terug in de context. Het model leest verder en besluit wat de volgende stap is.</p>
   <p>Het model schrijft bijvoorbeeld: «rekenmachine: 1.249 × 37». De software ziet dat, rekent het echt uit en zet «46.213» terug in de context. Daarna leest het model verder alsof het die uitkomst zelf had opgezocht.</p>
 <figure class="lab" style="box-shadow:none">
 <div class="lab-body">
-      <svg class="diagram breed alleen-breed" viewBox="0 0 640 250" role="img" aria-label="Twee banen. Boven het model, onder de software. Stap 1: het model schrijft een tool-verzoek: rekenmachine: 1.249 maal 37. Stap 2: de software herkent dat verzoek. Stap 3: de software rekent het echt uit en zet 46.213 terug in de context. Stap 4: het model leest dat resultaat en schrijft het antwoord.">
+      <svg class="diagram breed alleen-breed" viewBox="0 0 640 250" role="img" aria-label="Twee banen. Boven het model, onder de software. Stap 1: het model schrijft een toolverzoek: rekenmachine: 1.249 maal 37. Stap 2: de software herkent dat verzoek. Stap 3: de software rekent het echt uit en zet 46.213 terug in de context. Stap 4: het model leest dat resultaat en schrijft het antwoord.">
       <defs><marker id="tl-pijl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-ink"/></marker></defs>
       <rect x="0" y="4" width="640" height="104" rx="10" style="fill:var(--accent-soft)"/>
       <rect x="0" y="134" width="640" height="104" rx="10" style="fill:var(--surface);stroke:var(--line)"/>
       <text x="12" y="24" class="axl">MODEL: schrijft alleen tekst</text>
       <text x="12" y="154" class="axl">SOFTWARE: voert echt uit</text>
       <rect x="14" y="34" width="140" height="66" rx="8" class="s-ink" stroke-width="1.2" style="fill:var(--surface)"/>
-      <text x="84" y="54" text-anchor="middle" class="lbl" style="font-weight:700">1 · Tool-verzoek</text>
+      <text x="84" y="54" text-anchor="middle" class="lbl" style="font-weight:700">1 · Toolverzoek</text>
       <text x="84" y="74" text-anchor="middle" style="font-family:var(--mono, monospace)">rekenmachine:</text>
       <text x="84" y="90" text-anchor="middle">1.249 × 37</text>
       <rect x="170" y="164" width="140" height="66" rx="8" class="s-ink" stroke-width="1.2" style="fill:var(--paper)"/>
       <text x="240" y="184" text-anchor="middle" class="lbl" style="font-weight:700">2 · Herkent</text>
       <text x="240" y="204" text-anchor="middle">«dat is een</text>
-      <text x="240" y="220" text-anchor="middle">tool-aanroep»</text>
+      <text x="240" y="220" text-anchor="middle">toolaanroep»</text>
       <rect x="326" y="164" width="140" height="66" rx="8" class="s-ink" stroke-width="1.2" style="fill:var(--good-soft)"/>
       <text x="396" y="184" text-anchor="middle" class="lbl" style="font-weight:700">3 · Rekent uit</text>
       <text x="396" y="204" text-anchor="middle">1.249 × 37</text>
@@ -2050,7 +2050,7 @@
       <path d="M466 197 C506 197 472 100 480 70" class="s-ink f-none" stroke-width="1.6" marker-end="url(#tl-pijl)"/>
       <text x="524" y="168" class="lbl" style="fill:var(--good)">46.213 terug</text><text x="524" y="184" class="lbl" style="fill:var(--good)">in de context</text>
       </svg>
-      <svg class="diagram alleen-smal" viewBox="0 0 340 404" role="img" aria-label="Twee banen. Boven het model, onder de software. Stap 1: het model schrijft een tool-verzoek: rekenmachine: 1.249 maal 37. Stap 2: de software herkent dat verzoek. Stap 3: de software rekent het echt uit en zet 46.213 terug in de context. Stap 4: het model leest dat resultaat en schrijft het antwoord.">
+      <svg class="diagram alleen-smal" viewBox="0 0 340 404" role="img" aria-label="Twee banen. Boven het model, onder de software. Stap 1: het model schrijft een toolverzoek: rekenmachine: 1.249 maal 37. Stap 2: de software herkent dat verzoek. Stap 3: de software rekent het echt uit en zet 46.213 terug in de context. Stap 4: het model leest dat resultaat en schrijft het antwoord.">
       <defs><marker id="tl-pijl-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-ink"/></marker></defs>
       <rect x="0" y="4" width="166" height="396" rx="10" style="fill:var(--accent-soft)"/>
       <rect x="174" y="4" width="166" height="396" rx="10" style="fill:var(--surface);stroke:var(--line)"/>
@@ -2059,13 +2059,13 @@
       <text x="83" y="40" text-anchor="middle" class="axl">schrijft tekst</text>
       <text x="257" y="40" text-anchor="middle" class="axl">voert uit</text>
       <rect x="10" y="54" width="146" height="66" rx="8" class="s-ink" stroke-width="1.2" style="fill:var(--surface)"/>
-      <text x="83" y="74" text-anchor="middle" class="lbl" style="font-weight:700">1 · Tool-verzoek</text>
+      <text x="83" y="74" text-anchor="middle" class="lbl" style="font-weight:700">1 · Toolverzoek</text>
       <text x="83" y="94" text-anchor="middle" style="font-family:var(--mono, monospace)">rekenmachine:</text>
       <text x="83" y="110" text-anchor="middle">1.249 × 37</text>
       <rect x="184" y="134" width="146" height="66" rx="8" class="s-ink" stroke-width="1.2" style="fill:var(--paper)"/>
       <text x="257" y="154" text-anchor="middle" class="lbl" style="font-weight:700">2 · Herkent</text>
       <text x="257" y="174" text-anchor="middle">«dat is een</text>
-      <text x="257" y="190" text-anchor="middle">tool-aanroep»</text>
+      <text x="257" y="190" text-anchor="middle">toolaanroep»</text>
       <rect x="184" y="222" width="146" height="66" rx="8" class="s-ink" stroke-width="1.2" style="fill:var(--good-soft)"/>
       <text x="257" y="242" text-anchor="middle" class="lbl" style="font-weight:700">3 · Rekent uit</text>
       <text x="257" y="262" text-anchor="middle">1.249 × 37</text>
@@ -2115,13 +2115,13 @@
     </div>
     <p class="opdracht"><b>Opdracht.</b> Loop de stappen door. Let op wie wat doet: het model schrijft alleen tekst (denken en een tool aanvragen); de software voert de tool uit en geeft het resultaat terug. Kies daarna <i>Afspraak plannen</i>. Wat doet de agent als een tool een fout teruggeeft? En waarom vraagt hij toestemming vóórdat hij de uitnodiging verstuurt?</p>
     <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Het model schrijft alleen tekst; de software voert de tools uit en geeft het resultaat terug. Bij een fout leest de agent de foutmelding als nieuwe informatie, past zijn plan aan en vraagt jou wat hij nodig heeft. Toestemming vraagt hij omdat een uitnodiging versturen iets in de echte wereld doet dat je niet ongedaan kunt maken.</p></details>
-    <figcaption>Nagespeelde voorbeelden met verzonnen prijzen en agenda's. Het hele logboek hieronder is de context van het model: bij elke stap leest het alles opnieuw, precies zoals in hoofdstuk 13.</figcaption>
+    <figcaption>Nagespeelde voorbeelden met verzonnen prijzen en agenda’s. Het hele logboek hieronder is de context van het model: bij elke stap leest het alles opnieuw, precies zoals in hoofdstuk 13.</figcaption>
   </figure>
 
   <aside class="block echt"><h2>Probeer het bij een echte chatbot</h2>
     <p>Laat een chatbot een lastige som maken.</p>
     <div class="echt-vraag"><p>Wat is 48.271 × 9.316? Gebruik een rekentool of code als je die hebt.</p></div>
-    <p>Het goede antwoord is 449.692.636. Veel chatbots laten zien dat ze code draaien. Dat is een tool-aanroep: het model schrijft de opdracht, de software voert hem uit en het resultaat komt terug in de context. Zonder tool zit een model er bij zulke getallen vaak een beetje naast.</p></aside>
+    <p>Het goede antwoord is 449.692.636. Veel chatbots laten zien dat ze code draaien. Dat is een toolaanroep: het model schrijft de opdracht, de software voert hem uit en het resultaat komt terug in de context. Zonder tool zit een model er bij zulke getallen vaak een beetje naast.</p></aside>
 
   <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
     <li>Een tool is een functie die het model mag aanvragen. De omringende software voert hem uit.</li>
@@ -2146,8 +2146,8 @@
           <rect x="10" y="8" width="620" height="126" rx="8" class="f-surface"/>
         </g>
         <text x="26" y="308" class="big">Deel 1 · Het fundament</text><text x="26" y="326">hoe een machine leert</text>
-        <text x="26" y="170" class="big">Deel 2 · Het taalmodel</text><text x="26" y="188">een heel groot netwerk dat tekst voorspelt</text>
-        <text x="26" y="32" class="big">Deel 3 · Eromheen bouwen</text><text x="26" y="50">het model blijft gelijk, de invoer en de lus veranderen</text>
+        <text x="26" y="170" class="big">Deel 2 · Taalmodellen</text><text x="26" y="188">een heel groot netwerk dat tekst voorspelt</text>
+        <text x="26" y="32" class="big">Deel 3 · Erbovenop bouwen</text><text x="26" y="50">het model blijft gelijk, de invoer en de lus veranderen</text>
         <g class="s-ink" stroke-width="1.2" style="fill:var(--accent-soft)">
           <rect x="26" y="340" width="134" height="54" rx="5"/><rect x="172" y="340" width="134" height="54" rx="5"/><rect x="318" y="340" width="134" height="54" rx="5"/><rect x="464" y="340" width="150" height="54" rx="5"/>
           <rect x="26" y="202" width="134" height="54" rx="5"/><rect x="172" y="202" width="134" height="54" rx="5"/><rect x="318" y="202" width="134" height="54" rx="5"/><rect x="464" y="202" width="150" height="54" rx="5"/>
@@ -2168,8 +2168,8 @@
         </g>
       </svg>
       <svg class="diagram alleen-smal" viewBox="0 0 360 558" role="img" aria-label="Gestapeld overzicht in drie lagen. Onderaan het fundament: parameters, loss, gradient descent, neuronen, netwerken, backpropagation. Daarboven het taalmodel: tokens, embeddings, attention, voorspellen van het volgende token, voortraining en fine-tuning. Bovenaan wat eromheen gebouwd wordt: context en prompt, RAG, tools en agents.">
-        <rect x="6" y="6" width="348" height="174" rx="8" class="f-surface s-ink" stroke-width="1.5"/><text x="20" y="30" class="big">Deel 3 · Eromheen bouwen</text><text x="20" y="48">zelfde model, andere invoer en een lus</text><rect x="14" y="62" width="164" height="50" rx="5" class="s-ink" stroke-width="1.2" style="fill:var(--accent-soft)"/><text x="96" y="83" text-anchor="middle" class="lbl">Context en prompt</text><text x="96" y="100" text-anchor="middle">wat het model leest</text><rect x="182" y="62" width="164" height="50" rx="5" class="s-ink" stroke-width="1.2" style="fill:var(--accent-soft)"/><text x="264" y="83" text-anchor="middle" class="lbl">RAG</text><text x="264" y="100" text-anchor="middle">eerst opzoeken</text><rect x="14" y="120" width="332" height="50" rx="5" class="s-ink" stroke-width="1.2" style="fill:var(--accent-soft)"/><text x="180" y="141" text-anchor="middle" class="lbl">Tools en agents</text><text x="180" y="158" text-anchor="middle">denken, doen, kijken</text>
-        <rect x="6" y="192" width="348" height="174" rx="8" class="f-surface s-ink" stroke-width="1.5"/><text x="20" y="216" class="big">Deel 2 · Het taalmodel</text><text x="20" y="234">een heel groot netwerk dat tekst voorspelt</text><rect x="14" y="248" width="164" height="50" rx="5" class="s-ink" stroke-width="1.2" style="fill:var(--accent-soft)"/><text x="96" y="269" text-anchor="middle" class="lbl">Tokens</text><text x="96" y="286" text-anchor="middle">tekst wordt nummers</text><rect x="182" y="248" width="164" height="50" rx="5" class="s-ink" stroke-width="1.2" style="fill:var(--accent-soft)"/><text x="264" y="269" text-anchor="middle" class="lbl">Embeddings</text><text x="264" y="286" text-anchor="middle">betekenis als plek</text><rect x="14" y="306" width="164" height="50" rx="5" class="s-ink" stroke-width="1.2" style="fill:var(--accent-soft)"/><text x="96" y="327" text-anchor="middle" class="lbl">Attention</text><text x="96" y="344" text-anchor="middle">woorden zien elkaar</text><rect x="182" y="306" width="164" height="50" rx="5" class="s-ink" stroke-width="1.2" style="fill:var(--accent-soft)"/><text x="264" y="327" text-anchor="middle" class="lbl">Volgend token</text><text x="264" y="344" text-anchor="middle">trainen en afstemmen</text>
+        <rect x="6" y="6" width="348" height="174" rx="8" class="f-surface s-ink" stroke-width="1.5"/><text x="20" y="30" class="big">Deel 3 · Erbovenop bouwen</text><text x="20" y="48">zelfde model, andere invoer en een lus</text><rect x="14" y="62" width="164" height="50" rx="5" class="s-ink" stroke-width="1.2" style="fill:var(--accent-soft)"/><text x="96" y="83" text-anchor="middle" class="lbl">Context en prompt</text><text x="96" y="100" text-anchor="middle">wat het model leest</text><rect x="182" y="62" width="164" height="50" rx="5" class="s-ink" stroke-width="1.2" style="fill:var(--accent-soft)"/><text x="264" y="83" text-anchor="middle" class="lbl">RAG</text><text x="264" y="100" text-anchor="middle">eerst opzoeken</text><rect x="14" y="120" width="332" height="50" rx="5" class="s-ink" stroke-width="1.2" style="fill:var(--accent-soft)"/><text x="180" y="141" text-anchor="middle" class="lbl">Tools en agents</text><text x="180" y="158" text-anchor="middle">denken, doen, kijken</text>
+        <rect x="6" y="192" width="348" height="174" rx="8" class="f-surface s-ink" stroke-width="1.5"/><text x="20" y="216" class="big">Deel 2 · Taalmodellen</text><text x="20" y="234">een heel groot netwerk dat tekst voorspelt</text><rect x="14" y="248" width="164" height="50" rx="5" class="s-ink" stroke-width="1.2" style="fill:var(--accent-soft)"/><text x="96" y="269" text-anchor="middle" class="lbl">Tokens</text><text x="96" y="286" text-anchor="middle">tekst wordt nummers</text><rect x="182" y="248" width="164" height="50" rx="5" class="s-ink" stroke-width="1.2" style="fill:var(--accent-soft)"/><text x="264" y="269" text-anchor="middle" class="lbl">Embeddings</text><text x="264" y="286" text-anchor="middle">betekenis als plek</text><rect x="14" y="306" width="164" height="50" rx="5" class="s-ink" stroke-width="1.2" style="fill:var(--accent-soft)"/><text x="96" y="327" text-anchor="middle" class="lbl">Attention</text><text x="96" y="344" text-anchor="middle">woorden zien elkaar</text><rect x="182" y="306" width="164" height="50" rx="5" class="s-ink" stroke-width="1.2" style="fill:var(--accent-soft)"/><text x="264" y="327" text-anchor="middle" class="lbl">Volgend token</text><text x="264" y="344" text-anchor="middle">trainen en afstemmen</text>
         <rect x="6" y="378" width="348" height="174" rx="8" class="f-surface s-ink" stroke-width="1.5"/><text x="20" y="402" class="big">Deel 1 · Het fundament</text><text x="20" y="420">hoe een machine leert</text><rect x="14" y="434" width="164" height="50" rx="5" class="s-ink" stroke-width="1.2" style="fill:var(--accent-soft)"/><text x="96" y="455" text-anchor="middle" class="lbl">Parameters en loss</text><text x="96" y="472" text-anchor="middle">model met knoppen</text><rect x="182" y="434" width="164" height="50" rx="5" class="s-ink" stroke-width="1.2" style="fill:var(--accent-soft)"/><text x="264" y="455" text-anchor="middle" class="lbl">Gradient descent</text><text x="264" y="472" text-anchor="middle">stapjes omlaag</text><rect x="14" y="492" width="164" height="50" rx="5" class="s-ink" stroke-width="1.2" style="fill:var(--accent-soft)"/><text x="96" y="513" text-anchor="middle" class="lbl">Neuronen in lagen</text><text x="96" y="530" text-anchor="middle">het netwerk</text><rect x="182" y="492" width="164" height="50" rx="5" class="s-ink" stroke-width="1.2" style="fill:var(--accent-soft)"/><text x="264" y="513" text-anchor="middle" class="lbl">Backpropagation</text><text x="264" y="530" text-anchor="middle">schuld terugsturen</text>
       </svg>
     </div>
@@ -2187,7 +2187,7 @@
     <li>Een model is een rekenrecept met instelbare getallen, de parameters.</li>
     <li>Trainen is die getallen stap voor stap bijstellen zodat de fout op voorbeelden kleiner wordt; backpropagation rekent uit welke kant elk getal op moet.</li>
     <li>Een neuraal netwerk is een stapel lagen van simpele rekeneenheden die samen ingewikkelde patronen kunnen leren.</li>
-    <li>Een taalmodel is zo'n netwerk dat tekst als tokens leest, ze een betekenisplek geeft, ze via attention naar elkaar laat kijken en het volgende token voorspelt.</li>
+    <li>Een taalmodel is zo’n netwerk dat tekst als tokens leest, ze een betekenisplek geeft, ze via attention naar elkaar laat kijken en het volgende token voorspelt.</li>
     <li>Na de training verandert het model niet meer; alles wat het over jouw situatie weet, staat in de context.</li>
     <li>RAG en agents zijn manieren om de juiste informatie in die context te krijgen en het model in stappen te laten werken.</li>
   </ol>

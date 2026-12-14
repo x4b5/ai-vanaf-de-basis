@@ -104,6 +104,7 @@
       const t = +slider.value, sc = score(t), xd = sx(t + 0.5);
       gezien[t] = true;
       $('#spam-t-out').textContent = t;
+      $('#spam-t-mv').textContent = t === 1 ? 'uitroepteken' : 'uitroeptekens';
       $('#spam-score').textContent = sc + ' van 20';
       drempel.setAttribute('x1', xd); drempel.setAttribute('x2', xd);
       zone.setAttribute('x', xd); zone.setAttribute('width', Math.max(0, x1 + 22 - xd));
@@ -738,7 +739,7 @@
       'Het netwerk begint met willekeurige gewichten. We stoppen er één voorbeeld in: invoer 1 en 0,5. Het gewenste antwoord is 1.',
       'Vooruit: elk neuron weegt zijn invoeren, telt op en geeft een waarde door. De waarden stromen van links naar rechts tot er een uitvoer is.',
       'Fout meten: de uitvoer wordt vergeleken met het gewenste antwoord. Het verschil is de fout die verdeeld moet worden.',
-      'Terug: de fout reist van rechts naar links. Elke verbinding krijgt schuld naar rato van haar bijdrage. Dikke roze lijnen dragen de meeste schuld. De twee verbindingen naar de uitvoer krijgen het meest; die zitten er het dichtst op.',
+      'Terug: de fout reist van rechts naar links. Elke verbinding krijgt schuld naar rato van haar bijdrage. Dikke rode lijnen dragen de meeste schuld. De twee verbindingen naar de uitvoer krijgen het meest; die werken er rechtstreeks op.',
       'Bijstellen: elk gewicht schuift een stukje in de richting die de fout verkleint. Gewichten met veel schuld veranderen het meest. De waarden in de bolletjes zijn opnieuw uitgerekend: de uitvoer is al iets naar 1 opgeschoven.'
     ];
     const KNOP = ['Stap 1: vooruit rekenen', 'Stap 2: fout meten', 'Stap 3: schuld terugsturen', 'Stap 4: gewichten bijstellen', 'Volgende ronde: weer vooruit'];
