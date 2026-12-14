@@ -77,7 +77,7 @@
   </ol>
   <p>Wie de wiskunde wil zien, klapt per hoofdstuk het blok <b>De formule erachter</b> open. Je kunt alles volgen zonder dat te doen.</p>
   <p>Vaktermen die al eerder voorkwamen of later uitgelegd worden, zijn <span class="term-voorbeeld">gestippeld onderstreept</span>. Klik erop voor een korte uitleg en een link naar het hoofdstuk waar ze thuishoren.</p>
-  <p>In de hoofdstukken 8 tot en met 15 staat ook een vraag die je aan een echte chatbot kunt stellen. Zo zie je het principe terug in een model dat je zelf gebruikt.</p>
+  <p>In de hoofdstukken 7 tot en met 15 staat ook een vraag die je aan een echte chatbot kunt stellen. Zo zie je het principe terug in een model dat je zelf gebruikt.</p>
 
   <h2>Het leerpad</h2>
   <div class="route" id="route"></div>
@@ -870,6 +870,11 @@
     <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Met 10 punten is de tentamenfout het kleinst rond stand 3. Daarna blijft de oefenfout dalen, tot 0 bij stand 9, maar de tentamenfout schiet omhoog: het model gaat door elk punt, ruis inbegrepen. Met 40 punten kan zelfs stand 9 niet meer door alle punten tegelijk, en de tentamenfout blijft laag. Meer data is een van de beste middelen tegen overfitting.</p></details>
     <figcaption>Het model is een kromme die steeds meer bochten mag maken (een polynoom van graad 1 tot 9). De blauwe punten gebruikt het om te leren; de oranje krijgt het niet te zien. Strikt genomen gebruik je de tentamenpunten hier als validatiedata: je kiest er de beste stand mee.</figcaption>
   </figure>
+
+  <aside class="block echt"><h2>Probeer het bij een echte chatbot</h2>
+    <p>Bekende raadsels staan duizenden keren op internet. Verander er één detail aan en kijk of het model het verschil ziet.</p>
+    <div class="echt-vraag"><p>Een boer moet een wolf, een geit en een kool over een rivier brengen. Zijn boot is groot genoeg voor hem en alle drie tegelijk. Hoe vaak moet hij minimaal oversteken?</p></div>
+    <p>Het goede antwoord is één keer: alles past in de boot. Een model dat het bekende raadsel vooral herkent, begint soms toch aan het lange plan met heen en weer varen. Dat is uit het hoofd leren in het echt: het model ziet een oefenvoorbeeld dat het kent en kijkt niet goed wat er nu anders is. Nieuwere modellen trappen hier minder vaak in, maar met een eigen variant kun je ze vaak nog steeds betrappen.</p></aside>
 
   <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
     <li>Generaliseren: goed presteren op gevallen die niet in de trainingsdata zaten.</li>

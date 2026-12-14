@@ -24,7 +24,7 @@ eerder fout had vaker terug laat komen.
 Elk hoofdstuk vraagt je vóór de samenvatting om de kern in je eigen woorden op te schrijven. Wat je schrijft, blijft
 bewaard in je browser en komt terug in het spiekbriefje.
 
-De hoofdstukken 8 tot en met 15 sluiten af met een vraag die je aan een echte chatbot kunt stellen,
+De hoofdstukken 7 tot en met 15 sluiten af met een vraag die je aan een echte chatbot kunt stellen,
 zodat je het principe terugziet in een model dat je zelf gebruikt.
 
 Alle modellen rekenen echt in de browser: er wordt niets naar een server gestuurd.
