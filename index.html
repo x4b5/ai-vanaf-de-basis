@@ -70,7 +70,7 @@
   <ol class="recept">
     <li><span class="stap">stap 1</span><b>Het probleem</b>Voor welk probleem is dit de oplossing? Wat ging er mis zonder?</li>
     <li><span class="stap">stap 2</span><b>Het idee</b>De techniek in gewone taal, zonder formules.</li>
-    <li><span class="stap">stap 3</span><b>De vergelijking</b>Een beeld uit het dagelijks leven om het aan op te hangen.</li>
+    <li><span class="stap">stap 3</span><b>Vergelijking en praktijk</b>Een beeld uit het dagelijks leven om het aan op te hangen, en een getekend voorbeeld met echte getallen.</li>
     <li><span class="stap">stap 4</span><b>Zelf proberen</b>Een werkend model waar je zelf aan de knoppen draait.</li>
     <li><span class="stap">stap 5</span><b>In je eigen woorden</b>Schrijf de kern zelf op en vergelijk. Zo blijft het hangen.</li>
     <li><span class="stap">stap 6</span><b>De toets</b>Een paar vragen. Alles goed? Dan is het hoofdstuk afgerond.</li>
@@ -176,6 +176,83 @@
 
   <aside class="block analogie"><h2>Vergelijk het met</h2>
     <p>Een kind leert het woord hond niet uit een definitie. Je wijst honden aan: die, en die, en die daar ook. Na genoeg voorbeelden herkent het kind een hond die het nooit eerder zag. Niemand heeft de regel uitgelegd; het kind heeft hem zelf gevormd.</p></aside>
+
+  <aside class="block praktijk"><h2>Uit de praktijk</h2>
+    <h3>Een spammer omzeilt een regel, maar geen duizenden voorbeelden</h3>
+    <p>Bijna elke mailbox heeft een spamfilter. Een filter kan werken met regels die een programmeur bedenkt, of kan leren uit voorbeelden. Hieronder zie je waarom regels het tegen spammers verliezen, en wat jouw klik op «Dit is spam» daaraan verandert. De mails zijn verzonnen en het filter is sterk vereenvoudigd.</p>
+    <ol class="strip">
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Een regel die een programmeur met de hand schreef: als het onderwerp «GRATIS» bevat, dan is de mail spam. Een nieuwe mail met als onderwerp «GRATIS iPhone» gaat naar de map spam en is gevangen.">
+        <defs><marker id="pijl-pr-regels-of-leren" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-ink"/></marker></defs>
+        <rect x="14" y="12" width="292" height="66" rx="8" class="f-surface s-ink" stroke-width="1.5"/>
+        <text x="26" y="30">regel van de programmeur</text>
+        <text x="26" y="50" class="lbl"><tspan style="font-weight:600">ALS</tspan> onderwerp bevat «GRATIS»</text>
+        <text x="26" y="68" class="lbl"><tspan style="font-weight:600">DAN</tspan> naar de map spam</text>
+        <rect x="14" y="104" width="166" height="60" rx="8" class="f-surface s-ink" stroke-width="1.5"/>
+        <rect x="24" y="122" width="30" height="22" rx="2" class="f-surface s-ink" stroke-width="1.5"/><path d="M24 122 L39 134 L54 122" class="s-ink f-none" stroke-width="1.5"/>
+        <text x="64" y="131" class="lbl">GRATIS iPhone</text>
+        <text x="64" y="150">nieuwe mail</text>
+        <path d="M184 134 H212" class="s-ink" stroke-width="1.8" marker-end="url(#pijl-pr-regels-of-leren)"/>
+        <rect x="216" y="104" width="90" height="60" rx="8" class="s-loss" stroke-width="1.5" style="fill:var(--loss-soft)"/>
+        <text x="261" y="130" text-anchor="middle" class="big">spam</text>
+        <text x="261" y="150" text-anchor="middle">gevangen</text>
+      </svg><p>Een programmeur schrijft een regel: staat «GRATIS» in het onderwerp, dan is het spam. Dat werkt.</p></li>
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="De spammer schrijft nu «GR4TIS iPhone», met een 4 in plaats van een A. De regel vraagt: bevat het onderwerp «GRATIS»? Het antwoord is nee. De mail glipt langs de regel en komt in je inbox.">
+        <defs><marker id="pijl-pr-regels-of-leren-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-ink"/></marker></defs>
+        <rect x="14" y="12" width="232" height="46" rx="8" class="f-surface s-ink" stroke-width="1.5"/>
+        <rect x="26" y="24" width="30" height="22" rx="2" class="f-surface s-ink" stroke-width="1.5"/><path d="M26 24 L41 36 L56 24" class="s-ink f-none" stroke-width="1.5"/>
+        <text x="68" y="41" class="big">GR<tspan style="fill:var(--loss)">4</tspan>TIS iPhone</text>
+        <rect x="14" y="72" width="232" height="46" rx="8" class="f-surface s-muted" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <text x="26" y="100" class="lbl">regel: bevat het «GRATIS»?</text>
+        <text x="234" y="100" text-anchor="end" class="big" style="fill:var(--loss)">nee</text>
+        <rect x="14" y="132" width="232" height="46" rx="8" class="f-surface s-ink" stroke-width="1.5"/>
+        <path d="M26 154 L32 144 H50 L56 154 V166 H26 Z M26 154 H36 L39 159 H43 L46 154 H56" class="f-surface s-ink" stroke-width="1.5" stroke-linejoin="round"/>
+        <text x="68" y="160" class="big">inbox</text>
+        <text x="234" y="160" text-anchor="end" style="fill:var(--loss)">glipt erdoor</text>
+        <path d="M250 35 H286 V155 H254" class="s-ink f-none" stroke-width="1.8" marker-end="url(#pijl-pr-regels-of-leren-2)"/>
+      </svg><p>De spammer schrijft «GR4TIS». Voor de regel is dat een ander woord, dus de mail komt gewoon in je inbox.</p></li>
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Links een knop «Dit is spam» met een muisaanwijzer erop, en drie poppetjes: jij en veel anderen. Rechts een lijst voorbeelden met het goede antwoord erbij: GR4TIS iPhone is spam, Je w1nt € 500 is spam, Foto’s van oma is gewoon, Pr1js voor jou is spam. En zo nog duizenden.">
+        <rect x="14" y="26" width="112" height="32" rx="16" style="fill:var(--accent)"/>
+        <text x="70" y="47" text-anchor="middle" class="lbl" style="fill:var(--on-accent)">Dit is spam</text>
+        <path d="M104 48 V70 L109 65 L113 74 L117 72 L113 63 L120 63 Z" class="f-surface s-ink" stroke-width="1.3" stroke-linejoin="round"/>
+        <circle cx="34" cy="108" r="8" class="f-surface s-ink" stroke-width="1.5"/><path d="M22 138 C22 120 46 120 46 138 Z" class="f-surface s-ink" stroke-width="1.5"/>
+        <circle cx="70" cy="108" r="8" class="s-ink" stroke-width="1.5" style="fill:var(--marker)"/><path d="M58 138 C58 120 82 120 82 138 Z" class="s-ink" stroke-width="1.5" style="fill:var(--marker)"/>
+        <circle cx="106" cy="108" r="8" class="f-surface s-ink" stroke-width="1.5"/><path d="M94 138 C94 120 118 120 118 138 Z" class="f-surface s-ink" stroke-width="1.5"/>
+        <text x="70" y="158" text-anchor="middle">jij en anderen</text>
+        <text x="146" y="22">voorbeeld</text><text x="304" y="22" text-anchor="end">antwoord</text>
+        <path d="M144 30 H306" class="s-ink" stroke-width="1"/>
+        <text x="146" y="52" class="lbl">GR4TIS iPhone</text>
+        <rect x="254" y="38" width="50" height="20" rx="10" class="s-loss" stroke-width="1.2" style="fill:var(--loss-soft)"/><text x="279" y="52" text-anchor="middle">spam</text>
+        <text x="146" y="82" class="lbl">Je w1nt € 500</text>
+        <rect x="254" y="68" width="50" height="20" rx="10" class="s-loss" stroke-width="1.2" style="fill:var(--loss-soft)"/><text x="279" y="82" text-anchor="middle">spam</text>
+        <text x="146" y="112" class="lbl">Foto’s van oma</text>
+        <rect x="254" y="98" width="50" height="20" rx="10" class="s-good" stroke-width="1.2" style="fill:var(--good-soft)"/><text x="279" y="112" text-anchor="middle">gewoon</text>
+        <text x="146" y="142" class="lbl">Pr1js voor jou</text>
+        <rect x="254" y="128" width="50" height="20" rx="10" class="s-loss" stroke-width="1.2" style="fill:var(--loss-soft)"/><text x="279" y="142" text-anchor="middle">spam</text>
+        <text x="225" y="172" text-anchor="middle">en zo nog duizenden</text>
+      </svg><p>Jij en heel veel anderen klikken op «Dit is spam». Elke klik is een voorbeeld met het goede antwoord erbij.</p></li>
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Een nieuwe mail «Gr@tis tablet» gaat het geleerde model in en komt eruit als spam, 97 procent zeker. Daaronder wat het model zelf uit de voorbeelden haalde, met een balk voor hoe zwaar het telt: cijfers of tekens midden in woorden telt het zwaarst, dan een link naar een onbekende site, dan een afzender die nooit eerder mailde.">
+        <defs><marker id="pijl-pr-regels-of-leren-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-ink"/></marker></defs>
+        <rect x="10" y="10" width="114" height="52" rx="8" class="f-surface s-ink" stroke-width="1.5"/>
+        <rect x="52" y="17" width="28" height="19" rx="2" class="f-surface s-ink" stroke-width="1.5"/><path d="M52 17 L66 27 L80 17" class="s-ink f-none" stroke-width="1.5"/>
+        <text x="67" y="54" text-anchor="middle" class="lbl">Gr@tis tablet</text>
+        <path d="M126 36 H144" class="s-ink" stroke-width="1.8" marker-end="url(#pijl-pr-regels-of-leren-3)"/>
+        <rect x="148" y="14" width="64" height="44" rx="8" class="f-ink"/>
+        <text x="180" y="41" text-anchor="middle" class="lbl" style="fill:var(--paper)">model</text>
+        <path d="M214 36 H232" class="s-ink" stroke-width="1.8" marker-end="url(#pijl-pr-regels-of-leren-3)"/>
+        <rect x="236" y="10" width="74" height="52" rx="8" class="s-loss" stroke-width="1.5" style="fill:var(--loss-soft)"/>
+        <text x="273" y="34" text-anchor="middle" class="big">spam</text>
+        <text x="273" y="52" text-anchor="middle">97%</text>
+        <rect x="10" y="76" width="300" height="104" rx="8" class="f-paper s-muted" stroke-width="1"/>
+        <text x="22" y="96">wat het model zelf vond</text>
+        <text x="22" y="122" class="lbl" style="--fs:12px">cijfers of tekens in woorden</text>
+        <rect x="236" y="112" width="64" height="12" rx="3" class="f-loss"/>
+        <text x="22" y="146" class="lbl" style="--fs:12px">link naar onbekende site</text>
+        <rect x="236" y="136" width="46" height="12" rx="3" class="f-loss"/>
+        <text x="22" y="170" class="lbl" style="--fs:12px">afzender nooit gezien</text>
+        <rect x="236" y="160" width="30" height="12" rx="3" class="f-loss"/>
+      </svg><p>Uit al die voorbeelden haalt het model zelf welke kenmerken bij spam horen. Zo vangt het ook «Gr@tis», een variant waar niemand een regel voor schreef.</p></li>
+    </ol>
+    <p class="les">Dit is het verschil uit dit hoofdstuk. Bij gewone software schrijft een mens de regels, en elke nieuwe truc van de spammer vraagt om een nieuwe regel. Bij machine learning zoekt de computer de regels zelf, in voorbeelden met het goede antwoord erbij, en jouw klik levert zo’n voorbeeld. Echte spamfilters kijken naar veel meer kenmerken dan deze drie, en combineren vaak geleerde modellen met vaste regels.</p></aside>
 
   <figure class="lab">
     <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>Een spamfilter met één knop</h2></div>
@@ -294,6 +371,60 @@
   <aside class="block analogie"><h2>Vergelijk het met</h2>
     <p>Een mengpaneel in een geluidsstudio. De muziek gaat erin, de schuiven bepalen wat eruit komt. De techniek achter de schuiven is steeds dezelfde; het is de stand van de schuiven die het geluid goed of slecht maakt. Een taalmodel is zo’n paneel met miljarden schuiven.</p></aside>
 
+  <aside class="block praktijk"><h2>Uit de praktijk</h2>
+    <h3>De taximeter is een model met twee knoppen</h3>
+    <p>Je kent dit model al. Een taximeter rekent met een starttarief en een vast bedrag per kilometer. Stel dat je die tarieven niet kent, maar wel de bonnetjes van drie eerdere ritten hebt. De bedragen zijn verzonnen, het principe niet.</p>
+    <ol class="strip">
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Drie bonnetjes. Rit van 3 kilometer: 11,70 euro. Rit van 8 kilometer: 24,20 euro. Rit van 12 kilometer: 34,20 euro.">
+        <g><path d="M14 30 H102 V150 L95 157 L88 150 L81 157 L74 150 L67 157 L60 150 L53 157 L46 150 L39 157 L32 150 L25 157 L18 150 L14 154 Z" class="f-surface s-ink" stroke-width="1.5"/>
+          <text x="58" y="52" text-anchor="middle">TAXI</text><path d="M24 62 H92" class="s-muted" stroke-dasharray="3 3"/>
+          <text x="58" y="92" text-anchor="middle" class="lbl">3 km</text><text x="58" y="126" text-anchor="middle" class="big">€ 11,70</text></g>
+        <g><path d="M116 30 H204 V150 L197 157 L190 150 L183 157 L176 150 L169 157 L162 150 L155 157 L148 150 L141 157 L134 150 L127 157 L120 150 L116 154 Z" class="f-surface s-ink" stroke-width="1.5"/>
+          <text x="160" y="52" text-anchor="middle">TAXI</text><path d="M126 62 H194" class="s-muted" stroke-dasharray="3 3"/>
+          <text x="160" y="92" text-anchor="middle" class="lbl">8 km</text><text x="160" y="126" text-anchor="middle" class="big">€ 24,20</text></g>
+        <g><path d="M218 30 H306 V150 L299 157 L292 150 L285 157 L278 150 L271 157 L264 150 L257 157 L250 150 L243 157 L236 150 L229 157 L222 150 L218 154 Z" class="f-surface s-ink" stroke-width="1.5"/>
+          <text x="262" y="52" text-anchor="middle">TAXI</text><path d="M228 62 H296" class="s-muted" stroke-dasharray="3 3"/>
+          <text x="262" y="92" text-anchor="middle" class="lbl">12 km</text><text x="262" y="126" text-anchor="middle" class="big">€ 34,20</text></g>
+      </svg><p>Je hebt alleen drie bonnetjes: hoe ver de rit was en wat hij kostte.</p></li>
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Grafiek met afstand naar rechts en prijs naar boven. De drie ritten liggen precies op één rechte lijn, die bij 0 kilometer op 4,20 euro begint.">
+        <path d="M40 20 V160 H304" class="s-ink f-none" stroke-width="1.5"/>
+        <path d="M40 113.3 H304 M40 66.7 H304" class="s-muted" stroke-width="0.6" stroke-dasharray="2 4"/>
+        <text x="34" y="164" text-anchor="end">0</text><text x="34" y="117" text-anchor="end">20</text><text x="34" y="70" text-anchor="end">40</text><text x="34" y="24" text-anchor="end">€ 60</text>
+        <text x="40" y="178" text-anchor="middle">0</text><text x="170" y="178" text-anchor="middle">10</text><text x="300" y="178" text-anchor="middle">20 km</text>
+        <path d="M40 150.2 L300 33.5" class="s-a" stroke-width="2.5"/>
+        <circle cx="79" cy="132.7" r="6" class="f-b s-ink" stroke-width="1.2"/>
+        <circle cx="144" cy="103.5" r="6" class="f-b s-ink" stroke-width="1.2"/>
+        <circle cx="196" cy="80.2" r="6" class="f-b s-ink" stroke-width="1.2"/>
+        <circle cx="40" cy="150.2" r="4" class="f-a"/>
+        <path d="M46 150.5 H88" class="s-muted" stroke-dasharray="2 2"/>
+        <text x="92" y="154" class="lbl halo" style="--fs:12px">start € 4,20</text>
+        <text x="204" y="138" class="halo" style="--fs:12px">+ € 2,50 per km</text>
+      </svg><p>Zet ze in een grafiek. Ze liggen op een rechte lijn: elke extra kilometer kost evenveel.</p></li>
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Het model: een kast met twee knoppen. Knop startpunt staat op 4,20 euro, knop helling op 2,50 euro per kilometer. Daaronder het recept: prijs is 4,20 plus 2,50 maal het aantal kilometers.">
+        <rect x="20" y="14" width="280" height="118" rx="10" class="f-surface s-ink" stroke-width="2"/>
+        <text x="32" y="34" class="lbl">model</text>
+        <circle cx="104" cy="70" r="20" class="s-ink" stroke-width="1.8" style="fill:var(--marker)"/><path d="M104 70 L92 56" class="s-ink" stroke-width="2.8" stroke-linecap="round"/>
+        <text x="104" y="106" text-anchor="middle">startpunt</text><text x="104" y="123" text-anchor="middle" class="lbl">€ 4,20</text>
+        <circle cx="216" cy="70" r="20" class="s-ink" stroke-width="1.8" style="fill:var(--marker)"/><path d="M216 70 L230 56" class="s-ink" stroke-width="2.8" stroke-linecap="round"/>
+        <text x="216" y="106" text-anchor="middle">helling</text><text x="216" y="123" text-anchor="middle" class="lbl">€ 2,50 per km</text>
+        <text x="160" y="168" text-anchor="middle" class="big">prijs = 4,20 + 2,50 × km</text>
+      </svg><p>Die lijn is het model. Twee knoppen beschrijven hem: het starttarief en de prijs per kilometer.</p></li>
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Een nieuwe rit van 20 kilometer gaat het model in. Er komt 54,20 euro uit: 4,20 plus 20 maal 2,50.">
+        <defs><marker id="pijl-pr-model" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-ink"/></marker></defs>
+        <rect x="10" y="44" width="80" height="44" rx="8" class="f-surface s-ink" stroke-width="1.5"/>
+        <text x="50" y="71" text-anchor="middle" class="big">20 km</text>
+        <path d="M94 66 H118" class="s-ink" stroke-width="1.8" marker-end="url(#pijl-pr-model)"/>
+        <rect x="122" y="40" width="76" height="52" rx="8" class="f-surface s-ink" stroke-width="2"/>
+        <circle cx="146" cy="66" r="9" class="s-ink" stroke-width="1.4" style="fill:var(--marker)"/><circle cx="174" cy="66" r="9" class="s-ink" stroke-width="1.4" style="fill:var(--marker)"/>
+        <path d="M202 66 H226" class="s-ink" stroke-width="1.8" marker-end="url(#pijl-pr-model)"/>
+        <rect x="230" y="44" width="82" height="44" rx="8" class="s-ink" stroke-width="1.5" style="fill:var(--accent-soft)"/>
+        <text x="271" y="71" text-anchor="middle" class="big">€ 54,20</text>
+        <text x="160" y="132" text-anchor="middle" class="lbl">4,20 + 20 × 2,50 = 54,20</text>
+        <text x="160" y="158" text-anchor="middle">een rit die op geen enkel bonnetje staat</text>
+      </svg><p>Nu voorspel je een rit die je nooit gemaakt hebt. Twintig kilometer kost € 54,20.</p></li>
+    </ol>
+    <p class="les">Een taxi rekent met een vast recept, dus hier past de lijn precies. Bij huizenprijzen liggen de punten verspreid en past geen enkele lijn perfect. Dan zoek je de stand van de knoppen met de kleinste loss. Hoe dat zoeken gaat, zie je in hoofdstuk 3.</p></aside>
+
   <figure class="lab">
     <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>Leg zelf de lijn</h2></div>
     <div class="lab-body">
@@ -357,6 +488,73 @@
 
   <aside class="block analogie"><h2>Vergelijk het met</h2>
     <p>Je staat op een berg in dichte mist en wilt naar het dal. Je ziet geen meter voor je uit. Wat je wel kunt: met je voet voelen welke kant de grond afloopt, en daar een stap zetten. Doe dat lang genoeg en je komt beneden. Je hebt nooit een kaart gehad.</p></aside>
+
+  <aside class="block praktijk"><h2>Uit de praktijk</h2>
+    <h3>Een douche afstellen is gradient descent</h3>
+    <p>Je stapt onder de douche en het water is te koud. Je wilt 38 °C, maar je weet niet waar de kraan daarvoor moet staan. Je volgt één vaste regel: draai de kraan een stuk dat evenredig is met hoe ver je ernaast zit. Hoe groot dat stuk is, bepaalt het leertempo. De getallen zijn verzonnen, en deze douche reageert meteen, wat een echte douche niet doet.</p>
+    <ol class="strip">
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Links een douchekop met water en een kraanknop eronder. Rechts een thermometer die 26 graden aanwijst. Een groene stippellijn markeert het doel van 38 graden. Een pijl van 26 naar 38 zegt: 12 graden te koud, de richting is warmer.">
+        <defs><marker id="pijl-pr-leren" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-ink"/></marker></defs>
+        <path d="M22 10 V26 Q22 34 30 34 H62" class="s-ink f-none" stroke-width="4" stroke-linecap="round"/>
+        <path d="M56 34 H90 L100 50 H46 Z" class="f-surface s-ink" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M54 60 L51 72 M73 60 L73 72 M92 60 L95 72 M52 84 L49 96 M73 84 L73 96 M94 84 L97 96 M50 108 L47 120 M73 108 L73 120 M96 108 L99 120" class="s-a" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="40" cy="152" r="15" class="s-ink" stroke-width="1.8" style="fill:var(--marker)"/><path d="M40 152 L31 142" class="s-ink" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M18 142 A23 23 0 0 1 60 138" class="s-ink f-none" stroke-width="1.5" marker-end="url(#pijl-pr-leren)"/>
+        <text x="68" y="158">kraan</text>
+        <rect x="150" y="20" width="16" height="140" rx="8" class="f-surface s-ink" stroke-width="1.5"/>
+        <rect x="154" y="120" width="8" height="44" class="f-a"/>
+        <circle cx="158" cy="166" r="12" class="f-a s-ink" stroke-width="1.5"/>
+        <path d="M143 100 H150 M143 50 H150" class="s-ink" stroke-width="1.2"/>
+        <text x="139" y="104" text-anchor="end">30°</text><text x="139" y="54" text-anchor="end">40°</text>
+        <path d="M168 60 H304" class="s-good" stroke-width="1.8" stroke-dasharray="5 3"/>
+        <text x="304" y="52" text-anchor="end" class="lbl">doel 38 °C</text>
+        <path d="M168 120 H188" class="s-a" stroke-width="1.8"/>
+        <text x="194" y="124" class="lbl">nu 26 °C</text>
+        <path d="M286 114 V66" class="s-ink" stroke-width="1.8" marker-end="url(#pijl-pr-leren)"/>
+        <text x="278" y="94" text-anchor="end">12° te koud</text>
+        <text x="304" y="152" text-anchor="end" class="lbl" style="font-weight:600">richting: warmer</text>
+      </svg><p>Het water is 26 °C, 12 graden te koud. Je ziet geen kaart van alle kraanstanden, je voelt alleen welke kant het op moet: warmer.</p></li>
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Grafiek van de temperatuur per stap met leertempo 0,5. Stap 0: 26 graden, stap 1: 32, stap 2: 35, stap 3: 36,5, stap 4: 37,25. De lijn kruipt netjes naar de groene doellijn van 38 graden. De fout halveert elke stap: 12, 6, 3, 1,5, 0,75.">
+        <path d="M46 14 V160 H306" class="s-ink f-none" stroke-width="1.5"/>
+        <path d="M46 107.5 H304 M46 63.75 H304" class="s-muted" stroke-width="0.6" stroke-dasharray="2 4"/>
+        <text x="40" y="111.5" text-anchor="end">30°</text><text x="40" y="67.75" text-anchor="end">35°</text><text x="40" y="24" text-anchor="end">40°</text>
+        <text x="50" y="176" text-anchor="middle">stap 0</text><text x="110" y="176" text-anchor="middle">1</text><text x="170" y="176" text-anchor="middle">2</text><text x="230" y="176" text-anchor="middle">3</text><text x="290" y="176" text-anchor="middle">4</text>
+        <path d="M46 37.5 H306" class="s-good" stroke-width="1.8" stroke-dasharray="5 3"/>
+        <text x="52" y="31" class="lbl">doel 38 °C</text>
+        <path d="M50 142.5 L110 90 L170 63.75 L230 50.6 L290 44.1" class="s-a f-none" stroke-width="2.5" stroke-linejoin="round"/>
+        <circle cx="50" cy="142.5" r="4.5" class="f-a s-ink" stroke-width="1"/><circle cx="110" cy="90" r="4.5" class="f-a s-ink" stroke-width="1"/><circle cx="170" cy="63.75" r="4.5" class="f-a s-ink" stroke-width="1"/><circle cx="230" cy="50.6" r="4.5" class="f-a s-ink" stroke-width="1"/><circle cx="290" cy="44.1" r="4.5" class="f-a s-ink" stroke-width="1"/>
+        <text x="58" y="152" class="halo">26</text><text x="118" y="102" class="halo">32</text><text x="170" y="80" text-anchor="middle" class="halo">35</text><text x="230" y="67" text-anchor="middle" class="halo">36,5</text><text x="290" y="61" text-anchor="middle" class="halo">37,25</text>
+        <text x="300" y="124" text-anchor="end">fout: 12, 6, 3, 1,5, 0,75</text>
+        <text x="300" y="146" text-anchor="end" class="lbl" style="font-weight:600">leertempo 0,5</text>
+      </svg><p>Met leertempo 0,5 draai je telkens de helft van wat je ernaast zit. 26, 32, 35, 36,5, 37,25: elke stap halveert de fout.</p></li>
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Grafiek van de temperatuur per stap met leertempo 2,2. Stap 0: 26 graden, stap 1: 52,4, stap 2: 20,7, stap 3: 58,7, stap 4: 13,1. De lijn springt heen en weer over de doellijn van 38 graden en de uitschieters worden steeds groter, van te heet naar te koud en terug.">
+        <rect x="46" y="14" width="260" height="36.2" style="fill:var(--loss-soft)"/>
+        <rect x="46" y="135.5" width="260" height="28.5" style="fill:var(--accent-soft)"/>
+        <path d="M46 14 V164 H306" class="s-ink f-none" stroke-width="1.5"/>
+        <text x="40" y="139.5" text-anchor="end">20°</text><text x="40" y="88.3" text-anchor="end" style="fill:var(--good)">38°</text><text x="40" y="25.7" text-anchor="end">60°</text>
+        <text x="50" y="179" text-anchor="middle">stap 0</text><text x="110" y="179" text-anchor="middle">1</text><text x="170" y="179" text-anchor="middle">2</text><text x="230" y="179" text-anchor="middle">3</text><text x="290" y="179" text-anchor="middle">4</text>
+        <path d="M46 84.3 H306" class="s-good" stroke-width="1.8" stroke-dasharray="5 3"/>
+        <text x="168" y="30" text-anchor="middle" class="lbl" style="font-weight:600">leertempo 2,2</text>
+        <text x="52" y="25" style="fill:var(--loss)">te heet</text>
+        <text x="60" y="157" style="fill:var(--a)">te koud</text>
+        <text x="304" y="80" text-anchor="end" class="halo">doel</text>
+        <path d="M50 118.5 L110 43.3 L170 133.5 L230 25.3 L290 155.1" class="s-loss f-none" stroke-width="2.5" stroke-linejoin="round"/>
+        <circle cx="50" cy="118.5" r="4.5" class="f-loss s-ink" stroke-width="1"/><circle cx="110" cy="43.3" r="4.5" class="f-loss s-ink" stroke-width="1"/><circle cx="170" cy="133.5" r="4.5" class="f-loss s-ink" stroke-width="1"/><circle cx="230" cy="25.3" r="4.5" class="f-loss s-ink" stroke-width="1"/><circle cx="290" cy="155.1" r="4.5" class="f-loss s-ink" stroke-width="1"/>
+        <text x="56" y="134" class="halo">26</text><text x="102" y="39" text-anchor="end">52,4</text><text x="170" y="150" text-anchor="middle" class="halo">20,7</text><text x="238" y="24">58,7</text><text x="279" y="161" text-anchor="end" class="halo">13,1</text>
+      </svg><p>Met leertempo 2,2 draai je veel te ver. Je schiet over het doel heen, en elke keer verder: 26, 52,4, 20,7, 58,7, 13,1. Van ijskoud naar gloeiend heet.</p></li>
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Vertaaltabel van douche naar model. De kraanstand is een knop, een parameter. Hoe ver je van 38 graden zit is de loss. Voelen of het warmer of kouder moet is de gradiënt. Hoe ver je de kraan draait is het leertempo.">
+        <rect x="10" y="10" width="300" height="170" rx="8" class="f-surface s-ink" stroke-width="1.5"/>
+        <path d="M10 44 H310" class="s-ink" stroke-width="1.2"/>
+        <path d="M18 78 H302 M18 112 H302 M18 146 H302" class="s-muted" stroke-width="0.6"/>
+        <path d="M164 18 V172" class="s-muted" stroke-width="0.6"/>
+        <text x="22" y="33" class="big">douche</text><text x="176" y="33" class="big">model</text>
+        <text x="22" y="66" class="lbl">kraanstand</text><text x="176" y="66" class="lbl" style="font-weight:600">knop (parameter)</text>
+        <text x="22" y="100" class="lbl">afstand tot 38 °C</text><text x="176" y="100" class="lbl" style="font-weight:600">loss</text>
+        <text x="22" y="134" class="lbl">warmer of kouder?</text><text x="176" y="134" class="lbl" style="font-weight:600">gradiënt</text>
+        <text x="22" y="168" class="lbl">hoe ver je draait</text><text x="176" y="168" class="lbl" style="font-weight:600">leertempo</text>
+      </svg><p>Zo vertaal je de douche naar een model. Het recept is hetzelfde: voel de richting, draai een stuk die kant op, en herhaal.</p></li>
+    </ol>
+    <p class="les">Dit is gradient descent met één knop: de gradiënt vertelt welke kant op en hoe steil, het leertempo hoe ver je draait. Met 0,5 halveert de fout elke stap; met 2,2 wordt hij elke stap 20 procent groter, en dat is het ontsporen dat je in het lab zag. Een echt model heeft geen kraan maar miljoenen knoppen. Daar voel je de gradiënt niet: de wiskunde rekent hem voor elke knop uit.</p></aside>
 
   <figure class="lab">
     <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>Laat het model zelf afdalen</h2></div>
@@ -560,6 +758,80 @@
   <aside class="block analogie"><h2>Vergelijk het met</h2>
     <p>Je twijfelt of je vanavond naar het terras gaat. Warm weer telt voor. Regen telt zwaar tegen. Vrienden die meegaan geven de doorslag. En je hebt een eigen drempel: hoe moeilijk kom je de deur uit? Je weegt, telt op en komt uit op een mate van zin. Dat is wat een neuron doet.</p></aside>
 
+  <aside class="block praktijk"><h2>Uit de praktijk</h2>
+    <h3>Een fraudecheck weegt vier signalen tot één alarm</h3>
+    <p>Banken laten betalingen vaak automatisch controleren op fraude. Hieronder zie je hoe één neuron zo’n controle zou kunnen doen, met vier kenmerken van een pinbetaling. Het is sterk vereenvoudigd en de gewichten zijn verzonnen. Echte systemen gebruiken veel meer kenmerken en veel meer neuronen.</p>
+    <ol class="strip">
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Een pinautomaat met op het scherm 1.850 euro. Ernaast vier kenmerken van de betaling: het bedrag is 1.850 euro, dus hoog; de betaling is in het buitenland; het is 03:12 ’s nachts; en het is een winkel waar je nooit eerder kocht.">
+        <rect x="14" y="16" width="96" height="160" rx="12" class="f-surface s-ink" stroke-width="1.8"/>
+        <rect x="24" y="28" width="76" height="44" rx="4" class="s-ink" stroke-width="1" style="fill:var(--accent-soft)"/>
+        <text x="62" y="56" text-anchor="middle" class="big">€ 1.850</text>
+        <g class="f-paper s-ink" stroke-width="1"><rect x="30" y="86" width="16" height="12" rx="3"/><rect x="54" y="86" width="16" height="12" rx="3"/><rect x="78" y="86" width="16" height="12" rx="3"/>
+          <rect x="30" y="106" width="16" height="12" rx="3"/><rect x="54" y="106" width="16" height="12" rx="3"/><rect x="78" y="106" width="16" height="12" rx="3"/>
+          <rect x="30" y="126" width="16" height="12" rx="3"/><rect x="54" y="126" width="16" height="12" rx="3"/><rect x="78" y="126" width="16" height="12" rx="3"/>
+          <rect x="30" y="146" width="16" height="12" rx="3"/><rect x="54" y="146" width="16" height="12" rx="3"/><rect x="78" y="146" width="16" height="12" rx="3"/></g>
+        <circle cx="136" cy="38" r="10" class="s-ink" stroke-width="1.5" style="fill:var(--marker)"/><text x="136" y="42" text-anchor="middle" style="fill:var(--on-marker)">€</text>
+        <text x="156" y="32">bedrag</text><text x="156" y="49" class="lbl">€ 1.850, hoog</text>
+        <circle cx="136" cy="80" r="10" class="f-surface s-ink" stroke-width="1.5"/><ellipse cx="136" cy="80" rx="4" ry="10" class="f-none s-ink" stroke-width="1.2"/><path d="M126 80 H146" class="s-ink" stroke-width="1.2"/>
+        <text x="156" y="74">waar</text><text x="156" y="91" class="lbl">buitenland</text>
+        <circle cx="136" cy="122" r="10" class="f-surface s-ink" stroke-width="1.5"/><path d="M136 122 L141 123 M136 122 L143 119" class="s-ink" stroke-width="1.6" stroke-linecap="round"/>
+        <text x="156" y="116">wanneer</text><text x="156" y="133" class="lbl">03:12 ’s nachts</text>
+        <path d="M127 162 V172 H145 V162" class="f-surface s-ink" stroke-width="1.5" stroke-linejoin="round"/><path d="M125 162 L128 154 H144 L147 162 Z" class="s-ink" stroke-width="1.5" stroke-linejoin="round" style="fill:var(--b)"/>
+        <text x="156" y="158">winkel</text><text x="156" y="175" class="lbl">nooit eerder gekocht</text>
+      </svg><p>Midden in de nacht komt er een betaling binnen. Vier dingen vallen op: het bedrag, het land, het tijdstip en de winkel.</p></li>
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Tabel: elk kenmerk is 1 als het klopt en 0 als het niet klopt, en wordt vermenigvuldigd met een gewicht. Hoog bedrag: 1 maal 1,5 is 1,5. Buitenland: 1 maal 2 is 2. ’s Nachts: 1 maal 1 is 1. Bekende winkel: 0 maal min 2,5 is 0. Het negatieve gewicht van de bekende winkel stelt juist gerust.">
+        <text x="14" y="22">kenmerk</text><text x="140" y="22" text-anchor="middle">ja = 1</text><text x="206" y="22" text-anchor="middle">gewicht</text><text x="304" y="22" text-anchor="end">telt</text>
+        <path d="M12 30 H308" class="s-ink" stroke-width="1.2"/>
+        <path d="M12 66 H308 M12 98 H308 M12 130 H308" class="s-muted" stroke-width="0.6"/>
+        <text x="14" y="53" class="lbl">hoog bedrag</text><text x="140" y="53" text-anchor="middle" class="big">1</text><text x="170" y="53" text-anchor="middle">×</text>
+        <text x="206" y="53" text-anchor="middle" class="lbl" style="fill:var(--a);font-weight:600">1,5</text><text x="244" y="53" text-anchor="middle">=</text><text x="304" y="53" text-anchor="end" class="big">1,5</text>
+        <text x="14" y="85" class="lbl">buitenland</text><text x="140" y="85" text-anchor="middle" class="big">1</text><text x="170" y="85" text-anchor="middle">×</text>
+        <text x="206" y="85" text-anchor="middle" class="lbl" style="fill:var(--a);font-weight:600">2</text><text x="244" y="85" text-anchor="middle">=</text><text x="304" y="85" text-anchor="end" class="big">2</text>
+        <text x="14" y="117" class="lbl">’s nachts</text><text x="140" y="117" text-anchor="middle" class="big">1</text><text x="170" y="117" text-anchor="middle">×</text>
+        <text x="206" y="117" text-anchor="middle" class="lbl" style="fill:var(--a);font-weight:600">1</text><text x="244" y="117" text-anchor="middle">=</text><text x="304" y="117" text-anchor="end" class="big">1</text>
+        <text x="14" y="149" class="lbl">bekende winkel</text><text x="140" y="149" text-anchor="middle" class="big">0</text><text x="170" y="149" text-anchor="middle">×</text>
+        <text x="206" y="149" text-anchor="middle" class="lbl" style="fill:var(--b);font-weight:600">−2,5</text><text x="244" y="149" text-anchor="middle">=</text><text x="304" y="149" text-anchor="end" class="big">0</text>
+        <text x="14" y="178" style="fill:var(--b)">negatief gewicht: stelt juist gerust</text>
+      </svg><p>Elk kenmerk is 1 (ja) of 0 (nee) en gaat maal zijn gewicht. Had je hier eerder gekocht, dan ging er 2,5 af: een negatief gewicht stelt gerust.</p></li>
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Optellen: 1,5 plus 2 plus 1 plus 0 min 3 is 1,5. De signalen samen zijn 4,5 en de bias is min 3. Daaronder de activatiefunctie, een S-vormige kromme van 0 tot 100 procent. Bij een som van 1,5 staat de stip op 82 procent verdacht.">
+        <text x="160" y="24" text-anchor="middle" class="big">1,5 + 2 + 1 + 0 − 3 = 1,5</text>
+        <text x="160" y="42" text-anchor="middle">signalen 4,5 plus bias −3</text>
+        <path d="M48 64 H304 M48 116 H304" class="s-muted" stroke-width="0.6" stroke-dasharray="2 4"/>
+        <path d="M48 58 V168 H306" class="s-ink f-none" stroke-width="1.5"/>
+        <text x="44" y="68" text-anchor="end">100%</text><text x="44" y="120" text-anchor="end">50%</text><text x="44" y="172" text-anchor="end">0</text>
+        <text x="176" y="182" text-anchor="middle">0</text><text x="208" y="182" text-anchor="middle" style="fill:var(--ink)">1,5</text><text x="304" y="182" text-anchor="end">som</text>
+        <path d="M48.0 167.7 L58.7 167.6 L69.3 167.3 L80.0 166.9 L90.7 166.1 L101.3 165.0 L112.0 163.1 L117.3 161.8 L122.7 160.1 L128.0 158.1 L133.3 155.6 L138.7 152.6 L144.0 149.0 L149.3 144.8 L154.7 140.0 L160.0 134.6 L165.3 128.7 L170.7 122.5 L176.0 116.0 L181.3 109.5 L186.7 103.3 L192.0 97.4 L197.3 92.0 L202.7 87.2 L208.0 83.0 L213.3 79.4 L218.7 76.4 L224.0 73.9 L229.3 71.9 L234.7 70.2 L240.0 68.9 L245.3 67.9 L250.7 67.0 L256.0 66.4 L261.3 65.9 L266.7 65.5 L272.0 65.1 L282.7 64.7 L293.3 64.4 L304.0 64.3" class="s-a f-none" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M208 88 V168 M203 83 H48" class="s-muted" stroke-width="1" stroke-dasharray="3 3"/>
+        <circle cx="208" cy="83" r="5.5" class="s-ink" stroke-width="1.5" style="fill:var(--marker)"/>
+        <text x="198" y="76" text-anchor="end" class="lbl halo" style="font-weight:600">82% verdacht</text>
+        <text x="300" y="140" text-anchor="end">sigmoïde</text>
+      </svg><p>Tel alles op en doe de bias van −3 erbij: 1,5. De activatiefunctie knijpt die som tot een kans: 82% verdacht.</p></li>
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Een meter staat op 82 procent, boven de drempel van 50 procent. De betaling staat even vast. Op een telefoon verschijnt een sms van de bank: Was u dit? 1.850 euro om 03:12, met de knoppen ja en nee.">
+        <defs><marker id="pijl-pr-neuron" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-ink"/></marker></defs>
+        <rect x="20" y="24" width="26" height="140" rx="4" class="f-surface"/>
+        <rect x="20" y="49.2" width="26" height="114.8" class="f-loss"/>
+        <rect x="20" y="24" width="26" height="140" rx="4" class="f-none s-ink" stroke-width="1.5"/>
+        <path d="M14 94 H52" class="s-ink" stroke-width="1.8" stroke-dasharray="4 2"/>
+        <text x="54" y="54" class="lbl" style="font-weight:600">82%</text>
+        <text x="56" y="98">drempel 50%</text>
+        <path d="M60 64 H102" class="s-ink" stroke-width="1.8" marker-end="url(#pijl-pr-neuron)"/>
+        <circle cx="126" cy="64" r="18" class="f-surface s-ink" stroke-width="1.8"/>
+        <path d="M120 55 V73 M132 55 V73" class="s-ink" stroke-width="4" stroke-linecap="round"/>
+        <text x="126" y="120" text-anchor="middle">betaling</text><text x="126" y="134" text-anchor="middle">even vast</text>
+        <path d="M148 64 H184" class="s-ink" stroke-width="1.8" marker-end="url(#pijl-pr-neuron)"/>
+        <rect x="190" y="10" width="112" height="172" rx="14" class="f-surface s-ink" stroke-width="1.8"/>
+        <path d="M236 20 H256" class="s-ink" stroke-width="2" stroke-linecap="round"/>
+        <rect x="200" y="30" width="92" height="84" rx="8" class="s-ink" stroke-width="1" style="fill:var(--accent-soft)"/>
+        <text x="246" y="46" text-anchor="middle">sms bank</text>
+        <text x="246" y="68" text-anchor="middle" class="lbl" style="font-weight:600">Was u dit?</text>
+        <text x="246" y="88" text-anchor="middle">€ 1.850</text><text x="246" y="104" text-anchor="middle">om 03:12</text>
+        <rect x="202" y="126" width="40" height="24" rx="12" class="s-good" stroke-width="1.2" style="fill:var(--good-soft)"/><text x="222" y="142" text-anchor="middle" class="lbl">ja</text>
+        <rect x="250" y="126" width="40" height="24" rx="12" class="s-loss" stroke-width="1.2" style="fill:var(--loss-soft)"/><text x="270" y="142" text-anchor="middle" class="lbl">nee</text>
+        <path d="M232 170 H260" class="s-muted" stroke-width="2" stroke-linecap="round"/>
+      </svg><p>82% is meer dan de drempel van 50%. De bank houdt de betaling even vast en stuurt een sms: «Was u dit?»</p></li>
+    </ol>
+    <p class="les">Dit is precies het neuron uit dit hoofdstuk: de vier kenmerken zijn de invoer, 1,5, 2, 1 en −2,5 de gewichten, −3 de bias en de sigmoïde de activatiefunctie. Door die bias is één verdacht signaal nooit genoeg: er moeten er een paar samenkomen. Had je eerder bij deze winkel gekocht, dan was de som −1 geweest en de kans 27%: geen sms. In een echt systeem bedenkt niemand deze getallen; ze worden geleerd uit heel veel betalingen waarvan achteraf bekend is of het fraude was.</p></aside>
+
   <figure class="lab">
     <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>Eén neuron: ga ik naar het terras?</h2></div>
     <div class="lab-body">
@@ -660,6 +932,70 @@
 
   <aside class="block analogie"><h2>Vergelijk het met</h2>
     <p>Een lopende band in een fabriek. De eerste werkplek zaagt planken, de tweede maakt er poten en bladen van, de derde zet een tafel in elkaar. Geen enkele werkplek maakt een tafel, en de laatste hoeft niets van zagen te weten. Elke laag bouwt voort op het halffabricaat van de vorige.</p></aside>
+
+  <aside class="block praktijk"><h2>Uit de praktijk</h2>
+    <h3>Een handgeschreven 2 lees je in lagen</h3>
+    <p>Op een envelop staat een handgeschreven postcode. Machines die adressen lezen, helpen bij het sorteren van post, en handgeschreven postcodes waren eind jaren tachtig een van de eerste dingen waarop neurale netwerken werden getraind. Hoe een echte sorteermachine het doet, verschilt per systeem. Hieronder zie je een sterk vereenvoudigde schets van hoe een netwerk één cijfer leest; het raster en de kansen zijn verzonnen.</p>
+    <ol class="strip">
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Een envelop met een handgeschreven postcode, 3512 KL. Het cijfer 2 is omcirkeld en uitvergroot tot een raster van 7 bij 9 hokjes. De hokjes met inkt vormen samen een 2: een boog bovenaan, een schuine streep naar linksonder en een platte streep onderaan. Inkt is 1, leeg is 0.">
+        <rect x="12" y="34" width="150" height="100" rx="4" class="f-surface s-ink" stroke-width="1.5"/>
+        <rect x="134" y="40" width="20" height="24" rx="2" class="s-ink" stroke-width="1" style="fill:var(--accent-soft)"/>
+        <path d="M26 58 H96 M26 76 H110" class="s-muted" stroke-width="2.5" stroke-linecap="round"/>
+        <text x="26" y="118" class="big" style="--fs:22px;font-style:italic">3</text><text x="42" y="118" class="big" style="--fs:22px;font-style:italic">5</text><text x="58" y="118" class="big" style="--fs:22px;font-style:italic">1</text><text x="75" y="118" class="big" style="--fs:22px;font-style:italic">2</text><text x="104" y="118" class="big" style="--fs:22px;font-style:italic">KL</text>
+        <path d="M95 104 L204 40 M95 118 L204 132" class="s-muted" stroke-width="1" stroke-dasharray="3 3"/>
+        <circle cx="82" cy="111" r="13" class="f-none s-accent" stroke-width="2"/>
+        <rect x="204" y="22" width="98" height="126" class="f-surface"/>
+        <g class="f-ink"><rect x="218" y="22" width="14" height="14"/><rect x="232" y="22" width="14" height="14"/><rect x="246" y="22" width="14" height="14"/><rect x="260" y="22" width="14" height="14"/><rect x="274" y="22" width="14" height="14"/><rect x="204" y="36" width="14" height="14"/><rect x="218" y="36" width="14" height="14"/><rect x="274" y="36" width="14" height="14"/><rect x="288" y="36" width="14" height="14"/><rect x="274" y="50" width="14" height="14"/><rect x="288" y="50" width="14" height="14"/><rect x="260" y="64" width="14" height="14"/><rect x="274" y="64" width="14" height="14"/><rect x="246" y="78" width="14" height="14"/><rect x="260" y="78" width="14" height="14"/><rect x="232" y="92" width="14" height="14"/><rect x="246" y="92" width="14" height="14"/><rect x="218" y="106" width="14" height="14"/><rect x="232" y="106" width="14" height="14"/><rect x="204" y="120" width="14" height="14"/><rect x="218" y="120" width="14" height="14"/><rect x="204" y="134" width="14" height="14"/><rect x="218" y="134" width="14" height="14"/><rect x="232" y="134" width="14" height="14"/><rect x="246" y="134" width="14" height="14"/><rect x="260" y="134" width="14" height="14"/><rect x="274" y="134" width="14" height="14"/><rect x="288" y="134" width="14" height="14"/></g>
+        <path d="M218 22 V148 M232 22 V148 M246 22 V148 M260 22 V148 M274 22 V148 M288 22 V148 M204 36 H302 M204 50 H302 M204 64 H302 M204 78 H302 M204 92 H302 M204 106 H302 M204 120 H302 M204 134 H302" class="s-muted" stroke-width="0.5"/>
+        <rect x="204" y="22" width="98" height="126" class="f-none s-ink" stroke-width="1.5"/>
+        <text x="87" y="160" text-anchor="middle">inkt = 1, leeg = 0</text>
+        <text x="253" y="166" text-anchor="middle">7 × 9 pixels</text>
+      </svg><p>Voor de machine is één cijfer een raster van 63 hokjes. Elk hokje is een getal: 1 waar inkt staat, 0 waar het leeg is.</p></li>
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="De eerste laag. Links het raster van de 2, met drie stukjes in kleur: een boogje bovenaan in blauw, een schuine streep in oranje en een platte streep onderaan in groen. Rechts drie neuronen, elk voor één stukje: boogje boven met signaal 0,9, schuine streep met signaal 0,8 en platte voet met signaal 0,9.">
+        <text x="14" y="24">laag 1: streepjes</text>
+        <g class="f-muted" style="opacity:0.3"><rect x="24" y="40" width="10" height="10"/><rect x="34" y="40" width="10" height="10"/><rect x="44" y="40" width="10" height="10"/><rect x="54" y="40" width="10" height="10"/><rect x="64" y="40" width="10" height="10"/><rect x="14" y="50" width="10" height="10"/><rect x="24" y="50" width="10" height="10"/><rect x="64" y="50" width="10" height="10"/><rect x="74" y="50" width="10" height="10"/><rect x="64" y="60" width="10" height="10"/><rect x="74" y="60" width="10" height="10"/><rect x="54" y="70" width="10" height="10"/><rect x="64" y="70" width="10" height="10"/><rect x="44" y="80" width="10" height="10"/><rect x="54" y="80" width="10" height="10"/><rect x="34" y="90" width="10" height="10"/><rect x="44" y="90" width="10" height="10"/><rect x="24" y="100" width="10" height="10"/><rect x="34" y="100" width="10" height="10"/><rect x="14" y="110" width="10" height="10"/><rect x="24" y="110" width="10" height="10"/><rect x="14" y="120" width="10" height="10"/><rect x="24" y="120" width="10" height="10"/><rect x="34" y="120" width="10" height="10"/><rect x="44" y="120" width="10" height="10"/><rect x="54" y="120" width="10" height="10"/><rect x="64" y="120" width="10" height="10"/><rect x="74" y="120" width="10" height="10"/></g>
+        <rect x="14" y="40" width="70" height="90" class="f-none s-ink" stroke-width="1.2"/>
+        <path d="M19 57 C22 38 76 38 79 64" class="s-a f-none" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M68 75 L21 116" class="s-b" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M17 125 H81" class="s-good" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M88 85 L150 40 M88 85 L150 95 M88 85 L150 150" class="s-muted" stroke-width="1"/>
+        <circle cx="168" cy="40" r="18" class="f-surface s-ink" stroke-width="1.5"/><path d="M158 45 C159 31 177 31 178 43" class="s-a f-none" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="168" cy="95" r="18" class="f-surface s-ink" stroke-width="1.5"/><path d="M176 86 L160 104" class="s-b" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="168" cy="150" r="18" class="f-surface s-ink" stroke-width="1.5"/><path d="M158 150 H178" class="s-good" stroke-width="3" stroke-linecap="round"/>
+        <text x="196" y="38" class="lbl">boogje boven</text><text x="196" y="54">signaal 0,9</text>
+        <text x="196" y="93" class="lbl">schuine streep</text><text x="196" y="109">signaal 0,8</text>
+        <text x="196" y="148" class="lbl">platte voet</text><text x="196" y="164">signaal 0,9</text>
+      </svg><p>De eerste laag zoekt kleine streepjes. Elk neuron reageert op één stukje: een boogje bovenaan, een schuine streep, een platte voet.</p></li>
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="De volgende laag. Links de drie streepjes-neuronen uit laag 1. Alle drie zijn met een dikke lijn verbonden met een neuron voor de vorm van een 2, dat fel oplicht. Het boogje en de schuine streep zijn met een dunne lijn verbonden met een neuron voor de vorm van een 7, dat maar half oplicht.">
+        <text x="36" y="20" text-anchor="middle">laag 1</text><text x="172" y="20" text-anchor="middle">laag 2: vormen</text>
+        <path d="M52 46 L148 72 M52 100 L148 76 M52 154 L150 82" class="s-ink" stroke-width="2.5"/>
+        <path d="M52 50 L154 142 M52 104 L154 146" class="s-muted" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <circle cx="36" cy="46" r="16" class="f-surface s-ink" stroke-width="1.5"/><path d="M26 51 C27 37 45 37 46 49" class="s-a f-none" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="36" cy="100" r="16" class="f-surface s-ink" stroke-width="1.5"/><path d="M44 91 L28 109" class="s-b" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="36" cy="154" r="16" class="f-surface s-ink" stroke-width="1.5"/><path d="M26 154 H46" class="s-good" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="172" cy="76" r="24" class="s-ink" stroke-width="2" style="fill:var(--marker)"/>
+        <text x="172" y="84" text-anchor="middle" class="big" style="--fs:22px;fill:var(--on-marker)">2</text>
+        <circle cx="172" cy="146" r="18" class="s-muted" stroke-width="1.5" style="fill:var(--note)"/>
+        <text x="172" y="152" text-anchor="middle" class="big" style="fill:var(--muted)">7</text>
+        <text x="206" y="72" class="lbl" style="font-weight:600">lijkt op 2</text><text x="206" y="88">alle drie erin</text>
+        <text x="200" y="142" class="lbl">lijkt op 7</text><text x="200" y="158">maar half</text>
+      </svg><p>De volgende laag kijkt niet meer naar pixels, maar naar de streepjes. Boog boven, schuin en een platte voet samen: dat lijkt op een 2.</p></li>
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="De uitvoerlaag geeft tien kansen, voor de cijfers 0 tot en met 9, als staafjes. De 2 krijgt 91 procent. De 7 krijgt 4 procent, de 3 krijgt 3 procent, de 0 en de 1 elk 1 procent, de rest 0. Samen 100 procent.">
+        <text x="14" y="18">uitvoer: kans per cijfer</text>
+        <path d="M18 158 H302" class="s-ink" stroke-width="1.5"/>
+        <rect x="25" y="156.7" width="18" height="1.3" class="f-muted"/>
+        <rect x="53" y="156.7" width="18" height="1.3" class="f-muted"/>
+        <rect x="81" y="39.7" width="18" height="118.3" class="s-ink" stroke-width="1.5" style="fill:var(--marker)"/>
+        <rect x="109" y="154.1" width="18" height="3.9" class="f-muted"/>
+        <rect x="221" y="152.8" width="18" height="5.2" class="f-muted"/>
+        <text x="34" y="150" text-anchor="middle">1%</text><text x="62" y="150" text-anchor="middle">1%</text>
+        <text x="90" y="33" text-anchor="middle" class="lbl" style="font-weight:600">91%</text>
+        <text x="118" y="148" text-anchor="middle">3%</text><text x="230" y="146" text-anchor="middle">4%</text>
+        <g class="lbl" text-anchor="middle"><text x="34" y="175">0</text><text x="62" y="175">1</text><text x="90" y="175" style="font-weight:600">2</text><text x="118" y="175">3</text><text x="146" y="175">4</text><text x="174" y="175">5</text><text x="202" y="175">6</text><text x="230" y="175">7</text><text x="258" y="175">8</text><text x="286" y="175">9</text></g>
+        <text x="300" y="80" text-anchor="end">samen 100%</text>
+      </svg><p>De uitvoerlaag geeft tien kansen, één per cijfer. De 2 wint met 91%. De 7 en de 3 krijgen een beetje, omdat ze stukjes delen met een 2.</p></li>
+    </ol>
+    <p class="les">Dit zijn de lagen uit dit hoofdstuk: de eerste vindt losse streepjes, de volgende combineert die tot vormen, en de uitvoerlaag maakt er tien kansen van. Eén neuron dat direct naar de 63 pixels kijkt, trekt maar één rechte grens, terwijl ieder mens een 2 net anders schrijft: schuiner, dikker, met of zonder krul. Door streepjes eerst te zoeken en dan te combineren, legt het netwerk grenzen die geen rechte lijn kan maken. In een echt netwerk heeft niemand de streepjes benoemd: het netwerk vindt ze zelf tijdens het trainen, en ze zijn rommeliger dan hier.</p></aside>
 
   <figure class="lab">
     <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>Train een netwerk in je browser</h2></div>
@@ -848,6 +1184,108 @@
     <figcaption>De soep als netwerk: de koks zijn de eerste laag, de gast is de uitvoer. De dikte van de pijl is de schuld. Backpropagation rekent die dikte uit voor elke verbinding.</figcaption>
   </figure>
 
+  <aside class="block praktijk"><h2>Uit de praktijk</h2>
+    <h3>De schuld voor «kat» reist laag voor laag terug</h3>
+    <p>Je fotoapp sorteert je foto’s op dier en zet je hond bij de katten. Zo’n app draait op een neuraal netwerk. Hieronder zie je wat er tijdens het trainen gebeurt als het netwerk zo’n fout maakt. Het netwerk is sterk vereenvoudigd en de getallen zijn verzonnen.</p>
+    <ol class="strip">
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Een foto van een hond met hangende oren gaat het netwerk in. Het netwerk zegt: kat 80 procent, hond 20 procent. Het goede antwoord is hond, dus de fout is groot.">
+        <defs><marker id="pijl-pr-backpropagation" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-ink"/></marker></defs>
+        <rect x="10" y="26" width="90" height="100" rx="6" class="f-paper s-ink" stroke-width="1.5"/>
+        <path d="M46 101 Q55 122 64 101" class="f-surface s-ink" stroke-width="1.5"/>
+        <ellipse cx="55" cy="76" rx="21" ry="20" class="f-surface s-ink" stroke-width="1.5"/>
+        <path d="M38 64 C27 66 25 88 31 98 C38 97 40 84 40 72 Z" class="s-ink" stroke-width="1.5" style="fill:var(--note)"/>
+        <path d="M72 64 C83 66 85 88 79 98 C72 97 70 84 70 72 Z" class="s-ink" stroke-width="1.5" style="fill:var(--note)"/>
+        <circle cx="48" cy="72" r="2.2" class="f-ink"/><circle cx="62" cy="72" r="2.2" class="f-ink"/>
+        <ellipse cx="55" cy="88" rx="10" ry="7" class="f-surface s-ink" stroke-width="1.3"/>
+        <ellipse cx="55" cy="84.5" rx="4" ry="2.8" class="f-ink"/>
+        <text x="55" y="141" text-anchor="middle">jouw hond</text>
+        <path d="M104 76 H120" class="s-ink" stroke-width="1.8" marker-end="url(#pijl-pr-backpropagation)"/>
+        <rect x="124" y="46" width="44" height="60" rx="8" class="f-surface s-ink" stroke-width="2"/>
+        <path d="M137 61 L156 76 M137 76 H156 M137 91 L156 76" class="s-muted" stroke-width="1"/>
+        <circle cx="137" cy="61" r="4" class="f-paper s-ink" stroke-width="1.2"/><circle cx="137" cy="76" r="4" class="f-paper s-ink" stroke-width="1.2"/><circle cx="137" cy="91" r="4" class="f-paper s-ink" stroke-width="1.2"/>
+        <circle cx="156" cy="76" r="4" class="f-paper s-ink" stroke-width="1.2"/>
+        <text x="146" y="124" text-anchor="middle">netwerk</text>
+        <path d="M172 76 H188" class="s-ink" stroke-width="1.8" marker-end="url(#pijl-pr-backpropagation)"/>
+        <text x="194" y="67" class="lbl">kat</text>
+        <rect x="232" y="56" width="46" height="14" rx="3" class="f-paper"/>
+        <rect x="232" y="56" width="36.8" height="14" rx="3" class="f-loss"/>
+        <text x="284" y="67">80%</text>
+        <text x="194" y="95" class="lbl">hond</text>
+        <rect x="232" y="84" width="46" height="14" rx="3" class="f-paper"/>
+        <rect x="232" y="84" width="9.2" height="14" rx="3" class="f-muted"/>
+        <text x="284" y="95">20%</text>
+        <rect x="10" y="150" width="146" height="30" rx="8" class="s-good" stroke-width="1.5" style="fill:var(--good-soft)"/>
+        <text x="83" y="170" text-anchor="middle" class="lbl">goed antwoord: hond</text>
+        <rect x="166" y="150" width="144" height="30" rx="8" class="s-loss" stroke-width="1.5" style="fill:var(--loss-soft)"/>
+        <text x="238" y="170" text-anchor="middle" class="lbl">fout: groot</text>
+      </svg><p>Het netwerk ziet je hond en zegt «kat», voor 80% zeker. Het goede antwoord is hond, dus de fout is groot.</p></li>
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="De uitvoer kat 80 procent stuurt de schuld terug naar drie neuronen in de laag ervoor. Puntoren stond sterk aan en duwde naar kat: dikke rode pijl, schuld 0,6. Vacht staat aan bij honden en katten: dunne pijl, schuld 0,1. Snuit duwde juist naar hond: geen pijl, schuld 0,0.">
+        <defs><marker id="pijl-pr-backpropagation-2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-loss"/></marker>
+          <marker id="pijl-pr-backpropagation-4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-loss"/></marker></defs>
+        <rect x="10" y="14" width="106" height="40" rx="8" class="f-surface s-ink" stroke-width="1.5"/>
+        <text x="20" y="31" class="lbl">puntoren</text><text x="20" y="46">duwt: kat</text>
+        <rect x="10" y="75" width="106" height="40" rx="8" class="f-surface s-ink" stroke-width="1.5"/>
+        <text x="20" y="92" class="lbl">vacht</text><text x="20" y="107">bij allebei</text>
+        <rect x="10" y="136" width="106" height="40" rx="8" class="f-surface s-ink" stroke-width="1.5"/>
+        <text x="20" y="153" class="lbl">snuit</text><text x="20" y="168">duwt: hond</text>
+        <rect x="226" y="74" width="86" height="42" rx="8" class="f-surface s-loss" stroke-width="2"/>
+        <text x="269" y="100" text-anchor="middle" class="lbl">kat 80%</text>
+        <text x="269" y="64" text-anchor="middle">uitvoer</text>
+        <path d="M222 86 C178 86 172 34 132 34" class="s-loss f-none" stroke-width="5" stroke-linecap="round" marker-end="url(#pijl-pr-backpropagation-2)"/>
+        <path d="M222 95 H126" class="s-loss f-none" stroke-width="1.5" marker-end="url(#pijl-pr-backpropagation-4)"/>
+        <path d="M222 104 C178 104 168 156 124 156" class="s-muted f-none" stroke-width="1" stroke-dasharray="3 4"/>
+        <text x="186" y="50" text-anchor="middle" class="big halo">0,6</text>
+        <text x="174" y="87" text-anchor="middle" class="big halo">0,1</text>
+        <text x="186" y="146" text-anchor="middle" class="big halo">0,0</text>
+      </svg><p>De uitvoer zoekt de schuld in de laag ervoor. «Puntoren» stond sterk aan en duwde naar kat: veel schuld. «Vacht» past bij allebei: weinig. «Snuit» duwde naar hond: geen.</p></li>
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Rechts drie kenmerken met hun schuld: puntoren 0,6, vacht 0,1, snuit 0,0. Ze geven hun schuld door aan de laag ervoor met randen en vormen. Puntoren verdeelt 0,6 over scherpe punt 0,4 en schuine rand 0,2. Vacht geeft 0,1 aan streepjes. Snuit geeft niets door aan ronde lijn: 0,0.">
+        <defs><marker id="pijl-pr-backpropagation-3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-loss"/></marker></defs>
+        <text x="70" y="16" text-anchor="middle">randen en vormen</text>
+        <text x="254" y="16" text-anchor="middle">kenmerken</text>
+        <rect x="8" y="24" width="124" height="30" rx="7" class="f-surface s-ink" stroke-width="1.5"/>
+        <text x="16" y="43" class="lbl" style="--fs:12px">scherpe punt</text><text x="124" y="44" text-anchor="end" class="lbl" style="font-weight:600;fill:var(--loss)">0,4</text>
+        <rect x="8" y="62" width="124" height="30" rx="7" class="f-surface s-ink" stroke-width="1.5"/>
+        <text x="16" y="81" class="lbl" style="--fs:12px">schuine rand</text><text x="124" y="82" text-anchor="end" class="lbl" style="font-weight:600;fill:var(--loss)">0,2</text>
+        <rect x="8" y="100" width="124" height="30" rx="7" class="f-surface s-ink" stroke-width="1.5"/>
+        <text x="16" y="119" class="lbl" style="--fs:12px">streepjes</text><text x="124" y="120" text-anchor="end" class="lbl" style="font-weight:600;fill:var(--loss)">0,1</text>
+        <rect x="8" y="138" width="124" height="30" rx="7" class="f-surface s-ink" stroke-width="1.5"/>
+        <text x="16" y="157" class="lbl" style="--fs:12px">ronde lijn</text><text x="124" y="158" text-anchor="end" class="lbl" style="font-weight:600">0,0</text>
+        <rect x="196" y="41" width="116" height="34" rx="8" class="f-surface s-ink" stroke-width="1.5"/>
+        <text x="206" y="63" class="lbl">puntoren</text><text x="302" y="63" text-anchor="end" class="lbl" style="font-weight:600;fill:var(--loss)">0,6</text>
+        <rect x="196" y="98" width="116" height="34" rx="8" class="f-surface s-ink" stroke-width="1.5"/>
+        <text x="206" y="120" class="lbl">vacht</text><text x="302" y="120" text-anchor="end" class="lbl" style="font-weight:600;fill:var(--loss)">0,1</text>
+        <rect x="196" y="136" width="116" height="34" rx="8" class="f-surface s-ink" stroke-width="1.5"/>
+        <text x="206" y="158" class="lbl">snuit</text><text x="302" y="158" text-anchor="end" class="lbl" style="font-weight:600">0,0</text>
+        <path d="M192 52 C166 52 162 39 140 39" class="s-loss f-none" stroke-width="4.5" stroke-linecap="round" marker-end="url(#pijl-pr-backpropagation-3)"/>
+        <path d="M192 64 C166 64 162 77 140 77" class="s-loss f-none" stroke-width="2.5" stroke-linecap="round" marker-end="url(#pijl-pr-backpropagation-3)"/>
+        <path d="M192 115 H140" class="s-loss f-none" stroke-width="1.2" marker-end="url(#pijl-pr-backpropagation-3)"/>
+        <path d="M192 153 H136" class="s-muted f-none" stroke-width="1" stroke-dasharray="3 4"/>
+        <text x="160" y="184" text-anchor="middle">de schuld reist verder naar links</text>
+      </svg><p>Die kenmerken geven hun schuld weer door aan de laag daarvoor, die randen en vormen herkent. Ook daar telt hoeveel elk neuron bijdroeg: de 0,6 van «puntoren» wordt 0,4 plus 0,2.</p></li>
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Drie gewichten als knoppen, elk een tikje bijgedraaid. Dezelfde foto geeft nu kat 62 procent en hond 38 procent; gestippeld de oude waarden kat 80 en hond 20 procent. Na duizenden foto’s zegt het netwerk hond 97 procent.">
+        <circle cx="30" cy="46" r="14" class="s-ink" stroke-width="1.6" style="fill:var(--marker)"/><path d="M30 46 L21 34" stroke-width="1.5" stroke-dasharray="2 2" style="stroke:var(--on-marker);opacity:.45"/><path d="M30 46 L25 32" stroke-width="2.6" stroke-linecap="round" style="stroke:var(--on-marker)"/>
+        <circle cx="70" cy="46" r="14" class="s-ink" stroke-width="1.6" style="fill:var(--marker)"/><path d="M70 46 L80 35" stroke-width="1.5" stroke-dasharray="2 2" style="stroke:var(--on-marker);opacity:.45"/><path d="M70 46 L76 32" stroke-width="2.6" stroke-linecap="round" style="stroke:var(--on-marker)"/>
+        <circle cx="110" cy="46" r="14" class="s-ink" stroke-width="1.6" style="fill:var(--marker)"/><path d="M110 46 L104 32" stroke-width="1.5" stroke-dasharray="2 2" style="stroke:var(--on-marker);opacity:.45"/><path d="M110 46 L108 31" stroke-width="2.6" stroke-linecap="round" style="stroke:var(--on-marker)"/>
+        <text x="70" y="82" text-anchor="middle">een tikje gedraaid</text>
+        <text x="160" y="22">dezelfde foto</text>
+        <text x="160" y="48" class="lbl">kat</text>
+        <rect x="196" y="37" width="70" height="14" rx="3" class="f-paper"/>
+        <rect x="196" y="37" width="43.4" height="14" rx="3" class="f-loss"/>
+        <rect x="196" y="37" width="56" height="14" rx="3" class="s-ink f-none" stroke-width="1.2" stroke-dasharray="3 2"/>
+        <text x="272" y="48">62%</text>
+        <text x="160" y="74" class="lbl">hond</text>
+        <rect x="196" y="63" width="70" height="14" rx="3" class="f-paper"/>
+        <rect x="196" y="63" width="26.6" height="14" rx="3" class="f-good"/>
+        <rect x="196" y="63" width="14" height="14" rx="3" class="s-ink f-none" stroke-width="1.2" stroke-dasharray="3 2"/>
+        <text x="272" y="74">38%</text>
+        <text x="196" y="97">stippel: ervoor</text>
+        <rect x="10" y="124" width="300" height="48" rx="8" class="s-good" stroke-width="1.5" style="fill:var(--good-soft)"/>
+        <text x="24" y="153" class="lbl">na duizenden foto’s</text>
+        <text x="296" y="154" text-anchor="end" class="big">hond 97%</text>
+      </svg><p>Elk gewicht draait een tikje tegen zijn schuld in. Dezelfde foto geeft nu kat 62%, hond 38%: beter, nog niet goed. Na duizenden foto’s klopt het.</p></li>
+    </ol>
+    <p class="les">Dit is backpropagation: de fout wordt aan het eind gemeten en daarna laag voor laag terug verdeeld, naar hoeveel elk neuron en elk gewicht bijdroeg. Die schuld per gewicht is de gradiënt. Met gradient descent draai je daarna elk gewicht een klein stukje de goede kant op. In een echt netwerk zijn de lagen niet zo netjes te benoemen als «puntoren» of «snuit», en is één stap meestal veel kleiner.</p></aside>
+
   <figure class="lab">
     <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>Eén trainingsronde, stap voor stap</h2></div>
     <div class="lab-body">
@@ -1026,6 +1464,170 @@
   <aside class="block analogie"><h2>Vergelijk het met</h2>
     <p>Twee studenten bereiden een tentamen voor met dezelfde oefenopgaven. De een leert de antwoorden uit het hoofd, de ander probeert de methode te snappen. Op de oefenopgaven scoort de eerste beter. Op het tentamen, met nieuwe vragen, haalt alleen de tweede een voldoende.</p></aside>
 
+  <aside class="block praktijk"><h2>Uit de praktijk</h2>
+    <h3>Het model dat wolven herkende aan de sneeuw</h3>
+    <p>Een husky en een wolf lijken sterk op elkaar. Stel dat je een model leert ze uit elkaar te houden met een stapel foto’s. Het model haalt op die foto’s een perfecte score, en toch heeft het iets heel anders geleerd dan je denkt. De foto’s zijn vereenvoudigd.</p>
+    <ol class="strip">
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Zes oefenfoto’s. Bovenaan drie wolven, alle drie in de sneeuw. Onderaan drie husky’s, alle drie op gras.">
+        <text x="12" y="52" class="lbl">wolf</text>
+        <text x="12" y="129" class="lbl">husky</text>
+        <rect x="70" y="14" width="70" height="60" rx="6" class="f-surface"/>
+        <path d="M70 54.8 H140 V68 Q140 74 134 74 H76 Q70 74 70 68 Z" style="fill:var(--accent-soft)"/>
+        <circle cx="79.8" cy="24.8" r="1.4" class="f-muted" opacity="0.55"/>
+        <circle cx="105.0" cy="20.0" r="1.4" class="f-muted" opacity="0.55"/>
+        <circle cx="130.2" cy="27.2" r="1.4" class="f-muted" opacity="0.55"/>
+        <circle cx="91.0" cy="38.0" r="1.4" class="f-muted" opacity="0.55"/>
+        <circle cx="121.8" cy="41.6" r="1.4" class="f-muted" opacity="0.55"/>
+        <g transform="translate(81.0 31.8) scale(1.0)"><path d="M9 11 Q2 14 3 23 Q7 17 11 14 Z" class="f-muted"/><path d="M8 11 Q20 7 31 8 L34 2 L36 5 L38 1 L40 6 Q47 8 48 11 L41 12 Q38 14 36 15 L35 26 L32 26 L31 17 L17 17 L16 26 L13 26 L12 16 Q9 15 8 11 Z" class="f-muted"/><circle cx="41" cy="8" r="1.1" class="f-surface"/></g>
+        <rect x="70" y="14" width="70" height="60" rx="6" class="s-ink f-none" stroke-width="1.5"/>
+        <rect x="70" y="92" width="70" height="60" rx="6" class="f-surface"/>
+        <path d="M70 132.8 H140 V146 Q140 152 134 152 H76 Q70 152 70 146 Z" style="fill:var(--good-soft)"/>
+        <path d="M78.4 133.8 l2.0 -5.0 l2.0 5.0 l2.0 -4.0" class="s-good f-none" stroke-width="1.2"/>
+        <path d="M99.4 133.8 l2.0 -5.0 l2.0 5.0 l2.0 -4.0" class="s-good f-none" stroke-width="1.2"/>
+        <path d="M126.0 133.8 l2.0 -5.0 l2.0 5.0 l2.0 -4.0" class="s-good f-none" stroke-width="1.2"/>
+        <g transform="translate(81.0 109.8) scale(1.0)"><path d="M11 10 Q3 9 3.5 4 Q4.5 -0.5 9.5 1.5" class="s-muted f-none" stroke-width="3.6" stroke-linecap="round"/><path d="M8 11 Q20 7 31 8 L34 2 L36 5 L38 1 L40 6 Q47 8 48 11 L41 12 Q38 14 36 15 L35 26 L32 26 L31 17 L17 17 L16 26 L13 26 L12 16 Q9 15 8 11 Z" class="f-muted"/><circle cx="41" cy="8" r="1.1" class="f-surface"/></g>
+        <rect x="70" y="92" width="70" height="60" rx="6" class="s-ink f-none" stroke-width="1.5"/>
+        <rect x="150" y="14" width="70" height="60" rx="6" class="f-surface"/>
+        <path d="M150 54.8 H220 V68 Q220 74 214 74 H156 Q150 74 150 68 Z" style="fill:var(--accent-soft)"/>
+        <circle cx="159.8" cy="24.8" r="1.4" class="f-muted" opacity="0.55"/>
+        <circle cx="185.0" cy="20.0" r="1.4" class="f-muted" opacity="0.55"/>
+        <circle cx="210.2" cy="27.2" r="1.4" class="f-muted" opacity="0.55"/>
+        <circle cx="171.0" cy="38.0" r="1.4" class="f-muted" opacity="0.55"/>
+        <circle cx="201.8" cy="41.6" r="1.4" class="f-muted" opacity="0.55"/>
+        <g transform="translate(161.0 31.8) scale(1.0)"><path d="M9 11 Q2 14 3 23 Q7 17 11 14 Z" class="f-muted"/><path d="M8 11 Q20 7 31 8 L34 2 L36 5 L38 1 L40 6 Q47 8 48 11 L41 12 Q38 14 36 15 L35 26 L32 26 L31 17 L17 17 L16 26 L13 26 L12 16 Q9 15 8 11 Z" class="f-muted"/><circle cx="41" cy="8" r="1.1" class="f-surface"/></g>
+        <rect x="150" y="14" width="70" height="60" rx="6" class="s-ink f-none" stroke-width="1.5"/>
+        <rect x="150" y="92" width="70" height="60" rx="6" class="f-surface"/>
+        <path d="M150 132.8 H220 V146 Q220 152 214 152 H156 Q150 152 150 146 Z" style="fill:var(--good-soft)"/>
+        <path d="M158.4 133.8 l2.0 -5.0 l2.0 5.0 l2.0 -4.0" class="s-good f-none" stroke-width="1.2"/>
+        <path d="M179.4 133.8 l2.0 -5.0 l2.0 5.0 l2.0 -4.0" class="s-good f-none" stroke-width="1.2"/>
+        <path d="M206.0 133.8 l2.0 -5.0 l2.0 5.0 l2.0 -4.0" class="s-good f-none" stroke-width="1.2"/>
+        <g transform="translate(161.0 109.8) scale(1.0)"><path d="M11 10 Q3 9 3.5 4 Q4.5 -0.5 9.5 1.5" class="s-muted f-none" stroke-width="3.6" stroke-linecap="round"/><path d="M8 11 Q20 7 31 8 L34 2 L36 5 L38 1 L40 6 Q47 8 48 11 L41 12 Q38 14 36 15 L35 26 L32 26 L31 17 L17 17 L16 26 L13 26 L12 16 Q9 15 8 11 Z" class="f-muted"/><circle cx="41" cy="8" r="1.1" class="f-surface"/></g>
+        <rect x="150" y="92" width="70" height="60" rx="6" class="s-ink f-none" stroke-width="1.5"/>
+        <rect x="230" y="14" width="70" height="60" rx="6" class="f-surface"/>
+        <path d="M230 54.8 H300 V68 Q300 74 294 74 H236 Q230 74 230 68 Z" style="fill:var(--accent-soft)"/>
+        <circle cx="239.8" cy="24.8" r="1.4" class="f-muted" opacity="0.55"/>
+        <circle cx="265.0" cy="20.0" r="1.4" class="f-muted" opacity="0.55"/>
+        <circle cx="290.2" cy="27.2" r="1.4" class="f-muted" opacity="0.55"/>
+        <circle cx="251.0" cy="38.0" r="1.4" class="f-muted" opacity="0.55"/>
+        <circle cx="281.8" cy="41.6" r="1.4" class="f-muted" opacity="0.55"/>
+        <g transform="translate(241.0 31.8) scale(1.0)"><path d="M9 11 Q2 14 3 23 Q7 17 11 14 Z" class="f-muted"/><path d="M8 11 Q20 7 31 8 L34 2 L36 5 L38 1 L40 6 Q47 8 48 11 L41 12 Q38 14 36 15 L35 26 L32 26 L31 17 L17 17 L16 26 L13 26 L12 16 Q9 15 8 11 Z" class="f-muted"/><circle cx="41" cy="8" r="1.1" class="f-surface"/></g>
+        <rect x="230" y="14" width="70" height="60" rx="6" class="s-ink f-none" stroke-width="1.5"/>
+        <rect x="230" y="92" width="70" height="60" rx="6" class="f-surface"/>
+        <path d="M230 132.8 H300 V146 Q300 152 294 152 H236 Q230 152 230 146 Z" style="fill:var(--good-soft)"/>
+        <path d="M238.4 133.8 l2.0 -5.0 l2.0 5.0 l2.0 -4.0" class="s-good f-none" stroke-width="1.2"/>
+        <path d="M259.4 133.8 l2.0 -5.0 l2.0 5.0 l2.0 -4.0" class="s-good f-none" stroke-width="1.2"/>
+        <path d="M286.0 133.8 l2.0 -5.0 l2.0 5.0 l2.0 -4.0" class="s-good f-none" stroke-width="1.2"/>
+        <g transform="translate(241.0 109.8) scale(1.0)"><path d="M11 10 Q3 9 3.5 4 Q4.5 -0.5 9.5 1.5" class="s-muted f-none" stroke-width="3.6" stroke-linecap="round"/><path d="M8 11 Q20 7 31 8 L34 2 L36 5 L38 1 L40 6 Q47 8 48 11 L41 12 Q38 14 36 15 L35 26 L32 26 L31 17 L17 17 L16 26 L13 26 L12 16 Q9 15 8 11 Z" class="f-muted"/><circle cx="41" cy="8" r="1.1" class="f-surface"/></g>
+        <rect x="230" y="92" width="70" height="60" rx="6" class="s-ink f-none" stroke-width="1.5"/>
+        <text x="190" y="176" text-anchor="middle">oefenfoto’s (trainingsdata)</text>
+      </svg><p>De oefenfoto’s. Toevallig staan alle wolven in de sneeuw en alle husky’s op gras.</p></li>
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Het model beoordeelt de zes oefenfoto’s: drie keer wolf, drie keer husky, allemaal goed. Score: 100 procent goed op de oefenfoto’s.">
+        <rect x="12" y="16" width="46" height="38" rx="6" class="f-surface"/>
+        <path d="M12 41.8 H58 V48 Q58 54 52 54 H18 Q12 54 12 48 Z" style="fill:var(--accent-soft)"/>
+        <circle cx="18.4" cy="22.8" r="1.4" class="f-muted" opacity="0.55"/>
+        <circle cx="35.0" cy="19.8" r="1.4" class="f-muted" opacity="0.55"/>
+        <circle cx="51.6" cy="24.4" r="1.4" class="f-muted" opacity="0.55"/>
+        <circle cx="25.8" cy="31.2" r="1.4" class="f-muted" opacity="0.55"/>
+        <circle cx="46.0" cy="33.5" r="1.4" class="f-muted" opacity="0.55"/>
+        <g transform="translate(20.1 27.6) scale(0.62)"><path d="M9 11 Q2 14 3 23 Q7 17 11 14 Z" class="f-muted"/><path d="M8 11 Q20 7 31 8 L34 2 L36 5 L38 1 L40 6 Q47 8 48 11 L41 12 Q38 14 36 15 L35 26 L32 26 L31 17 L17 17 L16 26 L13 26 L12 16 Q9 15 8 11 Z" class="f-muted"/><circle cx="41" cy="8" r="1.1" class="f-surface"/></g>
+        <rect x="12" y="16" width="46" height="38" rx="6" class="s-ink f-none" stroke-width="1.5"/>
+        <text x="35" y="72" text-anchor="middle">wolf</text>
+        <path d="M30 84 l4 4 l7 -8" class="s-good f-none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="62" y="16" width="46" height="38" rx="6" class="f-surface"/>
+        <path d="M62 41.8 H108 V48 Q108 54 102 54 H68 Q62 54 62 48 Z" style="fill:var(--good-soft)"/>
+        <path d="M67.5 42.8 l1.2 -3.1 l1.2 3.1 l1.2 -2.5" class="s-good f-none" stroke-width="1.2"/>
+        <path d="M81.3 42.8 l1.2 -3.1 l1.2 3.1 l1.2 -2.5" class="s-good f-none" stroke-width="1.2"/>
+        <path d="M98.8 42.8 l1.2 -3.1 l1.2 3.1 l1.2 -2.5" class="s-good f-none" stroke-width="1.2"/>
+        <g transform="translate(70.1 27.6) scale(0.62)"><path d="M11 10 Q3 9 3.5 4 Q4.5 -0.5 9.5 1.5" class="s-muted f-none" stroke-width="3.6" stroke-linecap="round"/><path d="M8 11 Q20 7 31 8 L34 2 L36 5 L38 1 L40 6 Q47 8 48 11 L41 12 Q38 14 36 15 L35 26 L32 26 L31 17 L17 17 L16 26 L13 26 L12 16 Q9 15 8 11 Z" class="f-muted"/><circle cx="41" cy="8" r="1.1" class="f-surface"/></g>
+        <rect x="62" y="16" width="46" height="38" rx="6" class="s-ink f-none" stroke-width="1.5"/>
+        <text x="85" y="72" text-anchor="middle">husky</text>
+        <path d="M80 84 l4 4 l7 -8" class="s-good f-none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="112" y="16" width="46" height="38" rx="6" class="f-surface"/>
+        <path d="M112 41.8 H158 V48 Q158 54 152 54 H118 Q112 54 112 48 Z" style="fill:var(--accent-soft)"/>
+        <circle cx="118.4" cy="22.8" r="1.4" class="f-muted" opacity="0.55"/>
+        <circle cx="135.0" cy="19.8" r="1.4" class="f-muted" opacity="0.55"/>
+        <circle cx="151.6" cy="24.4" r="1.4" class="f-muted" opacity="0.55"/>
+        <circle cx="125.8" cy="31.2" r="1.4" class="f-muted" opacity="0.55"/>
+        <circle cx="146.0" cy="33.5" r="1.4" class="f-muted" opacity="0.55"/>
+        <g transform="translate(120.1 27.6) scale(0.62)"><path d="M9 11 Q2 14 3 23 Q7 17 11 14 Z" class="f-muted"/><path d="M8 11 Q20 7 31 8 L34 2 L36 5 L38 1 L40 6 Q47 8 48 11 L41 12 Q38 14 36 15 L35 26 L32 26 L31 17 L17 17 L16 26 L13 26 L12 16 Q9 15 8 11 Z" class="f-muted"/><circle cx="41" cy="8" r="1.1" class="f-surface"/></g>
+        <rect x="112" y="16" width="46" height="38" rx="6" class="s-ink f-none" stroke-width="1.5"/>
+        <text x="135" y="72" text-anchor="middle">wolf</text>
+        <path d="M130 84 l4 4 l7 -8" class="s-good f-none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="162" y="16" width="46" height="38" rx="6" class="f-surface"/>
+        <path d="M162 41.8 H208 V48 Q208 54 202 54 H168 Q162 54 162 48 Z" style="fill:var(--good-soft)"/>
+        <path d="M167.5 42.8 l1.2 -3.1 l1.2 3.1 l1.2 -2.5" class="s-good f-none" stroke-width="1.2"/>
+        <path d="M181.3 42.8 l1.2 -3.1 l1.2 3.1 l1.2 -2.5" class="s-good f-none" stroke-width="1.2"/>
+        <path d="M198.8 42.8 l1.2 -3.1 l1.2 3.1 l1.2 -2.5" class="s-good f-none" stroke-width="1.2"/>
+        <g transform="translate(170.1 27.6) scale(0.62)"><path d="M11 10 Q3 9 3.5 4 Q4.5 -0.5 9.5 1.5" class="s-muted f-none" stroke-width="3.6" stroke-linecap="round"/><path d="M8 11 Q20 7 31 8 L34 2 L36 5 L38 1 L40 6 Q47 8 48 11 L41 12 Q38 14 36 15 L35 26 L32 26 L31 17 L17 17 L16 26 L13 26 L12 16 Q9 15 8 11 Z" class="f-muted"/><circle cx="41" cy="8" r="1.1" class="f-surface"/></g>
+        <rect x="162" y="16" width="46" height="38" rx="6" class="s-ink f-none" stroke-width="1.5"/>
+        <text x="185" y="72" text-anchor="middle">husky</text>
+        <path d="M180 84 l4 4 l7 -8" class="s-good f-none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="212" y="16" width="46" height="38" rx="6" class="f-surface"/>
+        <path d="M212 41.8 H258 V48 Q258 54 252 54 H218 Q212 54 212 48 Z" style="fill:var(--accent-soft)"/>
+        <circle cx="218.4" cy="22.8" r="1.4" class="f-muted" opacity="0.55"/>
+        <circle cx="235.0" cy="19.8" r="1.4" class="f-muted" opacity="0.55"/>
+        <circle cx="251.6" cy="24.4" r="1.4" class="f-muted" opacity="0.55"/>
+        <circle cx="225.8" cy="31.2" r="1.4" class="f-muted" opacity="0.55"/>
+        <circle cx="246.0" cy="33.5" r="1.4" class="f-muted" opacity="0.55"/>
+        <g transform="translate(220.1 27.6) scale(0.62)"><path d="M9 11 Q2 14 3 23 Q7 17 11 14 Z" class="f-muted"/><path d="M8 11 Q20 7 31 8 L34 2 L36 5 L38 1 L40 6 Q47 8 48 11 L41 12 Q38 14 36 15 L35 26 L32 26 L31 17 L17 17 L16 26 L13 26 L12 16 Q9 15 8 11 Z" class="f-muted"/><circle cx="41" cy="8" r="1.1" class="f-surface"/></g>
+        <rect x="212" y="16" width="46" height="38" rx="6" class="s-ink f-none" stroke-width="1.5"/>
+        <text x="235" y="72" text-anchor="middle">wolf</text>
+        <path d="M230 84 l4 4 l7 -8" class="s-good f-none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="262" y="16" width="46" height="38" rx="6" class="f-surface"/>
+        <path d="M262 41.8 H308 V48 Q308 54 302 54 H268 Q262 54 262 48 Z" style="fill:var(--good-soft)"/>
+        <path d="M267.5 42.8 l1.2 -3.1 l1.2 3.1 l1.2 -2.5" class="s-good f-none" stroke-width="1.2"/>
+        <path d="M281.3 42.8 l1.2 -3.1 l1.2 3.1 l1.2 -2.5" class="s-good f-none" stroke-width="1.2"/>
+        <path d="M298.8 42.8 l1.2 -3.1 l1.2 3.1 l1.2 -2.5" class="s-good f-none" stroke-width="1.2"/>
+        <g transform="translate(270.1 27.6) scale(0.62)"><path d="M11 10 Q3 9 3.5 4 Q4.5 -0.5 9.5 1.5" class="s-muted f-none" stroke-width="3.6" stroke-linecap="round"/><path d="M8 11 Q20 7 31 8 L34 2 L36 5 L38 1 L40 6 Q47 8 48 11 L41 12 Q38 14 36 15 L35 26 L32 26 L31 17 L17 17 L16 26 L13 26 L12 16 Q9 15 8 11 Z" class="f-muted"/><circle cx="41" cy="8" r="1.1" class="f-surface"/></g>
+        <rect x="262" y="16" width="46" height="38" rx="6" class="s-ink f-none" stroke-width="1.5"/>
+        <text x="285" y="72" text-anchor="middle">husky</text>
+        <path d="M280 84 l4 4 l7 -8" class="s-good f-none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="160" y="140" text-anchor="middle" class="big" style="--fs:30px;fill:var(--good)">100%</text>
+        <text x="160" y="166" text-anchor="middle" class="lbl">goed op de oefenfoto’s</text>
+      </svg><p>Het model leert van deze foto’s en heeft ze daarna allemaal goed: 100%.</p></li>
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Een nieuwe foto van een husky in de sneeuw gaat het model in. Het model zegt wolf. Dat is fout: het is een husky.">
+        <defs><marker id="pijl-pr-generaliseren" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-ink"/></marker></defs>
+        <rect x="10" y="26" width="118" height="100" rx="6" class="f-surface"/>
+        <path d="M10 94.0 H128 V120 Q128 126 122 126 H16 Q10 126 10 120 Z" style="fill:var(--accent-soft)"/>
+        <circle cx="26.5" cy="44.0" r="2.4" class="f-muted" opacity="0.55"/>
+        <circle cx="69.0" cy="36.0" r="2.4" class="f-muted" opacity="0.55"/>
+        <circle cx="111.5" cy="48.0" r="2.4" class="f-muted" opacity="0.55"/>
+        <circle cx="45.4" cy="66.0" r="2.4" class="f-muted" opacity="0.55"/>
+        <circle cx="97.3" cy="72.0" r="2.4" class="f-muted" opacity="0.55"/>
+        <g transform="translate(28.2 54.9) scale(1.7)"><path d="M11 10 Q3 9 3.5 4 Q4.5 -0.5 9.5 1.5" class="s-muted f-none" stroke-width="3.6" stroke-linecap="round"/><path d="M8 11 Q20 7 31 8 L34 2 L36 5 L38 1 L40 6 Q47 8 48 11 L41 12 Q38 14 36 15 L35 26 L32 26 L31 17 L17 17 L16 26 L13 26 L12 16 Q9 15 8 11 Z" class="f-muted"/><circle cx="41" cy="8" r="1.1" class="f-surface"/></g>
+        <rect x="10" y="26" width="118" height="100" rx="6" class="s-ink f-none" stroke-width="1.5"/>
+        <text x="69" y="144" text-anchor="middle">nieuwe foto</text>
+        <path d="M132 76 H150" class="s-ink" stroke-width="1.8" marker-end="url(#pijl-pr-generaliseren)"/>
+        <rect x="154" y="52" width="52" height="48" rx="8" class="f-surface s-ink" stroke-width="2"/>
+        <text x="180" y="80" text-anchor="middle">model</text>
+        <path d="M210 76 H226" class="s-ink" stroke-width="1.8" marker-end="url(#pijl-pr-generaliseren)"/>
+        <rect x="230" y="52" width="80" height="48" rx="8" class="s-loss" stroke-width="2" style="fill:var(--loss-soft)"/>
+        <text x="270" y="82" text-anchor="middle" class="big">«wolf»</text>
+        <text x="270" y="124" text-anchor="middle" class="lbl" style="fill:var(--loss)">fout</text>
+        <text x="160" y="176" text-anchor="middle">het is een husky in de sneeuw</text>
+      </svg><p>Dan een nieuwe foto: een husky in de sneeuw. Het model zegt zonder aarzelen «wolf».</p></li>
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Dezelfde foto, met het dier vaag en de sneeuw gemarkeerd: daar keek het model naar. Wat het leerde: sneeuw in beeld betekent wolf, gras in beeld betekent husky. Het dier zelf telde nauwelijks.">
+        <rect x="10" y="26" width="118" height="100" rx="6" class="f-surface"/>
+        <path d="M10 94.0 H128 V120 Q128 126 122 126 H16 Q10 126 10 120 Z" style="fill:var(--accent-soft)"/>
+        <circle cx="26.5" cy="44.0" r="2.4" class="f-muted" opacity="0.55"/>
+        <circle cx="69.0" cy="36.0" r="2.4" class="f-muted" opacity="0.55"/>
+        <circle cx="111.5" cy="48.0" r="2.4" class="f-muted" opacity="0.55"/>
+        <circle cx="45.4" cy="66.0" r="2.4" class="f-muted" opacity="0.55"/>
+        <circle cx="97.3" cy="72.0" r="2.4" class="f-muted" opacity="0.55"/>
+        <g transform="translate(28.2 54.9) scale(1.7)" opacity="0.25"><path d="M11 10 Q3 9 3.5 4 Q4.5 -0.5 9.5 1.5" class="s-muted f-none" stroke-width="3.6" stroke-linecap="round"/><path d="M8 11 Q20 7 31 8 L34 2 L36 5 L38 1 L40 6 Q47 8 48 11 L41 12 Q38 14 36 15 L35 26 L32 26 L31 17 L17 17 L16 26 L13 26 L12 16 Q9 15 8 11 Z" class="f-muted"/><circle cx="41" cy="8" r="1.1" class="f-surface"/></g>
+        <rect x="10" y="26" width="118" height="100" rx="6" class="s-ink f-none" stroke-width="1.5"/>
+        <rect x="13" y="91" width="112" height="32" rx="5" class="f-none" stroke-width="2.5" stroke-dasharray="5 3" style="stroke:var(--marker)"/>
+        <text x="69" y="144" text-anchor="middle">waar het naar keek</text>
+        <text x="233" y="22" text-anchor="middle">wat het leerde</text>
+        <rect x="152" y="32" width="160" height="40" rx="8" class="s-ink" stroke-width="1.5" style="fill:var(--accent-soft)"/>
+        <text x="232" y="57" text-anchor="middle" class="lbl">sneeuw in beeld → wolf</text>
+        <rect x="152" y="82" width="160" height="40" rx="8" class="s-ink" stroke-width="1.5" style="fill:var(--good-soft)"/>
+        <text x="232" y="107" text-anchor="middle" class="lbl">gras in beeld → husky</text>
+        <text x="232" y="144" text-anchor="middle">niet het dier zelf</text>
+      </svg><p>Het model keek niet naar oren of staart, maar naar de achtergrond. Het leerde: sneeuw in beeld betekent wolf.</p></li>
+    </ol>
+    <p class="les">Een perfecte score op de trainingsdata zegt dus niets. Het model pikte een toevallig patroon op dat alleen in deze oefenfoto’s klopte, net als bij overfitting. Je ontdekt dat pas met testdata die het nooit zag en die gevarieerd is: husky’s in de sneeuw, wolven in het gras. Onderzoekers bouwden in 2016 met opzet zo’n model om te laten zien hoe makkelijk dit gebeurt, en hoe je kunt achterhalen waar een model naar kijkt.</p></aside>
+
   <figure class="lab">
     <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>Hoe buigzaam mag het model zijn?</h2></div>
     <div class="lab-body">
@@ -1080,6 +1682,100 @@
 
   <aside class="block analogie"><h2>Vergelijk het met</h2>
     <p>LEGO. Je hebt geen aparte steen nodig voor elk bouwwerk dat ooit bedacht wordt. Met een beperkte doos standaardstenen bouw je alles. Voor veelgebruikte onderdelen bestaat een kant-en-klaar stuk, zoals een deur of een wiel. De rest zet je in elkaar uit kleine blokjes.</p></aside>
+
+  <aside class="block praktijk"><h2>Uit de praktijk</h2>
+    <h3>Je vraag aan de chatbot komt binnen als een rij getallen</h3>
+    <p>Je typt een vraag in een chatbot en drukt op verzenden. Nog voordat het model iets uitrekent, wordt je zin geknipt en genummerd. Hieronder zie je wat het model werkelijk binnenkrijgt. De knippunten en de nummers zijn voorbeelden.</p>
+    <ol class="strip">
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Een chatvenster. De chatbot vraagt: waarmee kan ik helpen? Jij typt: hoe laat gaat de trein naar Utrecht?">
+        <rect x="10" y="10" width="300" height="170" rx="10" class="f-surface s-ink" stroke-width="1.8"/>
+        <path d="M10 34 H310" class="s-ink" stroke-width="1.2"/>
+        <circle cx="24" cy="22" r="3.5" class="f-muted"/><circle cx="36" cy="22" r="3.5" class="f-muted"/><circle cx="48" cy="22" r="3.5" class="f-muted"/>
+        <text x="160" y="26" text-anchor="middle">chat</text>
+        <rect x="22" y="44" width="172" height="28" rx="8" class="f-paper"/>
+        <text x="32" y="62" class="lbl" style="--fs:12px">Waarmee kan ik helpen?</text>
+        <rect x="30" y="84" width="272" height="30" rx="8" style="fill:var(--accent-soft)"/>
+        <text x="166" y="103.5" text-anchor="middle" class="lbl" style="--fs:12px">Hoe laat gaat de trein naar Utrecht?</text>
+        <rect x="22" y="134" width="238" height="32" rx="16" class="f-none s-muted" stroke-width="1.2"/>
+        <text x="38" y="154">typ een bericht</text>
+        <circle cx="286" cy="150" r="15" class="f-accent"/>
+        <path d="M286 158 V143 M279 149 L286 142 L293 149" class="f-none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--on-accent)"/>
+      </svg><p>Je typt een gewone vraag: «Hoe laat gaat de trein naar Utrecht?»</p></li>
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="De tokenizer knipt de zin in acht gekleurde stukjes: Hoe, laat, gaat, de, trein, naar, Utrecht en het vraagteken. Samen 8 tokens.">
+        <defs><marker id="pijl-pr-tokens" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-ink"/></marker></defs>
+        <text x="160" y="22" text-anchor="middle" style="fill:var(--ink)">Hoe laat gaat de trein naar Utrecht?</text>
+        <path d="M160 30 V56" class="s-ink" stroke-width="1.8" marker-end="url(#pijl-pr-tokens)"/>
+        <text x="170" y="47">tokenizer</text>
+        <rect x="32.5" y="66" width="38.5" height="28" rx="6" class="s-ink" stroke-width="1.3" style="fill:var(--accent-soft)"/>
+        <text x="51.8" y="84.5" text-anchor="middle" class="lbl">Hoe</text>
+        <rect x="81.0" y="66" width="46.0" height="28" rx="6" class="s-ink" stroke-width="1.3" style="fill:var(--note)"/>
+        <text x="104.0" y="84.5" text-anchor="middle" class="lbl">laat</text>
+        <rect x="137.0" y="66" width="46.0" height="28" rx="6" class="s-ink" stroke-width="1.3" style="fill:var(--good-soft)"/>
+        <text x="160.0" y="84.5" text-anchor="middle" class="lbl">gaat</text>
+        <rect x="193.0" y="66" width="31.0" height="28" rx="6" class="s-ink" stroke-width="1.3" style="fill:var(--loss-soft)"/>
+        <text x="208.5" y="84.5" text-anchor="middle" class="lbl">de</text>
+        <rect x="234.0" y="66" width="53.5" height="28" rx="6" class="s-ink" stroke-width="1.3" style="fill:var(--accent-soft)"/>
+        <text x="260.8" y="84.5" text-anchor="middle" class="lbl">trein</text>
+        <rect x="81.0" y="106" width="46.0" height="28" rx="6" class="s-ink" stroke-width="1.3" style="fill:var(--note)"/>
+        <text x="104.0" y="124.5" text-anchor="middle" class="lbl">naar</text>
+        <rect x="137.0" y="106" width="68.5" height="28" rx="6" class="s-ink" stroke-width="1.3" style="fill:var(--good-soft)"/>
+        <text x="171.2" y="124.5" text-anchor="middle" class="lbl">Utrecht</text>
+        <rect x="215.5" y="106" width="23.5" height="28" rx="6" class="s-ink" stroke-width="1.3" style="fill:var(--loss-soft)"/>
+        <text x="227.2" y="124.5" text-anchor="middle" class="lbl">?</text>
+        <text x="160" y="170" text-anchor="middle" class="big">8 tokens</text>
+      </svg><p>De tokenizer knipt de zin in stukjes. Gewone woorden zijn vaak één token, en het vraagteken is er ook een.</p></li>
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Elk stukje krijgt een nummer: Hoe 4827, laat 9013, gaat 3381, de 290, trein 15502, naar 7714, Utrecht 40219, vraagteken 30. Het model ziet alleen de rij getallen 4827 9013 3381 290 15502 7714 40219 30. De nummers zijn verzonnen.">
+        <rect x="32.5" y="8" width="38.5" height="26" rx="6" class="s-ink" stroke-width="1.3" style="fill:var(--accent-soft)"/>
+        <text x="51.8" y="25.5" text-anchor="middle" class="lbl">Hoe</text>
+        <text x="51.8" y="49" text-anchor="middle" style="fill:var(--ink)">4827</text>
+        <rect x="81.0" y="8" width="46.0" height="26" rx="6" class="s-ink" stroke-width="1.3" style="fill:var(--note)"/>
+        <text x="104.0" y="25.5" text-anchor="middle" class="lbl">laat</text>
+        <text x="104.0" y="49" text-anchor="middle" style="fill:var(--ink)">9013</text>
+        <rect x="137.0" y="8" width="46.0" height="26" rx="6" class="s-ink" stroke-width="1.3" style="fill:var(--good-soft)"/>
+        <text x="160.0" y="25.5" text-anchor="middle" class="lbl">gaat</text>
+        <text x="160.0" y="49" text-anchor="middle" style="fill:var(--ink)">3381</text>
+        <rect x="193.0" y="8" width="31.0" height="26" rx="6" class="s-ink" stroke-width="1.3" style="fill:var(--loss-soft)"/>
+        <text x="208.5" y="25.5" text-anchor="middle" class="lbl">de</text>
+        <text x="208.5" y="49" text-anchor="middle" style="fill:var(--ink)">290</text>
+        <rect x="234.0" y="8" width="53.5" height="26" rx="6" class="s-ink" stroke-width="1.3" style="fill:var(--accent-soft)"/>
+        <text x="260.8" y="25.5" text-anchor="middle" class="lbl">trein</text>
+        <text x="260.8" y="49" text-anchor="middle" style="fill:var(--ink)">15502</text>
+        <rect x="81.0" y="60" width="46.0" height="26" rx="6" class="s-ink" stroke-width="1.3" style="fill:var(--note)"/>
+        <text x="104.0" y="77.5" text-anchor="middle" class="lbl">naar</text>
+        <text x="104.0" y="101" text-anchor="middle" style="fill:var(--ink)">7714</text>
+        <rect x="137.0" y="60" width="68.5" height="26" rx="6" class="s-ink" stroke-width="1.3" style="fill:var(--good-soft)"/>
+        <text x="171.2" y="77.5" text-anchor="middle" class="lbl">Utrecht</text>
+        <text x="171.2" y="101" text-anchor="middle" style="fill:var(--ink)">40219</text>
+        <rect x="215.5" y="60" width="23.5" height="26" rx="6" class="s-ink" stroke-width="1.3" style="fill:var(--loss-soft)"/>
+        <text x="227.2" y="77.5" text-anchor="middle" class="lbl">?</text>
+        <text x="227.2" y="101" text-anchor="middle" style="fill:var(--ink)">30</text>
+        <rect x="10" y="120" width="300" height="58" rx="8" class="s-ink" stroke-width="1.5" style="fill:var(--paper)"/>
+        <text x="22" y="138">het model ziet alleen:</text>
+        <text x="160" y="163" text-anchor="middle" style="fill:var(--ink);--fs:12px;font-weight:600">4827 9013 3381 290 15502 7714 40219 30</text>
+      </svg><p>Elk stukje heeft een vast nummer in de woordenlijst. Het model ziet geen letters, alleen deze rij getallen. Deze nummers zijn verzonnen.</p></li>
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Het Nederlandse woord verkeersveiligheidsbeleid valt in 4 tokens: verkeers, veilig, heids, beleid. Het Engelse traffic safety policy in 3 tokens: traffic, safety, policy. Prijs, limieten en contextvenster tellen in tokens.">
+        <text x="10" y="17">Nederlands: <tspan style="fill:var(--ink);font-weight:600">4 tokens</tspan></text>
+        <rect x="10" y="24" width="71.2" height="28" rx="6" class="s-ink" stroke-width="1.3" style="fill:var(--accent-soft)"/>
+        <text x="45.6" y="42.5" text-anchor="middle" class="lbl" style="--fs:12px">verkeers</text>
+        <rect x="85.2" y="24" width="57.4" height="28" rx="6" class="s-ink" stroke-width="1.3" style="fill:var(--note)"/>
+        <text x="113.9" y="42.5" text-anchor="middle" class="lbl" style="--fs:12px">veilig</text>
+        <rect x="146.6" y="24" width="50.5" height="28" rx="6" class="s-ink" stroke-width="1.3" style="fill:var(--good-soft)"/>
+        <text x="171.8" y="42.5" text-anchor="middle" class="lbl" style="--fs:12px">heids</text>
+        <rect x="201.1" y="24" width="57.4" height="28" rx="6" class="s-ink" stroke-width="1.3" style="fill:var(--loss-soft)"/>
+        <text x="229.8" y="42.5" text-anchor="middle" class="lbl" style="--fs:12px">beleid</text>
+        <text x="10" y="75">Engels: <tspan style="fill:var(--ink);font-weight:600">3 tokens</tspan></text>
+        <rect x="10" y="82" width="64.3" height="28" rx="6" class="s-ink" stroke-width="1.3" style="fill:var(--accent-soft)"/>
+        <text x="42.1" y="100.5" text-anchor="middle" class="lbl" style="--fs:12px">traffic</text>
+        <rect x="78.3" y="82" width="57.4" height="28" rx="6" class="s-ink" stroke-width="1.3" style="fill:var(--note)"/>
+        <text x="107.0" y="100.5" text-anchor="middle" class="lbl" style="--fs:12px">safety</text>
+        <rect x="139.7" y="82" width="57.4" height="28" rx="6" class="s-ink" stroke-width="1.3" style="fill:var(--good-soft)"/>
+        <text x="168.4" y="100.5" text-anchor="middle" class="lbl" style="--fs:12px">policy</text>
+        <rect x="10" y="128" width="300" height="50" rx="8" class="s-ink" stroke-width="1.5" style="fill:var(--marker)"/>
+        <text x="160" y="149" text-anchor="middle" class="lbl" style="fill:var(--on-marker)">prijs, limieten en contextvenster</text>
+        <text x="160" y="167" text-anchor="middle" class="lbl" style="fill:var(--on-marker)">tellen in tokens</text>
+      </svg><p>Lange Nederlandse woorden vallen in meer stukjes dan hun Engelse vertaling. Waar precies geknipt wordt, verschilt per model.</p></li>
+    </ol>
+    <p class="les">Een token is dus het stukje tekst waarmee het model rekent, en elk token is een nummer. Omdat tokenizers vooral op Engelse tekst zijn getraind, kost dezelfde vraag in het Nederlands meestal meer tokens. Dat telt mee, want de prijs, de limieten van veel abonnementen en het contextvenster (hoofdstuk 13) worden in tokens gemeten. In werkelijkheid hoort de spatie vaak bij het stukje erna, en knipt elk model op net andere plekken.</p></aside>
 
   <figure class="lab">
     <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>Knip een zin in tokens</h2></div>
@@ -1304,6 +2000,99 @@
   <aside class="block analogie"><h2>Vergelijk het met</h2>
     <p>Een supermarkt. Je hoeft de winkel niet te kennen om te raden dat de yoghurt bij de melk staat en de spijkers niet. De plek van een product vertelt je waar het bij hoort. Een embedding doet dat voor woorden: de plek is de betekenis.</p></aside>
 
+  <aside class="block praktijk"><h2>Uit de praktijk</h2>
+    <h3>De webwinkel vindt je winterjas, ook als geen woord klopt</h3>
+    <p>Je zoekt in een webwinkel naar een warme jas. De winkel verkoopt er genoeg, maar ze heten allemaal anders. Hieronder zie je waarom zoeken op letters dan faalt, en hoe zoeken op betekenis werkt. De producten en percentages zijn verzonnen.</p>
+    <ol class="strip">
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Een webwinkel met een zoekbalk. Je typt: warme jas.">
+        <rect x="10" y="10" width="300" height="170" rx="10" class="f-surface s-ink" stroke-width="1.8"/>
+        <path d="M10 40 H310" class="s-ink" stroke-width="1.2"/>
+        <text x="22" y="30" class="lbl" style="font-weight:600">webwinkel</text>
+        <path d="M270 20 H276 L281 32 H296 L299 24 H278" class="s-ink f-none" stroke-width="1.5" stroke-linejoin="round"/><circle cx="283" cy="35" r="1.8" class="f-ink"/><circle cx="294" cy="35" r="1.8" class="f-ink"/>
+        <rect x="22" y="54" width="226" height="36" rx="18" class="f-surface s-ink" stroke-width="1.5"/>
+        <circle cx="40" cy="70" r="6" class="f-none s-muted" stroke-width="2"/><path d="M44.5 74.5 L50 80" class="s-muted" stroke-width="2.4" stroke-linecap="round"/>
+        <text x="60" y="77" class="lbl" style="--fs:14px">warme jas</text>
+        <path d="M128 62 V82" class="s-ink" stroke-width="1.3"/>
+        <rect x="254" y="54" width="46" height="36" rx="18" class="f-accent"/>
+        <circle cx="275" cy="70" r="6" class="f-none" stroke-width="2" style="stroke:var(--on-accent)"/><path d="M279.5 74.5 L284 79" stroke-width="2.4" stroke-linecap="round" style="stroke:var(--on-accent)"/>
+        <rect x="22" y="104" width="84" height="64" rx="6" class="f-paper"/>
+        <rect x="32" y="150" width="44" height="5" rx="2.5" class="f-muted" opacity="0.35"/>
+        <rect x="118" y="104" width="84" height="64" rx="6" class="f-paper"/>
+        <rect x="128" y="150" width="44" height="5" rx="2.5" class="f-muted" opacity="0.35"/>
+        <rect x="214" y="104" width="84" height="64" rx="6" class="f-paper"/>
+        <rect x="224" y="150" width="44" height="5" rx="2.5" class="f-muted" opacity="0.35"/>
+      </svg><p>Je typt «warme jas» in de zoekbalk.</p></li>
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Zoeken op letters. Jouw zoekvraag bestaat uit de woorden warme en jas. Het product heet gewatteerde winterparka. Geen enkel woord is gelijk, dus de winkel toont 0 resultaten.">
+        <text x="310" y="42" text-anchor="end">jouw zoekvraag</text>
+        <rect x="10" y="24" width="53.5" height="28" rx="6" class="s-ink" stroke-width="1.3" style="fill:var(--accent-soft)"/>
+        <text x="36.8" y="42.5" text-anchor="middle" class="lbl">warme</text>
+        <rect x="71.5" y="24" width="38.5" height="28" rx="6" class="s-ink" stroke-width="1.3" style="fill:var(--accent-soft)"/>
+        <text x="90.8" y="42.5" text-anchor="middle" class="lbl">jas</text>
+        <text x="310" y="120" text-anchor="end">productnaam</text>
+        <rect x="10" y="102" width="98.5" height="28" rx="6" class="s-ink" stroke-width="1.3" style="fill:var(--note)"/>
+        <text x="59.2" y="120.5" text-anchor="middle" class="lbl">gewatteerde</text>
+        <rect x="116.5" y="102" width="98.5" height="28" rx="6" class="s-ink" stroke-width="1.3" style="fill:var(--note)"/>
+        <text x="165.8" y="120.5" text-anchor="middle" class="lbl">winterparka</text>
+        <path d="M36.8 52 L59.2 102" class="s-muted" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <circle cx="48.0" cy="77.0" r="8" class="f-surface"/>
+        <path d="M44.0 73.0 l8 8 m0 -8 l-8 8" class="s-loss" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M90.8 52 L165.8 102" class="s-muted" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <circle cx="128.2" cy="77.0" r="8" class="f-surface"/>
+        <path d="M124.2 73.0 l8 8 m0 -8 l-8 8" class="s-loss" stroke-width="2.2" stroke-linecap="round"/>
+        <text x="300" y="81" text-anchor="end" style="fill:var(--loss)">geen woord gelijk</text>
+        <rect x="10" y="140" width="300" height="40" rx="8" class="s-loss" stroke-width="1.5" style="fill:var(--loss-soft)"/>
+        <text x="160" y="165" text-anchor="middle" class="big">0 resultaten</text>
+      </svg><p>Een zoekfunctie die letters vergelijkt, vindt niets. De jas heet «gewatteerde winterparka», en daar staat geen «warm» of «jas» in.</p></li>
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Een kaart met stippen. De zoekvraag warme jas ligt vlak bij winterparka, donsjack en wollen mantel; een cirkel omringt die buren. Iets verder ligt regenjas. Ver weg liggen zwembroek en zonnebril. Dichtbij betekent verwant.">
+        <rect x="10" y="10" width="300" height="170" rx="8" class="f-paper"/>
+        <circle cx="98" cy="100" r="54" class="s-accent" stroke-width="1.8" stroke-dasharray="5 4" style="fill:var(--accent-soft)"/>
+        <circle cx="72" cy="76" r="5" class="f-a"/>
+        <circle cx="138" cy="82" r="5" class="f-a"/>
+        <circle cx="64" cy="134" r="5" class="f-a"/>
+        <circle cx="196" cy="112" r="5" class="f-muted"/>
+        <circle cx="252" cy="48" r="5" class="f-muted"/>
+        <circle cx="270" cy="150" r="5" class="f-muted"/>
+        <circle cx="98" cy="100" r="7" class="s-ink" stroke-width="1.5" style="fill:var(--marker)"/>
+        <text x="72" y="64" text-anchor="middle" class="lbl halo" style="stroke:var(--accent-soft)">winterparka</text>
+        <text x="146" y="86" class="lbl halo" style="stroke:var(--paper)">donsjack</text>
+        <text x="74" y="138" class="lbl halo" style="stroke:var(--accent-soft)">wollen mantel</text>
+        <text x="104" y="121" text-anchor="middle" class="lbl halo" style="font-weight:600;stroke:var(--accent-soft)">warme jas</text>
+        <text x="204" y="116" class="lbl halo" style="stroke:var(--paper)">regenjas</text>
+        <text x="252" y="67" text-anchor="middle" class="lbl">zwembroek</text>
+        <text x="270" y="170" text-anchor="middle" class="lbl">zonnebril</text>
+        <text x="300" y="26" text-anchor="end">dichtbij = verwant</text>
+      </svg><p>Zoeken op betekenis zet je zoekvraag en elk product als stip op een kaart. Je zoekvraag ligt vlak bij winterparka, donsjack en wollen mantel, ver van de zwembroek.</p></li>
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="De resultaten voor warme jas, op volgorde van gelijkenis: winterparka 92 procent, donsjack 88 procent, wollen mantel 85 procent, regenjas 64 procent. Zonnebril scoort 12 procent en wordt niet getoond.">
+        <text x="10" y="20">resultaten voor «warme jas»</text>
+        <rect x="10" y="30" width="300" height="31" rx="7" class="s-ink" stroke-width="1.2" style="fill:var(--good-soft)"/>
+        <g transform="translate(19 34.5) scale(0.92)"><path d="M7 1 L13 1 L19 5 L20 20 L16 20 L16 24 L4 24 L4 20 L0 20 L1 5 Z" class="f-surface s-ink" stroke-width="1.3" stroke-linejoin="round"/><path d="M10 3 V24" class="s-ink" stroke-width="1"/></g>
+        <text x="46" y="50" class="lbl">winterparka</text>
+        <rect x="164" y="41" width="96" height="9" rx="3" class="f-paper"/>
+        <rect x="164" y="41" width="88.3" height="9" rx="3" class="f-a"/>
+        <text x="302" y="50" text-anchor="end" style="fill:var(--ink)">92%</text>
+        <rect x="10" y="65" width="300" height="31" rx="7" class="s-ink" stroke-width="1.2" style="fill:var(--surface)"/>
+        <g transform="translate(19 69.5) scale(0.92)"><path d="M7 1 L13 1 L19 5 L20 20 L16 20 L16 24 L4 24 L4 20 L0 20 L1 5 Z" class="f-surface s-ink" stroke-width="1.3" stroke-linejoin="round"/><path d="M10 3 V24" class="s-ink" stroke-width="1"/></g>
+        <text x="46" y="85" class="lbl">donsjack</text>
+        <rect x="164" y="76" width="96" height="9" rx="3" class="f-paper"/>
+        <rect x="164" y="76" width="84.5" height="9" rx="3" class="f-a"/>
+        <text x="302" y="85" text-anchor="end" style="fill:var(--ink)">88%</text>
+        <rect x="10" y="100" width="300" height="31" rx="7" class="s-ink" stroke-width="1.2" style="fill:var(--surface)"/>
+        <g transform="translate(19 104.5) scale(0.92)"><path d="M7 1 L13 1 L19 5 L20 20 L16 20 L16 24 L4 24 L4 20 L0 20 L1 5 Z" class="f-surface s-ink" stroke-width="1.3" stroke-linejoin="round"/><path d="M10 3 V24" class="s-ink" stroke-width="1"/></g>
+        <text x="46" y="120" class="lbl">wollen mantel</text>
+        <rect x="164" y="111" width="96" height="9" rx="3" class="f-paper"/>
+        <rect x="164" y="111" width="81.6" height="9" rx="3" class="f-a"/>
+        <text x="302" y="120" text-anchor="end" style="fill:var(--ink)">85%</text>
+        <rect x="10" y="135" width="300" height="31" rx="7" class="s-ink" stroke-width="1.2" style="fill:var(--surface)"/>
+        <g transform="translate(19 139.5) scale(0.92)"><path d="M7 1 L13 1 L19 5 L20 20 L16 20 L16 24 L4 24 L4 20 L0 20 L1 5 Z" class="f-surface s-ink" stroke-width="1.3" stroke-linejoin="round"/><path d="M10 3 V24" class="s-ink" stroke-width="1"/></g>
+        <text x="46" y="155" class="lbl">regenjas</text>
+        <rect x="164" y="146" width="96" height="9" rx="3" class="f-paper"/>
+        <rect x="164" y="146" width="61.4" height="9" rx="3" class="f-muted"/>
+        <text x="302" y="155" text-anchor="end" style="fill:var(--ink)">64%</text>
+        <text x="160" y="182" text-anchor="middle">zonnebril: 12%, niet getoond</text>
+      </svg><p>De winkel toont de producten die het dichtst bij je zoekvraag liggen, de dichtstbijzijnde bovenaan.</p></li>
+    </ol>
+    <p class="les">Die plekken op de kaart zijn embeddings: betekenis als plek, waarbij dichtbij verwant betekent. Zo’n embedding kun je ook maken van een hele zoekvraag of productnaam. Een echte embedding heeft geen twee maar honderden dimensies, dus de kaart is een sterke vereenvoudiging. Precies zo zoekt RAG de juiste stukken tekst op in je documenten (hoofdstuk 14).</p></aside>
+
   <figure class="lab">
     <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>De kaart van betekenis</h2></div>
     <div class="lab-body">
@@ -1445,6 +2234,97 @@
 
   <aside class="block analogie"><h2>Vergelijk het met</h2>
     <p>De woordsuggesties boven het toetsenbord van je telefoon. Die doen in het klein hetzelfde: kijken naar wat je net typte en drie waarschijnlijke vervolgwoorden voorstellen. Een taalmodel is die functie, maar dan getraind op een groot deel van alle geschreven tekst en met de hele voorgaande tekst in beeld.</p></aside>
+
+  <aside class="block praktijk"><h2>Uit de praktijk</h2>
+    <h3>Je toetsenbord voorspelt het volgende woord, net als een chatbot</h3>
+    <p>Je typt een berichtje en boven je toetsenbord verschijnen drie woorden. Achter die knoppen zit dezelfde oefening als achter een chatbot: raad wat er volgt. De kansen in dit voorbeeld zijn verzonnen, het principe niet.</p>
+    <ol class="strip">
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Een telefoon. Bovenaan een binnengekomen bericht: «Waar blijf je?». In het invoerveld staat het berichtje in wording: «Ik ben er over vijf». Boven het toetsenbord staan drie suggesties: min, minuten en uur. Minuten staat in het midden en is vetgedrukt.">
+        <path d="M46 190 V28 Q46 8 66 8 H254 Q274 8 274 28 V190" class="f-surface s-ink" stroke-width="2"/>
+        <rect x="140" y="14" width="40" height="5" rx="2.5" class="f-muted"/>
+        <rect x="60" y="26" width="112" height="24" rx="10" class="f-paper s-muted" stroke-width="1"/>
+        <text x="70" y="42" class="lbl">Waar blijf je?</text>
+        <rect x="58" y="62" width="204" height="30" rx="15" class="f-surface s-muted" stroke-width="1.2"/>
+        <text x="70" y="82" class="lbl">Ik ben er over vijf <tspan style="fill:var(--accent);font-weight:600">|</tspan></text>
+        <rect x="58" y="102" width="204" height="26" rx="6" class="f-paper"/>
+        <path d="M126 107 V123 M194 107 V123" class="s-muted" stroke-width="1"/>
+        <text x="92" y="120" text-anchor="middle" class="lbl">min</text>
+        <text x="160" y="120" text-anchor="middle" class="lbl" style="font-weight:600">minuten</text>
+        <text x="228" y="120" text-anchor="middle" class="lbl">uur</text>
+        <g class="f-surface s-muted" stroke-width="1">
+          <rect x="60" y="138" width="17" height="18" rx="3"/><rect x="80" y="138" width="17" height="18" rx="3"/><rect x="100" y="138" width="17" height="18" rx="3"/><rect x="120" y="138" width="17" height="18" rx="3"/><rect x="140" y="138" width="17" height="18" rx="3"/><rect x="160" y="138" width="17" height="18" rx="3"/><rect x="180" y="138" width="17" height="18" rx="3"/><rect x="200" y="138" width="17" height="18" rx="3"/><rect x="220" y="138" width="17" height="18" rx="3"/><rect x="240" y="138" width="17" height="18" rx="3"/>
+          <rect x="70" y="162" width="17" height="18" rx="3"/><rect x="90" y="162" width="17" height="18" rx="3"/><rect x="110" y="162" width="17" height="18" rx="3"/><rect x="130" y="162" width="17" height="18" rx="3"/><rect x="150" y="162" width="17" height="18" rx="3"/><rect x="170" y="162" width="17" height="18" rx="3"/><rect x="190" y="162" width="17" height="18" rx="3"/><rect x="210" y="162" width="17" height="18" rx="3"/><rect x="230" y="162" width="17" height="18" rx="3"/>
+        </g>
+        <g text-anchor="middle">
+          <text x="68.5" y="151">q</text><text x="88.5" y="151">w</text><text x="108.5" y="151">e</text><text x="128.5" y="151">r</text><text x="148.5" y="151">t</text><text x="168.5" y="151">y</text><text x="188.5" y="151">u</text><text x="208.5" y="151">i</text><text x="228.5" y="151">o</text><text x="248.5" y="151">p</text>
+          <text x="78.5" y="175">a</text><text x="98.5" y="175">s</text><text x="118.5" y="175">d</text><text x="138.5" y="175">f</text><text x="158.5" y="175">g</text><text x="178.5" y="175">h</text><text x="198.5" y="175">j</text><text x="218.5" y="175">k</text><text x="238.5" y="175">l</text>
+        </g>
+      </svg><p>Je typt «Ik ben er over vijf». Je toestel stelt drie vervolgwoorden voor. Bij veel toetsenborden staat de beste gok in het midden.</p></li>
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Staafdiagram met de kansen voor het volgende woord na «Ik ben er over vijf». Minuten 62 procent, min 14 procent, uur 8 procent, seconden 3 procent, en alle andere woorden samen 13 procent. De drie hoogste zijn de suggesties op je scherm.">
+        <text x="8" y="20" class="lbl" style="font-style:italic">Na «Ik ben er over vijf» …</text>
+        <text x="78" y="48" text-anchor="end">minuten</text>
+        <rect x="84" y="36" width="161.2" height="16" rx="2" class="f-a"/>
+        <text x="251.2" y="49" class="lbl">62%</text>
+        <text x="78" y="72" text-anchor="end">min</text>
+        <rect x="84" y="60" width="36.4" height="16" rx="2" class="f-a"/>
+        <text x="126.4" y="73" class="lbl">14%</text>
+        <text x="78" y="96" text-anchor="end">uur</text>
+        <rect x="84" y="84" width="20.8" height="16" rx="2" class="f-a"/>
+        <text x="110.8" y="97" class="lbl">8%</text>
+        <text x="78" y="120" text-anchor="end">seconden</text>
+        <rect x="84" y="108" width="7.8" height="16" rx="2" class="f-muted" opacity="0.55"/>
+        <text x="97.8" y="121" class="lbl">3%</text>
+        <text x="78" y="144" text-anchor="end">de rest</text>
+        <rect x="84" y="132" width="33.8" height="16" rx="2" class="f-muted" opacity="0.55"/>
+        <text x="123.8" y="145" class="lbl">13% samen</text>
+        <text x="160" y="176" text-anchor="middle">blauw: deze drie zie je als knop</text>
+      </svg><p>Achter de knoppen zitten kansen. Je toestel heeft er een voor elk woord dat het kent, en toont alleen de drie hoogste.</p></li>
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Je hebt op minuten getikt. Het invoerveld toont nu «Ik ben er over vijf minuten». Meteen staan er drie nieuwe suggesties: uitroepteken 18 procent, punt 41 procent in het midden, en hoor 9 procent. De rest samen is 32 procent.">
+        <rect x="14" y="14" width="292" height="34" rx="17" class="f-surface s-muted" stroke-width="1.2"/>
+        <text x="166" y="36" text-anchor="end" class="lbl">Ik ben er over vijf</text>
+        <rect x="171" y="20" width="62" height="22" rx="5" class="f-marker s-ink" stroke-width="1.5"/>
+        <text x="202" y="36" text-anchor="middle" class="lbl" style="font-weight:600;fill:var(--on-marker)">minuten</text>
+        <text x="240" y="36" class="lbl" style="fill:var(--accent);font-weight:600">|</text>
+        <text x="160" y="68" text-anchor="middle">meteen de volgende voorspelling</text>
+        <rect x="14" y="78" width="292" height="28" rx="6" class="f-paper"/>
+        <path d="M111.3 83 V101 M208.7 83 V101" class="s-muted" stroke-width="1"/>
+        <text x="62.7" y="98" text-anchor="middle" class="lbl" style="--fs:15px">!</text>
+        <text x="160" y="98" text-anchor="middle" class="lbl" style="--fs:16px;font-weight:600">.</text>
+        <text x="257.3" y="98" text-anchor="middle" class="lbl">hoor</text>
+        <text x="62.7" y="126" text-anchor="middle" class="lbl">18%</text>
+        <text x="160" y="126" text-anchor="middle" class="lbl" style="font-weight:600">41%</text>
+        <text x="257.3" y="126" text-anchor="middle" class="lbl">9%</text>
+        <rect x="44.7" y="134" width="36" height="12" rx="2" class="f-a"/>
+        <rect x="119" y="134" width="82" height="12" rx="2" class="f-a"/>
+        <rect x="248.3" y="134" width="18" height="12" rx="2" class="f-a"/>
+        <text x="160" y="174" text-anchor="middle">alle andere tekens en woorden: 32% samen</text>
+      </svg><p>Je tikt «minuten». Het woord komt achter de zin en de nieuwe zin gaat meteen opnieuw het model in. Nu is een punt het waarschijnlijkst.</p></li>
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Een chatbot krijgt de vraag «Wat neem ik mee naar het strand?». Het antwoord groeit in vijf stappen, telkens één token erbij: Neem, dan zeker, dan zonne, dan brand, dan mee. Het nieuwste token is steeds geel. Zo gaat het honderden stappen door.">
+        <text x="64" y="26" text-anchor="end">jij</text>
+        <rect x="72" y="8" width="240" height="26" rx="12" style="fill:var(--accent-soft)"/>
+        <text x="84" y="26" class="lbl">Wat neem ik mee naar het strand?</text>
+        <g text-anchor="middle"><text x="14" y="58">1</text><text x="14" y="82">2</text><text x="14" y="106">3</text><text x="14" y="130">4</text><text x="14" y="154">5</text></g>
+        <g class="f-surface s-ink" stroke-width="1.2">
+          <rect x="26" y="68" width="44" height="20" rx="4"/>
+          <rect x="26" y="92" width="44" height="20" rx="4"/><rect x="73" y="92" width="46" height="20" rx="4"/>
+          <rect x="26" y="116" width="44" height="20" rx="4"/><rect x="73" y="116" width="46" height="20" rx="4"/><rect x="122" y="116" width="48" height="20" rx="4"/>
+          <rect x="26" y="140" width="44" height="20" rx="4"/><rect x="73" y="140" width="46" height="20" rx="4"/><rect x="122" y="140" width="48" height="20" rx="4"/><rect x="173" y="140" width="48" height="20" rx="4"/>
+        </g>
+        <g class="f-marker s-ink" stroke-width="1.8">
+          <rect x="26" y="44" width="44" height="20" rx="4"/><rect x="73" y="68" width="46" height="20" rx="4"/><rect x="122" y="92" width="48" height="20" rx="4"/><rect x="173" y="116" width="48" height="20" rx="4"/><rect x="224" y="140" width="38" height="20" rx="4"/>
+        </g>
+        <g text-anchor="middle">
+          <text class="lbl" x="48" y="58" style="--fs:12px;font-weight:600;fill:var(--on-marker)">Neem</text>
+          <text class="lbl" x="48" y="82" style="--fs:12px">Neem</text><text class="lbl" x="96" y="82" style="--fs:12px;font-weight:600;fill:var(--on-marker)">zeker</text>
+          <text class="lbl" x="48" y="106" style="--fs:12px">Neem</text><text class="lbl" x="96" y="106" style="--fs:12px">zeker</text><text class="lbl" x="146" y="106" style="--fs:12px;font-weight:600;fill:var(--on-marker)">zonne</text>
+          <text class="lbl" x="48" y="130" style="--fs:12px">Neem</text><text class="lbl" x="96" y="130" style="--fs:12px">zeker</text><text class="lbl" x="146" y="130" style="--fs:12px">zonne</text><text class="lbl" x="197" y="130" style="--fs:12px;font-weight:600;fill:var(--on-marker)">brand</text>
+          <text class="lbl" x="48" y="154" style="--fs:12px">Neem</text><text class="lbl" x="96" y="154" style="--fs:12px">zeker</text><text class="lbl" x="146" y="154" style="--fs:12px">zonne</text><text class="lbl" x="197" y="154" style="--fs:12px">brand</text><text class="lbl" x="243" y="154" style="--fs:12px;font-weight:600;fill:var(--on-marker)">mee</text>
+        </g>
+        <text x="272" y="154">…</text>
+        <text x="160" y="180" text-anchor="middle">één token per stap, honderden stappen</text>
+      </svg><p>Een chatbot doet hetzelfde, maar tikt zelf: hij kiest een token, plakt het erachter en voorspelt opnieuw. Zo groeit een antwoord van honderden tokens.</p></li>
+    </ol>
+    <p class="les">Je toetsenbord en een chatbot doen dezelfde ene oefening: het volgende token voorspellen, met een kans voor elk mogelijk vervolg. Het verschil zit in de schaal en in wie er kiest. Telefoontoetsenborden gebruiken doorgaans veel kleinere modellen, omdat die snel op het toestel zelf moeten draaien, en ze laten jou kiezen. Een chatbot gebruikt een veel groter model, ziet de hele voorgaande tekst en kiest zelf, met de temperatuur uit dit hoofdstuk.</p></aside>
 
   <figure class="lab">
     <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>Een taalmodel van veertig zinnetjes</h2></div>
@@ -1630,6 +2510,117 @@
   <aside class="block analogie"><h2>Vergelijk het met</h2>
     <p>Een markeerstift. Je leest een contract en komt het woord «deze» tegen. Je blik springt terug en je markeert het zelfstandig naamwoord waar het op slaat, drie regels eerder. Je herleest niet de hele tekst; je weet waar je moet kijken. Attention geeft elk woord zijn eigen markeerstift.</p></aside>
 
+  <aside class="block praktijk"><h2>Uit de praktijk</h2>
+    <h3>Een vertaalapp ziet aan de buren welke bank je bedoelt</h3>
+    <p>Het Nederlandse woord «bank» kan een zitbank zijn of een geldbank. In het Engels zijn dat twee verschillende woorden: «couch» en «bank». Een vertaalapp moet dus kiezen. Hier zie je twee zinnen met hetzelfde woord, en waar «bank» in elke zin naar kijkt. De percentages zijn verzonnen om het idee te tonen.</p>
+    <ol class="strip">
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Zin A: «We kijken samen tv op de bank». Vanaf het woord bank lopen lijnen terug naar de eerdere woorden. De dikte toont de aandacht: We 6 procent, kijken 24 procent, samen 5 procent, tv 45 procent, op 12 procent, de 8 procent. Samen 100 procent. De dikste lijnen gaan naar tv en kijken.">
+        <text x="10" y="20" class="lbl" style="font-weight:600">zin A</text>
+        <path d="M283.6 112 Q208.6 -7.0 133.6 112" class="s-a f-none" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+        <path d="M269.4 112 Q147.4 -69.0 25.4 112" class="s-a f-none" stroke-width="1.7" stroke-linecap="round" opacity="0.85"/>
+        <path d="M305.0 112 Q275.5 53.1 246.0 112" class="s-a f-none" stroke-width="2.0" stroke-linecap="round" opacity="0.85"/>
+        <path d="M297.9 112 Q255.1 35.5 212.3 112" class="s-a f-none" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
+        <path d="M276.5 112 Q175.2 -41.7 74.0 112" class="s-a f-none" stroke-width="3.9" stroke-linecap="round" opacity="0.85"/>
+        <path d="M290.8 112 Q234.6 17.9 178.5 112" class="s-a f-none" stroke-width="6.4" stroke-linecap="round" opacity="0.85"/>
+        <rect x="10.0" y="112" width="30.8" height="26" rx="5" class="f-surface s-ink" stroke-width="1.3"/>
+        <text x="25.4" y="130" text-anchor="middle" class="lbl">We</text>
+        <text x="25.4" y="158" text-anchor="middle" class="lbl">6%</text>
+        <rect x="43.8" y="112" width="60.4" height="26" rx="5" class="f-surface s-ink" stroke-width="1.3"/>
+        <text x="74.0" y="130" text-anchor="middle" class="lbl">kijken</text>
+        <text x="74.0" y="158" text-anchor="middle" class="lbl" style="font-weight:600">24%</text>
+        <rect x="107.1" y="112" width="53.0" height="26" rx="5" class="f-surface s-ink" stroke-width="1.3"/>
+        <text x="133.6" y="130" text-anchor="middle" class="lbl">samen</text>
+        <text x="133.6" y="158" text-anchor="middle" class="lbl">5%</text>
+        <rect x="163.1" y="112" width="30.8" height="26" rx="5" class="f-surface s-ink" stroke-width="1.3"/>
+        <text x="178.5" y="130" text-anchor="middle" class="lbl">tv</text>
+        <text x="178.5" y="158" text-anchor="middle" class="lbl" style="font-weight:600">45%</text>
+        <rect x="196.9" y="112" width="30.8" height="26" rx="5" class="f-surface s-ink" stroke-width="1.3"/>
+        <text x="212.3" y="130" text-anchor="middle" class="lbl">op</text>
+        <text x="212.3" y="158" text-anchor="middle" class="lbl">12%</text>
+        <rect x="230.6" y="112" width="30.8" height="26" rx="5" class="f-surface s-ink" stroke-width="1.3"/>
+        <text x="246.0" y="130" text-anchor="middle" class="lbl">de</text>
+        <text x="246.0" y="158" text-anchor="middle" class="lbl">8%</text>
+        <rect x="264.4" y="112" width="45.6" height="26" rx="5" class="f-marker s-ink" stroke-width="2"/>
+        <text x="287.2" y="130" text-anchor="middle" class="lbl" style="font-weight:600;fill:var(--on-marker)">bank</text>
+        <text x="160" y="182" text-anchor="middle">dikte van de lijn = aandacht van «bank»</text>
+      </svg><p>In zin A kijkt «bank» terug naar de woorden ervoor. Het meeste haalt het op bij «tv» en «kijken».</p></li>
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="De vertaalapp vertaalt zin A. Het woord bank heeft betekenis meegekregen van tv en kijken. De kandidaten voor de vertaling: couch 88 procent, bench 7 procent, bank 5 procent. De vertaling wordt: «We watch TV together on the couch».">
+        <defs><marker id="pijl-pr-attention" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-ink"/></marker></defs>
+        <rect x="8" y="8" width="304" height="34" rx="8" class="f-paper"/>
+        <text x="18" y="30">NL</text>
+        <text x="44" y="30" class="lbl">We kijken samen tv op de <tspan style="font-weight:600;fill:var(--accent)">bank</tspan></text>
+        <rect x="20" y="70" width="52" height="26" rx="5" class="f-marker s-ink" stroke-width="2"/>
+        <text x="46" y="88" text-anchor="middle" class="lbl" style="font-weight:600;fill:var(--on-marker)">bank</text>
+        <text x="46" y="114" text-anchor="middle">kreeg mee:</text><text x="46" y="128" text-anchor="middle">tv, kijken</text>
+        <path d="M76 83 L112 64" class="s-good" stroke-width="2"/>
+        <text x="118" y="68" class="lbl" style="font-weight:600;fill:var(--good)">couch</text>
+        <rect x="168" y="57" width="105.6" height="14" rx="2" class="f-good"/>
+        <text x="279.6" y="68" class="lbl" style="font-weight:600;fill:var(--good)">88%</text>
+        <path d="M76 83 L112 90" class="s-muted" stroke-width="1"/>
+        <text x="118" y="94" class="lbl">bench</text>
+        <rect x="168" y="83" width="8.4" height="14" rx="2" class="f-muted" opacity="0.55"/>
+        <text x="182.4" y="94" class="lbl">7%</text>
+        <path d="M76 83 L112 116" class="s-muted" stroke-width="1"/>
+        <text x="118" y="120" class="lbl">bank</text>
+        <rect x="168" y="109" width="6.0" height="14" rx="2" class="f-muted" opacity="0.55"/>
+        <text x="180.0" y="120" class="lbl">5%</text>
+        <rect x="8" y="146" width="304" height="34" rx="8" style="fill:var(--good-soft)"/>
+        <text x="18" y="168">EN</text>
+        <text x="44" y="168" class="lbl">We watch TV together on the <tspan style="font-weight:600;fill:var(--good)">couch</tspan></text>
+      </svg><p>Met die extra betekenis kiest de vertaalapp «couch». Het gaat om een zitbank, niet om een geldbank.</p></li>
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Zin B: «Mijn spaargeld staat op de bank». Vanaf het woord bank lopen lijnen terug naar de eerdere woorden: Mijn 9 procent, spaargeld 62 procent, staat 14 procent, op 8 procent, de 7 procent. Samen 100 procent. De dikste lijn gaat naar spaargeld.">
+        <text x="10" y="20" class="lbl" style="font-weight:600">zin B</text>
+        <path d="M305.0 112 Q275.8 53.5 246.7 112" class="s-a f-none" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+        <path d="M296.1 112 Q254.8 37.5 213.6 112" class="s-a f-none" stroke-width="2.0" stroke-linecap="round" opacity="0.85"/>
+        <path d="M269.4 112 Q151.1 -64.2 32.8 112" class="s-a f-none" stroke-width="2.1" stroke-linecap="round" opacity="0.85"/>
+        <path d="M287.2 112 Q228.3 14.2 169.3 112" class="s-a f-none" stroke-width="2.7" stroke-linecap="round" opacity="0.85"/>
+        <path d="M278.3 112 Q188.8 -26.2 99.2 112" class="s-a f-none" stroke-width="8.4" stroke-linecap="round" opacity="0.85"/>
+        <rect x="10.0" y="112" width="45.6" height="26" rx="5" class="f-surface s-ink" stroke-width="1.3"/>
+        <text x="32.8" y="130" text-anchor="middle" class="lbl">Mijn</text>
+        <text x="32.8" y="158" text-anchor="middle" class="lbl">9%</text>
+        <rect x="57.9" y="112" width="82.6" height="26" rx="5" class="f-surface s-ink" stroke-width="1.3"/>
+        <text x="99.2" y="130" text-anchor="middle" class="lbl">spaargeld</text>
+        <text x="99.2" y="158" text-anchor="middle" class="lbl" style="font-weight:600">62%</text>
+        <rect x="142.8" y="112" width="53.0" height="26" rx="5" class="f-surface s-ink" stroke-width="1.3"/>
+        <text x="169.3" y="130" text-anchor="middle" class="lbl">staat</text>
+        <text x="169.3" y="158" text-anchor="middle" class="lbl">14%</text>
+        <rect x="198.2" y="112" width="30.8" height="26" rx="5" class="f-surface s-ink" stroke-width="1.3"/>
+        <text x="213.6" y="130" text-anchor="middle" class="lbl">op</text>
+        <text x="213.6" y="158" text-anchor="middle" class="lbl">8%</text>
+        <rect x="231.3" y="112" width="30.8" height="26" rx="5" class="f-surface s-ink" stroke-width="1.3"/>
+        <text x="246.7" y="130" text-anchor="middle" class="lbl">de</text>
+        <text x="246.7" y="158" text-anchor="middle" class="lbl">7%</text>
+        <rect x="264.4" y="112" width="45.6" height="26" rx="5" class="f-marker s-ink" stroke-width="2"/>
+        <text x="287.2" y="130" text-anchor="middle" class="lbl" style="font-weight:600;fill:var(--on-marker)">bank</text>
+        <text x="160" y="182" text-anchor="middle">dikte van de lijn = aandacht van «bank»</text>
+      </svg><p>In zin B staat precies hetzelfde woord. Nu gaat bijna twee derde van de aandacht naar «spaargeld».</p></li>
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="De vertaalapp vertaalt zin B. Het woord bank heeft betekenis meegekregen van spaargeld. De kandidaten voor de vertaling: bank 93 procent, bench 4 procent, couch 3 procent. De vertaling wordt: «My savings are in the bank».">
+        <defs><marker id="pijl-pr-attention-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-ink"/></marker></defs>
+        <rect x="8" y="8" width="304" height="34" rx="8" class="f-paper"/>
+        <text x="18" y="30">NL</text>
+        <text x="44" y="30" class="lbl">Mijn spaargeld staat op de <tspan style="font-weight:600;fill:var(--accent)">bank</tspan></text>
+        <rect x="20" y="70" width="52" height="26" rx="5" class="f-marker s-ink" stroke-width="2"/>
+        <text x="46" y="88" text-anchor="middle" class="lbl" style="font-weight:600;fill:var(--on-marker)">bank</text>
+        <text x="46" y="114" text-anchor="middle">kreeg mee:</text><text x="46" y="128" text-anchor="middle">spaargeld</text>
+        <path d="M76 83 L112 64" class="s-good" stroke-width="2"/>
+        <text x="118" y="68" class="lbl" style="font-weight:600;fill:var(--good)">bank</text>
+        <rect x="168" y="57" width="111.6" height="14" rx="2" class="f-good"/>
+        <text x="285.6" y="68" class="lbl" style="font-weight:600;fill:var(--good)">93%</text>
+        <path d="M76 83 L112 90" class="s-muted" stroke-width="1"/>
+        <text x="118" y="94" class="lbl">bench</text>
+        <rect x="168" y="83" width="4.8" height="14" rx="2" class="f-muted" opacity="0.55"/>
+        <text x="178.8" y="94" class="lbl">4%</text>
+        <path d="M76 83 L112 116" class="s-muted" stroke-width="1"/>
+        <text x="118" y="120" class="lbl">couch</text>
+        <rect x="168" y="109" width="3.6" height="14" rx="2" class="f-muted" opacity="0.55"/>
+        <text x="177.6" y="120" class="lbl">3%</text>
+        <rect x="8" y="146" width="304" height="34" rx="8" style="fill:var(--good-soft)"/>
+        <text x="18" y="168">EN</text>
+        <text x="44" y="168" class="lbl">My savings are in the <tspan style="font-weight:600;fill:var(--good)">bank</tspan></text>
+      </svg><p>Dus kiest de app hier «bank». Hetzelfde woord, een andere omgeving, een andere vertaling.</p></li>
+    </ol>
+    <p class="les">Dit is attention. Het woord «bank» kijkt naar de andere woorden in de zin, verdeelt zijn aandacht in procenten en neemt bij die woorden betekenis over. Daarna is de embedding van «bank» in zin A een andere dan in zin B, en daardoor valt de vertaling anders uit. Dit is sterk vereenvoudigd: een echt model doet dit met veel koppen tegelijk en in tientallen lagen. De aanwijzingen staan hier bewust vóór «bank», zodat het voorbeeld ook klopt voor een taalmodel dat alleen terugkijkt.</p></aside>
+
   <figure class="lab">
     <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>Waar kijkt een woord naar?</h2></div>
     <div class="lab-body">
@@ -1789,6 +2780,87 @@
 
   <aside class="block analogie"><h2>Vergelijk het met</h2>
     <p>Een loopbaan. Eerst een brede opleiding: jaren lezen, zonder specifiek doel, waardoor je algemene kennis opbouwt. Dan een beroepsopleiding, korter en gericht: zo gedraag je je in dit vak. En op de eerste werkdag een briefje van je werkgever met de huisregels. Dat briefje verandert niet wat je weet, alleen wat je er vandaag mee doet.</p></aside>
+
+  <aside class="block praktijk"><h2>Uit de praktijk</h2>
+    <h3>Elke fase van de training heeft zijn eigen soort data</h3>
+    <p>Een chatbot leert in fasen, en elke fase oefent met ander materiaal. Hoe ziet dat materiaal er eigenlijk uit? Hier zie je per fase één voorbeeld. De teksten zijn verzonnen, de soorten data niet.</p>
+    <ol class="strip">
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Een flard van een forum over moestuinen. Kop: «Re: tomaten blijven groen». Tekst: «Bij mij hielp het om de onderste bladeren weg te …». Het volgende woord, halen, is geel gemarkeerd met een vraagteken; de woorden daarna zijn nog verborgen. Het model raadt het verborgen woord, en daarna het volgende, miljarden keren.">
+        <rect x="10" y="10" width="300" height="118" rx="8" class="f-surface s-ink" stroke-width="1.5"/>
+        <path d="M10.75 34 V18 Q10.75 10.75 18 10.75 H302 Q309.25 10.75 309.25 18 V34 Z" class="f-paper"/>
+        <path d="M10 34 H310" class="s-ink" stroke-width="1"/>
+        <text x="20" y="27">forum › moestuin</text>
+        <text x="20" y="56" class="lbl" style="--fs:12px;font-weight:600">Re: tomaten blijven groen</text>
+        <text x="20" y="80" class="lbl" style="--fs:12px">Bij mij hielp het om de onderste</text>
+        <text x="20" y="106" class="lbl" style="--fs:12px">bladeren weg te</text>
+        <rect x="124" y="91" width="54" height="22" rx="5" class="f-marker s-ink" stroke-width="2"/>
+        <text x="151" y="106" text-anchor="middle" class="lbl" style="--fs:12px;font-weight:600;fill:var(--on-marker)">halen?</text>
+        <rect x="184" y="91" width="34" height="22" rx="5" class="f-none s-muted" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <rect x="224" y="91" width="50" height="22" rx="5" class="f-none s-muted" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <text x="160" y="152" text-anchor="middle">het model raadt het verborgen woord</text>
+        <text x="160" y="172" text-anchor="middle">en dan het volgende, miljarden keren</text>
+      </svg><p>Voortraining: het model leest een flard tekst van internet, zoals een forumbericht. Niemand schreef er iets bij; het volgende woord is zelf het antwoord.</p></li>
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Een voorbeeldgesprek. Vraag: «Hoe maak ik pannenkoeken?». Antwoord, geschreven door een mens: «Meng 250 g bloem, 2 eieren en 500 ml melk met een snufje zout. Bak dunne pannenkoeken in een hete pan met een klontje boter.» Het model leert: zo antwoord je.">
+        <rect x="118" y="8" width="194" height="26" rx="12" style="fill:var(--accent-soft)"/>
+        <text x="130" y="26" class="lbl">Hoe maak ik pannenkoeken?</text>
+        <rect x="8" y="44" width="246" height="86" rx="12" class="f-surface s-ink" stroke-width="1.5"/>
+        <text x="20" y="66" class="lbl" style="--fs:12px">Meng 250 g bloem, 2 eieren en</text>
+        <text x="20" y="84" class="lbl" style="--fs:12px">500 ml melk met een snufje zout.</text>
+        <text x="20" y="102" class="lbl" style="--fs:12px">Bak dunne pannenkoeken in een</text>
+        <text x="20" y="120" class="lbl" style="--fs:12px">hete pan met een klontje boter.</text>
+        <circle cx="286" cy="70" r="9" class="f-none s-ink" stroke-width="1.6"/>
+        <path d="M268 112 Q268 86 286 86 Q304 86 304 112" class="f-none s-ink" stroke-width="1.6"/>
+        <text x="160" y="154" text-anchor="middle">antwoord geschreven door een mens</text>
+        <text x="160" y="174" text-anchor="middle">het model leert: zo antwoord je</text>
+      </svg><p>Fine-tuning: bij een vraag schreef een mens een ideaal antwoord. Van zulke voorbeeldgesprekken zijn er veel minder, maar ze laten het gedrag van een assistent zien.</p></li>
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Twee antwoorden op dezelfde vraag, «Hoe maak ik pannenkoeken?», naast elkaar. Antwoord A: «Meng 250 g bloem, 2 eieren en 500 ml melk. Bak dunne lagen in boter.» Antwoord B: «Pannenkoeken zijn een geliefd gerecht met een lange geschiedenis …». Een mens kiest A, met een groen vinkje. Eén keuze voor het beloningsmodel.">
+        <text x="160" y="20" text-anchor="middle" class="lbl">«Hoe maak ik pannenkoeken?»</text>
+        <rect x="8" y="32" width="148" height="104" rx="8" class="s-good" stroke-width="2.5" style="fill:var(--good-soft)"/>
+        <text x="20" y="52" class="lbl" style="font-weight:600">A</text>
+        <circle cx="138" cy="48" r="10" class="f-good"/>
+        <path d="M133 48 L137 52 L144 44" class="f-none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--surface)"/>
+        <text x="20" y="74" class="lbl" style="--fs:12px">Meng 250 g bloem,</text>
+        <text x="20" y="90" class="lbl" style="--fs:12px">2 eieren en 500 ml</text>
+        <text x="20" y="106" class="lbl" style="--fs:12px">melk. Bak dunne</text>
+        <text x="20" y="122" class="lbl" style="--fs:12px">lagen in boter.</text>
+        <rect x="164" y="32" width="148" height="104" rx="8" class="f-surface s-muted" stroke-width="1.5"/>
+        <text x="176" y="52" class="lbl" style="font-weight:600">B</text>
+        <text x="176" y="74" class="lbl" style="--fs:12px">Pannenkoeken zijn</text>
+        <text x="176" y="90" class="lbl" style="--fs:12px">een geliefd gerecht</text>
+        <text x="176" y="106" class="lbl" style="--fs:12px">met een lange</text>
+        <text x="176" y="122" class="lbl" style="--fs:12px">geschiedenis …</text>
+        <text x="160" y="160" text-anchor="middle" class="lbl" style="font-weight:600">A is beter dan B</text>
+        <text x="160" y="180" text-anchor="middle">één keuze voor het beloningsmodel</text>
+      </svg><p>Beoordelen: een mens ziet twee antwoorden op dezelfde vraag en kiest het betere. Uit tienduizenden van zulke keuzes leert het beloningsmodel wat mensen beter vinden.</p></li>
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Een antwoord in een chatbot met daaronder een duim omhoog en een duim omlaag. De duim omhoog is aangeklikt. Een pijl loopt naar een stapel verzamelde beoordelingen, en een gestippelde pijl van daar naar een volgende versie van het model. Dat kan later gebeuren, niet meteen.">
+        <defs><marker id="pijl-pr-training" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-ink"/></marker></defs>
+        <rect x="8" y="10" width="196" height="70" rx="12" class="f-paper"/>
+        <text x="20" y="32" class="lbl" style="--fs:12px">Meng 250 g bloem, 2 eieren</text>
+        <text x="20" y="50" class="lbl" style="--fs:12px">en 500 ml melk. Bak dunne</text>
+        <text x="20" y="68" class="lbl" style="--fs:12px">pannenkoeken in boter.</text>
+        <circle cx="30" cy="102" r="15" class="f-marker"/>
+        <g transform="translate(20 92)" class="s-ink" stroke-width="1.5" stroke-linejoin="round">
+          <rect x="0" y="8" width="4" height="11" rx="1" class="f-surface"/>
+          <path d="M6 8 L10 1.5 Q12.5 0.5 12.8 3.5 L12 7.5 H17.5 Q19.8 7.5 19.3 10 L17.8 17.2 Q17.4 19 15.5 19 H6 Z" class="f-surface"/>
+        </g>
+        <g transform="translate(56 112) scale(1 -1)" class="s-muted" stroke-width="1.5" stroke-linejoin="round">
+          <rect x="0" y="8" width="4" height="11" rx="1" class="f-none"/>
+          <path d="M6 8 L10 1.5 Q12.5 0.5 12.8 3.5 L12 7.5 H17.5 Q19.8 7.5 19.3 10 L17.8 17.2 Q17.4 19 15.5 19 H6 Z" class="f-none"/>
+        </g>
+        <text x="14" y="138">jouw oordeel</text>
+        <path d="M86 102 C150 102 170 48 214 44" class="f-none s-ink" stroke-width="1.6" marker-end="url(#pijl-pr-training)"/>
+        <rect x="234" y="12" width="70" height="40" rx="6" class="f-surface s-muted" stroke-width="1.2"/>
+        <rect x="228" y="18" width="70" height="40" rx="6" class="f-surface s-muted" stroke-width="1.2"/>
+        <rect x="222" y="24" width="70" height="40" rx="6" class="f-surface s-ink" stroke-width="1.5"/>
+        <path d="M232 38 H280 M232 50 H266" class="s-muted" stroke-width="2" stroke-linecap="round"/>
+        <text x="257" y="80" text-anchor="middle">beoordelingen</text>
+        <path d="M257 88 V110" class="f-none s-ink" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#pijl-pr-training)"/>
+        <rect x="200" y="116" width="114" height="28" rx="6" style="fill:var(--accent-soft)"/>
+        <text x="257" y="134" text-anchor="middle" class="lbl">volgende versie</text>
+        <text x="160" y="178" text-anchor="middle">kan later helpen, niet meteen</text>
+      </svg><p>Een duimpje onder een antwoord is ook zo’n oordeel. Afhankelijk van het bedrijf en je instellingen kan het later helpen een volgende versie te verbeteren; het model van nu leert er niet van.</p></li>
+    </ol>
+    <p class="les">Elke fase gebruikt een ander soort data. Voor de voortraining is er ruwe tekst in enorme hoeveelheden, en het volgende woord is steeds het antwoord. Bij fine-tuning zijn het veel minder voorbeelden, maar mensen hebben ze geschreven of beoordeeld; uit de keuzes tussen twee antwoorden leert het beloningsmodel wat de voorkeur heeft (RLHF). De kennis komt dus vooral uit de grote berg tekst, het gedrag vooral uit het kleine stapeltje mensenwerk.</p></aside>
 
   <figure class="lab">
     <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>Hetzelfde model in drie stadia</h2></div>
@@ -1982,6 +3054,87 @@
   <aside class="block analogie"><h2>Vergelijk het met</h2>
     <p>Een collega zonder geheugen, die wel razendsnel leest. Elke ochtend leg je het complete dossier op zijn bureau. Hij leest alles en werkt verder alsof hij er altijd bij was. Maar het bureau heeft een vaste maat. Wordt het dossier te dik, dan vallen de onderste bladen eraf, en wat daarop stond bestaat voor hem niet meer.</p></aside>
 
+  <aside class="block praktijk"><h2>Uit de praktijk</h2>
+    <h3>Je bestelnummer valt uit het venster</h3>
+    <p>Je pakket komt beschadigd aan en je meldt het bij de chatbot van de webwinkel. Het gesprek loopt lang door, en aan het eind vraag je naar je eigen bestelnummer. Het venster is hier piepklein gemaakt, zodat je het effect na een paar berichten al ziet. Het bestelnummer en de tokenaantallen zijn verzonnen.</p>
+    <ol class="strip">
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Een chatvenster van de klantenservice. Jouw eerste bericht: mijn bestelnummer is 48213, het pakket is beschadigd. Het bestelnummer is geel gemarkeerd. De chatbot antwoordt: wat vervelend, stuur je een foto?">
+        <rect x="40" y="10" width="240" height="170" rx="10" class="f-surface s-ink" stroke-width="1.5"/>
+        <path d="M40 36 H280" class="s-muted" stroke-width="1"/>
+        <text x="160" y="28" text-anchor="middle">klantenservice</text>
+        <rect x="86" y="46" width="184" height="60" rx="8" class="s-ink" stroke-width="1.2" style="fill:var(--accent-soft)"/>
+        <rect x="95" y="68" width="43" height="17" rx="3" class="f-marker"/>
+        <text x="98" y="64" class="lbl">Mijn bestelnummer is</text>
+        <text x="98" y="81" class="lbl"><tspan style="fill:var(--on-marker);font-weight:600">48213</tspan><tspan dx="2">, het pakket is</tspan></text>
+        <text x="98" y="98" class="lbl">beschadigd.</text>
+        <rect x="50" y="116" width="170" height="44" rx="8" class="f-paper s-ink" stroke-width="1.2"/>
+        <text x="62" y="134" class="lbl">Wat vervelend. Stuur</text>
+        <text x="62" y="151" class="lbl">je een foto?</text>
+      </svg><p>Je eerste bericht bevat het belangrijkste gegeven van het hele gesprek: je bestelnummer.</p></li>
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Het contextvenster als strook van 120 tokens, verdeeld in vakken van 20 tokens. Erin staan de systeemprompt, jouw bericht 1 met bestelnummer 48213, antwoord 1 van de bot en jouw nieuwe bericht 2. Samen 80 van de 120 tokens.">
+        <defs><marker id="pijl-pr-context" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-ink"/></marker></defs>
+        <text x="14" y="26" class="lbl">contextvenster</text>
+        <text x="302" y="26" text-anchor="end">80 / 120 tokens</text>
+        <rect x="14" y="40" width="48" height="44" class="f-paper"/>
+        <rect x="62" y="40" width="48" height="44" class="f-marker"/>
+        <rect x="110" y="40" width="48" height="44" class="f-surface"/>
+        <rect x="158" y="40" width="48" height="44" style="fill:var(--accent-soft)"/>
+        <path d="M62 40 V84 M110 40 V84 M158 40 V84 M206 40 V84" class="s-ink" stroke-width="1.2"/>
+        <path d="M254 40 V84" class="s-muted" stroke-width="1" stroke-dasharray="3 3"/>
+        <rect x="14" y="40" width="288" height="44" rx="6" class="f-none s-ink" stroke-width="2"/>
+        <text x="38" y="66" text-anchor="middle">sys</text>
+        <text x="86" y="59" text-anchor="middle" class="lbl" style="fill:var(--on-marker)">jij 1</text>
+        <text x="86" y="76" text-anchor="middle" style="fill:var(--on-marker)">48213</text>
+        <text x="134" y="66" text-anchor="middle">bot 1</text>
+        <text x="182" y="66" text-anchor="middle" style="fill:var(--ink)">jij 2</text>
+        <path d="M14 84 V90 M302 84 V90" class="s-ink" stroke-width="1.2"/>
+        <text x="14" y="102">0</text>
+        <text x="302" y="102" text-anchor="end">120</text>
+        <path d="M182 128 V92" class="s-ink" stroke-width="1.8" marker-end="url(#pijl-pr-context)"/>
+        <text x="182" y="144" text-anchor="middle">nieuw bericht</text>
+        <text x="160" y="174" text-anchor="middle">sys = systeemprompt · vak = 20 tokens</text>
+      </svg><p>Bij elk bericht stuurt de app het hele gesprek opnieuw mee, de systeemprompt voorop. Elk nieuw bericht schuift achteraan de strook in.</p></li>
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Na een paar berichten is de strook vol: 120 van de 120 tokens. Er staan de systeemprompt, bot 1, jij 2, bot 2, jij 3 en bot 3 in. Jouw bericht 1 met bestelnummer 48213 is eruit gevallen: de oudste berichten gaan er het eerst uit.">
+        <defs><marker id="pijl-pr-context-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-loss"/></marker></defs>
+        <text x="14" y="26" class="lbl">contextvenster</text>
+        <text x="302" y="26" text-anchor="end"><tspan style="fill:var(--loss);font-weight:600">vol</tspan>: 120 / 120 tokens</text>
+        <rect x="14" y="40" width="48" height="44" class="f-paper"/>
+        <rect x="62" y="40" width="192" height="44" class="f-surface"/>
+        <rect x="254" y="40" width="48" height="44" style="fill:var(--accent-soft)"/>
+        <path d="M62 40 V84 M110 40 V84 M158 40 V84 M206 40 V84 M254 40 V84" class="s-ink" stroke-width="1.2"/>
+        <rect x="14" y="40" width="288" height="44" rx="6" class="f-none s-ink" stroke-width="2"/>
+        <text x="38" y="66" text-anchor="middle">sys</text>
+        <text x="86" y="66" text-anchor="middle">bot 1</text>
+        <text x="134" y="66" text-anchor="middle">jij 2</text>
+        <text x="182" y="66" text-anchor="middle">bot 2</text>
+        <text x="230" y="66" text-anchor="middle">jij 3</text>
+        <text x="278" y="66" text-anchor="middle" style="fill:var(--ink)">bot 3</text>
+        <path d="M66 90 Q66 106 58 116" class="s-loss f-none" stroke-width="1.8" marker-end="url(#pijl-pr-context-2)"/>
+        <rect x="26" y="122" width="56" height="46" rx="6" class="s-loss" stroke-width="1.5" stroke-dasharray="4 3" style="fill:var(--loss-soft)"/>
+        <text x="54" y="141" text-anchor="middle" class="lbl">jij 1</text>
+        <text x="54" y="159" text-anchor="middle">48213</text>
+        <path d="M35 155 H73" class="s-loss" stroke-width="1.5"/>
+        <text x="96" y="142" class="lbl" style="fill:var(--loss);font-weight:600">valt eraf</text>
+        <text x="96" y="160">het oudste bericht eerst</text>
+      </svg><p>Na een paar heen-en-weerberichten is de strook vol. Om ruimte te maken valt het oudste bericht eraf, en daarmee je bestelnummer.</p></li>
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Hetzelfde chatvenster. Jij vraagt: wat was mijn bestelnummer ook alweer? De chatbot antwoordt: je bestelnummer is 51907. Dat getal is verzonnen en rood gemarkeerd; het echte nummer was 48213.">
+        <rect x="40" y="10" width="240" height="170" rx="10" class="f-surface s-ink" stroke-width="1.5"/>
+        <path d="M40 36 H280" class="s-muted" stroke-width="1"/>
+        <text x="160" y="28" text-anchor="middle">klantenservice</text>
+        <rect x="126" y="46" width="144" height="60" rx="8" class="s-ink" stroke-width="1.2" style="fill:var(--accent-soft)"/>
+        <text x="138" y="64" class="lbl">Wat was mijn</text>
+        <text x="138" y="81" class="lbl">bestelnummer ook</text>
+        <text x="138" y="98" class="lbl">alweer?</text>
+        <rect x="50" y="116" width="150" height="44" rx="8" class="s-loss" stroke-width="1.5" style="fill:var(--loss-soft)"/>
+        <text x="62" y="134" class="lbl">Je bestelnummer is</text>
+        <text x="62" y="151" class="lbl" style="font-weight:600">51907.</text>
+        <circle cx="236" cy="134" r="12" class="f-none s-loss" stroke-width="2"/>
+        <path d="M230 128 L242 140 M242 128 L230 140" class="s-loss" stroke-width="2" stroke-linecap="round"/>
+        <text x="236" y="164" text-anchor="middle" style="fill:var(--loss)">verzonnen</text>
+      </svg><p>Je vraagt naar je bestelnummer. Het model ziet het nergens meer staan en weet niet eens dat het iets mist. Het geeft een getal dat aannemelijk klinkt, of zegt in het beste geval dat het het niet weet.</p></li>
+    </ol>
+    <p class="les">Het model onthoudt niets tussen berichten. Bij elke vraag telt alleen wat op dat moment in het contextvenster staat, en je eerste bericht hoort daar niet meer bij. Sommige apps vatten oude berichten samen in plaats van ze weg te gooien, maar ook dan kan zo’n detail sneuvelen. Zet belangrijke gegevens daarom opnieuw in je vraag, of begin een nieuw gesprek met een korte samenvatting.</p></aside>
+
   <figure class="lab">
     <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>Wat ziet het model nog?</h2></div>
     <div class="lab-body">
@@ -2153,6 +3306,85 @@
   <aside class="block analogie"><h2>Vergelijk het met</h2>
     <p>Een openboektentamen. Je hoeft de stof niet uit je hoofd te kennen. Je moet wel snel de goede bladzijde vinden en daar een helder antwoord van maken. Vind je de verkeerde bladzijde, dan wordt je antwoord ook verkeerd, hoe goed je ook formuleert.</p></aside>
 
+  <aside class="block praktijk"><h2>Uit de praktijk</h2>
+    <h3>De chatbot zoekt het retourbeleid op voordat hij antwoordt</h3>
+    <p>Een webwinkel in schoenen zet een chatbot op zijn site. Een klant wil weten of ze een paar schoenen na 40 dagen nog kan terugsturen. Je ziet hoe het systeem eerst in de documenten van de winkel zoekt en pas daarna antwoordt. De winkel, de teksten en de scores zijn verzonnen.</p>
+    <ol class="strip">
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Een klant vraagt in de chat: kan ik schoenen na 40 dagen nog terugsturen? Daaronder een kalenderblad met 40 dagen en een schoenendoos.">
+        <rect x="14" y="12" width="292" height="52" rx="8" class="s-ink" stroke-width="1.2" style="fill:var(--accent-soft)"/>
+        <text x="28" y="34" class="lbl">Kan ik schoenen na 40 dagen</text>
+        <text x="28" y="52" class="lbl">nog terugsturen?</text>
+        <rect x="60" y="84" width="84" height="86" rx="6" class="f-surface s-ink" stroke-width="1.5"/>
+        <path d="M60 106 H144" class="s-ink" stroke-width="1.5"/>
+        <rect x="61" y="85" width="82" height="20" rx="5" class="f-paper"/>
+        <path d="M82 78 V92 M122 78 V92" class="s-ink" stroke-width="2.5" stroke-linecap="round"/>
+        <text x="102" y="142" text-anchor="middle" class="big" style="--fs:24px">40</text>
+        <text x="102" y="161" text-anchor="middle">dagen</text>
+        <path d="M194 112 V96 Q196 90 203 92 L220 100 Q240 102 254 107 Q260 109 260 112 Z" class="f-surface s-ink" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M210 96 L206 104 M217 99 L213 106" class="s-ink" stroke-width="1.2"/>
+        <rect x="178" y="112" width="100" height="14" rx="3" class="f-paper s-ink" stroke-width="1.5"/>
+        <rect x="184" y="126" width="88" height="44" class="f-surface s-ink" stroke-width="1.5"/>
+        <text x="228" y="152" text-anchor="middle">schoenen</text>
+      </svg><p>Een klant vraagt naar het retourbeleid van precies deze winkel. Het model zelf kent dat beleid niet: het stond niet in zijn trainingsdata.</p></li>
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Het systeem zoekt in de documenten van de winkel en vindt drie fragmenten met een score. Retourbeleid, artikel 2, met de tekst tot 30 dagen na ontvangst: score 0,86, hoog. Verzendkosten, met de tekst retour sturen kost 4,95 euro: score 0,41, middel. Schoenmaten, met de tekst valt de schoen klein: score 0,18, laag.">
+        <circle cx="22" cy="20" r="6" class="f-none s-ink" stroke-width="1.8"/>
+        <path d="M26.5 24.5 L32 30" class="s-ink" stroke-width="2.2" stroke-linecap="round"/>
+        <text x="42" y="28">zoeken in de winkeldocumenten</text>
+        <rect x="8" y="38" width="304" height="46" rx="6" style="fill:var(--good-soft)"/>
+        <g>
+          <path d="M16 42 H30 L36 48 V76 H16 Z" class="f-surface s-ink" stroke-width="1.3" stroke-linejoin="round"/><path d="M30 42 V48 H36 M20 56 H32 M20 62 H32 M20 68 H28" class="s-muted f-none" stroke-width="1"/>
+          <text x="46" y="57" class="lbl">Retourbeleid, art. 2</text>
+          <text x="46" y="75">«tot 30 dagen na ontvangst»</text>
+          <rect x="214" y="48" width="56" height="10" rx="2" class="f-paper s-muted" stroke-width="0.8"/><rect x="214" y="48" width="48.2" height="10" rx="2" class="f-good"/>
+          <text x="306" y="57" text-anchor="end" style="fill:var(--ink);font-weight:600">0,86</text></g>
+        <g>
+          <path d="M16 92 H30 L36 98 V126 H16 Z" class="f-surface s-ink" stroke-width="1.3" stroke-linejoin="round"/><path d="M30 92 V98 H36 M20 106 H32 M20 112 H32 M20 118 H28" class="s-muted f-none" stroke-width="1"/>
+          <text x="46" y="107" class="lbl">Verzendkosten</text>
+          <text x="46" y="125">«retour sturen kost € 4,95»</text>
+          <rect x="214" y="98" width="56" height="10" rx="2" class="f-paper s-muted" stroke-width="0.8"/><rect x="214" y="98" width="23" height="10" rx="2" class="f-b"/>
+          <text x="306" y="107" text-anchor="end">0,41</text></g>
+        <g>
+          <path d="M16 142 H30 L36 148 V176 H16 Z" class="f-surface s-ink" stroke-width="1.3" stroke-linejoin="round"/><path d="M30 142 V148 H36 M20 156 H32 M20 162 H32 M20 168 H28" class="s-muted f-none" stroke-width="1"/>
+          <text x="46" y="157" class="lbl">Schoenmaten</text>
+          <text x="46" y="175">«valt de schoen klein?»</text>
+          <rect x="214" y="148" width="56" height="10" rx="2" class="f-paper s-muted" stroke-width="0.8"/><rect x="214" y="148" width="10.1" height="10" rx="2" class="f-muted"/>
+          <text x="306" y="157" text-anchor="end">0,18</text></g>
+      </svg><p>Eerst zoeken. Het systeem vergelijkt de embedding van de vraag met die van alle fragmenten. Het retourbeleid ligt er het dichtst bij.</p></li>
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="De prompt als stapel van drie blokken. Bovenaan de instructie: antwoord alleen uit deze tekst. In het midden de gevonden tekst uit het retourbeleid, artikel 2: retourneren kan tot 30 dagen na ontvangst. Onderaan de vraag van de klant: kan ik schoenen na 40 dagen nog terugsturen?">
+        <rect x="10" y="10" width="260" height="42" rx="6" class="f-surface s-ink" stroke-width="1.5"/>
+        <text x="22" y="27" class="lbl" style="font-weight:600">Instructie</text>
+        <text x="22" y="44">Antwoord alleen uit deze tekst.</text>
+        <rect x="10" y="58" width="260" height="58" rx="6" class="s-ink" stroke-width="1.5" style="fill:var(--accent-soft)"/>
+        <text x="22" y="75" class="lbl" style="font-weight:600">Gevonden: Retourbeleid, art. 2</text>
+        <text x="22" y="92" style="fill:var(--ink)">Retourneren kan tot 30 dagen</text>
+        <text x="22" y="107" style="fill:var(--ink)">na ontvangst.</text>
+        <rect x="10" y="122" width="260" height="58" rx="6" class="s-ink f-marker" stroke-width="1.5"/>
+        <text x="22" y="139" class="lbl" style="font-weight:600;fill:var(--on-marker)">Vraag</text>
+        <text x="22" y="156" style="fill:var(--on-marker)">Kan ik schoenen na 40 dagen</text>
+        <text x="22" y="171" style="fill:var(--on-marker)">nog terugsturen?</text>
+        <path d="M278 10 H284 V180 H278" class="s-ink f-none" stroke-width="1.8"/>
+        <text x="302" y="95" text-anchor="middle" transform="rotate(-90 302 95)" class="lbl" style="font-weight:600">de prompt</text>
+      </svg><p>Dan aanvullen. Het best passende fragment gaat samen met een instructie en de vraag van de klant in de prompt.</p></li>
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Het antwoord van de chatbot: nee, retourneren kan tot 30 dagen na ontvangst, met als bron het retourbeleid, artikel 2. Daaronder een tijdlijn in dagen na ontvangst: van dag 0 tot dag 30 kan terugsturen, dag 40 ligt erbuiten.">
+        <rect x="14" y="10" width="292" height="88" rx="8" class="s-good" stroke-width="1.5" style="fill:var(--good-soft)"/>
+        <text x="28" y="33" class="lbl">Nee, retourneren kan tot 30 dagen</text>
+        <text x="28" y="51" class="lbl">na ontvangst.</text>
+        <rect x="28" y="64" width="240" height="22" rx="11" class="f-surface s-muted" stroke-width="1"/>
+        <path d="M38 69 H45 L49 73 V81 H38 Z" class="f-none s-ink" stroke-width="1.1" stroke-linejoin="round"/>
+        <text x="56" y="79" style="fill:var(--ink)">Bron: Retourbeleid, artikel 2</text>
+        <text x="30" y="122">dagen na ontvangst</text>
+        <rect x="30" y="130" width="195" height="22" class="s-good" stroke-width="1" style="fill:var(--good-soft)"/>
+        <text x="127" y="145" text-anchor="middle" style="fill:var(--ink)">terugsturen kan</text>
+        <path d="M225 141 H290" class="s-ink" stroke-width="1.5"/>
+        <path d="M30 126 V156 M225 126 V156" class="s-ink" stroke-width="1.5"/>
+        <circle cx="290" cy="141" r="6" class="f-loss"/>
+        <text x="30" y="172" text-anchor="middle">0</text>
+        <text x="225" y="172" text-anchor="middle">30</text>
+        <text x="290" y="172" text-anchor="middle" style="fill:var(--loss);font-weight:600">40</text>
+      </svg><p>Pas nu antwoordt het model. Het leest de 30 dagen af uit het fragment, ziet dat 40 dagen te laat is en noemt de bron.</p></li>
+    </ol>
+    <p class="les">Dit is RAG: eerst opzoeken, dan antwoorden. Het model wist niets van het retourbeleid van deze winkel. Het antwoord komt uit een fragment dat het systeem vooraf opzocht, en daarom kan de chatbot ook een bron noemen. Had het zoeken het fragment over verzendkosten bovenaan gezet, dan had het model op de verkeerde tekst geantwoord.</p></aside>
+
   <figure class="lab">
     <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>Vraag het aan het handboek</h2></div>
     <div class="lab-body">
@@ -2300,6 +3532,103 @@
   <aside class="block analogie"><h2>Vergelijk het met</h2>
     <p>Een slimme nieuwe collega die opgesloten zit in een kamer zonder ramen. Hij kan alleen briefjes onder de deur door schuiven. Zo kan hij adviseren, maar niets uitvoeren. Geef hem een telefoon, een rekenmachine en toegang tot het archief, en hij kan iets uitzoeken, het resultaat bekijken en dan pas beslissen wat hij daarna doet.</p></aside>
 
+  <aside class="block praktijk"><h2>Uit de praktijk</h2>
+    <h3>Het model plant het overleg, de software voert het uit</h3>
+    <p>Je vraagt een agent om een overleg te verzetten. Daarvoor moet hij twee agenda’s bekijken en een uitnodiging versturen, en onderweg gaat er iets mis. Let op de twee banen: wat het model doet, en wat de software doet. De namen, tijden en de zaal zijn verzonnen.</p>
+    <ol class="strip">
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Jouw opdracht: verzet het overleg van dinsdag naar een moment waarop Sanne en Ahmed allebei kunnen. Daaronder de lus van de agent: denken, doen, kijken, en weer terug naar denken. Beschikbare tools: agenda_bekijken en uitnodiging_sturen.">
+        <defs><marker id="pijl-pr-agents" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-ink"/></marker></defs>
+        <rect x="14" y="10" width="292" height="64" rx="8" class="s-ink f-marker" stroke-width="1.2"/>
+        <text x="28" y="30" class="lbl" style="fill:var(--on-marker)">Verzet het overleg van dinsdag</text>
+        <text x="28" y="47" class="lbl" style="fill:var(--on-marker)">naar een moment waarop Sanne</text>
+        <text x="28" y="64" class="lbl" style="fill:var(--on-marker)">en Ahmed allebei kunnen.</text>
+        <rect x="30" y="86" width="70" height="26" rx="6" class="f-surface s-ink" stroke-width="1.5"/>
+        <text x="65" y="104" text-anchor="middle" class="lbl" style="font-weight:600">denken</text>
+        <rect x="125" y="86" width="70" height="26" rx="6" class="f-surface s-ink" stroke-width="1.5"/>
+        <text x="160" y="104" text-anchor="middle" class="lbl" style="font-weight:600">doen</text>
+        <rect x="220" y="86" width="70" height="26" rx="6" class="f-surface s-ink" stroke-width="1.5"/>
+        <text x="255" y="104" text-anchor="middle" class="lbl" style="font-weight:600">kijken</text>
+        <path d="M102 99 H122" class="s-ink" stroke-width="1.6" marker-end="url(#pijl-pr-agents)"/><path d="M197 99 H217" class="s-ink" stroke-width="1.6" marker-end="url(#pijl-pr-agents)"/>
+        <path d="M255 114 V124 Q255 130 249 130 H71 Q65 130 65 124 V116" class="s-ink f-none" stroke-width="1.6" marker-end="url(#pijl-pr-agents)"/>
+        <text x="14" y="152">beschikbare tools</text>
+        <rect x="14" y="159" width="119" height="22" rx="11" class="f-paper s-muted" stroke-width="1"/>
+        <text x="73.5" y="174" text-anchor="middle" style="fill:var(--ink)">agenda_bekijken</text>
+        <rect x="141" y="159" width="140" height="22" rx="11" class="f-paper s-muted" stroke-width="1"/>
+        <text x="211" y="174" text-anchor="middle" style="fill:var(--ink)">uitnodiging_sturen</text>
+      </svg><p>Je geeft de agent één opdracht. In de prompt staat ook welke tools hij mag gebruiken. Hij werkt in een lus: denken, doen, kijken.</p></li>
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Twee banen: boven het model, onder de software. Het model denkt: wie kan wanneer? Dan schrijft het het toolverzoek agenda_bekijken voor Sanne en Ahmed. De software voert dat uit en leest de agenda’s. Het resultaat gaat terug naar het model: allebei vrij op woensdag 14:00 en donderdag 10:00.">
+        <defs><marker id="pijl-pr-agents-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-ink"/></marker></defs>
+        <rect x="8" y="8" width="304" height="84" rx="6" style="fill:var(--accent-soft)"/>
+        <rect x="8" y="98" width="304" height="84" rx="6" class="f-paper"/>
+        <text x="20" y="50" text-anchor="middle" transform="rotate(-90 20 50)" style="fill:var(--ink)">model</text>
+        <text x="20" y="140" text-anchor="middle" transform="rotate(-90 20 140)" style="fill:var(--ink)">software</text>
+        <text x="34" y="25">denken</text>
+        <rect x="34" y="30" width="84" height="52" rx="6" class="f-surface s-ink" stroke-width="1.5"/>
+        <text x="76" y="52" text-anchor="middle" class="lbl">Wie kan</text>
+        <text x="76" y="70" text-anchor="middle" class="lbl">wanneer?</text>
+        <path d="M120 56 H136" class="s-ink" stroke-width="1.6" marker-end="url(#pijl-pr-agents-2)"/>
+        <text x="140" y="25">doen</text>
+        <rect x="140" y="30" width="164" height="52" rx="6" class="f-surface s-a" stroke-width="2"/>
+        <text x="150" y="52" style="fill:var(--ink)">agenda_bekijken(</text>
+        <text x="164" y="70" style="fill:var(--ink)">Sanne, Ahmed)</text>
+        <path d="M160 84 L112 111" class="s-ink" stroke-width="1.6" marker-end="url(#pijl-pr-agents-2)"/>
+        <rect x="34" y="114" width="120" height="60" rx="6" class="f-surface s-ink" stroke-width="1.5"/>
+        <text x="44" y="138" class="lbl">voert uit:</text>
+        <text x="44" y="158">opent agenda’s</text>
+        <path d="M156 144 H170" class="s-ink" stroke-width="1.6" marker-end="url(#pijl-pr-agents-2)"/>
+        <rect x="174" y="114" width="130" height="60" rx="6" class="s-good" stroke-width="1.5" style="fill:var(--good-soft)"/>
+        <text x="184" y="131">beiden vrij:</text>
+        <text x="184" y="149" class="lbl" style="font-weight:600">wo 14:00</text>
+        <text x="184" y="166" class="lbl" style="font-weight:600">do 10:00</text>
+        <path d="M282 112 V86" class="s-ink" stroke-width="1.6" marker-end="url(#pijl-pr-agents-2)"/>
+        <text x="276" y="103" text-anchor="end" class="halo" style="fill:var(--ink)">kijken</text>
+      </svg><p>Het model schrijft alleen een toolverzoek. De software leest de agenda’s echt en zet het resultaat terug in de context.</p></li>
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Dezelfde twee banen. Het model schrijft het toolverzoek uitnodiging_sturen voor woensdag 14:00. De software probeert de zaal te reserveren en geeft een fout terug: zaal bezet. Het model leest die fout en denkt: dan maar donderdag 10:00.">
+        <defs><marker id="pijl-pr-agents-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-ink"/></marker></defs>
+        <rect x="8" y="8" width="304" height="84" rx="6" style="fill:var(--accent-soft)"/>
+        <rect x="8" y="98" width="304" height="84" rx="6" class="f-paper"/>
+        <text x="20" y="50" text-anchor="middle" transform="rotate(-90 20 50)" style="fill:var(--ink)">model</text>
+        <text x="20" y="140" text-anchor="middle" transform="rotate(-90 20 140)" style="fill:var(--ink)">software</text>
+        <text x="34" y="25">doen</text>
+        <rect x="34" y="30" width="160" height="52" rx="6" class="f-surface s-a" stroke-width="2"/>
+        <text x="44" y="52" style="fill:var(--ink)">uitnodiging_sturen(</text>
+        <text x="58" y="70" style="fill:var(--ink)">woensdag 14:00)</text>
+        <path d="M94 84 V111" class="s-ink" stroke-width="1.6" marker-end="url(#pijl-pr-agents-3)"/>
+        <text x="214" y="25">denken</text>
+        <rect x="214" y="30" width="90" height="52" rx="6" class="f-surface s-ink" stroke-width="1.5"/>
+        <text x="259" y="52" text-anchor="middle" class="lbl">Dan maar</text>
+        <text x="259" y="70" text-anchor="middle" class="lbl" style="font-weight:600">do 10:00</text>
+        <rect x="34" y="114" width="120" height="60" rx="6" class="f-surface s-ink" stroke-width="1.5"/>
+        <text x="44" y="138" class="lbl">voert uit:</text>
+        <text x="44" y="158">zaal boeken</text>
+        <path d="M156 144 H170" class="s-ink" stroke-width="1.6" marker-end="url(#pijl-pr-agents-3)"/>
+        <rect x="174" y="114" width="130" height="60" rx="6" class="s-loss" stroke-width="1.5" style="fill:var(--loss-soft)"/>
+        <text x="184" y="131">resultaat:</text>
+        <text x="184" y="149" class="lbl" style="font-weight:600;fill:var(--loss)">fout</text>
+        <text x="184" y="166" class="lbl">zaal bezet</text>
+        <path d="M282 112 V86" class="s-ink" stroke-width="1.6" marker-end="url(#pijl-pr-agents-3)"/>
+        <text x="276" y="103" text-anchor="end" class="halo" style="fill:var(--ink)">kijken</text>
+      </svg><p>De uitnodiging voor woensdag lukt niet: de zaal is bezet. Het model leest die foutmelding als nieuwe informatie en kiest het andere moment.</p></li>
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Het model vraagt uitnodiging_sturen aan voor donderdag 10:00. De software meldt: verstuurd. Daarna schrijft de agent een kort verslag aan jou: klaar, het overleg staat nu op donderdag 10:00; woensdag ging niet, want de zaal was bezet.">
+        <defs><marker id="pijl-pr-agents-4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-ink"/></marker></defs>
+        <rect x="14" y="12" width="160" height="46" rx="6" class="f-surface s-a" stroke-width="2"/>
+        <text x="24" y="31" style="fill:var(--ink)">uitnodiging_sturen(</text>
+        <text x="38" y="48" style="fill:var(--ink)">donderdag 10:00)</text>
+        <text x="94" y="74" text-anchor="middle">model</text>
+        <path d="M178 35 H198" class="s-ink" stroke-width="1.6" marker-end="url(#pijl-pr-agents-4)"/>
+        <rect x="202" y="12" width="104" height="46" rx="6" class="s-good" stroke-width="1.5" style="fill:var(--good-soft)"/>
+        <path d="M214 35 L220 41 L231 29" class="s-good f-none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="238" y="40" class="lbl" style="font-weight:600">verstuurd</text>
+        <text x="254" y="74" text-anchor="middle">software</text>
+        <rect x="14" y="86" width="292" height="92" rx="8" class="f-paper s-ink" stroke-width="1.5"/>
+        <text x="28" y="108" class="lbl"><tspan style="font-weight:600">Klaar.</tspan> Het overleg staat nu op</text>
+        <text x="28" y="126" class="lbl">donderdag 10:00. Woensdag ging</text>
+        <text x="28" y="144" class="lbl">niet: de zaal was bezet.</text>
+        <text x="294" y="168" text-anchor="end">verslag aan jou</text>
+      </svg><p>De tweede uitnodiging lukt. Pas dan stopt de lus, en je krijgt een kort verslag van wat er gebeurd is.</p></li>
+    </ol>
+    <p class="les">Dit is een agent: een taalmodel in een lus van denken, doen en kijken. Het model voert zelf niets uit. Het schrijft alleen op welke tool het wil gebruiken; de software voert die tool uit en zet het resultaat terug in de context. Ook de foutmelding «zaal bezet» is voor het model gewoon tekst om te lezen, en daardoor kan het zijn plan aanpassen.</p></aside>
+
   <figure class="lab">
     <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>Kijk mee in de lus van een agent</h2></div>
     <div class="lab-body">
@@ -2396,6 +3725,101 @@
     </div>
     <figcaption>Lees van onder naar boven. Elke laag steunt op de laag eronder: een agent gebruikt een taalmodel, en een taalmodel is een neuraal netwerk dat met gradient descent is getraind.</figcaption>
   </figure>
+
+  <aside class="block praktijk"><h2>Uit de praktijk</h2>
+    <h3>Eén vraag over je huurcontract gebruikt veertien hoofdstukken</h3>
+    <p>Je verhuurder heeft een chatbot die je huurcontract en het huisreglement kan doorzoeken. Je vraagt: «Mag ik een kat houden?» In de paar seconden tot het antwoord loopt je vraag het schema hierboven van boven naar beneden door. Elk paneel noemt de hoofdstukken die meedoen. Het contract, de tokennummers en de kansen zijn verzonnen.</p>
+    <ol class="strip">
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Hoofdstuk 9 en 14. Je vraag: mag ik een kat houden? Een vergrootglas zoekt in je huurcontract met artikel 6 onderhoud, artikel 7 huisdieren en artikel 8 opzegging. Artikel 7, huisdieren zijn toegestaan, mits, is gemarkeerd als best passend.">
+        <defs><marker id="pijl-pr-overzicht" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-ink"/></marker></defs>
+        <rect x="10" y="10" width="186" height="32" rx="8" class="s-ink" stroke-width="1.2" style="fill:var(--accent-soft)"/>
+        <text x="22" y="31" class="lbl">Mag ik een kat houden?</text>
+        <rect x="222" y="14" width="88" height="22" rx="11" class="f-paper s-muted" stroke-width="1"/>
+        <text x="266" y="29" text-anchor="middle" style="fill:var(--ink)">hfst 9 · 14</text>
+        <path d="M10 54 H184 L200 70 V182 H10 Z" class="f-surface s-ink" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M184 54 V70 H200" class="f-none s-ink" stroke-width="1.2"/>
+        <text x="22" y="76" class="lbl" style="font-weight:600">Huurcontract</text>
+        <text x="22" y="100">art. 6</text><text x="74" y="100">Onderhoud</text>
+        <rect x="16" y="108" width="178" height="40" rx="4" class="f-marker"/>
+        <text x="22" y="124" style="fill:var(--on-marker);font-weight:600">art. 7</text><text x="74" y="124" style="fill:var(--on-marker);font-weight:600">Huisdieren</text>
+        <text x="22" y="141" style="fill:var(--on-marker)">«toegestaan, mits…»</text>
+        <text x="22" y="170">art. 8</text><text x="74" y="170">Opzegging</text>
+        <circle cx="254" cy="110" r="20" class="f-none s-ink" stroke-width="2.5"/>
+        <path d="M268 124 L286 144" class="s-ink" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M232 128 H204" class="s-ink" stroke-width="1.8" marker-end="url(#pijl-pr-overzicht)"/>
+        <text x="256" y="172" text-anchor="middle">best passend</text>
+      </svg><p>De chatbot zoekt eerst in je contract het stuk dat het best bij je vraag past: artikel 7. Dat is RAG (hoofdstuk 14), en het zoeken gebeurt met embeddings (hoofdstuk 9).</p></li>
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Hoofdstuk 8 en 13. Het contextvenster bevat de systeemprompt van 300 tokens, artikel 7 van 60 tokens en jouw vraag van 6 tokens: samen 366 tokens. Jouw vraag in tokens: Mag, ik, een, kat, houden en het vraagteken, met de nummers 3187, 517, 402, 9861, 12044 en 30.">
+        <text x="10" y="29" class="lbl">contextvenster: 366 tokens</text>
+        <rect x="222" y="14" width="88" height="22" rx="11" class="f-paper s-muted" stroke-width="1"/>
+        <text x="266" y="29" text-anchor="middle" style="fill:var(--ink)">hfst 8 · 13</text>
+        <rect x="18" y="52" width="80" height="44" rx="4" class="f-paper s-ink" stroke-width="1.2"/>
+        <text x="58" y="70" text-anchor="middle" style="fill:var(--ink)">systeem</text>
+        <text x="58" y="87" text-anchor="middle">300 tokens</text>
+        <rect x="104" y="52" width="110" height="44" rx="4" class="s-ink" stroke-width="1.2" style="fill:var(--accent-soft)"/>
+        <text x="159" y="70" text-anchor="middle" style="fill:var(--ink)">artikel 7</text>
+        <text x="159" y="87" text-anchor="middle">60 tokens</text>
+        <rect x="220" y="52" width="82" height="44" rx="4" class="s-ink f-marker" stroke-width="1.2"/>
+        <text x="261" y="70" text-anchor="middle" style="fill:var(--on-marker)">vraag</text>
+        <text x="261" y="87" text-anchor="middle" style="fill:var(--on-marker)">6 tokens</text>
+        <rect x="10" y="44" width="300" height="60" rx="8" class="f-none s-ink" stroke-width="2"/>
+        <text x="160" y="124" text-anchor="middle">jouw vraag in tokens</text>
+        <g>
+          <rect x="46" y="132" width="33" height="22" rx="4" class="f-surface s-ink" stroke-width="1.2"/><text x="62.5" y="147" text-anchor="middle" style="fill:var(--ink)">Mag</text>
+          <rect x="85" y="132" width="26" height="22" rx="4" class="f-surface s-ink" stroke-width="1.2"/><text x="98" y="147" text-anchor="middle" style="fill:var(--ink)">ik</text>
+          <rect x="117" y="132" width="33" height="22" rx="4" class="f-surface s-ink" stroke-width="1.2"/><text x="133.5" y="147" text-anchor="middle" style="fill:var(--ink)">een</text>
+          <rect x="156" y="132" width="33" height="22" rx="4" class="f-marker s-ink" stroke-width="1.2"/><text x="172.5" y="147" text-anchor="middle" style="fill:var(--on-marker)">kat</text>
+          <rect x="195" y="132" width="54" height="22" rx="4" class="f-surface s-ink" stroke-width="1.2"/><text x="222" y="147" text-anchor="middle" style="fill:var(--ink)">houden</text>
+          <rect x="255" y="132" width="19" height="22" rx="4" class="f-surface s-ink" stroke-width="1.2"/><text x="264.5" y="147" text-anchor="middle" style="fill:var(--ink)">?</text>
+        </g>
+        <text x="62.5" y="172" text-anchor="middle">3187</text><text x="98" y="172" text-anchor="middle">517</text><text x="133.5" y="172" text-anchor="middle">402</text>
+        <text x="172.5" y="172" text-anchor="middle">9861</text><text x="222" y="172" text-anchor="middle">12044</text><text x="264.5" y="172" text-anchor="middle">30</text>
+      </svg><p>Systeemprompt, artikel 7 en je vraag gaan samen in het contextvenster (hoofdstuk 13). Daar is alles geknipt in tokens: genummerde stukjes tekst (hoofdstuk 8).</p></li>
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Hoofdstuk 9 en 11. Boven de tokens uit artikel 7: Huisdieren, zijn, toegestaan, mits. Onder de tokens van jouw vraag: Mag, ik, een, kat, houden, vraagteken. Vanuit kat lopen attention-lijnen naar de woorden van het artikel. De dikste lijn gaat naar Huisdieren, een middeldikke naar toegestaan, dunne naar zijn en mits.">
+        <text x="10" y="29">artikel 7</text>
+        <rect x="222" y="14" width="88" height="22" rx="11" class="f-paper s-muted" stroke-width="1"/>
+        <text x="266" y="29" text-anchor="middle" style="fill:var(--ink)">hfst 9 · 11</text>
+        <path d="M172.5 130 L63 66" class="s-a" stroke-width="6" stroke-linecap="round"/>
+        <path d="M172.5 130 L132 66" class="s-a" stroke-width="1" stroke-linecap="round"/>
+        <path d="M172.5 130 L201 66" class="s-a" stroke-width="3" stroke-linecap="round"/>
+        <path d="M172.5 130 L273.5 66" class="s-a" stroke-width="1.5" stroke-linecap="round"/>
+        <rect x="22" y="40" width="82" height="22" rx="4" class="f-marker s-ink" stroke-width="1.2"/><text x="63" y="55" text-anchor="middle" style="fill:var(--on-marker);font-weight:600">Huisdieren</text>
+        <rect x="112" y="40" width="40" height="22" rx="4" class="f-surface s-ink" stroke-width="1.2"/><text x="132" y="55" text-anchor="middle" style="fill:var(--ink)">zijn</text>
+        <rect x="160" y="40" width="82" height="22" rx="4" class="f-surface s-ink" stroke-width="1.2"/><text x="201" y="55" text-anchor="middle" style="fill:var(--ink)">toegestaan</text>
+        <rect x="250" y="40" width="47" height="22" rx="4" class="f-surface s-ink" stroke-width="1.2"/><text x="273.5" y="55" text-anchor="middle" style="fill:var(--ink)">mits…</text>
+        <text x="10" y="100" class="lbl" style="font-weight:600">attention</text>
+        <text x="10" y="116">«kat» kijkt</text>
+        <g>
+          <rect x="46" y="140" width="33" height="22" rx="4" class="f-surface s-ink" stroke-width="1.2"/><text x="62.5" y="155" text-anchor="middle" style="fill:var(--ink)">Mag</text>
+          <rect x="85" y="140" width="26" height="22" rx="4" class="f-surface s-ink" stroke-width="1.2"/><text x="98" y="155" text-anchor="middle" style="fill:var(--ink)">ik</text>
+          <rect x="117" y="140" width="33" height="22" rx="4" class="f-surface s-ink" stroke-width="1.2"/><text x="133.5" y="155" text-anchor="middle" style="fill:var(--ink)">een</text>
+          <rect x="156" y="132" width="33" height="30" rx="4" class="f-marker s-ink" stroke-width="1.5"/><text x="172.5" y="152" text-anchor="middle" style="fill:var(--on-marker);font-weight:600">kat</text>
+          <rect x="195" y="140" width="54" height="22" rx="4" class="f-surface s-ink" stroke-width="1.2"/><text x="222" y="155" text-anchor="middle" style="fill:var(--ink)">houden</text>
+          <rect x="255" y="140" width="19" height="22" rx="4" class="f-surface s-ink" stroke-width="1.2"/><text x="264.5" y="155" text-anchor="middle" style="fill:var(--ink)">?</text>
+        </g>
+        <text x="160" y="180" text-anchor="middle">jouw vraag</text>
+      </svg><p>In de transformer kijkt «kat» via attention vooral naar «Huisdieren» (hoofdstuk 11). Dat kan omdat beide woorden een plek op de betekeniskaart hebben die bij elkaar past (hoofdstuk 9).</p></li>
+      <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Hoofdstuk 1 tot en met 7, 10 en 12. Het model met zijn knoppen kiest het volgende woord. Kansen: Ja 0,71, Nee 0,17, Het 0,12. Het antwoord groeit woord voor woord: ja, volgens artikel 7 mag dat, als…">
+        <defs><marker id="pijl-pr-overzicht-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-ink"/></marker></defs>
+        <text x="10" y="29" class="lbl">het model</text>
+        <rect x="144" y="14" width="166" height="22" rx="11" class="f-paper s-muted" stroke-width="1"/>
+        <text x="227" y="29" text-anchor="middle" style="fill:var(--ink)">hfst 1 t/m 7 · 10 · 12</text>
+        <rect x="10" y="44" width="114" height="62" rx="8" class="f-surface s-ink" stroke-width="2"/>
+        <circle cx="37" cy="66" r="9" class="s-ink" stroke-width="1.4" style="fill:var(--marker)"/><path d="M37 66 L31 59" class="s-ink" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="67" cy="66" r="9" class="s-ink" stroke-width="1.4" style="fill:var(--marker)"/><path d="M67 66 L75 60" class="s-ink" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="97" cy="66" r="9" class="s-ink" stroke-width="1.4" style="fill:var(--marker)"/><path d="M97 66 L97 57" class="s-ink" stroke-width="2" stroke-linecap="round"/>
+        <text x="67" y="96" text-anchor="middle">knoppen</text>
+        <path d="M128 75 H142" class="s-ink" stroke-width="1.6" marker-end="url(#pijl-pr-overzicht-2)"/>
+        <text x="148" y="52">volgende woord</text>
+        <text x="148" y="70" style="fill:var(--ink);font-weight:600">Ja</text><rect x="180" y="61" width="63.9" height="10" rx="2" class="f-a"/><text x="306" y="70" text-anchor="end" style="fill:var(--ink);font-weight:600">0,71</text>
+        <text x="148" y="88">Nee</text><rect x="180" y="79" width="15.3" height="10" rx="2" class="f-muted"/><text x="306" y="88" text-anchor="end">0,17</text>
+        <text x="148" y="106">Het</text><rect x="180" y="97" width="10.8" height="10" rx="2" class="f-muted"/><text x="306" y="106" text-anchor="end">0,12</text>
+        <rect x="10" y="120" width="300" height="36" rx="8" class="s-ink" stroke-width="1.2" style="fill:var(--accent-soft)"/>
+        <text x="22" y="143" class="lbl"><tspan style="font-weight:600">Ja,</tspan> volgens artikel 7 mag dat, als…</text>
+        <text x="160" y="176" text-anchor="middle">woord voor woord, steeds opnieuw</text>
+      </svg><p>Het model kiest woord voor woord het waarschijnlijkste vervolg (hoofdstuk 10). Zijn knoppen zijn ooit afgesteld met gradient descent en backpropagation (hoofdstuk 1 t/m 7) en daarna getraind tot assistent (hoofdstuk 12).</p></li>
+    </ol>
+    <p class="les">Zo werken alle lagen van het schema samen. RAG en het contextvenster zorgen dat het juiste artikel voor het model ligt. Tokens, embeddings en attention laten het model zien wat bij elkaar hoort, en het voorspellen van het volgende woord schrijft het antwoord, met knoppen die lang van tevoren zijn afgesteld. Alleen hoofdstuk 15 doet niet mee: er hoeft niets uitgevoerd te worden, alleen opgezocht en beantwoord.</p></aside>
 
   <h2>Vijftien problemen, vijftien oplossingen</h2>
   <p>Elk hoofdstuk begon met een probleem. Test eerst jezelf: kies bij vijf willekeurige problemen de oplossing die erbij hoort.</p>

@@ -6,7 +6,7 @@ Nederlandstalige leersite over de techniek achter AI, in zestien interactieve ho
 van één knop en één lijn tot taalmodellen, RAG en agents. Geen wiskunde- of programmeerkennis nodig.
 
 Elk hoofdstuk heeft dezelfde opbouw: het probleem dat de techniek oplost, het idee in gewone taal,
-een vergelijking uit het dagelijks leven, een interactief lab met een opdracht (en een uitklapbaar antwoord) en een korte toets.
+een vergelijking uit het dagelijks leven, een getekend voorbeeld uit de praktijk (*Uit de praktijk*: vier panelen met echte getallen, zoals een taximeter, de douche of de woordsuggesties op je telefoon), een interactief lab met een opdracht (en een uitklapbaar antwoord) en een korte toets.
 Wie de wiskunde wil zien, klapt het blok *De formule erachter* open.
 
 ## Wat je zelf kunt proberen
