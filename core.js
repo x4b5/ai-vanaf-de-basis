@@ -618,7 +618,7 @@
       $$('p, li', c.el).forEach(blok => {
         if (blok.closest('.lab, .quiz, .ch-head, .pager, .vooruit, dl, table, figcaption, .route')) return;
         const loper = document.createTreeWalker(blok, NodeFilter.SHOW_TEXT, {
-          acceptNode: n => n.parentElement.closest('a, b, strong, button, code, .term') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
+          acceptNode: n => n.parentElement.closest('a, b, strong, button, code, .term, svg') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
         });
         const knopen = []; while (loper.nextNode()) knopen.push(loper.currentNode);
         knopen.forEach(node => {
