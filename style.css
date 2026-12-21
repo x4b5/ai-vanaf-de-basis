@@ -22,6 +22,8 @@
   --loss-soft: #fbe6ed;
   --good: #0f7f5a;
   --good-soft: #dff4ea;
+  --hist: #8a4b0f;
+  --hist-soft: #faf4ea;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --display: "Spectral", Georgia, "Times New Roman", serif;
   --body: "Inter", "Segoe UI", system-ui, sans-serif;
@@ -34,6 +36,7 @@
     --accent: #8f9bff; --accent-soft: #22264a; --on-accent: #0d0e18; --knop: var(--ink); --op-knop: var(--page); --marker: #f5cf3d; --on-marker: #14110f;
     --note: #2a2614;
     --a: #7f95ff; --b: #ff9450; --loss: #ff7da4; --loss-soft: #3a1c2a; --good: #5fd3a6; --good-soft: #16352b;
+    --hist: #e8b273; --hist-soft: #221d16;
     color-scheme: dark;
   }
 }
@@ -42,6 +45,7 @@
   --accent: #8f9bff; --accent-soft: #22264a; --on-accent: #0d0e18; --knop: var(--ink); --op-knop: var(--page); --marker: #f5cf3d; --on-marker: #14110f;
   --note: #2a2614;
   --a: #7f95ff; --b: #ff9450; --loss: #ff7da4; --loss-soft: #3a1c2a; --good: #5fd3a6; --good-soft: #16352b;
+  --hist: #e8b273; --hist-soft: #221d16;
   color-scheme: dark;
 }
 
@@ -772,3 +776,25 @@ details.mythe, details.mythe[open], .view > .koppel, .tussenstop, .herhaal, .blo
   .praktijk { padding: 16px 12px 16px; }
 }
 @media print { .praktijk, .strip > li { break-inside: avoid; } }
+
+/* Hoe het zo gekomen is: het verhaal achter het idee, met een jaartal als anker */
+.geschiedenis { border: 1px solid var(--line); border-top: 3px solid var(--hist); gap: 12px; padding: 16px 20px 20px; }
+.geschiedenis .gs-kop { display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 16px; row-gap: 4px; }
+.geschiedenis .gs-tag { grid-column: 2; margin: 0; font-size: 0.9375rem; font-weight: 600; color: var(--hist); }
+.geschiedenis .gs-jaar { grid-column: 1; grid-row: 1 / span 2; margin: 0; font-family: var(--display); font-size: 2.5rem; line-height: 1; font-weight: 600; letter-spacing: -0.02em; color: var(--hist); font-variant-numeric: lining-nums tabular-nums; }
+.geschiedenis h2 { grid-column: 2; font-size: 1.375rem; line-height: 1.2; }
+.geschiedenis p { margin: 0; }
+.geschiedenis .gs-brug { padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); }
+@media (max-width: 560px) {
+  .geschiedenis { padding: 16px 12px; }
+  .geschiedenis .gs-jaar { font-size: 2rem; }
+}
+
+/* Wist je dat? Eén verrassend feitje, los van de lesstof */
+.view > .weetje { max-width: 560px; }
+.weetje { display: flex; gap: 12px; align-items: flex-start; padding: 12px 16px; border-radius: 6px; background: var(--hist-soft); }
+.weetje::before { content: '?'; flex: none; display: grid; place-items: center; width: 28px; height: 28px; margin-top: 2px; border-radius: 50%; background: var(--hist); color: var(--hist-soft); font-family: var(--display); font-weight: 600; font-size: 1rem; }
+.weetje > div { display: flex; flex-direction: column; gap: 4px; }
+.weetje .wj-tag { margin: 0; font-size: 0.9375rem; font-weight: 600; color: var(--hist); }
+.weetje p { margin: 0; font-size: 0.9375rem; line-height: 1.55; }
+@media print { .geschiedenis, .weetje { break-inside: avoid; } }

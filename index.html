@@ -755,6 +755,14 @@
 
   <p>De naam komt van de zenuwcellen in je brein, die ook signalen ontvangen en bij genoeg prikkeling zelf een signaal afgeven. De gelijkenis is losjes. Een kunstmatig neuron is een rekensom, geen cel.</p>
 
+  <aside class="block geschiedenis" aria-labelledby="gs-neuron">
+    <div class="gs-kop"><p class="gs-jaar">1958</p><p class="gs-tag">Hoe het zo gekomen is</p><h2 id="gs-neuron">Van schakelaar naar draaiknop</h2></div>
+    <p>Het eerste kunstmatige neuron bestond alleen op papier. In 1943 beschreven de hersenonderzoeker Warren McCulloch en de twintigjarige wiskundige Walter Pitts een zenuwcel als een schakelaar: komen er genoeg signalen tegelijk binnen, dan gaat hij aan. Met zulke schakelaars kon je in principe elke rekensom bouwen. Maar hoe je ze moest verbinden, moest je zelf uitdenken. Leren kon het neuron niet.</p>
+    <p>Vijftien jaar later, in juli 1958, liet de psycholoog Frank Rosenblatt in Washington zijn <b>perceptron</b> zien, betaald door de Amerikaanse marine. Dat was een neuron dat na elke fout zelf zijn gewichten bijstelde. Op een IBM 704, een computer zo groot als een kamer, leerde het kaarten met een streepje links te onderscheiden van kaarten met een streepje rechts. Na een stuk of vijftig pogingen ging het goed. Niemand had het de regel verteld.</p>
+    <p>Daarna bouwde Rosenblatt de Mark I Perceptron, met een camera van 20 bij 20 lichtcellen. De gewichten waren draaiknoppen die door kleine elektromotoren werden bijgedraaid. De knoppen uit hoofdstuk 2 waren dus letterlijk knoppen.</p>
+    <p class="gs-brug">Eén neuron bleek wel grenzen te hebben. Welke, en hoe je ze oplost door neuronen te stapelen, zie je in hoofdstuk 5.</p>
+  </aside>
+
   <aside class="block analogie"><h2>Vergelijk het met</h2>
     <p>Je twijfelt of je vanavond naar het terras gaat. Warm weer telt voor. Regen telt zwaar tegen. Vrienden die meegaan geven de doorslag. En je hebt een eigen drempel: hoe moeilijk kom je de deur uit? Je weegt, telt op en komt uit op een mate van zin. Dat is wat een neuron doet.</p></aside>
 
@@ -863,6 +871,11 @@
     <div class="f">uitvoer = 1 / (1 + e<sup>−z</sup>)</div>
     <p>Moderne netwerken gebruiken vaak een nog eenvoudigere activatie, ReLU: alles onder nul wordt nul, de rest blijft wat het is. Het principe is gelijk: zonder zo’n bocht of knik zou een netwerk alleen rechte verbanden kunnen leren.</p>
   </div></details>
+
+  <aside class="weetje" aria-label="Wist je dat?"><div>
+    <p class="wj-tag">Wist je dat?</p>
+    <p>Na de presentatie in 1958 schreef The New York Times dat de marine verwachtte dat de opvolgers van dit apparaat zouden kunnen lopen, praten, zien, schrijven, zich voortplanten en zich bewust zijn van hun eigen bestaan. Op dat moment kon het een streepje links van een streepje rechts onderscheiden.</p>
+  </div></aside>
 
   <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
     <li>Een neuron vermenigvuldigt elke invoer met een gewicht, telt alles op met een bias en haalt de som door een activatiefunctie.</li>
