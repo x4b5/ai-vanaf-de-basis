@@ -69,7 +69,7 @@
   <h2>Zo is elk hoofdstuk opgebouwd</h2>
   <ol class="recept">
     <li><span class="stap">stap 1</span><b>Het probleem</b>Voor welk probleem is dit de oplossing? Wat ging er mis zonder?</li>
-    <li><span class="stap">stap 2</span><b>Het idee</b>De techniek in gewone taal, zonder formules.</li>
+    <li><span class="stap">stap 2</span><b>Het idee</b>De techniek in gewone taal, zonder formules, en het verhaal van hoe hij ontstond.</li>
     <li><span class="stap">stap 3</span><b>Vergelijking en praktijk</b>Een beeld uit het dagelijks leven om het aan op te hangen, en een getekend voorbeeld met echte getallen.</li>
     <li><span class="stap">stap 4</span><b>Zelf proberen</b>Een werkend model waar je zelf aan de knoppen draait.</li>
     <li><span class="stap">stap 5</span><b>In je eigen woorden</b>Schrijf de kern zelf op en vergelijk. Zo blijft het hangen.</li>
@@ -77,6 +77,7 @@
   </ol>
   <p>Wie de wiskunde wil zien, klapt per hoofdstuk het blok <b>De formule erachter</b> open. Je kunt alles volgen zonder dat te doen.</p>
   <p>Vaktermen die al eerder voorkwamen of later uitgelegd worden, zijn <span class="term-voorbeeld">gestippeld onderstreept</span>. Klik erop voor een korte uitleg en een link naar het hoofdstuk waar ze thuishoren.</p>
+  <p>Elk hoofdstuk heeft ook een kaartje <b>Wist je dat?</b> met een verrassend feitje. Dat is voor de lol: het komt niet terug in de toets.</p>
   <p>In de hoofdstukken 7 tot en met 15 staat ook een vraag die je aan een echte chatbot kunt stellen. Zo zie je het principe terug in een model dat je zelf gebruikt.</p>
 
   <h2>Het leerpad</h2>
@@ -173,6 +174,13 @@
     </div>
     <figcaption>Elke binnenste doos is een speciaal geval van de doos eromheen. Dit leerpad loopt van buiten naar binnen.</figcaption>
   </figure>
+
+  <aside class="block geschiedenis" aria-labelledby="gs-regels-of-leren">
+    <div class="gs-kop"><p class="gs-jaar">1959</p><p class="gs-tag">Hoe het zo gekomen is</p><h2 id="gs-regels-of-leren">Een damprogramma dat tegen zichzelf speelde</h2></div>
+    <p>In de jaren vijftig werkte Arthur Samuel bij IBM aan een programma dat kon dammen, op een bord van acht bij acht. Alle goede zetten uitschrijven was onbegonnen werk. Daarom liet hij het programma duizenden partijen tegen zichzelf spelen en bijhouden welke standen vaak tot winst leidden. Zo werd het steeds sterker.</p>
+    <p>In 1959 beschreef hij dat in een artikel met de woorden <i>machine learning</i> in de titel. Die term ging daarna de wereld rond. In 1962 won het programma een veelbesproken partij van Robert Nealey, die zichzelf een dammeester noemde. De revanche een jaar later verloor het.</p>
+    <p class="gs-brug">Samuel deed wat dit hoofdstuk beschrijft: hij schreef niet de regels op, maar liet de computer ze uit voorbeelden halen. De voorbeelden waren de eigen partijen van het programma.</p>
+  </aside>
 
   <aside class="block analogie"><h2>Vergelijk het met</h2>
     <p>Een kind leert het woord hond niet uit een definitie. Je wijst honden aan: die, en die, en die daar ook. Na genoeg voorbeelden herkent het kind een hond die het nooit eerder zag. Niemand heeft de regel uitgelegd; het kind heeft hem zelf gevormd.</p></aside>
@@ -294,6 +302,11 @@
 
   <p>Wat je net deed, is leren in het klein. Er was een <b>knop</b> (de drempel), er waren <b>voorbeelden</b> met het goede antwoord, en er was een <b>score</b> die zei hoe goed de knop stond. De computer deed daarna hetzelfde als jij, alleen sneller. Meer is het in de kern niet.</p>
 
+  <aside class="weetje" aria-label="Wist je dat?"><div>
+    <p class="wj-tag">Wist je dat?</p>
+    <p>In de jaren tachtig ging het bij veel bedrijven nog precies andersom. Het computerbedrijf DEC liet een programma met de hand geschreven regels volgen om computers samen te stellen voor klanten. Eind jaren tachtig waren dat er zo’n 10.000, en het bijhouden ervan was een flinke klus. Het bespaarde DEC naar schatting tientallen miljoenen dollars per jaar, maar elke nieuwe computer vroeg om nieuwe regels.</p>
+  </div></aside>
+
   <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
     <li>Klassieke software: een mens schrijft de regels. Machine learning: de computer zoekt de regels in voorbeelden.</li>
     <li>Leren betekent: een instelling zoeken die op de voorbeelden de minste fouten geeft.</li>
@@ -367,6 +380,13 @@
     <figcaption>Twee keer hetzelfde model, met dezelfde invoer. Alleen de stand van de knoppen verschilt, en daarmee de voorspelling. Welke stand de beste is, vertellen de voorbeelden.</figcaption>
   </figure>
   <p>Om te weten hoe goed de knoppen staan, meet je bij elk voorbeeld hoe ver de lijn ernaast zit. Al die missers samen vormen één getal: de <b>foutscore</b>. In het Engels <b>loss</b>, een woord dat je overal zult tegenkomen. <span class="mark">Een lage loss betekent: het model past goed bij de voorbeelden.</span></p>
+
+  <aside class="block geschiedenis" aria-labelledby="gs-model">
+    <div class="gs-kop"><p class="gs-jaar">1801</p><p class="gs-tag">Hoe het zo gekomen is</p><h2 id="gs-model">De planeet die achter de zon verdween</h2></div>
+    <p>Op 1 januari 1801 ontdekte de Italiaanse sterrenkundige Giuseppe Piazzi een nieuw hemellichaam: Ceres, nu een dwergplaneet. Hij kon het een paar weken volgen. Toen verdween het in de gloed van de zon. Waar zou het weer opduiken? Er waren maar een handvol metingen, en elke meting had kleine fouten.</p>
+    <p>De 24-jarige Duitse wiskundige Carl Friedrich Gauss zocht de baan die zo goed mogelijk bij álle metingen tegelijk paste: de baan waarbij de missers, in het kwadraat en opgeteld, zo klein mogelijk waren. Rond de jaarwisseling van 1801 op 1802 vonden sterrenkundigen Ceres terug, vrijwel op de plek die Gauss had berekend. De methode, <b>kleinste kwadraten</b>, werd in 1805 als eerste gepubliceerd door de Fransman Adrien-Marie Legendre. Gauss zei later dat hij hem al sinds 1795 gebruikte.</p>
+    <p class="gs-brug">Het is de foutscore uit dit hoofdstuk: missers in het kwadraat, gemiddeld. Gauss draaide aan de knoppen van een baan om de zon, jij aan die van een lijn door huizenprijzen.</p>
+  </aside>
 
   <aside class="block analogie"><h2>Vergelijk het met</h2>
     <p>Een mengpaneel in een geluidsstudio. De muziek gaat erin, de schuiven bepalen wat eruit komt. De techniek achter de schuiven is steeds dezelfde; het is de stand van de schuiven die het geluid goed of slecht maakt. Een taalmodel is zo’n paneel met miljarden schuiven.</p></aside>
@@ -459,6 +479,11 @@
     <div class="f">loss = gemiddelde van (voorspelling − echte prijs)²</div>
   </div></details>
 
+  <aside class="weetje" aria-label="Wist je dat?"><div>
+    <p class="wj-tag">Wist je dat?</p>
+    <p>Het woord regressie, dat statistici nog steeds gebruiken voor het trekken van zo’n lijn, komt van de Britse onderzoeker Francis Galton. Rond 1886 merkte hij dat kinderen van heel lange ouders gemiddeld wat minder lang zijn dan hun ouders, en kinderen van kleine ouders wat langer. Hij noemde dat ‘regressie naar het gemiddelde’. De naam bleef hangen voor de hele methode.</p>
+  </div></aside>
+
   <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
     <li>Een model is een rekenrecept met instelbare getallen: de parameters, ook gewichten genoemd.</li>
     <li>De loss is één getal dat zegt hoe ver het model ernaast zit. Lager is beter.</li>
@@ -485,6 +510,13 @@
     <li>Herhaal dit duizenden tot miljoenen keren.</li>
   </ol>
   <p>Hoe groot zo’n stukje is, bepaalt het <b>leertempo</b> (<i>learning rate</i>). Te klein, en het leren duurt eindeloos. Te groot, en je springt over het dal heen.</p>
+
+  <aside class="block geschiedenis" aria-labelledby="gs-leren">
+    <div class="gs-kop"><p class="gs-jaar">1847</p><p class="gs-tag">Hoe het zo gekomen is</p><h2 id="gs-leren">Een artikel van drie bladzijden</h2></div>
+    <p>In 1847 wilde de Franse wiskundige Augustin-Louis Cauchy de baan van een hemellichaam uitrekenen. Daarvoor moest hij stelsels van vergelijkingen oplossen die te ingewikkeld waren om in één keer op te lossen. In een kort artikel van drie bladzijden stelde hij een andere aanpak voor: begin ergens, kijk welke kant de fout het snelst kleiner wordt, en zet een stap die kant op. Daarna doe je het opnieuw.</p>
+    <p>Dat is gradient descent. De methode is bijna 180 jaar oud, en nog steeds draait het trainen van elk taalmodel erom.</p>
+    <p class="gs-brug">Cauchy stond met zijn sterrenbanen op dezelfde mistige berg als jij in de vergelijking hieronder: voel de helling, zet een stap omlaag.</p>
+  </aside>
 
   <aside class="block analogie"><h2>Vergelijk het met</h2>
     <p>Je staat op een berg in dichte mist en wilt naar het dal. Je ziet geen meter voor je uit. Wat je wel kunt: met je voet voelen welke kant de grond afloopt, en daar een stap zetten. Doe dat lang genoeg en je komt beneden. Je hebt nooit een kaart gehad.</p></aside>
@@ -635,6 +667,11 @@
     <p>Met een batch neem je dat gemiddelde alleen over de voorbeelden in de batch. Dat heet <i>stochastic gradient descent</i>: «stochastisch» betekent dat er toeval in zit, omdat de batch willekeurig gekozen wordt.</p>
   </div></details>
 
+  <aside class="weetje" aria-label="Wist je dat?"><div>
+    <p class="wj-tag">Wist je dat?</p>
+    <p>In 1951 lieten de Amerikaanse wiskundigen Herbert Robbins en Sutton Monro zien dat je ook met ruizige metingen bij het goede antwoord uitkomt, als je je stappen langzaam kleiner maakt. Hun werk geldt als de voorloper van het proeven met één lepel in plaats van de hele pan: stochastic gradient descent, zoals in het lab in dit hoofdstuk.</p>
+  </div></aside>
+
   <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
     <li>Gradient descent: bepaal per knop welke kant de loss daalt en zet een kleine stap die kant op.</li>
     <li>De gradiënt is de richting en steilheid van de helling.</li>
@@ -755,6 +792,14 @@
 
   <p>De naam komt van de zenuwcellen in je brein, die ook signalen ontvangen en bij genoeg prikkeling zelf een signaal afgeven. De gelijkenis is losjes. Een kunstmatig neuron is een rekensom, geen cel.</p>
 
+  <aside class="block geschiedenis" aria-labelledby="gs-neuron">
+    <div class="gs-kop"><p class="gs-jaar">1958</p><p class="gs-tag">Hoe het zo gekomen is</p><h2 id="gs-neuron">Van schakelaar naar draaiknop</h2></div>
+    <p>Het eerste kunstmatige neuron bestond alleen op papier. In 1943 beschreven de hersenonderzoeker Warren McCulloch en de twintigjarige wiskundige Walter Pitts een zenuwcel als een schakelaar: komen er genoeg signalen tegelijk binnen, dan gaat hij aan. Met zulke schakelaars kon je in principe elke rekensom bouwen. Maar hoe je ze moest verbinden, moest je zelf uitdenken. Leren kon het neuron niet.</p>
+    <p>Vijftien jaar later, in juli 1958, liet de psycholoog Frank Rosenblatt in Washington zijn <b>perceptron</b> zien, betaald door de Amerikaanse marine. Dat was een neuron dat na elke fout zelf zijn gewichten bijstelde. Op een IBM 704, een computer zo groot als een kamer, leerde het kaarten met een streepje links te onderscheiden van kaarten met een streepje rechts. Na een stuk of vijftig pogingen ging het goed. Niemand had het de regel verteld.</p>
+    <p>Daarna bouwde Rosenblatt de Mark I Perceptron, met een camera van 20 bij 20 lichtcellen. De gewichten waren draaiknoppen die door kleine elektromotoren werden bijgedraaid. De knoppen uit hoofdstuk 2 waren dus letterlijk knoppen.</p>
+    <p class="gs-brug">Eén neuron bleek wel grenzen te hebben. Welke, en hoe je ze oplost door neuronen te stapelen, zie je in hoofdstuk 5.</p>
+  </aside>
+
   <aside class="block analogie"><h2>Vergelijk het met</h2>
     <p>Je twijfelt of je vanavond naar het terras gaat. Warm weer telt voor. Regen telt zwaar tegen. Vrienden die meegaan geven de doorslag. En je hebt een eigen drempel: hoe moeilijk kom je de deur uit? Je weegt, telt op en komt uit op een mate van zin. Dat is wat een neuron doet.</p></aside>
 
@@ -864,6 +909,11 @@
     <p>Moderne netwerken gebruiken vaak een nog eenvoudigere activatie, ReLU: alles onder nul wordt nul, de rest blijft wat het is. Het principe is gelijk: zonder zo’n bocht of knik zou een netwerk alleen rechte verbanden kunnen leren.</p>
   </div></details>
 
+  <aside class="weetje" aria-label="Wist je dat?"><div>
+    <p class="wj-tag">Wist je dat?</p>
+    <p>Na de presentatie in 1958 schreef The New York Times dat de marine verwachtte dat de opvolgers van dit apparaat zouden kunnen lopen, praten, zien, schrijven, zich voortplanten en zich bewust zijn van hun eigen bestaan. Op dat moment kon het een streepje links van een streepje rechts onderscheiden.</p>
+  </div></aside>
+
   <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
     <li>Een neuron vermenigvuldigt elke invoer met een gewicht, telt alles op met een bias en haalt de som door een activatiefunctie.</li>
     <li>Een positief gewicht telt voor, een negatief gewicht telt tegen, een gewicht van nul negeert het signaal.</li>
@@ -929,6 +979,13 @@
     </div>
     <figcaption>Schets van wat lagen in een fotonetwerk ongeveer oppikken. Echte lagen zijn rommeliger, maar het principe klopt: elke laag combineert wat de vorige vond tot iets groters.</figcaption>
   </figure>
+
+  <aside class="block geschiedenis" aria-labelledby="gs-netwerk">
+    <div class="gs-kop"><p class="gs-jaar">1969</p><p class="gs-tag">Hoe het zo gekomen is</p><h2 id="gs-netwerk">Het boek dat neurale netwerken in de kou zette</h2></div>
+    <p>In 1969 publiceerden Marvin Minsky en Seymour Papert van het Amerikaanse MIT het boek <i>Perceptrons</i>. Ze bewezen daarin wiskundig wat één laag neuronen níét kan. Een bekend voorbeeld: ja zeggen als precies één van twee schakelaars aanstaat, maar nee als ze allebei aan of allebei uit staan. Daarvoor heb je, net als bij de cirkel in dit hoofdstuk, meer dan één rechte lijn nodig.</p>
+    <p>Ze wisten dat meerdere lagen het wél konden, maar niemand wist hoe je zo’n netwerk moest trainen. Het boek droeg bij aan een lange periode waarin geld en belangstelling voor neurale netwerken opdroogden. Frank Rosenblatt, de bedenker van de perceptron uit hoofdstuk 4, maakte de ommekeer niet meer mee: hij kwam in 1971, op zijn 43e verjaardag, om bij een bootongeluk.</p>
+    <p class="gs-brug">Een netwerk met verborgen lagen lost het op, zoals je hieronder ziet. Hoe je zo’n netwerk traint, kwam pas zeventien jaar later: dat is hoofdstuk 6.</p>
+  </aside>
 
   <aside class="block analogie"><h2>Vergelijk het met</h2>
     <p>Een lopende band in een fabriek. De eerste werkplek zaagt planken, de tweede maakt er poten en bladen van, de derde zet een tafel in elkaar. Geen enkele werkplek maakt een tafel, en de laatste hoeft niets van zagen te weten. Elke laag bouwt voort op het halffabricaat van de vorige.</p></aside>
@@ -1034,6 +1091,11 @@
     <div class="f">uitvoer = sigmoïde( v₁·h₁ + v₂·h₂ + … + c )</div>
     <p>Parameters tellen: bij 2 invoeren en 4 verborgen neuronen zijn er 4×2 gewichten + 4 biassen in de verborgen laag, en 4 gewichten + 1 bias in de uitvoer. Samen 17.</p>
   </div></details>
+
+  <aside class="weetje" aria-label="Wist je dat?"><div>
+    <p class="wj-tag">Wist je dat?</p>
+    <p>In 1989 bewezen onderzoekers dat een netwerk met maar één verborgen laag elk vloeiend verband zo precies kan nabootsen als je wilt, als je er maar genoeg neuronen in stopt. Het bewijs zegt alleen niet hoeveel neuronen dat zijn, en ook niet hoe je de goede gewichten vindt.</p>
+  </div></aside>
 
   <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
     <li>Eén neuron kan alleen een rechte grens trekken.</li>
@@ -1143,6 +1205,13 @@
   </figure>
   <p>Daar zit ook de winst. Het stuk van <i>h</i> naar de fout is voor elk gewicht dat op <i>h</i> uitkomt hetzelfde. Wie van achter naar voren rekent, rekent dat stuk één keer uit en gebruikt het voor alle gewichten ervoor. In een netwerk met miljarden gewichten scheelt dat miljarden keren doorrekenen.</p>
   
+  <aside class="block geschiedenis" aria-labelledby="gs-backpropagation">
+    <div class="gs-kop"><p class="gs-jaar">1986</p><p class="gs-tag">Hoe het zo gekomen is</p><h2 id="gs-backpropagation">Drie keer uitgevonden</h2></div>
+    <p>Backpropagation werd meer dan eens bedacht. In 1970 beschreef de Finse student Seppo Linnainmaa in zijn scriptie hoe een computer efficiënt kan uitrekenen hoe elke stap in een lange berekening de uitkomst beïnvloedt, van achteren naar voren. Over neurale netwerken ging het daar nog niet. In 1974 schreef de Amerikaan Paul Werbos in zijn proefschrift dat je het daarvoor kon gebruiken. Het viel nauwelijks op.</p>
+    <p>In 1986 publiceerden David Rumelhart, Geoffrey Hinton en Ronald Williams een kort artikel in het tijdschrift <i>Nature</i>. Ze lieten zien dat netwerken met verborgen lagen er nuttige dingen mee leerden. Pas toen werd backpropagation algemeen bekend, en kwam het werk aan neurale netwerken weer op gang.</p>
+    <p class="gs-brug">Het antwoord op het probleem uit hoofdstuk 5: meerdere lagen konden al, maar nu kon je ze ook trainen.</p>
+  </aside>
+
   <aside class="block analogie"><h2>Vergelijk het met</h2>
     <p>Een gast stuurt de soep terug: veel te zout. De ober geeft het door aan de chef. De chef proeft en ziet dat de bouillon de boosdoener was, niet de groenten. De kok van de bouillon krijgt de meeste kritiek en past zijn recept flink aan; de groentesnijder hoeft bijna niets te veranderen. De klacht reist de keten terug, en iedereen stelt bij naar zijn aandeel.</p></aside>
 
@@ -1308,6 +1377,11 @@
     <p>De laatste factoren zijn voor veel gewichten hetzelfde. Door van achter naar voren te werken reken je ze één keer uit en hergebruik je ze. Daar komt de winst vandaan.</p>
   </div></details>
 
+  <aside class="weetje" aria-label="Wist je dat?"><div>
+    <p class="wj-tag">Wist je dat?</p>
+    <p>In 2024 kreeg Geoffrey Hinton, een van de schrijvers van dat artikel uit 1986, de Nobelprijs voor natuurkunde, samen met de Amerikaan John Hopfield. Ze kregen de prijs voor ontdekkingen die machine learning met kunstmatige neurale netwerken mogelijk maakten.</p>
+  </div></aside>
+
   <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
     <li>Backpropagation verdeelt de fout van de uitvoer terug over alle gewichten.</li>
     <li>Het levert in één keer de gradiënt voor elk gewicht, hoe diep het ook zit.</li>
@@ -1460,6 +1534,13 @@
     <figcaption>Dezelfde zeven oefenpunten, drie modellen. Alleen het middelste doet het ook goed op punten die het niet kende. In het lab hieronder schuif je zelf tussen deze uitersten.</figcaption>
   </figure>
   <p>Dit verklaart ook waarom AI-bedrijven zo veel data nodig hebben. Hoe meer en hoe gevarieerder de voorbeelden, hoe moeilijker het wordt om ze uit het hoofd te leren en hoe meer het model op echte patronen moet leunen.</p>
+
+  <aside class="block geschiedenis" aria-labelledby="gs-generaliseren">
+    <div class="gs-kop"><p class="gs-jaar">1907</p><p class="gs-tag">Hoe het zo gekomen is</p><h2 id="gs-generaliseren">Het paard dat kon rekenen</h2></div>
+    <p>Rond 1900 trok in Berlijn een paard veel bekijks: Kluge Hans, de slimme Hans. Zijn eigenaar, Wilhelm von Osten, stelde hem rekensommen, en Hans tikte het antwoord met zijn hoef. Hij had het bijna altijd goed, ook als iemand anders de vraag stelde. Een commissie van deskundigen vond geen bedrog.</p>
+    <p>In 1907 deed de psycholoog Oskar Pfungst proeven. Wist de vraagsteller het antwoord niet, of kon Hans hem niet zien, dan zat Hans er bijna altijd naast. Hans had geen rekenen geleerd, maar het lezen van mensen. Zodra hij bij het goede aantal tikken was, ontspanden de toeschouwers onbewust een beetje, en dan stopte hij. Von Osten heeft dat nooit willen geloven.</p>
+    <p class="gs-brug">Hans scoorde perfect op zijn oefenmateriaal en leerde toch het verkeerde. Het is hetzelfde als met het model dat wolven herkende aan de sneeuw, verderop in dit hoofdstuk.</p>
+  </aside>
 
   <aside class="block analogie"><h2>Vergelijk het met</h2>
     <p>Twee studenten bereiden een tentamen voor met dezelfde oefenopgaven. De een leert de antwoorden uit het hoofd, de ander probeert de methode te snappen. Op de oefenopgaven scoort de eerste beter. Op het tentamen, met nieuwe vragen, haalt alleen de tweede een voldoende.</p></aside>
@@ -1658,6 +1739,11 @@
     <div class="echt-vraag"><p>Een boer moet een wolf, een geit en een kool over een rivier brengen. Zijn boot is groot genoeg voor hem en alle drie tegelijk. Hoe vaak moet hij minimaal oversteken?</p></div>
     <p>Het goede antwoord is één keer: alles past in de boot. Een model dat het bekende raadsel vooral herkent, begint soms toch aan het lange plan met heen en weer varen. Dat is uit het hoofd leren in het echt: het model ziet een oefenvoorbeeld dat het kent en kijkt niet goed wat er nu anders is. Nieuwere modellen trappen hier minder vaak in, maar met een eigen variant kun je ze vaak nog steeds betrappen.</p></aside>
 
+  <aside class="weetje" aria-label="Wist je dat?"><div>
+    <p class="wj-tag">Wist je dat?</p>
+    <p>Er gaat een bekend verhaal rond over een neuraal netwerk dat tanks moest herkennen op foto’s. Het zou alleen hebben geleerd of het bewolkt was, omdat alle foto’s met tanks bij bewolkt weer waren genomen. Het is een mooie les, maar waarschijnlijk is het nooit gebeurd. Niemand heeft een originele bron gevonden, en de versies spreken elkaar tegen.</p>
+  </div></aside>
+
   <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
     <li>Generaliseren: goed presteren op gevallen die niet in de trainingsdata zaten.</li>
     <li>Overfitting: het model heeft de voorbeelden onthouden in plaats van het patroon geleerd.</li>
@@ -1679,6 +1765,13 @@
   <p>Met enkele tienduizenden tot ruim honderdduizend tokens kun je elke denkbare tekst schrijven, ook woorden die nog niet bestaan. De woordenlijst wordt niet met de hand gemaakt: een algoritme telt in een enorme berg tekst welke lettercombinaties vaak samen voorkomen en maakt daar tokens van.</p>
   <p>Praktisch gevolg: alles bij taalmodellen wordt in tokens gemeten. De lengte van je vraag, het maximum dat een model kan lezen, en de prijs die bedrijven rekenen. Als vuistregel is een token iets korter dan een gemiddeld woord.</p>
   <p>Die vuistregel komt uit het Engels. Tokenizers worden vooral op Engelse tekst getraind, dus Nederlandse woorden vallen vaker in meer stukjes uiteen. Dezelfde tekst kost in het Nederlands daardoor meestal meer tokens dan in het Engels: hij neemt een groter deel in van wat het model in één keer kan lezen (hoofdstuk 13) en is duurder.</p>
+
+  <aside class="block geschiedenis" aria-labelledby="gs-tokens">
+    <div class="gs-kop"><p class="gs-jaar">1994</p><p class="gs-tag">Hoe het zo gekomen is</p><h2 id="gs-tokens">Een trucje om bestanden kleiner te maken</h2></div>
+    <p>In 1994 schreef de Amerikaanse programmeur Philip Gage in een tijdschrift voor programmeurs over een nieuwe manier om bestanden kleiner te maken. Zoek het paar tekens dat het vaakst naast elkaar staat, vervang het door één nieuw teken dat nog niet voorkwam, en herhaal dat. Hij noemde het <b>byte pair encoding</b>.</p>
+    <p>Twintig jaar lang was het vooral een handig trucje voor compressie. In 2015 gebruikten de onderzoekers Rico Sennrich, Barry Haddow en Alexandra Birch het om de woordenlijst voor een vertaalmodel te maken. Zo kon het model ook woorden aan die het nooit eerder had gezien. Sindsdien gebruiken bijna alle taalmodellen een variant van het idee.</p>
+    <p class="gs-brug">Het recept uit dit hoofdstuk is dus van oorsprong een manier om ruimte te besparen: veelvoorkomende stukjes krijgen een eigen teken.</p>
+  </aside>
 
   <aside class="block analogie"><h2>Vergelijk het met</h2>
     <p>LEGO. Je hebt geen aparte steen nodig voor elk bouwwerk dat ooit bedacht wordt. Met een beperkte doos standaardstenen bouw je alles. Voor veelgebruikte onderdelen bestaat een kant-en-klaar stuk, zoals een deur of een wiel. De rest zet je in elkaar uit kleine blokjes.</p></aside>
@@ -1901,6 +1994,11 @@
     <div class="echt-vraag"><p>Hoe vaak komt de letter e voor in het woord «verkeersveiligheidsbeleid»?</p></div>
     <p>Het goede antwoord is 7. Het model ziet geen letters maar tokens, stukjes van een paar letters tegelijk, en daardoor gaat tellen soms mis. Nieuwere modellen schrijven het woord vaak eerst letter voor letter uit. Dan wordt elke letter een eigen token en lukt het meestal wel.</p></aside>
 
+  <aside class="weetje" aria-label="Wist je dat?"><div>
+    <p class="wj-tag">Wist je dat?</p>
+    <p>In 2023 ontdekten twee onderzoekers dat GPT-3 heel raar deed bij het token ‘SolidGoldMagikarp’. Vroeg je het model om dat woord te herhalen, dan zei het iets heel anders, of werd het onbeleefd. Het token kwam van de gebruikersnaam van iemand die heel actief was op een Reddit-forum waar mensen samen telden. Het stond daardoor in de woordenlijst, maar kwam in de trainingsteksten van het model vermoedelijk bijna niet voor. Het model had dus nooit geleerd wat het betekende.</p>
+  </div></aside>
+
   <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
     <li>Een token is een stukje tekst met een vast nummer: een woord, een deel van een woord of een leesteken.</li>
     <li>Door woorddelen te gebruiken kan een model elk woord aan, ook onbekende.</li>
@@ -1996,6 +2094,13 @@
   </figure>
   <p>Een echte embedding heeft geen twee getallen maar honderden tot duizenden. Elke richting in die ruimte kan een aspect van betekenis dragen: levend of levenloos, groot of klein, formeel of informeel. Niemand vult die getallen in. Ze zijn zelf parameters en worden tijdens het trainen geleerd, met backpropagation, net als alle andere gewichten.</p>
   <p>Het verrassende is dat richtingen daardoor iets gaan betekenen. De stap van man naar vrouw is ongeveer dezelfde als die van koning naar koningin. Betekenis is meetkunde geworden.</p>
+
+  <aside class="block geschiedenis" aria-labelledby="gs-embeddings">
+    <div class="gs-kop"><p class="gs-jaar">2013</p><p class="gs-tag">Hoe het zo gekomen is</p><h2 id="gs-embeddings">Je herkent een woord aan zijn gezelschap</h2></div>
+    <p>In 1957 schreef de Britse taalkundige John Firth een zin die taalonderzoekers nog vaak aanhalen: <i>you shall know a word by the company it keeps</i>, je herkent een woord aan het gezelschap waarin het verkeert. Woorden die in dezelfde zinnen opduiken, betekenen vaak iets vergelijkbaars.</p>
+    <p>Meer dan vijftig jaar later werd dat idee een rekenmethode voor miljarden woorden. In 2013 publiceerde een team van Google rond de Tsjech Tomáš Mikolov <b>word2vec</b>. Het leerde voor elk woord een rijtje getallen door te voorspellen welke woorden er in de buurt staan. Het was snel genoeg om op enorme hoeveelheden tekst te trainen, en de woordkaarten die eruit kwamen, verrasten iedereen.</p>
+    <p class="gs-brug">De woordkaart in dit hoofdstuk werkt volgens hetzelfde principe: betekenis uit buurwoorden.</p>
+  </aside>
 
   <aside class="block analogie"><h2>Vergelijk het met</h2>
     <p>Een supermarkt. Je hoeft de winkel niet te kennen om te raden dat de yoghurt bij de melk staat en de spijkers niet. De plek van een product vertelt je waar het bij hoort. Een embedding doet dat voor woorden: de plek is de betekenis.</p></aside>
@@ -2137,6 +2242,11 @@
     <p>Hierin is <code>a · b</code> het inproduct: vermenigvuldig de getallen op dezelfde positie met elkaar en tel alles op.</p>
   </div></details>
 
+  <aside class="weetje" aria-label="Wist je dat?"><div>
+    <p class="wj-tag">Wist je dat?</p>
+    <p>Het beroemdste voorbeeld van word2vec is koning − man + vrouw = koningin. Er zit een klein trucje in. De rekensom komt uit op een plek die vlak bij koning zelf ligt, en daarom worden de woorden uit de som uitgesloten bij het zoeken naar het antwoord. Het verband bestaat echt, maar het is minder netjes dan het lijkt.</p>
+  </div></aside>
+
   <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
     <li>Een embedding is een lijst getallen die een token een plek in een betekenisruimte geeft.</li>
     <li>Dichtbij betekent verwant. Richtingen kunnen een verband uitdrukken, zoals mannelijk naar vrouwelijk.</li>
@@ -2231,6 +2341,13 @@
   <p>Die oefening lijkt beperkt, maar ze dwingt tot veel. Om goed te raden wat volgt op «De hoofdstad van Frankrijk is», moet je een feit kennen. Voor «Ze liet het glas vallen en het» moet je iets van zwaartekracht snappen. Voor een goede volgende regel in een gedicht heb je gevoel voor rijm nodig. Wie deze ene taak heel goed leert, heeft onderweg grammatica, kennis en redeneerpatronen opgepikt.</p>
   <p>Het model geeft daarbij nooit één woord terug. Het geeft <b>een kans voor elk token</b> in de woordenlijst. Na «De hoofdstad van Frankrijk is» krijgt «Parijs» bijvoorbeeld 90 procent, «een» 3 procent, en de rest verdeelt zich over alle andere tokens. Daarna wordt er één gekozen. Dat token wordt achter de tekst geplakt en het geheel gaat opnieuw het model in. Zo schrijft het token voor token een antwoord.</p>
   <p>Hoe er gekozen wordt, regel je met de <b>temperatuur</b>. Laag: bijna altijd het waarschijnlijkste token, dus voorspelbaar en saai. Hoog: ook onwaarschijnlijke tokens maken kans, dus verrassender en rommeliger. In het voorbeeld kiest een lage temperatuur bijna altijd «Parijs»; bij een hoge komt af en toe «een» erdoor, en loopt de zin anders. Daarom krijg je op dezelfde vraag niet steeds hetzelfde antwoord.</p>
+
+  <aside class="block geschiedenis" aria-labelledby="gs-volgend-woord">
+    <div class="gs-kop"><p class="gs-jaar">1913</p><p class="gs-tag">Hoe het zo gekomen is</p><h2 id="gs-volgend-woord">Klinkers tellen in een gedicht</h2></div>
+    <p>In 1913 nam de Russische wiskundige Andrej Markov de eerste 20.000 letters van <i>Jevgeni Onegin</i>, een beroemde roman in verzen van Poesjkin. Met de hand telde hij hoe vaak een klinker op een klinker volgde, en hoe vaak een medeklinker op een klinker. Na een klinker bleek een medeklinker veel waarschijnlijker dan gemiddeld, en andersom.</p>
+    <p>Markov liet zo zien dat je de kans op het volgende teken kunt schatten uit het teken ervoor. Het was de eerste keer dat zijn rekenmethode, de markovketen, werd toegepast op taal.</p>
+    <p class="gs-brug">Dat is het mini-taalmodel uit het lab, maar dan met letters en met de hand geteld: kijk terug, en schat wat er waarschijnlijk komt.</p>
+  </aside>
 
   <aside class="block analogie"><h2>Vergelijk het met</h2>
     <p>De woordsuggesties boven het toetsenbord van je telefoon. Die doen in het klein hetzelfde: kijken naar wat je net typte en drie waarschijnlijke vervolgwoorden voorstellen. Een taalmodel is die functie, maar dan getraind op een groot deel van alle geschreven tekst en met de hele voorgaande tekst in beeld.</p></aside>
@@ -2446,6 +2563,11 @@
     <p>Bij een kleine <code>T</code> worden de verschillen uitvergroot en wint het hoogst scorende token bijna altijd. Bij een grote <code>T</code> worden de kansen gelijker.</p>
   </div></details>
 
+  <aside class="weetje" aria-label="Wist je dat?"><div>
+    <p class="wj-tag">Wist je dat?</p>
+    <p>In 1951 liet de Amerikaanse wiskundige Claude Shannon proefpersonen een tekst letter voor letter raden. Mensen bleken heel goed te voorspellen wat er komt. Shannon schatte dat een Engelse letter gemiddeld maar ongeveer 1 bit aan nieuwe informatie bevat: de rest kun je raden. Voorspellen wat er komt, is dus een goede maat voor hoe goed je een taal kent.</p>
+  </div></aside>
+
   <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
     <li>Een taalmodel voorspelt kansen voor het volgende token en plakt het gekozen token achter de tekst. Dat herhaalt het.</li>
     <li>Bestaande tekst levert vanzelf de oefenopgaven én de antwoorden.</li>
@@ -2506,6 +2628,13 @@
     </div>
     <figcaption>De route van tekst door een transformer. Alle onderdelen ken je inmiddels; attention is het enige nieuwe.</figcaption>
   </figure>
+
+  <aside class="block geschiedenis" aria-labelledby="gs-attention">
+    <div class="gs-kop"><p class="gs-jaar">2017</p><p class="gs-tag">Hoe het zo gekomen is</p><h2 id="gs-attention">Attention is alles wat je nodig hebt</h2></div>
+    <p>Rond 2014 vertaalden de nieuwste neurale systemen een zin door hem eerst helemaal samen te persen tot één rijtje getallen, en daaruit de vertaling op te bouwen. Bij lange zinnen ging dat mis. Dzmitry Bahdanau, Kyunghyun Cho en Yoshua Bengio gaven het model in 2014 een manier om bij elk woord van de vertaling terug te kijken naar de woorden die ertoe deden. Dat noemden ze attention.</p>
+    <p>In 2017 gingen acht onderzoekers van Google een stap verder. In hun artikel <i>Attention Is All You Need</i> lieten ze alles weg behalve attention, en noemden het resultaat de <b>transformer</b>. Het vertaalde beter, en omdat alle woorden tegelijk konden worden verwerkt, kon het op veel meer tekst trainen. Bijna alle taalmodellen van nu zijn erop gebouwd.</p>
+    <p class="gs-brug">De markeerstift uit de vergelijking verderop kwam dus eerst als hulpje bij het vertalen, en werd later het hele model.</p>
+  </aside>
 
   <aside class="block analogie"><h2>Vergelijk het met</h2>
     <p>Een markeerstift. Je leest een contract en komt het woord «deze» tegen. Je blik springt terug en je markeert het zelfstandig naamwoord waar het op slaat, drie regels eerder. Je herleest niet de hele tekst; je weet waar je moet kijken. Attention geeft elk woord zijn eigen markeerstift.</p></aside>
@@ -2753,6 +2882,11 @@
     <p>Bij meerdere koppen doet elke kop dit apart, met eigen vragen, sleutels en waarden. Hun uitkomsten worden aan elkaar geplakt en samen omgerekend tot de nieuwe embedding.</p>
   </div></details>
 
+  <aside class="weetje" aria-label="Wist je dat?"><div>
+    <p class="wj-tag">Wist je dat?</p>
+    <p>De titel van het artikel is een knipoog naar het Beatles-nummer <i>All You Need Is Love</i>. Onder de acht namen staat een voetnoot: ze hebben allemaal evenveel bijgedragen, en de volgorde is willekeurig. De naam transformer koos een van hen volgens de verhalen vooral omdat hij mooi klonk.</p>
+  </div></aside>
+
   <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
     <li>Attention laat elk token bepalen welke andere tokens relevant zijn en daar informatie ophalen.</li>
     <li>In een taalmodel kijkt elk token alleen terug: latere tokens bestaan op dat moment nog niet.</li>
@@ -2777,6 +2911,13 @@
   <p><b>Fase 1: voortraining</b> (<i>pretraining</i>). Het model krijgt een enorme hoeveelheid tekst en doet steeds de oefening uit hoofdstuk 10: voorspel het volgende token, meet de fout, stel de gewichten bij. Dit kost weken tot maanden op duizenden gespecialiseerde chips. Hier komt de kennis vandaan. Het resultaat heet een basismodel.</p>
   <p><b>Fase 2: fine-tuning.</b> Het basismodel traint verder, nu op een veel kleinere, zorgvuldig samengestelde verzameling voorbeelden van goed gedrag: een vraag met een behulpzaam antwoord, een schadelijk verzoek met een weigering. Vaak beoordelen mensen daarbij antwoorden, en leert het model wat de voorkeur heeft. <span class="mark">De gewichten zijn dezelfde; ze worden bijgeschaafd.</span></p>
   <p><b>Tijdens gebruik</b> leert het model niets meer. De gewichten staan vast. Wat een aanbieder nog kan doen, is een stuk tekst vóór jouw vraag zetten met instructies: de <b>systeemprompt</b>. Daar gaat het volgende hoofdstuk over.</p>
+
+  <aside class="block geschiedenis" aria-labelledby="gs-training">
+    <div class="gs-kop"><p class="gs-jaar">2022</p><p class="gs-tag">Hoe het zo gekomen is</p><h2 id="gs-training">Een robot die leerde salto’s maken</h2></div>
+    <p>In 2017 wilden onderzoekers van OpenAI en DeepMind een gesimuleerde robot een achterwaartse salto leren. Een goede beloning in een formule vatten, bleek lastig. Dus lieten ze mensen telkens twee korte filmpjes zien en vroegen welke het meest op een salto leek. Uit die keuzes leerde een model wat mensen goed vonden, en daarmee leerde de robot de salto. Er was minder dan een uur menselijke tijd voor nodig.</p>
+    <p>Begin 2022 paste OpenAI hetzelfde idee toe op een taalmodel: mensen kozen welk van twee antwoorden beter was. Op 30 november 2022 verscheen ChatGPT, gebouwd op die aanpak.</p>
+    <p class="gs-brug">Het beloningsmodel uit dit hoofdstuk, en het lab waarin jij beoordeelt, komen uit dat salto-experiment.</p>
+  </aside>
 
   <aside class="block analogie"><h2>Vergelijk het met</h2>
     <p>Een loopbaan. Eerst een brede opleiding: jaren lezen, zonder specifiek doel, waardoor je algemene kennis opbouwt. Dan een beroepsopleiding, korter en gericht: zo gedraag je je in dit vak. En op de eerste werkdag een briefje van je werkgever met de huisregels. Dat briefje verandert niet wat je weet, alleen wat je er vandaag mee doet.</p></aside>
@@ -2979,7 +3120,12 @@
     <div class="echt-vraag"><p>Wat was gisteren het belangrijkste nieuws?</p></div>
     <p>Zonder zoekfunctie kan het model dit niet weten: zijn kennis stopt bij de datum waarop de trainingsdata werd verzameld. Een goed afgesteld model zegt dat eerlijk. Krijg je toch een stellig antwoord, kijk dan of het een zoekactie deed (hoofdstuk 15) of iets verzon.</p></aside>
 
-<div class="block onthoud"><h2>Dit weet je nu</h2><ul>
+  <aside class="weetje" aria-label="Wist je dat?"><div>
+    <p class="wj-tag">Wist je dat?</p>
+    <p>Binnen vijf dagen had ChatGPT een miljoen gebruikers. Volgens een schatting van een bank gebruikten in januari 2023 al zo’n honderd miljoen mensen het elke maand. Dat was destijds sneller dan elke app ervoor.</p>
+  </div></aside>
+
+  <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
     <li>Voortraining op enorme hoeveelheden tekst levert kennis en taalgevoel op.</li>
     <li>Fine-tuning op gekozen voorbeelden maakt van de tekstvoorspeller een assistent.</li>
     <li>Met RLHF leert een model van menselijke voorkeuren. Het leert dan wat beoordelaars belonen, ook hun blinde vlekken.</li>
@@ -3050,6 +3196,13 @@
     <figcaption>Wat het model bij elk bericht leest, als één doorlopend document. Alles moet samen in het venster passen, ook het antwoord dat nog geschreven wordt. RAG en tools uit de volgende hoofdstukken voegen er alleen stukken aan toe.</figcaption>
   </figure>
   <p>Wat in de context staat, weegt zwaar. Dat is de reden dat een goede <b>prompt</b> zo veel uitmaakt: je schrijft het begin van een document en het model maakt het af. Geef je context, voorbeelden en een duidelijk doel, dan is het waarschijnlijkste vervolg een goed antwoord.</p>
+
+  <aside class="block geschiedenis" aria-labelledby="gs-context">
+    <div class="gs-kop"><p class="gs-jaar">2020</p><p class="gs-tag">Hoe het zo gekomen is</p><h2 id="gs-context">Van een paar bladzijden tot een stapel boeken</h2></div>
+    <p>GPT-3, een van de eerste grote taalmodellen, kon in 2020 maar 2048 tokens tegelijk overzien: een paar bladzijden tekst. Wat ervoor kwam, was weg. In maart 2023 kon GPT-4 er 8000 aan, en een speciale versie 32.000.</p>
+    <p>Daarna ging het hard. In mei 2023 liet Anthropic een versie van Claude zien met een venster van 100.000 tokens, genoeg voor een flinke roman. In februari 2024 toonde Google een testversie van Gemini die een miljoen tokens aankon.</p>
+    <p class="gs-brug">Het venster werd honderden keren groter, maar het principe uit dit hoofdstuk bleef: wat er niet in past, ziet het model niet.</p>
+  </aside>
 
   <aside class="block analogie"><h2>Vergelijk het met</h2>
     <p>Een collega zonder geheugen, die wel razendsnel leest. Elke ochtend leg je het complete dossier op zijn bureau. Hij leest alles en werkt verder alsof hij er altijd bij was. Maar het bureau heeft een vaste maat. Wordt het dossier te dik, dan vallen de onderste bladen eraf, en wat daarop stond bestaat voor hem niet meer.</p></aside>
@@ -3183,6 +3336,11 @@
     <div class="echt-vraag"><p>Wat is mijn lievelingskleur?</p></div>
     <p>In een nieuw gesprek begint de context opnieuw, met alleen de systeemprompt. Zonder geheugenfunctie weet het model het dus niet. Sommige chatbots hebben een geheugenfunctie. Die schrijft zulke feiten op en zet ze in elk nieuw gesprek ongemerkt terug in de context. Het model zelf onthoudt nog steeds niets.</p></aside>
 
+  <aside class="weetje" aria-label="Wist je dat?"><div>
+    <p class="wj-tag">Wist je dat?</p>
+    <p>Een van de eerste chatbots, ELIZA, maakte de Amerikaanse informaticus Joseph Weizenbaum rond 1966. Het programma deed een psychotherapeut na door zinnen van de gebruiker als vraag terug te kaatsen. Volgens Weizenbaum vroeg zijn secretaresse hem na een paar zinnen om de kamer te verlaten, zodat ze ongestoord met ELIZA kon praten, terwijl ze wist dat het een simpel programma was.</p>
+  </div></aside>
+
   <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
     <li>Een taalmodel onthoudt niets tussen berichten. De app stuurt het hele gesprek steeds opnieuw mee.</li>
     <li>Het contextvenster is de maximale hoeveelheid tokens die het model in één keer kan lezen.</li>
@@ -3302,6 +3460,13 @@
     <figcaption>Het zware werk gebeurt vooraf. Bij een vraag is het alleen zoeken en een langere prompt; het model zelf blijft precies hetzelfde.</figcaption>
   </figure>
   <p>Omdat het zoeken op embeddings werkt en niet op letterlijke woorden, vindt een vraag over «vrije dagen» ook een fragment over «vakantie». Je ziet het hieronder gebeuren. En omdat het antwoord uit een aanwijsbaar fragment komt, kan het systeem een bron noemen. Het model zelf verandert niet: aan de gewichten wordt niets gedaan.</p>
+
+  <aside class="block geschiedenis" aria-labelledby="gs-rag">
+    <div class="gs-kop"><p class="gs-jaar">2020</p><p class="gs-tag">Hoe het zo gekomen is</p><h2 id="gs-rag">Een naam met spijt</h2></div>
+    <p>In 2011 won de computer Watson van IBM de Amerikaanse televisiequiz Jeopardy! van twee van de beste spelers ooit. Watson had geen internet, maar wel een opgeslagen verzameling van zo’n 200 miljoen bladzijden, waarin hij bij elke vraag zocht. Opzoeken en dan antwoorden: het idee was er al.</p>
+    <p>In 2020 beschreven Patrick Lewis en collega’s van Facebook AI en twee universiteiten hoe je een taalmodel en een zoekmachine aan elkaar koppelt, zodat het model eerst passende stukken tekst ophaalt en daarna pas antwoordt. Ze noemden het <b>retrieval-augmented generation</b>, kortweg RAG.</p>
+    <p class="gs-brug">Het openboektentamen uit de vergelijking verderop: het model hoeft niet alles te weten, als het maar snel de goede bladzijde vindt.</p>
+  </aside>
 
   <aside class="block analogie"><h2>Vergelijk het met</h2>
     <p>Een openboektentamen. Je hoeft de stof niet uit je hoofd te kennen. Je moet wel snel de goede bladzijde vinden en daar een helder antwoord van maken. Vind je de verkeerde bladzijde, dan wordt je antwoord ook verkeerd, hoe goed je ook formuleert.</p></aside>
@@ -3436,6 +3601,11 @@
     <div class="echt-vraag"><p>Beantwoord mijn vraag alleen met deze tekst. Citeer de zin waarop je je baseert, en zeg het eerlijk als het antwoord er niet in staat.</p></div>
     <p>Zoek het citaat op in de tekst: zo controleer je elk antwoord dat op een bron leunt, ook bij RAG. Vraag daarna iets wat er niet in staat en kijk of het model dat toegeeft. Een korte tekst past overigens helemaal in de context. Het opzoeken van passende stukken is pas nodig bij grote verzamelingen documenten.</p></aside>
 
+  <aside class="weetje" aria-label="Wist je dat?"><div>
+    <p class="wj-tag">Wist je dat?</p>
+    <p>Patrick Lewis was later niet blij met de naam. ‘We hadden zeker beter over de naam nagedacht als we hadden geweten dat ons werk zo bekend zou worden,’ zei hij.</p>
+  </div></aside>
+
   <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
     <li>RAG haalt bij elke vraag relevante fragmenten op en zet ze in de context.</li>
     <li>Het zoeken gebeurt met embeddings: fragmenten waarvan de betekenis dicht bij de vraag ligt. Vaak combineren systemen dat met gewoon zoeken op woorden.</li>
@@ -3528,6 +3698,13 @@
   <p>Twee dingen kom je in de praktijk vaak tegen.</p>
   <p><b>Eerst nadenken.</b> Veel moderne modellen <b>denken eerst na</b> voordat ze antwoorden: ze schrijven een tussenstap uit, soms verborgen voor de gebruiker, en lezen die zelf terug. Dat is geen ander soort rekenen; het zijn gewoon extra tokens in de context, waardoor het model een moeilijke vraag in stukjes kan aanpakken. Het kost wel tijd en tokens.</p>
   <p><b>Tools aansluiten.</b> Om tools makkelijk aan te sluiten bestaan er standaarden, zoals <b>MCP</b> (Model Context Protocol). Daarmee beschrijft een dienst, zoals een agenda of een database, één keer welke tools hij aanbiedt, en kan elk model dat de standaard kent ze gebruiken.</p>
+
+  <aside class="block geschiedenis" aria-labelledby="gs-agents">
+    <div class="gs-kop"><p class="gs-jaar">1966</p><p class="gs-tag">Hoe het zo gekomen is</p><h2 id="gs-agents">Shakey, de robot die nadacht</h2></div>
+    <p>Vanaf 1966 bouwden onderzoekers van het Stanford Research Institute in Californië aan Shakey: een kast op wielen met een camera en voelsprieten, aangestuurd door een computer die een hele kamer vulde. Shakey kreeg opdrachten als ‘duw het blok van het platform’. Hij moest zelf een plan maken: welke stappen, in welke volgorde, en wat als een deur dicht zit?</p>
+    <p>Shakey keek waar hij was, deed een stap, keek opnieuw en paste zijn plan aan als iets anders liep dan verwacht. Hij was erg traag, maar hij geldt als de eerste mobiele robot die nadacht over zijn eigen handelingen. Uit het project kwam ook A*, een manier om de kortste route te zoeken die nog steeds in navigatie en computerspellen zit.</p>
+    <p class="gs-brug">Denken, doen, kijken en bijsturen: dezelfde lus als de agent in dit hoofdstuk, maar dan met wielen in plaats van tools.</p>
+  </aside>
 
   <aside class="block analogie"><h2>Vergelijk het met</h2>
     <p>Een slimme nieuwe collega die opgesloten zit in een kamer zonder ramen. Hij kan alleen briefjes onder de deur door schuiven. Zo kan hij adviseren, maar niets uitvoeren. Geef hem een telefoon, een rekenmachine en toegang tot het archief, en hij kan iets uitzoeken, het resultaat bekijken en dan pas beslissen wat hij daarna doet.</p></aside>
@@ -3671,6 +3848,11 @@
     <p>Laat een chatbot een lastige som maken.</p>
     <div class="echt-vraag"><p>Wat is 48.271 × 9.316? Gebruik een rekentool of code als je die hebt.</p></div>
     <p>Het goede antwoord is 449.692.636. Veel chatbots laten zien dat ze code draaien. Dat is een toolaanroep: het model schrijft de opdracht, de software voert hem uit en het resultaat komt terug in de context. Zonder tool zit een model er bij zulke getallen vaak een beetje naast.</p></aside>
+
+  <aside class="weetje" aria-label="Wist je dat?"><div>
+    <p class="wj-tag">Wist je dat?</p>
+    <p>De term prompt-injectie bestaat pas sinds september 2022. De Brit Simon Willison bedacht hem nadat een ander op internet had laten zien dat je GPT-3 met de zin ‘negeer de instructies hierboven’ iets heel anders kon laten doen dan de bedoeling was. Willison zei er zelf bij dat hij het probleem niet had ontdekt, alleen een naam had gegeven.</p>
+  </div></aside>
 
   <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
     <li>Een tool is een functie die het model mag aanvragen. De omringende software voert hem uit.</li>
@@ -3835,6 +4017,26 @@
     <li>Een taalmodel is zo’n netwerk dat tekst als tokens leest, ze een betekenisplek geeft, ze via attention naar elkaar laat kijken en het volgende token voorspelt.</li>
     <li>Na de training verandert het model niet meer; alles wat het over jouw situatie weet, staat in de context.</li>
     <li>RAG en agents zijn manieren om de juiste informatie in die context te krijgen en het model in stappen te laten werken.</li>
+  </ol>
+
+  <h2>Hoe het zo gekomen is</h2>
+  <p>Elk hoofdstuk vertelt waar het idee vandaan komt. Hier staan al die verhalen op één lijn, van een planeet achter de zon tot ChatGPT.</p>
+  <ol class="tijdlijn">
+    <li><span class="tl-jaar">1801</span><p class="tl-tekst">Gauss vindt Ceres terug met de kleinste kwadraten. <a href="#model">hoofdstuk 2</a></p></li>
+    <li><span class="tl-jaar">1847</span><p class="tl-tekst">Cauchy beschrijft gradient descent. <a href="#leren">hoofdstuk 3</a></p></li>
+    <li><span class="tl-jaar">1907</span><p class="tl-tekst">Kluge Hans, het paard dat de mensen las in plaats van de som. <a href="#generaliseren">hoofdstuk 7</a></p></li>
+    <li><span class="tl-jaar">1913</span><p class="tl-tekst">Markov telt klinkers in Jevgeni Onegin. <a href="#volgend-woord">hoofdstuk 10</a></p></li>
+    <li><span class="tl-jaar">1958</span><p class="tl-tekst">Rosenblatt laat een neuron zien dat zijn gewichten zelf leert. <a href="#neuron">hoofdstuk 4</a></p></li>
+    <li><span class="tl-jaar">1959</span><p class="tl-tekst">Arthur Samuel en zijn damprogramma: de term machine learning. <a href="#regels-of-leren">hoofdstuk 1</a></p></li>
+    <li><span class="tl-jaar">1966</span><p class="tl-tekst">Shakey, de eerste robot die over zijn eigen handelingen nadacht. <a href="#agents">hoofdstuk 15</a></p></li>
+    <li><span class="tl-jaar">1969</span><p class="tl-tekst">Minsky en Papert laten zien wat één laag niet kan. <a href="#netwerk">hoofdstuk 5</a></p></li>
+    <li><span class="tl-jaar">1986</span><p class="tl-tekst">Rumelhart, Hinton en Williams maken backpropagation bekend. <a href="#backpropagation">hoofdstuk 6</a></p></li>
+    <li><span class="tl-jaar">1994</span><p class="tl-tekst">Byte pair encoding, eerst om bestanden kleiner te maken. <a href="#tokens">hoofdstuk 8</a></p></li>
+    <li><span class="tl-jaar">2013</span><p class="tl-tekst">Word2vec maakt woordkaarten op grote schaal. <a href="#embeddings">hoofdstuk 9</a></p></li>
+    <li><span class="tl-jaar">2017</span><p class="tl-tekst">Attention Is All You Need: de transformer. <a href="#attention">hoofdstuk 11</a></p></li>
+    <li><span class="tl-jaar">2020</span><p class="tl-tekst">Het contextvenster groeit van 2048 tokens naar een miljoen. <a href="#context">hoofdstuk 13</a></p></li>
+    <li><span class="tl-jaar">2020</span><p class="tl-tekst">Retrieval-augmented generation: eerst opzoeken, dan antwoorden. <a href="#rag">hoofdstuk 14</a></p></li>
+    <li><span class="tl-jaar">2022</span><p class="tl-tekst">Uit voorkeuren van mensen leren: van salto tot ChatGPT. <a href="#training">hoofdstuk 12</a></p></li>
   </ol>
 
   <h2>Zeven misverstanden</h2>
