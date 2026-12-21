@@ -798,3 +798,13 @@ details.mythe, details.mythe[open], .view > .koppel, .tussenstop, .herhaal, .blo
 .weetje .wj-tag { margin: 0; font-size: 0.9375rem; font-weight: 600; color: var(--hist); }
 .weetje p { margin: 0; font-size: 0.9375rem; line-height: 1.55; }
 @media print { .geschiedenis, .weetje { break-inside: avoid; } }
+
+/* De tijdlijn in het slothoofdstuk: alle geschiedenisblokken op één lijn */
+.view > ol.tijdlijn { list-style: none; margin: 0; padding: 0; max-width: 680px; display: flex; flex-direction: column; }
+.tijdlijn li { display: grid; grid-template-columns: 5.5em 1fr; column-gap: 20px; margin: 0; }
+.tijdlijn .tl-jaar { font-family: var(--display); font-weight: 600; font-size: 1.125rem; line-height: 1.4; color: var(--hist); text-align: right; font-variant-numeric: lining-nums tabular-nums; padding-top: 1px; }
+.tijdlijn .tl-tekst { position: relative; margin: 0; padding: 0 0 20px 20px; border-left: 2px solid var(--line); line-height: 1.5; }
+.tijdlijn .tl-tekst::before { content: ''; position: absolute; left: -7px; top: 7px; width: 12px; height: 12px; border-radius: 50%; background: var(--page); border: 2px solid var(--hist); box-sizing: border-box; }
+.tijdlijn li:last-child .tl-tekst { border-left-color: transparent; padding-bottom: 0; }
+.tijdlijn .tl-tekst a { white-space: nowrap; font-size: 0.875rem; }
+@media (max-width: 560px) { .tijdlijn li { grid-template-columns: 4.5em 1fr; column-gap: 14px; } .tijdlijn .tl-jaar { font-size: 1rem; } }

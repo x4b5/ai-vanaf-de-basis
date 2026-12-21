@@ -5,8 +5,8 @@
 Nederlandstalige leersite over de techniek achter AI, in zestien interactieve hoofdstukken:
 van één knop en één lijn tot taalmodellen, RAG en agents. Geen wiskunde- of programmeerkennis nodig.
 
-Elk hoofdstuk heeft dezelfde opbouw: het probleem dat de techniek oplost, het idee in gewone taal,
-een vergelijking uit het dagelijks leven, een getekend voorbeeld uit de praktijk (*Uit de praktijk*: vier panelen met echte getallen, zoals een taximeter, de douche of de woordsuggesties op je telefoon), een interactief lab met een opdracht (en een uitklapbaar antwoord) en een korte toets.
+Elk hoofdstuk heeft dezelfde opbouw: het probleem dat de techniek oplost, het idee in gewone taal, het verhaal van hoe het zo gekomen is (*Hoe het zo gekomen is*: van Gauss die in 1801 een verdwenen planeet terugvond tot de robot Shakey),
+een vergelijking uit het dagelijks leven, een getekend voorbeeld uit de praktijk (*Uit de praktijk*: vier panelen met echte getallen, zoals een taximeter, de douche of de woordsuggesties op je telefoon), een interactief lab met een opdracht (en een uitklapbaar antwoord), een kaartje *Wist je dat?* met een verrassend feitje en een korte toets.
 Wie de wiskunde wil zien, klapt het blok *De formule erachter* open.
 
 ## Wat je zelf kunt proberen
@@ -17,7 +17,7 @@ Wie de wiskunde wil zien, klapt het blok *De formule erachter* open.
 | 2 · Taalmodellen | tokens tellen, zelf een woordenlijst laten ontstaan (BPE), een woordkaart met embeddings, betekenis uit buurwoorden, een mini-taalmodel dat één of twee woorden terugkijkt, attention als tabel, zelf beoordelaar zijn voor een beloningsmodel |
 | 3 · Erbovenop bouwen | het contextvenster dat volloopt, een prompt in lagen opbouwen, zoeken op woorden tegenover zoeken op betekenis (RAG), hoe groot je documenten in stukken knipt, een agent die denkt, doet, kijkt en een fout herstelt, een verborgen opdracht in een mail (prompt-injectie), en een oefening: welke techniek past bij welk probleem? |
 
-Het slothoofdstuk laat je problemen aan hun oplossing koppelen, zet alle vijftien onder elkaar, ontkracht zeven veelgehoorde
+Het slothoofdstuk laat je problemen aan hun oplossing koppelen, zet alle vijftien onder elkaar, zet alle verhalen uit de geschiedenis op een tijdlijn, ontkracht zeven veelgehoorde
 misverstanden over AI, zet alle samenvattingen op een rij als spiekbriefje, wijst bronnen aan om verder te leren en heeft een herhaaltoets die vragen die je
 eerder fout had vaker terug laat komen.
 
