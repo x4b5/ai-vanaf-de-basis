@@ -58,7 +58,7 @@
     for (let i = N - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); const t = p[i]; p[i] = p[j]; p[j] = t; }
     // begin: vanaf welk moment de scène loopt als hij verschijnt; rust: het moment dat stilstaand het meest vertelt
     const begin = s.begin == null ? 3 : s.begin;
-    return (klaar[id] = { p, mv: s.mv, lijn: s.lijn, begin, rust: s.rust == null ? begin : s.rust, nul: 0, beurt: -9, t: begin });
+    return (klaar[id] = { p, mv: s.mv, lijn: s.lijn, knop: s.knop, v: s.knop && s.knop.v != null ? s.knop.v : 0, doel: null, begin, rust: s.rust == null ? begin : s.rust, nul: 0, beurt: -9, t: begin });
   }
 
   /* ------- het tekenvel ------- */
@@ -97,13 +97,14 @@
   function klok(S) {
     if (beurt - S.beurt > 1) S.nul = t - S.begin;
     S.beurt = beurt; S.t = rustig() ? S.rust : t - S.nul;
+    if (S.doel != null && plek.contains(regel) && S.knop.tijd) S.t = mix(S.knop.tijd[0], S.knop.tijd[1], S.v);
     return S;
   }
   const q = { x: 0, y: 0, s: 0, c: 0, h: 0, o: 0 }, q2 = { x: 0, y: 0, s: 0, c: 0, h: 0, o: 0 };
   function zet(doel, S, i) {
     const p = S.p[i];
     doel.x = p.x; doel.y = p.y; doel.s = p.s; doel.c = p.c; doel.h = p.h; doel.o = p.o;
-    if (S.mv) S.mv(doel, p, S.t, i);
+    if (S.mv) S.mv(doel, p, S.t, S.v);
     if (p.los) doel.o = 0;
     doel.x = vak.x + doel.x * vak.u; doel.y = vak.y + doel.y * vak.u; doel.s *= vak.u;
   }
@@ -127,7 +128,7 @@
   };
   function lijnen(S, o) {
     if (!S.lijn || o <= 0.01) return;
-    g.save(); g.translate(vak.x, vak.y); g.scale(vak.u, vak.u); g.globalAlpha = o; S.lijn(pen, S.t, a => { g.globalAlpha = o * a; }); g.restore();
+    g.save(); g.translate(vak.x, vak.y); g.scale(vak.u, vak.u); g.globalAlpha = o; S.lijn(pen, S.t, a => { g.globalAlpha = o * a; }, S.v); g.restore();
   }
 
   function scrollStand() {
@@ -139,6 +140,62 @@
       s.style.setProperty('--zicht', o.toFixed(3));
     });
     return { a: stappen[i].dataset.scene, b: (stappen[i + 1] || stappen[i]).dataset.scene, k: rustig() ? (f > 0.5 ? 1 : 0) : klem((f - 0.15) / 0.7, 0, 1) };
+  }
+
+  /* ------- de schuif onder een scène -------
+     knop: { l: opschrift, lees: tekst bij de stand }, met v (beginstand, 0 tot 1) of tijd: [van, tot] en per (duur van een ronde).
+     Met tijd loopt de schuif uit zichzelf mee, als bij een filmpje, tot je hem vastpakt. */
+  const regel = document.createElement('div'), schuif = document.createElement('input'), stand = document.createElement('output'), opschrift = document.createElement('label');
+  regel.className = 'toneel-regel'; schuif.type = 'range'; schuif.min = 0; schuif.max = 1000; schuif.id = 'toneel-schuif'; opschrift.htmlFor = 'toneel-schuif'; stand.htmlFor = 'toneel-schuif';
+  stand.setAttribute('aria-live', 'off');
+  regel.append(opschrift, schuif, stand);
+  schuif.addEventListener('input', () => {
+    const S = haal(plek.dataset.toneel); S.doel = schuif.value / 1000;
+    if (!raf) S.v = S.doel;
+    toonStand(S, S.doel); if (!raf) teken();
+  });
+  // pijltjes: stappen van 5%; bladeren door de hoofdstukken doen ze hier niet (core.js slaat invoervelden over)
+  schuif.addEventListener('keydown', e => {
+    const n = { ArrowRight: 50, ArrowUp: 50, ArrowLeft: -50, ArrowDown: -50 }[e.key];
+    if (!n || e.ctrlKey || e.metaKey || e.altKey) return;
+    e.preventDefault(); schuif.value = +schuif.value + n; schuif.dispatchEvent(new Event('input'));
+  });
+  function toonStand(S, v) {
+    const x = S.knop.lees(v, S.knop.tijd ? mix(S.knop.tijd[0], S.knop.tijd[1], v) : 0);
+    if (stand.textContent !== x) { stand.textContent = x; schuif.setAttribute('aria-valuetext', x); }
+    schuif.style.setProperty('--vol', (v * 100).toFixed(1) + '%');
+  }
+  function zetSchuif() {
+    const S = plek.classList.contains('ch-head') && haal(plek.dataset.toneel);
+    if (!S || !S.knop) { regel.remove(); return; }
+    if (regel.parentNode !== plek) plek.insertBefore(regel, plek.querySelector('.toneel-vak').nextSibling);
+    S.doel = null; if (S.knop.v != null) S.v = S.knop.v;
+    opschrift.textContent = S.knop.l;
+    const v = S.knop.tijd ? klem((S.rust - S.knop.tijd[0]) / (S.knop.tijd[1] - S.knop.tijd[0]), 0, 1) : S.v;
+    schuif.value = v * 1000; toonStand(S, v);
+  }
+  function volgSchuif(S, dt) {
+    if (!S.knop || regel.parentNode !== plek) return;
+    if (S.doel != null) { S.v += (S.doel - S.v) * Math.min(1, dt * 14); return; }
+    if (S.knop.tijd) { const [a, b] = S.knop.tijd, v = klem(((t - S.nul) % S.knop.per - a) / (b - a), 0, 1); S.v = v; schuif.value = v * 1000; toonStand(S, v); }
+  }
+
+  /* ------- afgerond: een handvol deeltjes vliegt naar je voortgang ------- */
+  function feest(van) {
+    if (rustig() || stil) return;
+    const vel = document.createElement('canvas'), k = vel.getContext('2d'), W = window.innerWidth, h = window.innerHeight, r = rng(Math.floor(performance.now()) + 1);
+    vel.className = 'feest-doek'; vel.width = W * dpr; vel.height = h * dpr; vel.setAttribute('aria-hidden', 'true'); document.body.appendChild(vel);
+    const a = van.getBoundingClientRect(), bar = document.querySelector('.voortgang-bar').getBoundingClientRect();
+    const naar = bar.width ? [bar.left + bar.width / 2, bar.top + 4] : [W / 2, -30], s = getComputedStyle(document.documentElement);
+    const kl = [s.getPropertyValue('--feest').trim(), s.getPropertyValue('--accent').trim()], grond = s.getPropertyValue('--page').trim(), inkt = s.getPropertyValue('--ink').trim();
+    const stuk = Array.from({ length: 44 }, () => ({ x: a.left + a.width * r(), y: a.top + a.height * r(), hx: (r() - 0.5) * 320, hy: -90 - r() * 200, s: 6 + r() * 7, w: r() * 0.35, h: r() * 6, c: r() < 0.7 ? 0 : 1 }));
+    let t0 = null;
+    (function beeldje(nu) {
+      if (t0 === null) t0 = nu; const T = (nu - t0) / 1500;
+      k.setTransform(dpr, 0, 0, dpr, 0, 0); k.clearRect(0, 0, W, h);
+      stuk.forEach(d => { const u = klem((T - d.w) / 0.65, 0, 1); if (u >= 1) return; const [x, y] = bocht([d.x, d.y], [d.x + d.hx, d.y + d.hy], naar, u * u * (3 - 2 * u)); window.DEELTJE.teken(k, { x, y, s: d.s * (1 - u * 0.6), h: d.h + u * 9 }, kl[d.c], grond, inkt); });
+      if (T < 1.02) requestAnimationFrame(beeldje); else vel.remove();
+    })(performance.now());
   }
 
   function teken() {
@@ -172,6 +229,7 @@
     const dt = Math.min(0.05, (nu - vorig) / 1000 || 0.016); vorig = nu;
     if (!stil) t += dt;
     if (wissel < 1) wissel = Math.min(1, wissel + dt * 1000 / DUUR);
+    if (plek) volgSchuif(haal(plek.dataset.toneel), dt);
     muis.k += ((muis.aan && !stil ? 1 : 0) - muis.k) * Math.min(1, dt * 7);
     teken();
     plan();
@@ -190,7 +248,7 @@
       const oud = H;
       van = plek ? beeld.map(b => Object.assign({}, b)) : null;
       wissel = van && !rustig() ? 0 : 1;
-      plek = doel; plek.insertBefore(doek, plek.firstChild); plek.appendChild(knop);
+      plek = doel; plek.insertBefore(doek, plek.firstChild); plek.appendChild(knop); zetSchuif();
       meet(); kleuren();
       if (van && oud) van.forEach(b => { b.y *= H / oud; });
     }
@@ -241,5 +299,5 @@
     kies(); meet(); if (!raf) teken();
   }
 
-  window.TONEEL = { scene: (id, f) => { SCENES[id] = f; }, start, toon };
+  window.TONEEL = { scene: (id, f) => { SCENES[id] = f; }, start, toon, feest, af: () => false };
 })();
