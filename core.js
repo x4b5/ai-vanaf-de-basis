@@ -125,6 +125,8 @@
     maan: '<path d="M20 14.2A8 8 0 0 1 9.8 4 8 8 0 1 0 20 14.2z"/>',
     vink: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
     omhoog: '<path d="M12 19V5M6 11l6-6 6 6"/>',
+    groot: '<path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/>',
+    klein: '<path d="M6 6l12 12M18 6L6 18"/>',
     rechts: '<path d="M5 12h14M13 6l6 6-6 6"/>'
   };
   const teken = id => '<svg class="tk" stroke-width="2"' + LIJN + TEKEN[id] + '</svg>';
@@ -677,6 +679,7 @@
     // terug in de geschiedenis: naar de plek waar je was; een nieuwe link: naar boven
     const st = history.state, y = st && typeof st.y === 'number' ? st.y : 0;
     window.scrollTo(0, y);
+    window.TONEEL.toon(views[v]);
     // voor schermlezers: na het wisselen van hoofdstuk staat de focus op de nieuwe titel
     if (eerderGetoond && !y) { const kop = $('h1', views[v]); if (kop) { kop.setAttribute('tabindex', '-1'); kop.focus({ preventScroll: true }); } }
     eerderGetoond = true;
@@ -753,17 +756,22 @@
       const min = Math.max(5, Math.round(aantal / 180 + $$('.opdracht', c.el).length * 3 + ((window.QUIZ || {})[c.id] || []).length));
       c.min = min;
       const kicker = $('.kicker', c.el);
-      kicker.textContent = 'Deel ' + c.deel + ' · ' + DELEN[c.deel][0] + ' · Hoofdstuk ' + c.nr + ' van ' + hoofdstukken.length + ' · ± ' + min + ' minuten';
+      kicker.textContent = 'Deel ' + c.deel + '\u00a0· ' + DELEN[c.deel][0] + '\u00a0· Hoofdstuk ' + c.nr + ' van ' + hoofdstukken.length + '\u00a0· ± ' + min + '\u00a0minuten';
       const ik = icoon(c.id);
       if (ik) { ik.className = 'kicker-icoon'; kicker.insertBefore(ik, kicker.firstChild); }
+      // de opening van het hoofdstuk: titel naast de scène (zie toneel.js)
+      const kop = $('.ch-head', c.el);
+      kop.setAttribute('data-toneel', c.id);
+      kop.appendChild(h('div', { class: 'toneel-vak', 'aria-hidden': 'true' }));
       const vorige = hoofdstukken[i - 1], volgende = hoofdstukken[i + 1];
-      if (volgende) c.el.appendChild(h('aside', { class: 'vooruit' }, [
+      if (volgende) c.el.appendChild(h('aside', { class: 'vooruit', 'data-toneel': volgende.id }, [
+        h('div', { class: 'toneel-vak', 'aria-hidden': 'true' }),
         h('span', { class: 'k-l', text: 'Het volgende probleem' }),
         h('p', { text: volgende.vraag }),
-        h('span', { class: 'vooruit-sub', text: 'Daarover gaat hoofdstuk ' + volgende.nr + '.' })]));
+        h('a', { class: 'btn primair', href: '#' + volgende.id, text: 'Naar hoofdstuk ' + volgende.nr + ': ' + volgende.titel })]));
       c.el.appendChild(h('div', { class: 'pager' }, [
         h('a', { class: 'btn', href: '#' + (vorige ? vorige.id : 'start'), text: vorige ? '← ' + vorige.nr + '. ' + vorige.titel : '← Naar het leerpad' }),
-        h('a', { class: 'btn primair', href: '#' + (volgende ? volgende.id : 'start'), text: volgende ? volgende.nr + '. ' + volgende.titel + ' →' : 'Terug naar het leerpad' })]));
+        volgende ? null : h('a', { class: 'btn primair', href: '#start', text: 'Terug naar het leerpad' })]));
     });
     const totaal = hoofdstukken.reduce((t, c) => t + (c.min || 0), 0), sk = $('[data-view="start"] .kicker');
     if (sk) sk.textContent = hoofdstukken.length + ' hoofdstukken · samen ' + duur(totaal) + ' · geen voorkennis nodig';
@@ -776,11 +784,17 @@
     tussenstops();
     koppel();
     kopieerKnoppen();
+    grootLab();
+    railKnop();
+    window.TONEEL.start();
     zoeken();
     bouwNav();
     $('#nav-toggle').addEventListener('click', () => {
       const open = $('#rail').classList.toggle('open');
       $('#nav-toggle').setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    $('#naar-leerpad').addEventListener('click', () => {
+      const k = $('#leerpad-kop'); k.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' }); k.focus({ preventScroll: true });
     });
     onthoudPlek();
     leesbalk();
@@ -798,6 +812,7 @@
     // bladeren met de pijltjestoetsen, behalve in invoervelden, schuiven en knoppengroepen
     // «/» springt naar het zoekveld, zoals op veel sites
     document.addEventListener('keydown', e => {
+      if ($('dialog[open]')) return;
       if (e.key !== '/' || e.altKey || e.ctrlKey || e.metaKey) return;
       if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return;
       const zi = $('#zoek-in');
@@ -806,6 +821,7 @@
     });
     document.addEventListener('keydown', e => {
       if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+      if ($('dialog[open]')) return;
       const t = e.target;
       if (t.closest && t.closest('input, textarea, select, [contenteditable], .seg, .att, svg, canvas, .tabel-wrap, [role="radiogroup"]')) return;
       const i = hoofdstukken.findIndex(c => c.id === huidige());
@@ -840,6 +856,50 @@
       });
       box.appendChild(knop);
     });
+  }
+
+  /* een lab op het hele scherm: de figuur verhuist naar een dialoogvenster op dezelfde plek en weer terug */
+  function grootLab() {
+    if (!window.HTMLDialogElement) return;
+    $$('figure.lab').forEach(fig => {
+      const kop = $('.lab-head', fig);
+      if (!kop) return;
+      const naam = $('h2', kop).textContent;
+      const knop = h('button', { type: 'button', class: 'groot-knop', html: teken('groot') + '<span>Groot scherm</span>' });
+      let dlg = null;
+      function terug() { // ook na Escape
+        dlg.parentNode.insertBefore(fig, dlg); dlg.parentNode.removeChild(dlg); dlg = null;
+        document.documentElement.classList.remove('lab-open');
+        knop.innerHTML = teken('groot') + '<span>Groot scherm</span>';
+        window.scrollTo(0, plek); knop.focus({ preventScroll: true });
+      }
+      let plek = 0;
+      knop.addEventListener('click', () => {
+        if (dlg) { dlg.close(); return; }
+        plek = window.scrollY;
+        dlg = h('dialog', { class: 'lab-groot', 'aria-label': naam });
+        fig.parentNode.insertBefore(dlg, fig); dlg.appendChild(fig);
+        dlg.addEventListener('close', terug);
+        document.documentElement.classList.add('lab-open');
+        knop.innerHTML = teken('klein') + '<span>Sluiten</span>';
+        dlg.showModal(); knop.focus();
+      });
+      kop.appendChild(knop);
+    });
+    window.addEventListener('hashchange', () => { const d = $('dialog.lab-groot[open]'); if (d) d.close(); });
+  }
+
+  /* het leerpad inklappen, zodat het hoofdstuk het hele scherm krijgt */
+  function railKnop() {
+    const root = document.documentElement;
+    const dicht = h('button', { type: 'button', class: 'rail-dicht', text: 'Leerpad verbergen' });
+    const open = h('button', { type: 'button', class: 'btn rail-open', text: 'Leerpad tonen' });
+    const zet = v => { root.classList.toggle('rail-weg', v); state.railWeg = v; save(); };
+    dicht.addEventListener('click', () => { zet(true); open.focus({ preventScroll: true }); });
+    open.addEventListener('click', () => { zet(false); dicht.focus({ preventScroll: true }); });
+    $('#rail').insertBefore(dicht, $('#voortgang'));
+    document.body.insertBefore(open, $('.shell'));
+    if (state.railWeg) root.classList.add('rail-weg');
   }
 
   /* licht of donker: volgt het systeem tot je zelf kiest; de keuze wordt onthouden */

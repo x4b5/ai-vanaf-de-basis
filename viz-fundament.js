@@ -36,29 +36,6 @@
     };
   }
 
-  /* ---------- start: lijn die zichzelf legt ---------- */
-  lab('start', () => {
-    const hp = huisPlot($('#hero-viz'), { W: 440, H: 300, label: 'Twaalf huizen als stippen; een lijn draait stap voor stap naar de best passende stand.' });
-    const mx = X.reduce((a, b) => a + b, 0) / N;
-    const starts = [[0.2, 3.9], [4.6, 2.2], [0.6, 1.7], [3.9, 4.1]];
-    let k = 0, w, c, stap, timer = null;
-    const teken = () => hp.update(w, c - w * mx, true);
-    function begin() { w = starts[k % starts.length][0]; c = starts[k % starts.length][1]; k++; stap = 0; teken(); }
-    function tik() {
-      if (stap > 26) { begin(); return; }
-      if (stap < 18) {
-        let gw = 0, gc = 0;
-        X.forEach((x, i) => { const e = w * (x - mx) + c - Y[i]; gw += 2 * e * (x - mx) / N; gc += 2 * e / N; });
-        w -= 2.0 * gw; c -= 0.2 * gc; teken();
-      }
-      stap++;
-    }
-    function start() { if (reduced()) { for (let i = 0; i < 40; i++) tik(), stap = 1; teken(); return; } if (!timer) timer = setInterval(tik, 260); }
-    function stop() { clearInterval(timer); timer = null; }
-    begin(); start();
-    return { start, stop };
-  });
-
   /* ---------- 1: spamfilter ---------- */
   lab('regels-of-leren', () => {
     const GEWOON = [0, 0, 1, 1, 1, 2, 2, 3, 4, 6], SPAM = [2, 4, 5, 5, 6, 7, 7, 8, 9, 10];
