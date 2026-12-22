@@ -71,4 +71,5 @@ GitHub de bestanden ongewijzigd serveert.
 | `viz-fundament.js` | Labs van deel 1 |
 | `viz-taal.js` | Labs van deel 2 |
 | `viz-bouwen.js` | Labs van deel 3 |
+| `meester.js` | De meesterproef in het slothoofdstuk |
 | `favicon.svg`, `og.png` | Pictogram en deelafbeelding |

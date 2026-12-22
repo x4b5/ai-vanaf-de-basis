@@ -92,6 +92,7 @@
   </div>
 
   <h2 id="leerpad-kop" tabindex="-1">Het leerpad</h2>
+  <p>Liever eerst zien waar het heen gaat? Speel <a href="#overzicht">de meesterproef</a> en bouw je eigen taalmodel in drie stappen.</p>
   <div class="route" id="route"></div>
 
   <h2>Zo is elk hoofdstuk opgebouwd</h2>
@@ -3893,6 +3894,14 @@
   <header class="ch-head"><p class="kicker"></p><h1>De hele kaart</h1>
     <p class="lede">Alles uit de vorige vijftien hoofdstukken in één beeld, plus de vraag die je in de praktijk het vaakst tegenkomt: prompt, RAG, fine-tuning of een agent?</p></header>
 
+  <h2>De meesterproef</h2>
+  <p>Je hebt alle onderdelen gezien. Nu zet je ze zelf in elkaar: kies de tekst, het geheugen en de temperatuur, en kijk wat voor model je krijgt.</p>
+  <figure class="lab" id="meesterproef">
+    <div class="lab-head"><span class="lab-tag">Meesterproef</span><h2>Bouw je eigen taalmodel</h2></div>
+    <div class="lab-body"><div class="mp" id="mp"></div></div>
+    <figcaption>Dit model telt woorden in 24 tot 48 zinnen. Een echt taalmodel leert met een neuraal netwerk van ontzettend veel meer tekst, maar de vraag is dezelfde: welk woord komt hierna?</figcaption>
+  </figure>
+
   <h2>Van knop tot agent</h2>
   <figure class="lab" style="box-shadow:none">
     <div class="lab-body">
@@ -4175,6 +4184,7 @@
 <script src="viz-fundament.js"></script>
 <script src="viz-taal.js"></script>
 <script src="viz-bouwen.js"></script>
+<script src="meester.js"></script>
 <script>AI.start();</script>
 </body>
 </html>
