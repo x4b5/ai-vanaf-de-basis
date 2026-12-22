@@ -72,4 +72,5 @@ GitHub de bestanden ongewijzigd serveert.
 | `viz-taal.js` | Labs van deel 2 |
 | `viz-bouwen.js` | Labs van deel 3 |
 | `meester.js` | De meesterproef in het slothoofdstuk |
+| `foto/` | De foto's bij *Hoe het zo gekomen is*, van Wikimedia Commons. Maker en licentie staan in het onderschrift en moeten daar blijven staan |
 | `favicon.svg`, `og.png` | Pictogram en deelafbeelding |
