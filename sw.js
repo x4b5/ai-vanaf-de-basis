@@ -1,6 +1,6 @@
 /* Offline gebruik: eerst het netwerk proberen (zodat je altijd de nieuwste versie krijgt),
    en alleen als dat niet lukt de bewaarde kopie gebruiken. */
-const CACHE = 'ai-vanaf-de-basis-v6';
+const CACHE = 'ai-vanaf-de-basis-v7';
 const BESTANDEN = ['./', 'index.html', 'style.css', 'core.js', 'quiz.js', 'toneel.js', 'scenes.js', 'meester.js', 'viz-fundament.js', 'viz-taal.js', 'viz-bouwen.js',
   'favicon.svg', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest'];
 

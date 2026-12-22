@@ -781,6 +781,20 @@ details.mythe, details.mythe[open], .view > .koppel, .tussenstop, .herhaal, .blo
   .geschiedenis .gs-jaar { font-size: 2rem; }
 }
 
+/* De foto bij het verhaal. Een liggende foto staat boven de tekst, een staande ernaast. */
+.gs-foto { margin: 4px 0; }
+.gs-foto img { display: block; width: 100%; height: auto; max-height: 420px; object-fit: cover; border-radius: 4px; background: var(--paper); }
+.gs-foto figcaption { margin-top: 6px; font-size: 0.8125rem; line-height: 1.45; color: var(--muted); }
+.gs-foto figcaption a { color: inherit; }
+@media (min-width: 561px) {
+  .gs-portret { display: grid; grid-template-columns: minmax(0, 1fr) 210px; column-gap: 24px; align-content: start; }
+  .gs-portret > * { grid-column: 1; }
+  .gs-portret > .gs-kop { grid-column: 1 / -1; }
+  .gs-portret > .gs-foto { grid-column: 2; grid-row: 2 / span 9; margin-top: 6px; }
+  .gs-portret > .gs-foto ~ p { align-self: start; }
+}
+@media (max-width: 560px) { .gs-portret .gs-foto img { max-height: 320px; object-position: 50% 20%; } }
+
 /* Wist je dat? Eén verrassend feitje, los van de lesstof */
 .view > .weetje { max-width: 560px; }
 .weetje { display: flex; gap: 12px; align-items: flex-start; padding: 12px 16px; border-radius: 6px; background: var(--hist-soft); }
