@@ -230,7 +230,7 @@
         const b = h('button', { class: 'opt', type: 'button', text: t });
         b.dataset.j = j;
         b.addEventListener('click', () => {
-          if (j === q.c) { goed(); state.quiz[v + ':' + i] = true; save(); bouwNav(); eind(); }
+          if (j === q.c) { goed(); const was = klaar(v); state.quiz[v + ':' + i] = true; save(); bouwNav(); eind(); if (!was && klaar(v)) window.TONEEL.feest(b); }
           else { state.zwak = state.zwak || {}; state.zwak[v + ':' + i] = Math.min(3, (state.zwak[v + ':' + i] || 0) + 1); save(); b.classList.add('fout'); b.disabled = true; fb.className = 'q-fb fout'; fb.textContent = 'Nog niet. Kijk nog eens naar de uitleg hierboven en probeer een ander antwoord.'; }
         });
         opts.appendChild(b); knoppen.push(b);
@@ -786,6 +786,8 @@
     kopieerKnoppen();
     grootLab();
     railKnop();
+    // de route in het slothoofdstuk toont wat je zelf hebt afgerond; af(-1): is er al iets af?
+    window.TONEEL.af = i => i < 0 ? hoofdstukken.some(c => klaar(c.id)) : !!hoofdstukken[i] && klaar(hoofdstukken[i].id);
     window.TONEEL.start();
     zoeken();
     bouwNav();

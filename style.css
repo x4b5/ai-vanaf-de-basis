@@ -838,6 +838,21 @@ main { overflow-x: clip; --boven: 44px; }
 .ch-head > .lede { grid-area: 4 / 1; font-size: 1.1875rem; }
 .ch-head > .toneel-vak { grid-area: 1 / 2 / 6 / 3; margin: 0 32px 0 0; }
 
+/* de schuif onder de scène */
+.ch-head > .toneel-regel { grid-area: 1 / 2 / 6 / 3; align-self: end; margin: 0 72px 0 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; z-index: 2; }
+.ch-head:has(> .toneel-regel) > .toneel-vak { margin-bottom: 116px; }
+.toneel-regel label { font-weight: 600; font-size: 1rem; }
+.toneel-regel output { font-size: 0.9375rem; line-height: 1.4; min-height: 2.8em; }
+.toneel-regel input { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 0; background: none; cursor: grab; touch-action: pan-y; }
+.toneel-regel input:focus-visible { outline-offset: -4px; }
+.toneel-regel input:active { cursor: grabbing; }
+.toneel-regel input::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--on-band) var(--vol, 0%), color-mix(in srgb, var(--on-band) 28%, transparent) var(--vol, 0%)); }
+.toneel-regel input::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--on-band) var(--vol, 0%), color-mix(in srgb, var(--on-band) 28%, transparent) var(--vol, 0%)); }
+.toneel-regel input::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; margin-top: -12px; border: 3px solid var(--on-band); border-radius: 50%; background: var(--schuif); }
+.toneel-regel input::-moz-range-thumb { width: 24px; height: 24px; border: 3px solid var(--on-band); border-radius: 50%; background: var(--schuif); }
+:root { --feest: #ffd84a; --schuif: var(--d2); }
+.feest-doek { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 70; pointer-events: none; }
+
 /* het scrollverhaal: het beeld blijft staan, de tekst schuift erlangs */
 .reis-beeld { position: sticky; top: 0; height: 100vh; height: 100svh; }
 .reis-beeld > .toneel-vak { position: absolute; left: 50%; right: 48px; top: 48px; bottom: 48px; }
@@ -867,10 +882,14 @@ html.toneel-in-beeld .naar-boven { display: none; }
 @media (max-width: 900px) {
   main { --boven: 28px; }
   .view > .ch-head, .view > .vooruit { grid-template-columns: minmax(0, 1fr); padding: 20px var(--kant) 68px; min-height: 0; }
-  .view > .ch-head { grid-template-rows: min(44svh, 92vw) auto auto auto; }
+  .view > .ch-head { grid-template-rows: min(40svh, 88vw) auto auto auto auto; }
+  .ch-head > .kicker { grid-area: 3 / 1; } .ch-head > h1 { grid-area: 4 / 1; } .ch-head > .lede { grid-area: 5 / 1; }
+  .ch-head > .toneel-regel { grid-area: 2 / 1; margin: 0 0 8px; }
+  .ch-head:has(> .toneel-regel) > .toneel-vak { margin-bottom: 0; }
   .view > .vooruit { grid-template-rows: min(38svh, 84vw) auto auto auto; }
   .ch-head > .toneel-vak, .vooruit > .toneel-vak { grid-area: 1 / 1; margin: 0 0 12px; }
   .toneel-knop { right: 12px; bottom: 12px; }
+  .ch-head:has(> .toneel-regel) > .toneel-knop { bottom: auto; top: calc(20px + min(40svh, 88vw)); }
   .reis-beeld > .toneel-vak { left: 20px; right: 20px; top: 16px; bottom: auto; height: 40svh; }
   .reis-tekst { width: 100%; justify-content: flex-end; padding: 0 var(--kant) 40px; gap: 14px; }
   .reis-stap:not(.hero) .reis-tekst { justify-content: flex-start; padding-top: calc(40svh + 56px); }
@@ -910,6 +929,6 @@ dialog.lab-groot details.antwoord { margin-top: 0; }
   .rail-weg .rail-open { display: inline-flex; position: fixed; left: 16px; bottom: 16px; z-index: 45; border-width: 1px; }
 }
 @media print {
-  .toneel-doek, .toneel-knop, .toneel-vak, .reis, .vooruit, .groot-knop, .rail-open { display: none !important; }
+  .toneel-doek, .toneel-regel, .toneel-knop, .toneel-vak, .reis, .vooruit, .groot-knop, .rail-open { display: none !important; }
   .view > .ch-head { display: block; background: none; color: inherit; min-height: 0; width: auto; margin: 0; padding: 0; }
 }
