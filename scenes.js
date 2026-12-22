@@ -63,7 +63,9 @@
     const p = [];
     while (p.length < 230) { const x = r() * 100, y = r() * 100, g = grens(y, 9.99, 1); if (Math.abs(x - g) > 6) p.push({ k: p.length / 230, x, y, s: 1.25 + r() * 0.7, c: x < g ? 1 : 2, h: r() * 6, f: r() * 6 }); }
     return {
-      knop: { l: 'Aantal voorbeelden', v: 1, lees: v => Math.round(4 + v * 226) + ' voorbeelden: ' + (v < 0.35 ? 'de grens is een gok' : v < 0.8 ? 'de grens wordt beter' : 'de grens klopt') },
+      knop: { proef: ['Haal voorbeelden weg tot de grens een gok is.', /gok/,
+        'Met een handvol voorbeelden past bijna elke grens. Pas met veel voorbeelden blijft er één over.'],
+        l: 'Aantal voorbeelden', v: 1, lees: v => Math.round(4 + v * 226) + ' voorbeelden: ' + (v < 0.35 ? 'de grens is een gok' : v < 0.8 ? 'de grens wordt beter' : 'de grens klopt') },
       p: p.concat(Array.from({ length: 130 }, (_, i) => ({ y: i / 129 * 100, x: 50, s: 0.6, c: 0, g: true }))),
       mv(d, q, t, v) { if (q.g) d.x = grens(q.y, t, v); else { d.o = K.klem((v * 226 + 4) - q.k * 230, 0, 1); d.x += Math.sin(t * 0.6 + q.f) * 0.9; d.y += Math.cos(t * 0.5 + q.f) * 0.9; } }
     };
@@ -71,13 +73,15 @@
 
   /* 2 · het mengpaneel */
   scene('model', (K, r) => {
-    const p = [];
+    const p = []; let f0;
     for (let k = 0; k < 9; k++) {
-      const x = 6 + k * 11, f = r() * 6, v = 0.35 + r() * 0.3;
+      const x = 6 + k * 11, f = r() * 6, v = 0.35 + r() * 0.3; if (!k) f0 = f;
       for (let i = 0; i < 26; i++) p.push({ x, y: 4 + i / 25 * 92, s: 0.6, c: 0 });
       K.raster(-2.8, -2.4, 2.8, 2.4, 4, 3).forEach(([a, b]) => p.push({ x: x + a, y: 50 + b, b, s: 1.15, c: 2, f, v, schuif: true }));
     }
-    return { knop: { l: 'Draai aan de knoppen', v: 0.5, lees: v => 'Negen parameters, stand ' + Math.round(v * 100) }, p, mv(d, q, t, v) { if (q.schuif) d.y = 50 + q.b + 36 * Math.sin(q.f + (v - 0.5) * 9 + 1.1 * Math.sin(t * q.v * 0.6)); } };
+    return { knop: { proef: ['Zet de eerste knop bijna helemaal bovenaan.', /op (9[5-9]|100) van/,
+        'Eén knop goed zetten lukt je wel, maar de andere acht schoven mee. Een groot model heeft er miljarden. Daarom draait een computer eraan.'],
+        l: 'Draai aan de knoppen', v: 0.5, lees: v => 'De eerste van de negen knoppen staat op ' + Math.round(50 - 50 * Math.sin(f0 + (v - 0.5) * 9)) + ' van 100' }, p, mv(d, q, t, v) { if (q.schuif) d.y = 50 + q.b + 36 * Math.sin(q.f + (v - 0.5) * 9 + 0.12 * Math.sin(t * q.v * 0.6)); } };
   });
 
   /* 3 · de berg af in de mist: elke stap de kant op waar het daalt */
@@ -91,7 +95,9 @@
     for (let i = 1; i < 10; i++) p.unshift({ x: stap[i], y: dal(stap[i]) - 4.6, s: 1.1, c: 2, spoor: i });
     return {
       begin: 0, rust: 6,
-      knop: { l: 'Aantal stappen', tijd: [0, 8.2], per: 11, lees: (v, t) => 'Stap ' + Math.floor(t / 0.75) + ': de fout is ' + (v < 0.12 ? 'nog groot' : v < 0.7 ? 'al kleiner' : 'bijna zo klein als hij kan') },
+      knop: { proef: ['Breng de fout bijna zo laag als hij kan.', /bijna/,
+        'Hoe vlakker de helling, hoe kleiner de stap. Zo schiet het model niet over het laagste punt heen.'],
+        l: 'Aantal stappen', tijd: [0, 8.2], per: 11, lees: (v, t) => 'Stap ' + Math.floor(t / 0.75) + ': de fout is ' + (v < 0.12 ? 'nog groot' : v < 0.7 ? 'al kleiner' : 'bijna zo klein als hij kan') },
       p, mv(d, q, t) {
         const T = (t % 11) / 0.75, i = Math.min(13, Math.floor(T));
         if (q.bal) { d.x = K.mix(stap[i], stap[i + 1], K.zacht((T - i) * 1.6)); d.y = dal(d.x) - 5; d.h = d.x / 4.6; }
@@ -110,7 +116,9 @@
     K.schijf(62, 50, 15, 110).forEach(([x, y]) => p.push({ x, y, s: 1.2, c: 2, kern: Math.hypot(x - 62, y - 50) }));
     for (let i = 0; i < 26; i++) p.push({ u: i / 26, s: 1.1, c: 2, uit: true });
     return {
-      knop: { l: 'Gewicht van het bovenste signaal', v: 0.9, lees: v => 'Gewicht ' + v.toFixed(2).replace('.', ',') + (v < 0.2 ? ': het telt nauwelijks mee' : v > 0.7 ? ': het telt zwaar mee' : ': het telt half mee') },
+      knop: { proef: ['Laat het neuron het bovenste signaal bijna negeren.', /nauwelijks/,
+        'Een laag gewicht dempt een signaal. Leren is precies dit: gewichten bijstellen.'],
+        l: 'Gewicht van het bovenste signaal', v: 0.9, lees: v => 'Gewicht ' + v.toFixed(2).replace('.', ',') + (v < 0.2 ? ': het telt nauwelijks mee' : v > 0.7 ? ': het telt zwaar mee' : ': het telt half mee') },
       p, mv(d, q, t, v) {
         if (q.in) { const u = (q.u + t * 0.16) % 1; const [x, y] = K.bocht([15, q.y], [38, q.y], [48, 50 + (q.y - 50) * 0.18], u); d.x = x; d.y = y + q.j; d.o = Math.min(1, u * 8); if (q.y === 14) { d.s = 0.35 + v; if (q.k > 0.12 + v) d.o = 0; } }
         else if (q.uit) { const u = (q.u + t * 0.2) % 1; d.x = 78 + u * 22; d.y = 50; d.s = 0.5 + v * 0.8; d.o = 1 - u * u; }
@@ -128,8 +136,12 @@
       while (p.length < 350) { const e = E[p.length % E.length]; p.push({ e, u: r(), s: 0.45 + e[3] * 0.75, c: terug ? 3 : 2, puls: true }); }
       const rang = new Map(E.slice().sort((a, b) => b[3] - a[3]).map((e, i) => [e, i / E.length]));
       return {
-        knop: terug ? { l: 'Grootte van de fout', v: 0.7, lees: v => v < 0.05 ? 'Geen fout: niets bij te stellen' : v < 0.4 ? 'Kleine fout: kleine bijstelling' : 'Grote fout: grote bijstelling' }
-          : { l: 'Verbindingen die meetellen', v: 1, lees: v => Math.round(v * 78) + ' van de 78 verbindingen dragen iets over' },
+        knop: terug ? { proef: ['Bij welke fout valt er niets te leren?', /^Geen/,
+        'Zonder fout stroomt er niets terug en blijft elk gewicht staan. Een model leert van wat het fout doet.'],
+        l: 'Grootte van de fout', v: 0.7, lees: v => v < 0.05 ? 'Geen fout: niets bij te stellen' : v < 0.4 ? 'Kleine fout: kleine bijstelling' : 'Grote fout: grote bijstelling' }
+          : { proef: ['Laat ongeveer de helft van de verbindingen meetellen.', /^(3[5-9]|4[0-3]) van/,
+        'De zwakste verbindingen vallen hier het eerst weg. De sterkste blijven het signaal dragen.'],
+        l: 'Verbindingen die meetellen', v: 1, lees: v => Math.round(v * 78) + ' van de 78 verbindingen dragen iets over' },
         p, mv(d, q, t, v) {
           const T = t * 0.42;
           if (q.puls) {
@@ -152,7 +164,9 @@
     for (let i = 0; i < 12; i++) for (let u = 0; u < 1; u += 0.05) wild.push([K.mix(pt[i][0], pt[i + 1][0], u), K.mix(pt[i][1], pt[i + 1][1], u) + Math.sin(u * Math.PI) * (i % 2 ? 21 : -21)]);
     wild.push(pt[12]);
     return {
-      knop: { l: 'Hoe ingewikkeld mag het model zijn?', v: 0.95, lees: v => v < 0.2 ? 'De stippellijn volgt het patroon' : v < 0.65 ? 'Hij begint ruis mee te nemen' : 'Hij stampt elk punt uit het hoofd' },
+      knop: { proef: ['Laat het model het patroon volgen in plaats van de ruis.', /volgt/,
+        'Het model raakt nu niet elk punt, en juist daardoor werkt het beter op punten die het nog nooit zag.'],
+        l: 'Hoe ingewikkeld mag het model zijn?', v: 0.95, lees: v => v < 0.2 ? 'De stippellijn volgt het patroon' : v < 0.65 ? 'Hij begint ruis mee te nemen' : 'Hij stampt elk punt uit het hoofd' },
       p: pt.map(([x, y]) => ({ x, y, s: 2.5, c: 1 }))
         .concat(K.langs(215, wild).map(([x, y], i) => ({ x, y, s: 0.65, c: 0, i })))
         .concat(Array.from({ length: 130 }, (_, i) => ({ x: i / 129 * 100, y: goed(i / 129 * 100), s: 0.95, c: 2 }))),
@@ -169,7 +183,9 @@
     });
     const uiteen = (b, t, v) => b.i * v * (7 + 1.2 * Math.sin(t * 0.8 - b.j * 0.55));
     const p = B.flatMap(b => K.langs(24, [[b.x + 1, b.y - 6.5], [b.x + b.w - 1, b.y - 6.5], [b.x + b.w - 1, b.y + 6.5], [b.x + 1, b.y + 6.5], [b.x + 1, b.y - 6.5]]).map(([x, y]) => ({ x, y, s: 0.8, c: b.i === 0 ? 2 : b.i < 0 ? 1 : 0, b })));
-    return { knop: { l: 'Trek de woorden uit elkaar', v: 0.8, lees: v => v < 0.15 ? 'Jij leest vijf woorden' : 'Het model leest vijftien tokens' }, p, mv(d, q, t, v) { d.x += uiteen(q.b, t, v); }, lijn(pen, t, dek, v) { B.forEach(b => pen.tekst(b.s, b.x + b.w / 2 + uiteen(b, t, v), b.y + 0.4, 7)); } };
+    return { knop: { proef: ['Schuif de tokens terug tot vijf gewone woorden.', /^Jij/,
+        'Zo zie jij ze. Het model krijgt alleen de losse stukken, en daarom kan letters tellen misgaan.'],
+        l: 'Trek de woorden uit elkaar', v: 0.8, lees: v => v < 0.15 ? 'Jij leest vijf woorden' : 'Het model leest vijftien tokens' }, p, mv(d, q, t, v) { d.x += uiteen(q.b, t, v); }, lijn(pen, t, dek, v) { B.forEach(b => pen.tekst(b.s, b.x + b.w / 2 + uiteen(b, t, v), b.y + 0.4, 7)); } };
   });
 
   /* 9 · woorden met een plek op de kaart */
@@ -181,7 +197,9 @@
     });
     const zweef = (f, t) => [Math.sin(t * 0.5 + f) * 0.8, Math.cos(t * 0.42 + f) * 0.8];
     return {
-      knop: { l: 'Hoeveel tekst heeft het model gelezen?', v: 1, lees: v => v < 0.15 ? 'Nog niets: elk woord staat zomaar ergens' : v < 0.8 ? 'Woorden schuiven naar hun buren toe' : 'Veel: wat op elkaar lijkt, ligt bij elkaar' },
+      knop: { proef: ['Laat het model alles vergeten wat het gelezen heeft.', /^Nog niets/,
+        'Zonder tekst weet het model niet dat koning en koningin bij elkaar horen. Die plek komt uit de zinnen waarin een woord staat.'],
+        l: 'Hoeveel tekst heeft het model gelezen?', v: 1, lees: v => v < 0.15 ? 'Nog niets: elk woord staat zomaar ergens' : v < 0.8 ? 'Woorden schuiven naar hun buren toe' : 'Veel: wat op elkaar lijkt, ligt bij elkaar' },
       p, mv(d, q, t, v) { const z = zweef(q.f, t); d.x = K.mix(q.rx, q.x, v) + z[0]; d.y = K.mix(q.ry, q.y, v) + z[1]; },
       lijn(pen, t, dek, v) { W.forEach(w => { const z = zweef(w.f, t); pen.tekst(w.w, K.mix(w.rx, w.x, v) + 3.4 + z[0], K.mix(w.ry, w.y, v) + 0.3 + z[1], 4.6, { lijn: 'left' }); }); }
     };
@@ -194,7 +212,9 @@
     const temp = v => 0.2 + v * 1.8, kans = (j, v) => { const m = W.map(([, k]) => Math.pow(k / 40, 1 / temp(v))); return m[j] / m.reduce((a, b) => a + b, 0); };
     const p = W.flatMap((w, j) => K.raster(0, -3.6, 1, 3.6, 18, 4).map(([x, y]) => ({ x: 38, y: 34 + j * 15 + y, s: 0.95, c: j ? 0 : 2, j, dx: x })));
     return {
-      knop: { l: 'Temperatuur', v: 0.445, lees: v => temp(v).toFixed(1).replace('.', ',') + ': «bank» krijgt ' + Math.round(kans(0, v) * 100) + '%, «maan» ' + Math.round(kans(4, v) * 100) + '%' },
+      knop: { proef: ['Geef «maan» minstens 5% kans.', /«maan» ([5-9]|\d\d)%/,
+        'Bij een hoge temperatuur komen de kansen dichter bij elkaar. Dat geeft meer verrassing, en ook meer onzin.'],
+        l: 'Temperatuur', v: 0.445, lees: v => temp(v).toFixed(1).replace('.', ',') + ': «bank» krijgt ' + Math.round(kans(0, v) * 100) + '%, «maan» ' + Math.round(kans(4, v) * 100) + '%' },
       p, mv(d, q, t, v) { d.x = 38 + q.dx * kans(q.j, v) * 64; },
       lijn(pen, t) {
         pen.tekst('De kat ligt op de', 0, 9, 8, { lijn: 'left' });
@@ -214,7 +234,9 @@
     A.forEach(([i, g]) => p.push({ x: 27, y: y(i), s: 1.2 + g * 2.2, c: g === 1 ? 2 : 0, vast: true }));
     let vv = -1, G = null;
     return {
-      knop: { l: 'Hoe scherp kijkt «hij»?', v: 0.5, lees: v => Math.round(kracht(v)[1] * 100) + '% van de aandacht gaat naar «hond»' },
+      knop: { proef: ['Geef «hond» minstens driekwart van de aandacht.', /^(7[5-9]|[89]\d)%/,
+        'Nu weet het model vrijwel zeker wie «hij» is. De andere woorden tellen nog mee, maar nauwelijks.'],
+        l: 'Hoe scherp kijkt «hij»?', v: 0.5, lees: v => Math.round(kracht(v)[1] * 100) + '% van de aandacht gaat naar «hond»' },
       p, mv(d, q, t, v) { if (q.vast) return; if (v !== vv) { G = kracht(v); vv = v; } const g = G[q.i]; const u = (q.u + t * 0.13) % 1, a = y(q.i), b = y(4), [x, yy] = K.bocht([30, a], [30 + (b - a) * 1.55, (a + b) / 2], [30, b], u); d.x = x + q.j * g * 13; d.y = yy; d.s = 0.5 + g * 1.1; d.o = q.k > g * 1.65 ? 0 : Math.min(1, Math.min(u, 1 - u) * 9); },
       lijn(pen, t, dek) { W.forEach((w, i) => { dek(i > 4 ? 0.45 : 1); pen.tekst(w, 21, y(i) + 0.3, 7, { lijn: 'right', kleur: i === 1 ? 2 : null }); }); dek(1); }
     };
@@ -226,7 +248,9 @@
     [[18, 82, 26], [18, 74, 36], [18, 80, 46], [18, 55, 56]].forEach(([a, b, y]) => K.raster(a, y - 1.3, b, y + 1.3, Math.round((b - a) / 2.1), 2).forEach(q => doel.push([q, 2])));
     return {
       begin: 0, rust: 7,
-      knop: { l: 'Training', tijd: [0, 6.2], per: 12, lees: v => v < 0.05 ? 'Alleen ruis' : v < 0.95 ? Math.round(v * 100) + '% van de training' : 'Klaar: uit ruis komt een antwoord' },
+      knop: { proef: ['Stop ergens halverwege de training.', /^(4[5-9]|5[0-5])%/,
+        'Er staan al flarden, maar nog geen antwoord. Elke ronde haalt een beetje ruis weg.'],
+        l: 'Training', tijd: [0, 6.2], per: 12, lees: v => v < 0.05 ? 'Alleen ruis' : v < 0.95 ? Math.round(v * 100) + '% van de training' : 'Klaar: uit ruis komt een antwoord' },
       p: doel.map(([[x, y], c]) => ({ x, y, s: 1.05, c, rx: r() * 100, ry: r() * 100, f: r() * 6 })),
       mv(d, q, t) {
         const T = t % 12, k = T < 10.5 ? K.zacht((T * 26 - q.x * 0.75 - q.y * 0.4) / 45) : 1 - K.zacht((T - 10.5) / 1.5);
@@ -240,7 +264,9 @@
     const p = [], R = 14, rand = v => 84 - v * 69;
     for (let j = 0; j < R; j++) { const n = 14 + Math.floor(r() * 9), geel = j % 5 === 0; for (let i = 0; i < n; i++) p.push({ x: 22 + i * 2.6, j, s: 1, c: geel ? 2 : 1 }); }
     return {
-      knop: { l: 'Grootte van het venster', v: 0.85, lees: v => { const n = Math.round((94 - rand(v)) / 7.6); return n === 1 ? 'Er past 1 regel in' : 'Er passen ' + n + ' regels in'; } },
+      knop: { proef: ['Maak het venster zo klein dat er hooguit drie regels in passen.', /past 1|passen [23] /,
+        'Wat boven het venster staat, bestaat voor het model niet meer. Het is niet vergeten, het is nooit meegestuurd.'],
+        l: 'Grootte van het venster', v: 0.85, lees: v => { const n = Math.round((94 - rand(v)) / 7.6); return n === 1 ? 'Er past 1 regel in' : 'Er passen ' + n + ' regels in'; } },
       p, mv(d, q, t, v) { const R0 = rand(v); const y = 100 - ((q.j * 7.6 + t * 4) % (R * 7.6)); d.y = y; if (y < R0 - 1) { d.o = K.klem((y + 6) / 30, 0, 1) * 0.5; d.c = 0; } else if (y > 92) d.o = (100 - y) / 8; },
       lijn(pen, t, dek, v) { const R0 = rand(v); pen.lijn([[14, R0], [86, R0], [86, 94], [14, 94], [14, R0]], 1.1, null); }
     };
@@ -254,7 +280,9 @@
       K.raster(-4, -5, 4, 5, 3, 5).forEach(([a, b], i) => { if (i !== 14) p.push({ x: x + a, y: y + b, s: 0.95, c: 0, w, a, b }); });
     }
     return {
-      knop: { l: 'Zoek op', tijd: [0.4, 3.4], per: 9, lees: (v, t) => [0, 1, 2].filter(w => t > 1.8 + w * 0.5).length + ' van 3 fragmenten in de context' },
+      knop: { proef: ['Stop als er precies twee fragmenten zijn opgehaald.', /^2 van/,
+        'Het model leest alleen deze stukjes, niet de hele kast. Mist het goede fragment, dan mist ook het goede antwoord.'],
+        l: 'Zoek op', tijd: [0.4, 3.4], per: 9, lees: (v, t) => [0, 1, 2].filter(w => t > 1.8 + w * 0.5).length + ' van 3 fragmenten in de context' },
       p, mv(d, q, t) {
         if (q.w < 0) return;
         const k = K.zacht(((t % 9) - 1.2 - q.w * 0.5) / 1) * (1 - K.zacht(((t % 9) - 7.8) / 1));
@@ -271,7 +299,9 @@
     p.push({ kop: true, s: 3.2, c: 2 });
     return {
       begin: 0, rust: 2,
-      knop: { l: 'Eén ronde', tijd: [0, 5.7], per: 5.882, lees: (v, t) => 'De agent is aan het ' + S[Math.round(t * 0.17 * 3) % 3].w },
+      knop: { proef: ['Zoek het moment waarop de agent kijkt wat er gebeurde.', /kijken/,
+        'Zonder deze stap werkt een agent blind. Door te kijken merkt hij dat iets mislukte en kan hij het anders proberen.'],
+        l: 'Eén ronde', tijd: [0, 5.7], per: 5.882, lees: (v, t) => 'De agent is aan het ' + S[Math.round(t * 0.17 * 3) % 3].w },
       p, mv(d, q, t) {
         const kop = t * 0.17 % 1;
         if (q.baan || q.kop) { const a = -1.5708 + TAU * (q.kop ? kop : (q.u + t * 0.045) % 1), R = 35 + (q.j || 0); d.x = 50 + R * Math.cos(a); d.y = 54 + R * Math.sin(a); if (S.some(s => Math.hypot(d.x - s.x, d.y - s.y) < 14.5)) d.o = 0; return; }

@@ -82,6 +82,16 @@
   let state = { quiz: {} };
   try { const raw = JSON.parse(localStorage.getItem(KEY)); if (raw && raw.quiz) state = raw; } catch (e) { /* geen opslag beschikbaar */ }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* idem */ } };
+  // de opdrachten bij de schuiven: tellen, met een link naar de eerstvolgende
+  function toonProeven() {
+    const alle = [...document.querySelectorAll('.view.chapter')].map(v => v.dataset.view).filter(id => id !== 'overzicht');
+    const open = alle.filter(id => !(state.proef || {})[id]), n = alle.length - open.length;
+    let a = document.querySelector('#proef-tekst');
+    if (!n) { if (a) a.remove(); return; }
+    if (!a) { a = document.createElement('a'); a.id = 'proef-tekst'; document.querySelector('.voortgang-bar').after(a); }
+    a.textContent = open.length ? n + ' van ' + alle.length + ' opdrachten gelukt, naar de volgende' : 'Alle ' + alle.length + ' opdrachten gelukt';
+    if (open.length) a.href = '#' + open[0]; else a.removeAttribute('href');
+  }
   const klaar = v => { const qs = (window.QUIZ || {})[v] || []; return qs.length > 0 && qs.every((q, i) => state.quiz[v + ':' + i]); };
 
   /* ------- labs ------- */
@@ -153,7 +163,8 @@
     const n = hoofdstukken.filter(c => klaar(c.id)).length;
     $('#voortgang-tekst').textContent = n + ' van ' + hoofdstukken.length + ' hoofdstukken afgerond';
     $('#voortgang-bar').style.transform = 'scaleX(' + (n / hoofdstukken.length) + ')';
-    $('#voortgang-wis').hidden = Object.keys(state.quiz).length === 0 && Object.keys(state.eigen || {}).length === 0;
+    toonProeven();
+    $('#voortgang-wis').hidden = Object.keys(state.quiz).length === 0 && Object.keys(state.proef || {}).length === 0 && Object.keys(state.eigen || {}).length === 0;
     zetStartKnop();
     markeerNav();
   }
@@ -788,6 +799,10 @@
     railKnop();
     // de route in het slothoofdstuk toont wat je zelf hebt afgerond; af(-1): is er al iets af?
     window.TONEEL.af = i => i < 0 ? hoofdstukken.some(c => klaar(c.id)) : !!hoofdstukken[i] && klaar(hoofdstukken[i].id);
+    window.TONEEL.proef = (id, zet) => {
+      if (zet) { state.proef = state.proef || {}; state.proef[id] = true; save(); toonProeven(); $('#voortgang-wis').hidden = false; }
+      return !!(state.proef || {})[id];
+    };
     window.TONEEL.start();
     zoeken();
     bouwNav();
@@ -804,8 +819,8 @@
     // overslaan-link: springt naar de inhoud zonder de hash (en dus het hoofdstuk) te veranderen
     $('#overslaan').addEventListener('click', e => { e.preventDefault(); $('#main').focus(); });
     $('#voortgang-wis').addEventListener('click', () => {
-      if (!window.confirm('Alle antwoorden, je eigen zinnen en afgeronde hoofdstukken wissen?')) return;
-      state = { quiz: {} }; save();
+      if (!window.confirm('Alle antwoorden, opdrachten, je eigen zinnen en afgeronde hoofdstukken wissen?')) return;
+      state = { quiz: {} }; save(); window.TONEEL.ververs();
       $$('.eigen textarea').forEach(t => { t.value = ''; });
       $$('.eigen-status').forEach(t => { t.textContent = ''; });
       Object.keys(eigenInSpiek).forEach(vulEigenInSpiek);
