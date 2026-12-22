@@ -148,11 +148,28 @@
   const regel = document.createElement('div'), schuif = document.createElement('input'), stand = document.createElement('output'), opschrift = document.createElement('label');
   regel.className = 'toneel-regel'; schuif.type = 'range'; schuif.min = 0; schuif.max = 1000; schuif.id = 'toneel-schuif'; opschrift.htmlFor = 'toneel-schuif'; stand.htmlFor = 'toneel-schuif';
   stand.setAttribute('aria-live', 'off');
-  regel.append(opschrift, schuif, stand);
+  /* De opdracht: knop.proef = [vraag, patroon, uitleg]. Gelukt zodra de tekst bij de stand aan het patroon voldoet
+     en je de schuif even laat staan; erlangs schuiven telt niet. */
+  const proef = document.createElement('p'); let proefKlok = 0;
+  proef.className = 'toneel-proef'; proef.setAttribute('role', 'status');
+  regel.append(opschrift, schuif, stand, proef);
+  function toonProef(S, af) {
+    const [vraag, , uitleg] = S.knop.proef, kop = document.createElement('strong');
+    kop.textContent = af ? 'Gelukt. ' : 'Opdracht: '; proef.classList.toggle('af', af);
+    proef.replaceChildren(kop, af ? uitleg : vraag);
+  }
+  function kijkNa(S) {
+    clearTimeout(proefKlok); const id = plek.dataset.toneel;
+    if (window.TONEEL.proef(id)) return;
+    proefKlok = setTimeout(() => {
+      if (!plek || plek.dataset.toneel !== id || !S.knop.proef[1].test(stand.textContent)) return;
+      window.TONEEL.proef(id, true); toonProef(S, true); feest(schuif, proef, 16);
+    }, 450);
+  }
   schuif.addEventListener('input', () => {
     const S = haal(plek.dataset.toneel); S.doel = schuif.value / 1000;
     if (!raf) S.v = S.doel;
-    toonStand(S, S.doel); if (!raf) teken();
+    toonStand(S, S.doel); kijkNa(S); if (!raf) teken();
   });
   // pijltjes: stappen van 5%; bladeren door de hoofdstukken doen ze hier niet (core.js slaat invoervelden over)
   schuif.addEventListener('keydown', e => {
@@ -173,6 +190,7 @@
     opschrift.textContent = S.knop.l;
     const v = S.knop.tijd ? klem((S.rust - S.knop.tijd[0]) / (S.knop.tijd[1] - S.knop.tijd[0]), 0, 1) : S.v;
     schuif.value = v * 1000; toonStand(S, v);
+    clearTimeout(proefKlok); toonProef(S, window.TONEEL.proef(plek.dataset.toneel));
   }
   function volgSchuif(S, dt) {
     if (!S.knop || regel.parentNode !== plek) return;
@@ -181,14 +199,14 @@
   }
 
   /* ------- afgerond: een handvol deeltjes vliegt naar je voortgang ------- */
-  function feest(van) {
+  function feest(van, doelwit, n) {
     if (rustig() || stil) return;
     const vel = document.createElement('canvas'), k = vel.getContext('2d'), W = window.innerWidth, h = window.innerHeight, r = rng(Math.floor(performance.now()) + 1);
     vel.className = 'feest-doek'; vel.width = W * dpr; vel.height = h * dpr; vel.setAttribute('aria-hidden', 'true'); document.body.appendChild(vel);
-    const a = van.getBoundingClientRect(), bar = document.querySelector('.voortgang-bar').getBoundingClientRect();
-    const naar = bar.width ? [bar.left + bar.width / 2, bar.top + 4] : [W / 2, -30], s = getComputedStyle(document.documentElement);
+    const a = van.getBoundingClientRect(), bar = (doelwit || document.querySelector('.voortgang-bar')).getBoundingClientRect();
+    const naar = bar.width ? [bar.left + (doelwit ? 24 : bar.width / 2), bar.top + (doelwit ? 12 : 4)] : [W / 2, -30], s = getComputedStyle(document.documentElement);
     const kl = [s.getPropertyValue('--feest').trim(), s.getPropertyValue('--accent').trim()], grond = s.getPropertyValue('--page').trim(), inkt = s.getPropertyValue('--ink').trim();
-    const stuk = Array.from({ length: 44 }, () => ({ x: a.left + a.width * r(), y: a.top + a.height * r(), hx: (r() - 0.5) * 320, hy: -90 - r() * 200, s: 6 + r() * 7, w: r() * 0.35, h: r() * 6, c: r() < 0.7 ? 0 : 1 }));
+    const stuk = Array.from({ length: n || 44 }, () => ({ x: a.left + a.width * r(), y: a.top + a.height * r(), hx: (r() - 0.5) * 320, hy: -90 - r() * 200, s: 6 + r() * 7, w: r() * 0.35, h: r() * 6, c: r() < 0.7 ? 0 : 1 }));
     let t0 = null;
     (function beeldje(nu) {
       if (t0 === null) t0 = nu; const T = (nu - t0) / 1500;
@@ -299,5 +317,5 @@
     kies(); meet(); if (!raf) teken();
   }
 
-  window.TONEEL = { scene: (id, f) => { SCENES[id] = f; }, start, toon, feest, af: () => false };
+  window.TONEEL = { scene: (id, f) => { SCENES[id] = f; }, start, toon, feest, af: () => false, proef: () => false, patroon: id => haal(id).knop.proef[1], ververs: () => { if (plek) zetSchuif(); } };
 })();
