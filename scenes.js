@@ -1,0 +1,270 @@
+/* De scènes van AI vanaf de basis. Elk deeltje is een knop met een streepje dat zijn stand aangeeft.
+   Kleurnummers: 0 rust, 1 wit, 2 geel (waar het om gaat), 3 koraal (fout). Tekenvlak: 100 bij 100. */
+(function () {
+  'use strict';
+  const { scene } = window.TONEEL, TAU = Math.PI * 2;
+
+  /* zo ziet één deeltje eruit, en zo reageert het op de muis: de knoppen draaien naar je toe */
+  window.DEELTJE = {
+    teken(g, d, kleur, grond) {
+      g.fillStyle = kleur; g.beginPath(); g.arc(d.x, d.y, d.s, 0, TAU); g.fill();
+      if (d.s < 5) return;
+      g.strokeStyle = grond; g.lineWidth = Math.max(1.4, d.s * 0.26); g.lineCap = 'round';
+      const c = Math.cos(d.h), s = Math.sin(d.h);
+      g.beginPath(); g.moveTo(d.x + c * d.s * 0.2, d.y + s * d.s * 0.2); g.lineTo(d.x + c * d.s * 0.68, d.y + s * d.s * 0.68); g.stroke();
+    },
+    muis(d, m, u) {
+      const dx = m.x - d.x, dy = m.y - d.y, a = Math.hypot(dx, dy), R = 30 * u;
+      if (a > R) return;
+      const k = Math.pow(1 - a / R, 0.7) * m.k, naar = Math.atan2(dy, dx);
+      d.h += Math.atan2(Math.sin(naar - d.h), Math.cos(naar - d.h)) * Math.min(1, k * 1.4);
+      d.s *= 1 + k * 0.35;
+    }
+  };
+
+  /* start: een veld van knoppen dat zichzelf steeds opnieuw afstelt */
+  scene('knoppen', (K, r) => ({
+    begin: 0, rust: 5,
+    p: K.raster(3, 3, 97, 97, 18, 18).map(([x, y]) => {
+      const doel = Math.sin(x / 17) * 1.5 + Math.cos(y / 21) * 1.7;
+      return { x, y, s: 2.05, doel, mis: (r() - 0.5) * 9, traag: 0.35 + r() * 0.5 + (x + y) / 320 };
+    }),
+    mv(d, p, t) {
+      const T = t % 11, fout = p.mis * (T < 9.6 ? Math.exp(-T * p.traag) : K.zacht((T - 9.6) / 1.4));
+      d.h = p.doel + fout;
+      const raak = 1 - K.klem(Math.abs(fout) / 0.6, 0, 1);
+      d.c = raak > 0.9 ? 2 : raak > 0 ? 1 : 0;
+      d.s = 1.75 + raak * 0.45;
+    }
+  }));
+
+  /* echte kleinste-kwadratenlijn door de twaalf huizen uit hoofdstuk 2 */
+  scene('lijn', K => {
+    const H = [[45, 170], [55, 215], [62, 190], [70, 245], [78, 230], [85, 290], [95, 275], [104, 330], [112, 300], [120, 365], [135, 370], [148, 430]];
+    const p = H.map(([a, b]) => [(a - 35) / 125 * 100, 96 - (b - 120) / 340 * 92]);
+    const mx = p.reduce((s, q) => s + q[0], 0) / 12, my = p.reduce((s, q) => s + q[1], 0) / 12;
+    const w = p.reduce((s, q) => s + (q[0] - mx) * (q[1] - my), 0) / p.reduce((s, q) => s + (q[0] - mx) ** 2, 0);
+    const stand = t => w + (0.55 - w) * Math.exp(-Math.min(t % 9, 8.2) * 0.75);
+    return {
+      begin: 0, rust: 8,
+      p: p.map(([x, y]) => ({ x, y, s: 2.6, c: 1 }))
+        .concat(Array.from({ length: 170 }, (_, i) => ({ x: i / 169 * 100, y: 0, s: 0.75, c: 2, lijn: true })))
+        .concat(p.flatMap(q => Array.from({ length: 13 }, (_, i) => ({ x: q[0], y: q[1], s: 0.5, c: 3, f: i / 12 })))),
+      mv(d, q, t) {
+        const op = x => my + stand(t) * (x - mx);
+        if (q.lijn) { d.y = op(q.x); if (d.y < -6 || d.y > 106) d.o = 0; } else if (q.f != null) d.y = K.mix(q.y, op(q.x), q.f);
+      }
+    };
+  });
+
+  /* 1 · twee soorten voorbeelden, en de grens die het model zelf vindt */
+  scene('regels-of-leren', (K, r) => {
+    const grens = (y, t) => 50 + 13 * Math.sin(y / 17 + 0.5) + 9 * Math.exp(-(t % 10) * 0.6) * Math.sin(y / 9 + t * 1.6);
+    const p = [];
+    while (p.length < 230) { const x = r() * 100, y = r() * 100, g = grens(y, 9.99); if (Math.abs(x - g) > 6) p.push({ x, y, s: 1.25 + r() * 0.7, c: x < g ? 1 : 2, h: r() * 6, f: r() * 6 }); }
+    return {
+      p: p.concat(Array.from({ length: 130 }, (_, i) => ({ y: i / 129 * 100, x: 50, s: 0.6, c: 0, g: true }))),
+      mv(d, q, t) { if (q.g) d.x = grens(q.y, t); else { d.x += Math.sin(t * 0.6 + q.f) * 0.9; d.y += Math.cos(t * 0.5 + q.f) * 0.9; } }
+    };
+  });
+
+  /* 2 · het mengpaneel */
+  scene('model', (K, r) => {
+    const p = [];
+    for (let k = 0; k < 9; k++) {
+      const x = 6 + k * 11, f = r() * 6, v = 0.35 + r() * 0.3;
+      for (let i = 0; i < 26; i++) p.push({ x, y: 4 + i / 25 * 92, s: 0.6, c: 0 });
+      K.raster(-2.8, -2.4, 2.8, 2.4, 4, 3).forEach(([a, b]) => p.push({ x: x + a, y: 50 + b, b, s: 1.15, c: 2, f, v, schuif: true }));
+    }
+    return { p, mv(d, q, t) { if (q.schuif) d.y = 50 + q.b + 36 * Math.sin(q.f + 2.2 * Math.sin(t * q.v * 0.6)); } };
+  });
+
+  /* 3 · de berg af in de mist: elke stap de kant op waar het daalt */
+  scene('leren', (K, r) => {
+    const dal = x => 88 - 74 * Math.pow((x - 60) / 60, 2) * (x < 60 ? 1 : 1.7);
+    const stap = [4]; for (let i = 0; i < 14; i++) { const x = stap[i]; stap.push(x + (60 - x) * 0.27); }
+    const p = [];
+    for (let k = 0; k < 270; k++) { const x = r() * 100, y0 = dal(x), y = y0 + 3.5 + Math.pow(r(), 1.7) * (98 - y0); if (y < 100) p.push({ x, y, s: 0.75 + r() * 0.5, c: 0 }); }
+    K.langs(80, Array.from({ length: 50 }, (_, i) => [i / 49 * 100, dal(i / 49 * 100)])).forEach(([x, y]) => p.push({ x, y, s: 0.8, c: 1 }));
+    p.unshift({ x: 0, y: 0, s: 4.6, c: 2, bal: true });
+    for (let i = 1; i < 10; i++) p.unshift({ x: stap[i], y: dal(stap[i]) - 4.6, s: 1.1, c: 2, spoor: i });
+    return {
+      p, mv(d, q, t) {
+        const T = (t % 11) / 0.75, i = Math.min(13, Math.floor(T));
+        if (q.bal) { d.x = K.mix(stap[i], stap[i + 1], K.zacht((T - i) * 1.6)); d.y = dal(d.x) - 5; d.h = d.x / 4.6; }
+        else if (q.spoor) d.o = T > q.spoor + 0.6 ? 0.75 : 0;
+      }
+    };
+  });
+
+  /* 4 · één neuron: vier signalen, elk met een eigen gewicht */
+  scene('neuron', K => {
+    const G = [[14, 0.9], [38, 0.35], [62, 0.65], [86, 0.15]], p = [];
+    G.forEach(([y, g]) => {
+      K.schijf(9, y, 6, 14).forEach(([x, yy]) => p.push({ x, y: yy, s: 1.15, c: 1 }));
+      for (let i = 0; i < 12 + g * 44; i++) p.push({ u: i / (12 + g * 44), y, s: 0.5 + g * 0.75, g, c: 0, in: true, j: ((i * 7) % 5 - 2) * g });
+    });
+    K.schijf(62, 50, 15, 110).forEach(([x, y]) => p.push({ x, y, s: 1.2, c: 2, kern: Math.hypot(x - 62, y - 50) }));
+    for (let i = 0; i < 26; i++) p.push({ u: i / 26, s: 1.1, c: 2, uit: true });
+    return {
+      p, mv(d, q, t) {
+        if (q.in) { const u = (q.u + t * 0.16) % 1; const [x, y] = K.bocht([15, q.y], [38, q.y], [48, 50 + (q.y - 50) * 0.18], u); d.x = x; d.y = y + q.j; d.o = Math.min(1, u * 8); }
+        else if (q.uit) { const u = (q.u + t * 0.2) % 1; d.x = 78 + u * 22; d.y = 50; d.o = 1 - u * u; }
+        else if (q.kern != null) { const k = 1 + 0.05 * Math.sin(t * 2.4 - q.kern / 5); d.x = 62 + (q.x - 62) * k; d.y = 50 + (q.y - 50) * k; }
+      }
+    };
+  });
+
+  /* 5 en 6 · hetzelfde netwerk: eerst loopt het signaal vooruit, daarna de fout terug */
+  function net(terug) {
+    return (K, r) => {
+      const L = [4, 6, 6, 3].map((n, l) => Array.from({ length: n }, (_, i) => [6 + l * 29.3, 50 + (i - (n - 1) / 2) * (l === 0 ? 20 : l === 3 ? 22 : 16.5)]));
+      const E = []; for (let l = 0; l < 3; l++) L[l].forEach(a => L[l + 1].forEach(b => E.push([a, b, l, r()])));
+      const p = L.flatMap((rij, l) => rij.map(([x, y]) => ({ x, y, s: 4.1, c: terug && l === 3 ? 3 : 1, l, h: r() * 6, w: r() })));
+      while (p.length < 350) { const e = E[p.length % E.length]; p.push({ e, u: r(), s: 0.45 + e[3] * 0.75, c: terug ? 3 : 2, puls: true }); }
+      return {
+        p, mv(d, q, t) {
+          const T = t * 0.42;
+          if (q.puls) {
+            const u = (T + q.u * 0.5 + q.e[2] * (terug ? 0.34 : -0.34) + 9) % 1, v = terug ? 1 - u : u, [a, b] = q.e;
+            d.x = K.mix(a[0], b[0], v); d.y = K.mix(a[1], b[1], v); d.o = Math.min(1, Math.min(u, 1 - u) * 7);
+          } else { const g = Math.max(0, Math.sin((T + q.l * (terug ? 0.34 : -0.34)) * 6.28)); d.s = 3.8 + g * (terug ? q.w * 1.6 : 0.8); d.h = q.h + (terug ? Math.sin(t * 0.9 + q.w * 9) * 0.9 : 0); }
+        },
+        lijn(pen, t, dek) { dek(0.28); E.forEach(([a, b]) => pen.lijn([a, b], 0.28, 0)); dek(1); }
+      };
+    };
+  }
+  scene('netwerk', net(false));
+  scene('backpropagation', net(true));
+
+  /* 7 · de ene lijn snapt het patroon, de andere stampt alle punten */
+  scene('generaliseren', (K, r) => {
+    const goed = x => 52 - 26 * Math.sin(x / 17 + 0.3), pt = Array.from({ length: 13 }, (_, i) => [4 + i * 7.7, goed(4 + i * 7.7) + (r() - 0.5) * 24]);
+    const wild = [];
+    for (let i = 0; i < 12; i++) for (let u = 0; u < 1; u += 0.05) wild.push([K.mix(pt[i][0], pt[i + 1][0], u), K.mix(pt[i][1], pt[i + 1][1], u) + Math.sin(u * Math.PI) * (i % 2 ? 21 : -21)]);
+    wild.push(pt[12]);
+    return {
+      p: pt.map(([x, y]) => ({ x, y, s: 2.5, c: 1 }))
+        .concat(K.langs(215, wild).map(([x, y], i) => ({ x, y, s: 0.65, c: 0, i })))
+        .concat(Array.from({ length: 130 }, (_, i) => ({ x: i / 129 * 100, y: goed(i / 129 * 100), s: 0.95, c: 2 }))),
+      mv(d, q, t) { if (q.i != null) d.y += Math.sin(t * 1.7 + q.i * 0.2) * 0.8; }
+    };
+  });
+
+  /* 8 · woorden die in stukjes breken */
+  scene('tokens', K => {
+    const W = [['on', 'betaal', 'baar'], ['ver', 'zeker', 'ing'], ['fiets', 'en', 'maker'], ['woord', 'en', 'boek'], ['huis', 'baas', 'je']], B = [];
+    W.forEach((w, j) => {
+      const b = w.map(s => s.length * 4.4 + 5), tot = b.reduce((a, c) => a + c, 0); let x = 50 - tot / 2;
+      w.forEach((s, i) => { B.push({ s, x, w: b[i], y: 10 + j * 20, i: i - 1, j }); x += b[i]; });
+    });
+    const uiteen = (b, t) => b.i * (1.4 + 7 * K.zacht((Math.sin(t * 0.8 - b.j * 0.55) + 0.55) * 1.1));
+    const p = B.flatMap(b => K.langs(24, [[b.x + 1, b.y - 6.5], [b.x + b.w - 1, b.y - 6.5], [b.x + b.w - 1, b.y + 6.5], [b.x + 1, b.y + 6.5], [b.x + 1, b.y - 6.5]]).map(([x, y]) => ({ x, y, s: 0.8, c: b.i === 0 ? 2 : b.i < 0 ? 1 : 0, b })));
+    return { p, mv(d, q, t) { d.x += uiteen(q.b, t); }, lijn(pen, t) { B.forEach(b => pen.tekst(b.s, b.x + b.w / 2 + uiteen(b, t), b.y + 0.4, 7)); } };
+  });
+
+  /* 9 · woorden met een plek op de kaart */
+  scene('embeddings', (K, r) => {
+    const G = [[24, 21, ['koning', 'koningin', 'prins']], [77, 27, ['appel', 'peer', 'kers']], [26, 76, ['fiets', 'trein', 'auto']], [76, 79, ['blij', 'vrolijk', 'trots']]], W = [], p = [];
+    G.forEach(([x, y, ws], g) => {
+      ws.forEach((w, i) => { const q = { w, x: x + [-7, 5, -3][i], y: y + (i - 1) * 9.5, f: g + i * 2 }; W.push(q); p.push({ x: q.x, y: q.y, s: 1.9, c: 2, f: q.f, h: r() * 6 }); });
+      for (let i = 0; i < 78; i++) { const a = r() * 6.28, d = (r() + r()) * 13.5; p.push({ x: x + Math.cos(a) * d * 1.15, y: y + Math.sin(a) * d, s: 0.4 + r() * 0.4, c: 0, f: r() * 6 }); }
+    });
+    const zweef = (f, t) => [Math.sin(t * 0.5 + f) * 0.8, Math.cos(t * 0.42 + f) * 0.8];
+    return {
+      p, mv(d, q, t) { const z = zweef(q.f, t); d.x += z[0]; d.y += z[1]; },
+      lijn(pen, t) { W.forEach(w => { const z = zweef(w.f, t); pen.tekst(w.w, w.x + 3.4 + z[0], w.y + 0.3 + z[1], 4.6, { lijn: 'left' }); }); }
+    };
+  });
+
+  /* 10 · de lijst met kansen op het volgende woord */
+  scene('volgend-woord', K => {
+    const W = [['bank', 40], ['mat', 27], ['stoel', 15], ['vensterbank', 9], ['maan', 2]];
+    const p = W.flatMap(([w, k], j) => K.raster(0, -3.6, k * 1.5, 3.6, Math.max(2, Math.round(k * 0.75)), 4).map(([x, y]) => ({ x: 38 + x, y: 34 + j * 15 + y, s: 0.95, c: j ? 0 : 2, j, dx: x })));
+    return {
+      p, mv(d, q, t) { d.x = 38 + q.dx * (1 + 0.05 * Math.sin(t * 1.3 + q.j * 2)); },
+      lijn(pen, t) {
+        pen.tekst('De kat ligt op de', 0, 9, 8, { lijn: 'left' });
+        const na = pen.g.measureText('De kat ligt op de').width + 3;
+        if (t % 1.2 < 0.75) pen.lijn([[na, 5], [na, 13]], 1, 2);
+        W.forEach(([w], j) => pen.tekst(w, 34, 34.4 + j * 15, 5.2, { lijn: 'right', kleur: j ? null : 2 }));
+      }
+    };
+  });
+
+  /* 11 · «hij» kijkt terug: hoe dikker de stroom, hoe meer aandacht */
+  scene('attention', (K, r) => {
+    const W = ['De', 'hond', 'sliep', 'want', 'hij', 'was', 'moe'], y = i => 6 + i * 14.6, A = [[0, 0.1], [1, 1], [2, 0.42], [3, 0.12]], p = [];
+    A.forEach(([i, g]) => { for (let k = 0; k < 14 + g * 150; k++) p.push({ i, u: r(), j: (r() - 0.5) * g * 9, s: 0.5 + g * 0.7, c: g === 1 ? 2 : 0 }); });
+    K.schijf(27, y(4), 2.6, 7).forEach(([x, yy]) => p.push({ x, y: yy, s: 1.1, c: 1, vast: true }));
+    A.forEach(([i, g]) => p.push({ x: 27, y: y(i), s: 1.2 + g * 2.2, c: g === 1 ? 2 : 0, vast: true }));
+    return {
+      p, mv(d, q, t) { if (q.vast) return; const u = (q.u + t * 0.13) % 1, a = y(q.i), b = y(4), [x, yy] = K.bocht([30, a], [30 + (b - a) * 1.55, (a + b) / 2], [30, b], u); d.x = x + q.j; d.y = yy; d.o = Math.min(1, Math.min(u, 1 - u) * 9); },
+      lijn(pen, t, dek) { W.forEach((w, i) => { dek(i > 4 ? 0.45 : 1); pen.tekst(w, 21, y(i) + 0.3, 7, { lijn: 'right', kleur: i === 1 ? 2 : null }); }); dek(1); }
+    };
+  });
+
+  /* 12 · ruis wordt een antwoord */
+  scene('training', (K, r) => {
+    const doel = K.langs(110, [[8, 14], [92, 14], [92, 74], [42, 74], [24, 92], [24, 74], [8, 74], [8, 14]]).map(q => [q, 1]);
+    [[18, 82, 26], [18, 74, 36], [18, 80, 46], [18, 55, 56]].forEach(([a, b, y]) => K.raster(a, y - 1.3, b, y + 1.3, Math.round((b - a) / 2.1), 2).forEach(q => doel.push([q, 2])));
+    return {
+      p: doel.map(([[x, y], c]) => ({ x, y, s: 1.05, c, rx: r() * 100, ry: r() * 100, f: r() * 6 })),
+      mv(d, q, t) {
+        const T = t % 12, k = T < 10.5 ? K.zacht((T * 26 - q.x * 0.75 - q.y * 0.4) / 45) : 1 - K.zacht((T - 10.5) / 1.5);
+        d.x = K.mix(q.rx + Math.sin(t * 2 + q.f) * 3, q.x, k); d.y = K.mix(q.ry + Math.cos(t * 1.7 + q.f) * 3, q.y, k); if (k < 0.6) d.c = 0;
+      }
+    };
+  });
+
+  /* 13 · het venster schuift: wat er boven uitvalt, is het model kwijt */
+  scene('context', (K, r) => {
+    const p = [], R = 14;
+    for (let j = 0; j < R; j++) { const n = 14 + Math.floor(r() * 9), geel = j % 5 === 0; for (let i = 0; i < n; i++) p.push({ x: 22 + i * 2.6, j, s: 1, c: geel ? 2 : 1 }); }
+    return {
+      p, mv(d, q, t) { const y = 100 - ((q.j * 7.6 + t * 4) % (R * 7.6)); d.y = y; if (y < 24) { d.o = K.klem((y + 6) / 30, 0, 1) * 0.55; d.c = 0; } else if (y > 92) d.o = (100 - y) / 8; },
+      lijn(pen) { pen.lijn([[14, 25], [86, 25], [86, 94], [14, 94], [14, 25]], 1.1, null); }
+    };
+  });
+
+  /* 14 · uit een kast vol stukken komen er drie naar voren */
+  scene('rag', K => {
+    const KEUS = [3, 11, 17], p = [];
+    for (let k = 0; k < 24; k++) {
+      const x = 9 + (k % 6) * 16.4, y = 11 + Math.floor(k / 6) * 18, w = KEUS.indexOf(k);
+      K.raster(-4, -5, 4, 5, 3, 5).forEach(([a, b], i) => { if (i !== 14) p.push({ x: x + a, y: y + b, s: 0.95, c: 0, w, a, b }); });
+    }
+    return {
+      p, mv(d, q, t) {
+        if (q.w < 0) return;
+        const k = K.zacht(((t % 9) - 1.2 - q.w * 0.5) / 1) * (1 - K.zacht(((t % 9) - 7.8) / 1));
+        d.c = (t % 9) > 0.6 ? 2 : 0; d.x = K.mix(q.x, 26 + q.w * 24 + q.a * 1.35, k); d.y = K.mix(q.y, 90 + q.b * 1.25, k); d.s = 0.95 + 0.35 * k;
+      }
+    };
+  });
+
+  /* 15 · de lus: denken, doen, kijken */
+  scene('agents', (K, r) => {
+    const S = ['denken', 'doen', 'kijken'].map((w, i) => { const a = -1.5708 + i * TAU / 3; return { w, a, x: 50 + 35 * Math.cos(a), y: 54 + 35 * Math.sin(a) }; });
+    const p = S.flatMap((s, i) => K.schijf(s.x, s.y, 14, 84).map(([x, y]) => ({ x, y, s: 1.05, c: 0, i, d: Math.hypot(x - s.x, y - s.y) })));
+    for (let i = 0; i < 100; i++) p.push({ u: r(), j: (r() - 0.5) * 3.4, s: 0.5 + r() * 0.5, c: 1, baan: true });
+    p.push({ kop: true, s: 3.2, c: 2 });
+    return {
+      p, mv(d, q, t) {
+        const kop = t * 0.17 % 1;
+        if (q.baan || q.kop) { const a = -1.5708 + TAU * (q.kop ? kop : (q.u + t * 0.045) % 1), R = 35 + (q.j || 0); d.x = 50 + R * Math.cos(a); d.y = 54 + R * Math.sin(a); if (S.some(s => Math.hypot(d.x - s.x, d.y - s.y) < 14.5)) d.o = 0; return; }
+        let v = Math.abs(kop - q.i / 3); v = Math.min(v, 1 - v); const aan = K.zacht(1 - (v - 0.05) / 0.07);
+        if (aan > 0.5) d.c = 2; const k = 1 + aan * 0.1, s = S[q.i]; d.x = s.x + (q.x - s.x) * k; d.y = s.y + (q.y - s.y) * k; if (Math.abs(q.y - s.y) < 4.2) d.o = 0;
+      },
+      lijn(pen) { S.forEach(s => pen.tekst(s.w, s.x, s.y + 0.3, 5.4)); }
+    };
+  });
+
+  /* 16 · alle vijftien ideeën op één route */
+  scene('overzicht', (K, r) => {
+    const pad = u => [50 + 40 * Math.sin(u * 9.2 + 0.4) * (0.75 + 0.25 * u), 96 - u * 92];
+    const p = Array.from({ length: 15 }, (_, i) => { const [x, y] = pad(i / 14); return { x, y, s: 3.4, c: 1, i, h: i }; });
+    for (let i = 0; i < 300; i++) p.push({ u: i / 300, j: (r() - 0.5) * 2, s: 0.7, c: 0 });
+    return { p, mv(d, q, t) { const T = t * 0.09 % 1.15; if (q.i != null) { if (q.i / 14 <= T) { d.c = 2; d.s = 3.4 + 1.6 * Math.exp(-(T - q.i / 14) * 22); } } else { const [x, y] = pad(q.u); d.x = x + q.j; d.y = y; if (q.u <= T) d.c = 2; } } };
+  });
+})();

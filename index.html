@@ -54,18 +54,45 @@
 <!-- ======================= START ======================= -->
 <noscript><p class="melding fout" style="margin:16px">Deze site heeft JavaScript nodig voor de hoofdstukken, de labs en de toetsen. Zet JavaScript aan om verder te lezen.</p></noscript>
 <section class="view" data-view="start">
-  <div class="hero">
-    <div class="hero-tekst">
+  <div class="reis">
+    <div class="reis-beeld" data-toneel="knoppen"><div class="toneel-vak" aria-hidden="true"></div></div>
+    <div class="reis-stappen">
+      <div class="reis-stap hero" data-scene="knoppen"><div class="reis-tekst">
       <p class="kicker">16 hoofdstukken · geen voorkennis nodig</p>
       <h1>AI is een machine met <em>knoppen</em> die zichzelf afstelt.</h1>
       <p class="lede">Dat ene idee bouw je hier stap voor stap op. Van één knop en één lijn tot de miljarden knoppen in ChatGPT en Claude, en wat RAG en agents daarbovenop doen.</p>
-      <div class="row"><a class="btn primair" href="#regels-of-leren" id="start-knop">Begin bij hoofdstuk 1</a></div>
-    </div>
-    <div class="hero-viz">
-      <div id="hero-viz"></div>
-      <p>Hier leert een model. Elke stip is een huis: oppervlakte tegen prijs. De lijn zoekt zelf de stand waarbij de rode missers het kleinst zijn. Hoe dat werkt, lees je in hoofdstuk 2 en 3.</p>
+      <div class="row"><a class="btn primair" href="#regels-of-leren" id="start-knop">Begin bij hoofdstuk 1</a><button class="btn" type="button" id="naar-leerpad">Bekijk het leerpad</button></div>
+      </div></div>
+      <section class="reis-stap" data-scene="lijn"><div class="reis-tekst">
+        <h2>Eén knop, één lijn</h2>
+        <p>Elke stip is een huis: hoe groot het is en wat het kost. Draai aan de knop en de lijn kantelt. Het model zoekt de stand waarbij hij er het minst naast zit.</p>
+        <a href="#model">Hoofdstuk 2: een model met knoppen</a>
+      </div></section>
+      <section class="reis-stap" data-scene="netwerk"><div class="reis-tekst">
+        <h2>Zet genoeg knoppen in lagen</h2>
+        <p>Eén lijn herkent geen kat. Een netwerk van neuronen wel: elke laag bouwt voort op wat de vorige vond.</p>
+        <a href="#netwerk">Hoofdstuk 5: van neuron naar netwerk</a>
+      </div></section>
+      <section class="reis-stap" data-scene="embeddings"><div class="reis-tekst">
+        <h2>Geef elk woord een plek</h2>
+        <p>Een computer rekent met getallen, niet met taal. Daarom krijgt elk woord een plek op een kaart. Woorden die op elkaar lijken, komen bij elkaar te liggen.</p>
+        <a href="#embeddings">Hoofdstuk 9: betekenis als plek op een kaart</a>
+      </div></section>
+      <section class="reis-stap" data-scene="volgend-woord"><div class="reis-tekst">
+        <h2>Voorspel het volgende woord</h2>
+        <p>Zo schrijven ChatGPT en Claude: een lijst met kansen, één stukje tekst kiezen, en dan opnieuw.</p>
+        <a href="#volgend-woord">Hoofdstuk 10: het volgende woord voorspellen</a>
+      </div></section>
+      <section class="reis-stap" data-scene="agents"><div class="reis-tekst">
+        <h2>Laat het iets doen</h2>
+        <p>Geef het model gereedschap en een lus van denken, doen en kijken. Dan geeft het niet alleen antwoord, maar voert het ook een taak uit.</p>
+        <a href="#agents">Hoofdstuk 15: tools en agents</a>
+      </div></section>
     </div>
   </div>
+
+  <h2 id="leerpad-kop" tabindex="-1">Het leerpad</h2>
+  <div class="route" id="route"></div>
 
   <h2>Zo is elk hoofdstuk opgebouwd</h2>
   <ol class="recept">
@@ -80,9 +107,6 @@
   <p>Vaktermen die al eerder voorkwamen of later uitgelegd worden, zijn <span class="term-voorbeeld">gestippeld onderstreept</span>. Klik erop voor een korte uitleg en een link naar het hoofdstuk waar ze thuishoren.</p>
   <p>Elk hoofdstuk heeft ook een kaartje <b>Wist je dat?</b> met een verrassend feitje. Dat is voor de lol: het komt niet terug in de toets.</p>
   <p>In de hoofdstukken 7 tot en met 15 staat ook een vraag die je aan een echte chatbot kunt stellen. Zo zie je het principe terug in een model dat je zelf gebruikt.</p>
-
-  <h2>Het leerpad</h2>
-  <div class="route" id="route"></div>
 </section>
 
 <!-- ======================= 1 ======================= -->
@@ -4146,6 +4170,8 @@
 </div>
 <script src="quiz.js"></script>
 <script src="core.js"></script>
+<script src="toneel.js"></script>
+<script src="scenes.js"></script>
 <script src="viz-fundament.js"></script>
 <script src="viz-taal.js"></script>
 <script src="viz-bouwen.js"></script>

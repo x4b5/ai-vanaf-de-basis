@@ -35,6 +35,15 @@ De voortgang van de toetsen wordt alleen in de browser zelf bewaard.
 Op de gepubliceerde site kun je de leersite op je telefoon of computer installeren als app. Na één bezoek werkt hij ook
 zonder internet (alleen de lettertypes kunnen dan terugvallen op een standaardletter als ze nog niet bewaard waren).
 
+## Het beeld
+
+Door de hele site reist één groep van 360 knoppen mee. Op de startpagina vertellen ze al scrollend het verhaal in zes stappen.
+Elk hoofdstuk opent met een eigen scène, en aan het eind staat de scène van het volgende hoofdstuk al klaar.
+Met de pauzeknop zet je de beweging stil. Wie op het apparaat minder beweging heeft ingesteld, krijgt stilstaande beelden.
+Elk lab kan op het hele scherm, met de opdracht ernaast. Het leerpad kun je op een breed scherm verbergen.
+
+Een scène aanpassen of toevoegen doe je in `scenes.js`: geef de deeltjes een plek in een vlak van 100 bij 100.
+
 ## Lokaal bekijken
 
 Het is een statische site zonder bouwstap. Open `index.html` in een browser, of start een lokale server:
@@ -55,6 +64,8 @@ GitHub de bestanden ongewijzigd serveert.
 | `index.html` | Alle teksten van de zestien hoofdstukken |
 | `style.css` | Vormgeving, licht en donker thema, telefoon en print |
 | `core.js` | Navigatie, voortgang, toetsen en de uitleg bij vaktermen |
+| `toneel.js` | Het bewegende beeld: één groep deeltjes die zich per hoofdstuk verbouwt, en het scrollverhaal op de startpagina |
+| `scenes.js` | De scènes zelf, één per hoofdstuk |
 | `quiz.js` | De toetsvragen |
 | `viz-fundament.js` | Labs van deel 1 |
 | `viz-taal.js` | Labs van deel 2 |
