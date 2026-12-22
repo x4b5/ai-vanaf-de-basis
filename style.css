@@ -856,6 +856,35 @@ main { overflow-x: clip; --boven: 44px; }
 :root { --feest: #ffd84a; --schuif: var(--d2); }
 .feest-doek { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 70; pointer-events: none; }
 
+/* de meesterproef in het slothoofdstuk */
+.mp { display: flex; flex-direction: column; gap: 16px; }
+.mp > * { margin: 0; }
+.mp h3 { font-size: 1.25rem; margin-top: 12px; }
+.mp-vraag { font-size: 1.25rem; font-weight: 600; line-height: 1.35; }
+.mp-vraag:focus { outline: none; }
+.mp-keuzes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.mp-keuzes .keus-knop { font-weight: 500; }
+.mp-keuzes .keus-knop:disabled { opacity: .5; cursor: default; }
+.mp-rijen { display: flex; flex-direction: column; gap: 20px; }
+.mp-rij { display: flex; flex-direction: column; gap: 6px; }
+.mp-rij > p { margin: 0; font-size: 0.9375rem; color: var(--muted); }
+.mp .seg { display: flex; align-self: stretch; }
+.mp .seg button { flex: 1 1 0; min-width: 88px; min-height: 44px; }
+.mp .seg small { display: block; font-size: 0.8125rem; font-weight: 400; }
+.mp-munt { fill: var(--b); cursor: pointer; }
+.mp-munt.jij { fill: var(--ink); stroke: var(--surface); stroke-width: 1.5; }
+.mp-knop { cursor: pointer; } .mp-knop line { stroke: var(--surface); stroke-width: 2; stroke-linecap: round; }
+.mp-knop.z0 circle { fill: var(--muted); } .mp-knop.z1 circle { fill: var(--accent); } .mp-knop.z2 circle { fill: var(--loss); }
+.mp-knop.jij circle { stroke: var(--ink); stroke-width: 2.5; }
+.mp-zinnen { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.mp-zinnen li { margin: 0; padding: 8px 12px; background: var(--paper); border-radius: 6px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; }
+.mp-zinnen small { font-size: 0.8125rem; font-weight: 600; color: var(--muted); }
+.mp-z1 small { color: var(--accent); } .mp-z2 small { color: var(--loss); }
+.mp-doel, .mp-antwoord { padding: 12px 16px; border-radius: 6px; background: var(--note); }
+.mp-doel.af { background: var(--good-soft); }
+.mp-antwoord p { margin: 4px 0 0; font-size: 1.125rem; }
+@media (max-width: 640px) { .mp-keuzes { grid-template-columns: minmax(0, 1fr); } .mp .seg button { padding: 8px 6px; min-width: 80px; } }
+
 /* het scrollverhaal: het beeld blijft staan, de tekst schuift erlangs */
 .reis-beeld { position: sticky; top: 0; height: 100vh; height: 100svh; }
 .reis-beeld > .toneel-vak { position: absolute; left: 50%; right: 48px; top: 48px; bottom: 48px; }
