@@ -1,17 +1,26 @@
 /* De scènes van AI vanaf de basis. Elk deeltje is een knop met een streepje dat zijn stand aangeeft.
-   Kleurnummers: 0 rust, 1 wit, 2 geel (waar het om gaat), 3 koraal (fout). Tekenvlak: 100 bij 100. */
+   Nummers: 0 rust, 1 inkt, 2 accent (waar het om gaat), 3 kruisje (fout). Tekenvlak: 100 bij 100. */
 (function () {
   'use strict';
   const { scene } = window.TONEEL, TAU = Math.PI * 2;
 
   /* zo ziet één deeltje eruit, en zo reageert het op de muis: de knoppen draaien naar je toe */
   window.DEELTJE = {
-    teken(g, d, kleur, grond) {
-      g.fillStyle = kleur; g.beginPath(); g.arc(d.x, d.y, d.s, 0, TAU); g.fill();
-      if (d.s < 5) return;
-      g.strokeStyle = grond; g.lineWidth = Math.max(1.4, d.s * 0.26); g.lineCap = 'round';
+    // rust: een open rondje · 1: een zwarte stip · 2: accent, waar het om gaat · 3: een kruisje, fout
+    teken(g, d, kleur, grond, inkt) {
       const c = Math.cos(d.h), s = Math.sin(d.h);
-      g.beginPath(); g.moveTo(d.x + c * d.s * 0.2, d.y + s * d.s * 0.2); g.lineTo(d.x + c * d.s * 0.68, d.y + s * d.s * 0.68); g.stroke();
+      if (d.c === 3) {
+        const k = Math.max(d.s, 1.6); g.strokeStyle = kleur; g.lineWidth = Math.max(1, k * 0.4); g.lineCap = 'round';
+        g.beginPath(); g.moveTo(d.x - k, d.y - k); g.lineTo(d.x + k, d.y + k); g.moveTo(d.x + k, d.y - k); g.lineTo(d.x - k, d.y + k); g.stroke(); return;
+      }
+      g.beginPath(); g.arc(d.x, d.y, d.s, 0, TAU);
+      const open = !d.c && d.s >= 3;
+      g.fillStyle = open ? grond : kleur; g.fill();
+      if (d.s < 5 && !open) return;
+      if (d.s >= 4) { g.strokeStyle = inkt; g.lineWidth = Math.min(1.4, d.s * 0.2); g.stroke(); } else { g.strokeStyle = kleur; g.lineWidth = 1.1; g.stroke(); }
+      if (d.s < 5) return;
+      g.strokeStyle = open ? inkt : grond; g.lineWidth = Math.max(1.4, d.s * 0.22); g.lineCap = 'round';
+      g.beginPath(); g.moveTo(d.x + c * d.s * 0.2, d.y + s * d.s * 0.2); g.lineTo(d.x + c * d.s * 0.72, d.y + s * d.s * 0.72); g.stroke();
     },
     muis(d, m, u) {
       const dx = m.x - d.x, dy = m.y - d.y, a = Math.hypot(dx, dy), R = 30 * u;

@@ -651,8 +651,8 @@
       if (!H && !zichtbaar) { u.textContent = 'De streep van het ene neuron ligt nu buiten het vierkant, dus het neuron zegt overal hetzelfde.' + (n && soort !== 'groepen' ? ' Een rechte streep die deze punten scheidt bestaat niet; daarom komt de training niet verder.' : ''); return; }
       if (H && net.lin) { u.textContent = 'Zonder activatiefunctie is elk verborgen neuron gewoon een gewogen som. Sommen van sommen blijven een som, dus alle strepen tellen samen op tot één rechte grens' + (zichtbaar ? ': de zwarte gestreepte lijn.' : '. Die ligt nu zelfs buiten het vierkant, dus het netwerk zegt overal hetzelfde.') + ' Hoeveel neuronen je ook neemt: dit netwerk kan niet meer dan één neuron.'; return; }
       u.textContent = H
-        ? 'Elke gestreepte lijn is de grens van één verborgen neuron, genummerd zoals in het schema. Aan de ene kant van zijn streep is het neuron actief, aan de andere kant niet. De uitvoer weegt die ' + H + ' ja/nee-signalen tegen elkaar af. Blauwe strepen duwen richting blauw, oranje richting oranje; dikker betekent zwaarder.'
-        : 'De gestreepte lijn is de grens van het ene neuron: aan de ene kant zegt het blauw, aan de andere oranje. Meer dan één rechte streep heeft dit model niet.';
+        ? 'Elke gestreepte lijn is de grens van één verborgen neuron, genummerd zoals in het schema. Aan de ene kant van zijn streep is het neuron actief, aan de andere kant niet. De uitvoer weegt die ' + H + ' ja/nee-signalen tegen elkaar af. Blauwe strepen duwen richting de rondjes, strepen zonder kleur richting de vierkantjes; dikker betekent zwaarder.'
+        : 'De gestreepte lijn is de grens van het ene neuron: aan de ene kant zegt het rondje, aan de andere vierkantje. Meer dan één rechte streep heeft dit model niet.';
     }
     function stop() { if (raf) { cancelAnimationFrame(raf); raf = null; } run.textContent = n ? 'Train verder' : 'Start training'; }
     function reset(nieuw) {
@@ -720,7 +720,7 @@
       'Het netwerk begint met willekeurige gewichten. We stoppen er één voorbeeld in: invoer 1 en 0,5. Het gewenste antwoord is 1.',
       'Vooruit: elk neuron weegt zijn invoeren, telt op en geeft een waarde door. De waarden stromen van links naar rechts tot er een uitvoer is.',
       'Fout meten: de uitvoer wordt vergeleken met het gewenste antwoord. Het verschil is de fout die verdeeld moet worden.',
-      'Terug: de fout reist van rechts naar links. Elke verbinding krijgt schuld naar rato van haar bijdrage. Dikke rode lijnen dragen de meeste schuld. De twee verbindingen naar de uitvoer krijgen het meest; die werken er rechtstreeks op.',
+      'Terug: de fout reist van rechts naar links. Elke verbinding krijgt schuld naar rato van haar bijdrage. Dikke lijnen dragen de meeste schuld. De twee verbindingen naar de uitvoer krijgen het meest; die werken er rechtstreeks op.',
       'Bijstellen: elk gewicht schuift een stukje in de richting die de fout verkleint. Gewichten met veel schuld veranderen het meest. De waarden in de bolletjes zijn opnieuw uitgerekend: de uitvoer is al iets naar 1 opgeschoven.'
     ];
     const KNOP = ['Stap 1: vooruit rekenen', 'Stap 2: fout meten', 'Stap 3: schuld terugsturen', 'Stap 4: gewichten bijstellen', 'Volgende ronde: weer vooruit'];

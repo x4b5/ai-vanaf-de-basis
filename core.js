@@ -15,7 +15,7 @@
 
   /* Letters in een tekening krimpen mee als de tekening smaller wordt getoond dan hij getekend is.
      --min-letter is de lettergrootte die op het scherm precies MIN_LETTER punten toont; de stijl gebruikt hem als ondergrens. */
-  const MIN_LETTER = 11, MAX_KRIMP = 1.5;
+  const MIN_LETTER = 13, MAX_KRIMP = 1.5;
   function zetMinLetter(s) {
     const vb = s.viewBox && s.viewBox.baseVal, breed = s.getBoundingClientRect().width;
     if (!vb || !vb.width || !breed) return; // verborgen: de wachter meldt zich weer zodra de tekening zichtbaar wordt
@@ -551,7 +551,7 @@
           else state.zwak[k] = Math.min(3, (state.zwak[k] || 0) + 1);
           save(); toonZwak();
           if (j === q.c) { goed++; fb.className = 'q-fb goed'; fb.textContent = q.why; }
-          else { b.classList.add('fout'); fouten.push(c); fb.className = 'q-fb fout'; fb.textContent = 'Niet goed; het juiste antwoord is groen. ' + q.why.replace(/^(Ja|Precies|Klopt|Juist|Goed|Inderdaad|Exact|Correct|Mooi|Zeker)[.!,:]?\s+/, ''); }
+          else { b.classList.add('fout'); fouten.push(c); fb.className = 'q-fb fout'; fb.textContent = 'Niet goed; het juiste antwoord heeft een dikke rand. ' + q.why.replace(/^(Ja|Precies|Klopt|Juist|Goed|Inderdaad|Exact|Correct|Mooi|Zeker)[.!,:]?\s+/, ''); }
           verder.hidden = false; verder.focus();
         });
         opts.appendChild(b); return b;

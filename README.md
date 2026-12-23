@@ -37,6 +37,16 @@ zonder internet (alleen de lettertypes kunnen dan terugvallen op een standaardle
 
 ## Het beeld
 
+De site heeft de stijl van een oude encyclopedie: warm papier, inkt en één accentkleur (blauw). Verschil tussen soorten zit
+in arcering, streepjes of vorm, nooit in een tweede kleur. De basis komt uit de map `stijl/` van
+[vanaf-de-basis](https://github.com/x4b5/vanaf-de-basis): `plaat.css` en `plaat.js` zijn daar letterlijk uit overgenomen.
+Wijzig ze daar en kopieer ze opnieuw; aanpassingen voor alleen deze site horen in `style.css`.
+
+Vijftien hoofdstukken hebben een opengewerkte plaat met genummerde onderdelen (`platen.js`). Klik op een cijfer voor de uitleg,
+of laat je overhoren. Bij zes platen draai je ook aan een knop en verandert de tekening mee.
+Staat er tekst op een vlak in een schema, geef dat vlak dan de klasse `metwoord` en de tekst `opvlak`: op arcering leest tekst als doorgestreept.
+
+
 Door de hele site reist één groep van 360 knoppen mee. Op de startpagina vertellen ze al scrollend het verhaal in zes stappen.
 Elk hoofdstuk opent met een eigen scène, en aan het eind staat de scène van het volgende hoofdstuk al klaar.
 Onder elke scène zit één schuif waarmee je het idee zelf bedient, met een opdracht erbij (`proef` in `scenes.js`). Rond je een hoofdstuk af, dan licht het op in de route van het slothoofdstuk.
@@ -63,7 +73,9 @@ GitHub de bestanden ongewijzigd serveert.
 | Bestand | Inhoud |
 |---|---|
 | `index.html` | Alle teksten van de zestien hoofdstukken |
-| `style.css` | Vormgeving, licht en donker thema, telefoon en print |
+| `plaat.css`, `plaat.js` | De gedeelde stijl en tekenhulpjes, een kopie uit vanaf-de-basis |
+| `platen.js` | De vijftien opengewerkte platen |
+| `style.css` | Vormgeving van deze site, licht en donker thema, telefoon en print |
 | `core.js` | Navigatie, voortgang, toetsen en de uitleg bij vaktermen |
 | `toneel.js` | Het bewegende beeld: één groep deeltjes die zich per hoofdstuk verbouwt, en het scrollverhaal op de startpagina |
 | `scenes.js` | De scènes zelf, één per hoofdstuk |
