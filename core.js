@@ -551,7 +551,7 @@
           else state.zwak[k] = Math.min(3, (state.zwak[k] || 0) + 1);
           save(); toonZwak();
           if (j === q.c) { goed++; fb.className = 'q-fb goed'; fb.textContent = q.why; }
-          else { b.classList.add('fout'); fouten.push(c); fb.className = 'q-fb fout'; fb.textContent = 'Niet goed; het juiste antwoord heeft een dikke rand. ' + q.why.replace(/^(Ja|Precies|Klopt|Juist|Goed|Inderdaad|Exact|Correct|Mooi|Zeker)[.!,:]?\s+/, ''); }
+          else { b.classList.add('fout'); fouten.push(c); fb.className = 'q-fb fout'; fb.textContent = 'Niet goed; het juiste antwoord is groen. ' + q.why.replace(/^(Ja|Precies|Klopt|Juist|Goed|Inderdaad|Exact|Correct|Mooi|Zeker)[.!,:]?\s+/, ''); }
           verder.hidden = false; verder.focus();
         });
         opts.appendChild(b); return b;

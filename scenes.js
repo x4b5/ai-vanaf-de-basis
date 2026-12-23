@@ -1,12 +1,11 @@
 /* De scènes van AI vanaf de basis. Elk deeltje is een knop met een streepje dat zijn stand aangeeft.
-   Nummers: 0 rust, 1 inkt, 2 accent (waar het om gaat), 3 kruisje (fout). Tekenvlak: 100 bij 100. */
+   Nummers: 0 wit, rust · 1 kobalt · 2 roze, waar het om gaat · 3 een rood kruisje, fout. Tekenvlak: 100 bij 100. */
 (function () {
   'use strict';
   const { scene } = window.TONEEL, TAU = Math.PI * 2;
 
   /* zo ziet één deeltje eruit, en zo reageert het op de muis: de knoppen draaien naar je toe */
   window.DEELTJE = {
-    // rust: een open rondje · 1: een zwarte stip · 2: accent, waar het om gaat · 3: een kruisje, fout
     teken(g, d, kleur, grond, inkt) {
       const c = Math.cos(d.h), s = Math.sin(d.h);
       if (d.c === 3) {
@@ -15,11 +14,11 @@
       }
       g.beginPath(); g.arc(d.x, d.y, d.s, 0, TAU);
       const open = !d.c && d.s >= 3;
-      g.fillStyle = open ? grond : kleur; g.fill();
+      g.fillStyle = open ? '#fff' : kleur; g.fill();
       if (d.s < 5 && !open) return;
       if (d.s >= 4) { g.strokeStyle = inkt; g.lineWidth = Math.min(1.4, d.s * 0.2); g.stroke(); } else { g.strokeStyle = kleur; g.lineWidth = 1.1; g.stroke(); }
       if (d.s < 5) return;
-      g.strokeStyle = open ? inkt : grond; g.lineWidth = Math.max(1.4, d.s * 0.22); g.lineCap = 'round';
+      g.strokeStyle = open ? inkt : '#fff'; g.lineWidth = Math.max(1.4, d.s * 0.22); g.lineCap = 'round';
       g.beginPath(); g.moveTo(d.x + c * d.s * 0.2, d.y + s * d.s * 0.2); g.lineTo(d.x + c * d.s * 0.72, d.y + s * d.s * 0.72); g.stroke();
     },
     muis(d, m, u) {

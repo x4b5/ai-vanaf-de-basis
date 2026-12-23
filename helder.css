@@ -1,0 +1,55 @@
+/* De heldere stijl: licht, veel kleur, en elk thema een eigen gezicht. Laad dit na plaat.css; die regelt alleen nog de bladspiegel.
+   Hieronder staan de palet- en letterkeuze per thema en wat overal hetzelfde werkt: labels, cijferlijst en foto's.
+   Hoe je dit gebruikt staat in README.md. Verander je hier iets, verhoog dan ?v= op elke pagina die dit laadt.
+   --kleur: de grote kleur van het thema   --ti: de donkere inkt, voor tekst en tekeninglijnen
+   --fel: wat gekozen is                   --al: links en knoppen, leesbaar op wit */
+:root { --kleur: #dfe5ea; --ti: #14181f; --fel: #ffd23f; --al: #2c4a63; }
+[data-onderwerp=ai] { --kleur: #c3cdff; --ti: #14133d; --fel: #ffd84a; --al: #1d2bd8; --titel: "Spectral", Georgia, serif; }
+[data-onderwerp=economie] { --kleur: #7ccaf2; --ti: #10223a; --fel: #ffb938; --al: #0a5a94; --titel: "Outfit", "Segoe UI", sans-serif; }
+[data-onderwerp=energie], [data-onderwerp=saldering] { --kleur: #ffcb45; --ti: #1d2a1f; --fel: #ff9a5c; --al: #1f6b40; --titel: "Bricolage Grotesque", "Segoe UI", sans-serif; }
+[data-onderwerp=thuisbatterij] { --kleur: #a5ebe1; --ti: #0b3b43; --fel: #ffce2e; --al: #0b7566; --titel: "Red Hat Display", "Segoe UI", sans-serif; }
+[data-onderwerp=mcp] { --kleur: #62d9a7; --ti: #04261a; --fel: #ffd84a; --al: #00704a; --titel: "Schibsted Grotesk", "Segoe UI", sans-serif; }
+[data-onderwerp=kortste-dag] { --kleur: #a4b8ff; --ti: #1a1d52; --fel: #ffb066; --al: #3a43b8; --titel: "Familjen Grotesk", "Segoe UI", sans-serif; }
+[data-onderwerp=ontwikkelingen] { --kleur: #ff9b80; --ti: #3a160b; --fel: #ffe27a; --al: #b03315; --titel: "Gabarito", "Segoe UI", sans-serif; }
+[data-onderwerp=ai-toepassen] { --kleur: #ccb3ff; --ti: #28164a; --fel: #ffd34d; --al: #6a35c9; --titel: "Funnel Display", "Segoe UI", sans-serif; }
+[data-onderwerp=computerscience] { --kleur: #fba6c9; --ti: #3a0a21; --fel: #8df0cf; --al: #b01f62; --titel: "Handjet", "Segoe UI", sans-serif; }
+[data-onderwerp=git] { --kleur: #c5e85f; --ti: #2b3010; --fel: #ffd23f; --al: #3f7208; --titel: "Lexend", "Segoe UI", sans-serif; }
+[data-onderwerp=digitale-veiligheid] { --kleur: #6ad5e1; --ti: #062f38; --fel: #ffc23d; --al: #0b6573; --titel: "Zilla Slab", Rockwell, serif; }
+
+/* alles hieronder volgt vanzelf uit die vier kleuren */
+:root, :root [data-onderwerp], :root[data-theme=light] {
+  --tekst: "Inter", "Segoe UI", system-ui, sans-serif;
+  --papier: #ffffff; --papier-diep: color-mix(in srgb, var(--kleur) 28%, #ffffff); --band: var(--kleur); --blad: #ffffff;
+  --inkt: var(--ti); --zacht: color-mix(in srgb, var(--ti) 76%, #ffffff); --lijn: color-mix(in srgb, var(--ti) 20%, #ffffff); --op-accent: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]), :root:not([data-theme=light]) [data-onderwerp] {
+    --papier: color-mix(in srgb, var(--ti) 40%, #0b0b0d); --papier-diep: color-mix(in srgb, var(--ti) 72%, #14141a); --band: color-mix(in srgb, var(--kleur) 18%, var(--ti)); --blad: color-mix(in srgb, var(--kleur) 24%, #ffffff);
+    --inkt: color-mix(in srgb, var(--kleur) 14%, #ffffff); --zacht: color-mix(in srgb, var(--kleur) 25%, #b9bcc0); --lijn: color-mix(in srgb, var(--kleur) 22%, var(--ti)); --ad: var(--kleur); --op-accent: var(--ti);
+  }
+}
+:root[data-theme=dark], :root[data-theme=dark] [data-onderwerp] {
+  --papier: color-mix(in srgb, var(--ti) 40%, #0b0b0d); --papier-diep: color-mix(in srgb, var(--ti) 72%, #14141a); --band: color-mix(in srgb, var(--kleur) 18%, var(--ti)); --blad: color-mix(in srgb, var(--kleur) 24%, #ffffff);
+  --inkt: color-mix(in srgb, var(--kleur) 14%, #ffffff); --zacht: color-mix(in srgb, var(--kleur) 25%, #b9bcc0); --lijn: color-mix(in srgb, var(--kleur) 22%, var(--ti)); --ad: var(--kleur); --op-accent: var(--ti);
+}
+
+body { font-size: 1.0625rem; line-height: 1.6; }
+h1, h2, h3 { letter-spacing: -.02em; }
+h1 { font-size: clamp(2.2rem, 5.4vw, 4.25rem); line-height: 1.05; } h2 { font-size: clamp(1.6rem, 2.6vw, 2.125rem); }
+.lede { font-size: 1.1875rem; } .bij, figcaption, footer { font-size: .9375rem; }
+button { font-size: 1rem; font-weight: 600; }
+.kop { --zacht: var(--inkt); background: var(--band); padding-bottom: 32px; }
+.foto img { filter: none; }
+
+/* tekeningen liggen altijd op een licht vlak, ook op een donker scherm; tekst erin is dus altijd donker */
+.plaat { border: 0; outline: 0; margin: 0; } .plaat figcaption { padding: 8px 0 0; border: 0; }
+.plaat svg text { fill: var(--ti); }
+
+/* labels in de tekening, gemaakt met Helder.bordje */
+.bordje { cursor: pointer; } .bordje text { fill: var(--ti); font-family: var(--tekst); }
+.bordje .strook { fill: #fff; } .bordje .waarde { font-weight: 600; font-variant-numeric: tabular-nums; }
+.bordje .knop { fill: var(--ti); } svg .bordje .nr { fill: #fff; font-weight: 600; }
+.bordje.aan .knop { fill: var(--fel); stroke: var(--ti); stroke-width: 2; } svg .bordje.aan .nr { fill: var(--ti); }
+.bordje .lijntje { stroke: var(--ti); stroke-width: 2; stroke-linecap: round; } .bordje .stip { fill: var(--ti); }
+.cijferlijst b { border: 0; background: var(--inkt); color: var(--papier); font-family: var(--tekst); font-size: 1rem; }
+.cijferlijst [aria-pressed=true] { text-decoration-color: var(--inkt); } .cijferlijst [aria-pressed=true] b { background: var(--fel); color: var(--ti); }
