@@ -23,7 +23,7 @@ window.QUIZ = {
       why: 'Klopt. De loss meet hoe ver het model ernaast zit, dus lager is beter.' },
     { q: 'Een model heeft helling 2.500 en startpunt 50.000. Wat voorspelt het voor een huis van 100 m²?',
       a: ['€ 250.000: alleen de helling maal 100 m².', '€ 5.250.000: helling plus startpunt, maal 100.', '€ 300.000: 2.500 maal 100, plus 50.000.'], c: 2,
-      why: 'Ja. Eerst helling maal oppervlakte (250.000), dan het startpunt erbij. Zo kwam ook het diagram bovenaan dit hoofdstuk op € 300.000.' },
+      why: 'Ja. Eerst helling maal oppervlakte (250.000), dan het startpunt erbij. Zo kwam ook het diagram in hoofdstuk 2 op € 300.000.' },
     { q: 'Voor welk probleem is een model de oplossing?',
       a: ['Je wilt de prijs opzoeken van een huis dat al op je lijst staat.', 'Je wilt een lange lijst verkochte huizen netjes sorteren op prijs.', 'Je wilt iets voorspellen voor een huis dat niet op je lijst staat.'], c: 2,
       why: 'Precies. Opzoeken werkt alleen voor wat je al kent. Een model legt het verband vast, zodat je ook voor nieuwe gevallen kunt voorspellen.' }
@@ -178,7 +178,7 @@ window.QUIZ = {
       why: 'Ja. Het is dezelfde manier van leren, maar op andere voorbeelden en veel korter.' },
     { q: 'Je corrigeert een chatbot in een gesprek. Wat gebeurt er met de gewichten van het model?',
       a: ['Die worden direct bijgewerkt, zodat het model de fout niet nog eens maakt.', 'Niets; tijdens gebruik liggen de gewichten vast.', 'Die worden gewist en opnieuw getraind, nu met jouw correctie erbij.'], c: 1,
-      why: 'Klopt. Je correctie staat alleen in de tekst van dit gesprek. Hoe dat werkt, lees je in het volgende hoofdstuk.' },
+      why: 'Klopt. Je correctie staat alleen in de tekst van dit gesprek. Hoe dat werkt, lees je in hoofdstuk 13.' },
     { q: 'Beoordelaars kiezen bij RLHF vaak het langere antwoord, ook als het niets toevoegt. Wat leert het model daarvan?',
       a: ['Niets; het model begrijpt zelf wel dat een lang antwoord niet beter hoeft te zijn.', 'Dat lange antwoorden beter zijn: het leert wat beloond wordt, niet wat goed is.', 'Dat het korter moet schrijven, omdat het doorheeft dat de beoordelaars zich vergissen.'], c: 1,
       why: 'Juist. Het beloningsmodel neemt de smaak van de beoordelaars over, inclusief hun blinde vlekken, en het taalmodel volgt die punten.' },

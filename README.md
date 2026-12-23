@@ -5,9 +5,30 @@
 Nederlandstalige leersite over de techniek achter AI, in zestien interactieve hoofdstukken:
 van één knop en één lijn tot taalmodellen, RAG en agents. Geen wiskunde- of programmeerkennis nodig.
 
-Elk hoofdstuk heeft dezelfde opbouw: het probleem dat de techniek oplost, het idee in gewone taal, het verhaal van hoe het zo gekomen is (*Hoe het zo gekomen is*: van Gauss die in 1801 een verdwenen planeet terugvond tot de robot Shakey),
-een vergelijking uit het dagelijks leven, een getekend voorbeeld uit de praktijk (*Uit de praktijk*: vier panelen met echte getallen, zoals een taximeter, de douche of de woordsuggesties op je telefoon), een interactief lab met een opdracht (en een uitklapbaar antwoord), een kaartje *Wist je dat?* met een verrassend feitje en een korte toets.
-Wie de wiskunde wil zien, klapt het blok *De formule erachter* open.
+Elk hoofdstuk heeft een eigen route, die volgt uit het onderwerp. Er is geen vaste reeks koppen. Meestal probeer je eerst iets,
+en loopt het verhaal verder vanaf wat er toen gebeurde:
+
+| Hoofdstuk | Hoe het begint |
+|---|---|
+| 1 · Regels schrijven of laten leren | je bent drie dagen lang het spamfilter |
+| 2 · Een model | je schat een taxirit zonder tarieven te kennen |
+| 3 · Leren | je zoekt het dal van een berg in de mist |
+| 4 · Het neuron | je stelt de knoppen van één neuron af |
+| 5 · Van neuron naar netwerk | je probeert veertig punten met één streep te scheiden |
+| 6 · Backpropagation | de soep is te zout: welke kok was het? |
+| 7 · Begrijpen of uit het hoofd leren | je onderzoekt Kluge Hans, het paard dat kon rekenen |
+| 8 · Tokens | je typt een zin en ziet hem in stukjes vallen |
+| 9 · Embeddings | je leert een verzonnen woord uit drie zinnen |
+| 10 · Het volgende woord | je raadt zelf hoe een sprookje verdergaat |
+| 11 · Attention | je kijkt naar welke woorden een woord luistert |
+| 12 · Van ruis tot assistent | je volgt één model door zijn training heen |
+| 13 · Het contextvenster | je zoekt uit waarom een chatbot een notenallergie vergeet |
+| 14 · RAG | je vraagt iets over een handboek dat het model nooit las |
+| 15 · Tools en agents | je kijkt mee terwijl een agent een klus doet |
+| 16 · De hele kaart | je bouwt een eigen taalmodel van alle onderdelen |
+
+Een toets staat alleen in hoofdstuk 7, want dat gaat over het verschil tussen begrijpen en uit het hoofd leren.
+Schrijf je een hoofdstuk bij, kies dan eerst wat de lezer moet meemaken en bouw daar de koppen omheen.
 
 ## Wat je zelf kunt proberen
 
@@ -17,20 +38,17 @@ Wie de wiskunde wil zien, klapt het blok *De formule erachter* open.
 | 2 · Taalmodellen | tokens tellen, zelf een woordenlijst laten ontstaan (BPE), een woordkaart met embeddings, betekenis uit buurwoorden, een mini-taalmodel dat één of twee woorden terugkijkt, attention als tabel, zelf beoordelaar zijn voor een beloningsmodel |
 | 3 · Erbovenop bouwen | het contextvenster dat volloopt, een prompt in lagen opbouwen, zoeken op woorden tegenover zoeken op betekenis (RAG), hoe groot je documenten in stukken knipt, een agent die denkt, doet, kijkt en een fout herstelt, een verborgen opdracht in een mail (prompt-injectie), en een oefening: welke techniek past bij welk probleem? |
 
-Het slothoofdstuk laat je problemen aan hun oplossing koppelen, zet alle vijftien onder elkaar, zet alle verhalen uit de geschiedenis op een tijdlijn, ontkracht zeven veelgehoorde
+Het slothoofdstuk laat je een taalmodel bouwen, volgt één vraag door alle lagen, zet de vijftien problemen en oplossingen onder elkaar, zet alle verhalen uit de geschiedenis op een tijdlijn, ontkracht zeven veelgehoorde
 misverstanden over AI, zet alle samenvattingen op een rij als spiekbriefje, wijst bronnen aan om verder te leren en heeft een herhaaltoets die vragen die je
 eerder fout had vaker terug laat komen.
 
-Aan het eind van deel 1 en 2 vat een tussenstop samen wat je in dat deel hebt opgebouwd.
-
-Elk hoofdstuk vraagt je vóór de samenvatting om de kern in je eigen woorden op te schrijven. Wat je schrijft, blijft
-bewaard in je browser en komt terug in het spiekbriefje.
-
-De hoofdstukken 7 tot en met 15 sluiten af met een vraag die je aan een echte chatbot kunt stellen,
-zodat je het principe terugziet in een model dat je zelf gebruikt.
+In het spiekbriefje van het slothoofdstuk kun je per hoofdstuk de kern in je eigen woorden opschrijven. Dat blijft bewaard in je browser.
 
 Alle modellen rekenen echt in de browser: er wordt niets naar een server gestuurd.
-De voortgang van de toetsen wordt alleen in de browser zelf bewaard.
+Je voortgang wordt alleen in de browser zelf bewaard, onder de sleutel `ai-vanaf-de-basis-v1`.
+
+Een hoofdstuk is afgerond als je iets hebt uitgeprobeerd en het einde hebt bereikt, of als je op *Zet dit hoofdstuk op afgerond* klikt.
+Wie een hoofdstuk eerder met de toetsvragen afrondde, houdt dat. Verander daarom de sleutel en de nummers van de vragen in `quiz.js` niet.
 
 Op de gepubliceerde site kun je de leersite op je telefoon of computer installeren als app. Na één bezoek werkt hij ook
 zonder internet (alleen de lettertypes kunnen dan terugvallen op een standaardletter als ze nog niet bewaard waren).
@@ -86,13 +104,14 @@ GitHub de bestanden ongewijzigd serveert.
 | `plaat.css`, `helder.css`, `helder.js` | De gedeelde stijl, de kleuren per thema en de labels in tekeningen, een kopie uit vanaf-de-basis |
 | `platen.js` | De vijftien opengewerkte platen |
 | `style.css` | Vormgeving van deze site, licht en donker thema, telefoon en print |
-| `core.js` | Navigatie, voortgang, toetsen en de uitleg bij vaktermen |
+| `core.js` | Navigatie, voortgang, afronden, toetsen en de uitleg bij vaktermen |
 | `toneel.js` | Het bewegende beeld: één groep deeltjes die zich per hoofdstuk verbouwt, en het scrollverhaal op de startpagina |
 | `scenes.js` | De scènes zelf, één per hoofdstuk |
-| `quiz.js` | De toetsvragen |
+| `quiz.js` | De vragen van de toets in hoofdstuk 7 en van de herhaaltoets |
+| `proeven.js` | De proefjes waarmee acht hoofdstukken beginnen |
 | `viz-fundament.js` | Labs van deel 1 |
 | `viz-taal.js` | Labs van deel 2 |
 | `viz-bouwen.js` | Labs van deel 3 |
 | `meester.js` | De meesterproef in het slothoofdstuk |
-| `foto/` | De foto's bij *Hoe het zo gekomen is*, van Wikimedia Commons. Maker en licentie staan in het onderschrift en moeten daar blijven staan |
+| `foto/` | De foto's, van Wikimedia Commons. Maker en licentie staan in het onderschrift en moeten daar blijven staan |
 | `favicon.svg`, `og.png` | Pictogram en deelafbeelding |

@@ -451,7 +451,7 @@
       const opnieuw = h('button', { class: 'btn', type: 'button', text: 'Nog een keer' });
       opnieuw.addEventListener('click', () => { begin(); box.querySelector('.opt').focus(); });
       box.append(h('p', { class: 'h-score', text: goed + ' van ' + SIT.length + ' goed' }),
-        h('p', { text: goed >= 8 ? 'Je herkent welk probleem bij welke oplossing hoort. Dat is de vraag die je in de praktijk het vaakst moet beantwoorden.' : 'Kijk nog eens naar de tabel hierboven. De vraag is steeds: mist het model kennis, begrijpt het niet wat je wilt, moet het zich blijvend anders gedragen, of moet er iets gebeuren?' }),
+        h('p', { text: goed >= 8 ? 'Je herkent welk probleem bij welke oplossing hoort. Dat is de vraag die je in de praktijk het vaakst moet beantwoorden.' : 'Kijk nog eens naar de tabel hieronder. De vraag is steeds: mist het model kennis, begrijpt het niet wat je wilt, moet het zich blijvend anders gedragen, of moet er iets gebeuren?' }),
         opnieuw);
       opnieuw.focus();
     }
