@@ -92,7 +92,8 @@
     a.textContent = open.length ? n + ' van ' + alle.length + ' opdrachten gelukt, naar de volgende' : 'Alle ' + alle.length + ' opdrachten gelukt';
     if (open.length) a.href = '#' + open[0]; else a.removeAttribute('href');
   }
-  const klaar = v => { const qs = (window.QUIZ || {})[v] || []; return qs.length > 0 && qs.every((q, i) => state.quiz[v + ':' + i]); };
+  // afgerond: aan het eind gekomen na iets geprobeerd te hebben (state.gedaan), of vroeger alle toetsvragen van het hoofdstuk goed
+  const klaar = v => { const qs = (window.QUIZ || {})[v] || []; return !!(state.gedaan || {})[v] || (qs.length > 0 && qs.every((q, i) => state.quiz[v + ':' + i])); };
 
   /* ------- labs ------- */
   const labs = {};      // view -> [initfuncties]
@@ -164,7 +165,7 @@
     $('#voortgang-tekst').textContent = n + ' van ' + hoofdstukken.length + ' hoofdstukken afgerond';
     $('#voortgang-bar').style.transform = 'scaleX(' + (n / hoofdstukken.length) + ')';
     toonProeven();
-    $('#voortgang-wis').hidden = Object.keys(state.quiz).length === 0 && Object.keys(state.proef || {}).length === 0 && Object.keys(state.eigen || {}).length === 0;
+    $('#voortgang-wis').hidden = Object.keys(state.quiz).length === 0 && Object.keys(state.gedaan || {}).length === 0 && Object.keys(state.proef || {}).length === 0 && Object.keys(state.eigen || {}).length === 0;
     zetStartKnop();
     markeerNav();
   }
@@ -190,13 +191,12 @@
     kopjes = [];
     const link = $('[data-nav="' + v + '"]');
     if (!link) return;
-    const doelen = $$(':scope > h2, :scope > figure.lab > .lab-head > h2, :scope > .quiz', views[v]).map(k =>
-      k.classList.contains('quiz') ? { el: k, tekst: 'Toets jezelf' }
-        : k.closest('.lab-head') ? { el: k.closest('figure'), tekst: k.textContent, lab: true } : { el: k, tekst: k.textContent });
+    const doelen = $$(':scope > h2, :scope > figure.lab > .lab-head > h2', views[v]).map(k =>
+      k.closest('.lab-head') ? { el: k.closest('figure'), tekst: k.textContent, lab: true } : { el: k, tekst: k.textContent });
     if (doelen.length < 2) return;
     const ul = h('ul', { class: 'op-pagina', 'aria-label': 'Op deze pagina' });
     doelen.forEach(d => {
-      const knop = h('button', { type: 'button', class: d.lab ? 'is-lab' : '' }, [d.lab ? h('span', { class: 'lab-mini', text: 'lab' }) : null, document.createTextNode(d.tekst)]);
+      const knop = h('button', { type: 'button', class: d.lab ? 'is-lab' : '' }, [document.createTextNode(d.tekst)]);
       knop.addEventListener('click', () => {
         d.el.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
         const kop = d.el.tagName === 'H2' ? d.el : $('h2', d.el);
@@ -226,8 +226,6 @@
     const v = el.getAttribute('data-quiz');
     const qs = window.QUIZ[v] || [];
     el.textContent = '';
-    el.appendChild(h('h2', { text: 'Toets jezelf' }));
-    const slot = h('div');
     qs.forEach((q, i) => {
       const fb = h('p', { class: 'q-fb', 'aria-live': 'polite' });
       const opts = h('div', { class: 'q-opts' });
@@ -241,7 +239,7 @@
         const b = h('button', { class: 'opt', type: 'button', text: t });
         b.dataset.j = j;
         b.addEventListener('click', () => {
-          if (j === q.c) { goed(); const was = klaar(v); state.quiz[v + ':' + i] = true; save(); bouwNav(); eind(); if (!was && klaar(v)) window.TONEEL.feest(b); }
+          if (j === q.c) { goed(); const was = klaar(v); state.quiz[v + ':' + i] = true; save(); bouwNav(); toonAf(v); if (!was && klaar(v)) window.TONEEL.feest(b); }
           else { state.zwak = state.zwak || {}; state.zwak[v + ':' + i] = Math.min(3, (state.zwak[v + ':' + i] || 0) + 1); save(); b.classList.add('fout'); b.disabled = true; fb.className = 'q-fb fout'; fb.textContent = 'Nog niet. Kijk nog eens naar de uitleg hierboven en probeer een ander antwoord.'; }
         });
         opts.appendChild(b); knoppen.push(b);
@@ -253,15 +251,6 @@
       el.appendChild(h('div', { class: 'q' }, [h('p', { class: 'q-t' }, [h('span', { class: 'q-n', text: (i + 1) + '.' }), h('span', { text: q.q })]), opts, fb]));
       if (state.quiz[v + ':' + i]) goed();
     });
-    el.appendChild(slot);
-    function eind() {
-      slot.textContent = '';
-      if (klaar(v)) {
-        const idx = hoofdstukken.findIndex(c => c.id === v), nx = hoofdstukken[idx + 1];
-        slot.appendChild(h('p', { class: 'klaar', text: nx ? 'Hoofdstuk afgerond. Je bent klaar voor hoofdstuk ' + nx.nr + '.' : 'Hoofdstuk afgerond. Je hebt het hele leerpad doorlopen.' }));
-      }
-    }
-    eind();
   }
 
   /* ------- herhaaltoets: tien willekeurige vragen uit alle hoofdstukken ------- */
@@ -289,7 +278,7 @@
     'embeddings': 'Embeddings', 'volgend-woord': 'Het volgende token voorspellen', 'attention': 'Attention', 'training': 'Fine-tuning en RLHF',
     'context': 'Het contextvenster', 'rag': 'RAG', 'agents': 'Tools en een agent'
   };
-  // het beeld uit «Vergelijk het met», kort, als geheugensteun in het spiekbriefje
+  // het beeld uit het hoofdstuk, kort, als geheugensteun in het spiekbriefje
   const BEELD = {
     'regels-of-leren': 'een kind dat leert wat een hond is door er veel te zien',
     'model': 'een mengpaneel: dezelfde techniek, het gaat om de stand van de schuiven',
@@ -308,24 +297,24 @@
     'agents': 'een opgesloten collega die een telefoon krijgt: nu kan hij ook iets doen'
   };
 
-  /* spiekbriefje: alle «Dit weet je nu»-lijsten per hoofdstuk, opgehaald uit de hoofdstukken zelf */
+  /* spiekbriefje: de kern van elk hoofdstuk, uit de lijsten in #spiek, met ruimte voor je eigen woorden */
   function spiekbriefje() {
     const box = $('#spiek');
     if (!box) return;
     const items = [];
     hoofdstukken.forEach(c => {
-      const ul = $('.onthoud ul', c.el);
-      if (!ul || c.id === 'overzicht') return;
+      const ul = $('[data-kern="' + c.id + '"]', box);
+      if (!ul) return;
+      ul.hidden = false;
       const det = h('details', { class: 'spiek-hfst' }, [
         h('summary', {}, [h('span', { class: 'nr', text: c.nr }), document.createTextNode(c.titel)]),
         h('p', { class: 'spiek-vraag' }, [h('span', { class: 'k-l', text: 'Het probleem' }), document.createTextNode(c.vraag)]),
         BEELD[c.id] ? h('p', { class: 'spiek-beeld' }, [h('span', { class: 'k-l', text: 'Het beeld' }), document.createTextNode(BEELD[c.id].charAt(0).toUpperCase() + BEELD[c.id].slice(1) + '.')]) : null,
-        h('span', { class: 'k-l spiek-ul-l', text: 'Dit weet je nu' }),
-        ul.cloneNode(true),
-        eigenInSpiek[c.id] = h('p', { class: 'spiek-eigen', hidden: '' }, [h('span', { class: 'k-l', text: 'In je eigen woorden' }), h('span')]),
+        h('span', { class: 'k-l spiek-ul-l', text: 'De kern' }),
+        ul,
+        eigenWoorden(c),
         h('a', { class: 'spiek-link', href: '#' + c.id, text: 'Naar hoofdstuk ' + c.nr + ' →' })]);
       items.push(det);
-      vulEigenInSpiek(c.id);
     });
     const knop = h('button', { type: 'button', class: 'btn', text: 'Alles openklappen' });
     knop.addEventListener('click', () => {
@@ -337,95 +326,64 @@
     items.forEach(d => box.appendChild(d));
   }
 
-  /* in je eigen woorden: vóór de samenvatting zelf de kern formuleren (wordt lokaal bewaard) */
-  const eigenInSpiek = {};
-  function eigenWoorden() {
+  /* in je eigen woorden: de kern zelf formuleren (blijft op dit apparaat) */
+  function eigenWoorden(c) {
     state.eigen = state.eigen || {};
-    hoofdstukken.forEach(c => {
-      const ont = $('.onthoud', c.el);
-      if (!ont || !OPLOSSING[c.id]) return;
-      const id = 'eigen-' + c.id;
-      const ta = h('textarea', { id, rows: '3', placeholder: 'Het probleem was … De oplossing is …' });
-      ta.value = state.eigen[c.id] || '';
-      const status = h('span', { class: 'eigen-status', 'aria-live': 'polite' });
-      const kern = h('div', { class: 'eigen-kern', hidden: '' }, [h('span', { class: 'k-l', text: 'De kern volgens dit hoofdstuk' }),
-        h('p', {}, [h('b', { text: 'Probleem: ' }), document.createTextNode(c.vraag)]),
-        h('p', {}, [h('b', { text: 'Oplossing: ' }), document.createTextNode(OPLOSSING[c.id])])]);
-      const knop = h('button', { type: 'button', class: 'btn', 'aria-expanded': 'false', text: 'Vergelijk met de kern' });
-      knop.addEventListener('click', () => {
-        const open = kern.hidden;
-        kern.hidden = !open;
-        knop.setAttribute('aria-expanded', open ? 'true' : 'false');
-        knop.textContent = open ? 'Verberg de kern' : 'Vergelijk met de kern';
-      });
-      let timer = null;
-      ta.addEventListener('input', () => {
-        clearTimeout(timer);
-        timer = setTimeout(() => {
-          const t = ta.value.trim();
-          if (t) state.eigen[c.id] = t; else delete state.eigen[c.id];
-          save();
-          status.textContent = t ? 'Bewaard op dit apparaat.' : '';
-          vulEigenInSpiek(c.id);
-        }, 400);
-      });
-      ont.parentNode.insertBefore(h('aside', { class: 'block eigen' }, [
-        h('h2', {}, [h('label', { for: id, text: 'In je eigen woorden' })]),
-        h('p', { text: 'Leg in één of twee zinnen uit welk probleem de techniek uit dit hoofdstuk oplost, en hoe. Doe alsof je het aan een vriend vertelt: wat je zelf onder woorden brengt, onthoud je beter. Klik daarna op «Vergelijk met de kern» en kijk wat je mist.' }),
-        ta,
-        h('div', { class: 'row' }, [knop, status]),
-        kern]), ont);
+    const id = 'eigen-' + c.id;
+    const ta = h('textarea', { id, rows: '2', placeholder: 'Leg het uit alsof je het aan een vriend vertelt.' });
+    ta.value = state.eigen[c.id] || '';
+    const status = h('span', { class: 'eigen-status', 'aria-live': 'polite' });
+    let timer = null;
+    ta.addEventListener('input', () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        const t = ta.value.trim();
+        if (t) state.eigen[c.id] = t; else delete state.eigen[c.id];
+        save(); $('#voortgang-wis').hidden = false;
+        status.textContent = t ? 'Bewaard op dit apparaat.' : '';
+      }, 400);
     });
-  }
-  function vulEigenInSpiek(id) {
-    const p = eigenInSpiek[id];
-    if (!p) return;
-    const t = (state.eigen || {})[id] || '';
-    p.hidden = !t;
-    p.lastChild.textContent = t;
+    return h('div', { class: 'eigen' }, [h('label', { class: 'k-l', for: id, text: 'In je eigen woorden' }), ta, status]);
   }
 
-  /* oefening: koppel vijf willekeurige problemen aan hun oplossing */
-  function koppel() {
-    const box = $('#koppel');
-    if (!box) return;
-    const schud = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-    function ronde() {
-      box.textContent = '';
-      const keuze = schud(hoofdstukken.filter(c => KORT[c.id])).slice(0, 5).sort((a, b) => a.nr - b.nr);
-      const opties = schud(keuze.slice());
-      const lijst = h('ol', { class: 'koppel-lijst' });
-      const selects = keuze.map((c, i) => {
-        const id = 'koppel-' + i;
-        const sel = h('select', { id }, [h('option', { value: '', text: 'Kies de oplossing…' })].concat(opties.map(o => h('option', { value: o.id, text: KORT[o.id] }))));
-        const fb = h('p', { class: 'koppel-fb', 'aria-live': 'polite' });
-        lijst.appendChild(h('li', null, [h('label', { for: id, text: c.vraag }), sel, fb]));
-        sel.addEventListener('change', () => { fb.textContent = ''; fb.className = 'koppel-fb'; sel.classList.remove('goed', 'fout'); });
-        return { c, sel, fb };
-      });
-      const uitslag = h('p', { class: 'koppel-uitslag', 'aria-live': 'polite' });
-      const check = h('button', { class: 'btn primair', type: 'button', text: 'Controleer' });
-      const nieuw = h('button', { class: 'btn', type: 'button', text: 'Nieuwe ronde' });
-      check.addEventListener('click', () => {
-        let goed = 0;
-        selects.forEach(({ c, sel, fb }) => {
-          const ok = sel.value === c.id;
-          if (ok) goed++;
-          sel.classList.toggle('goed', ok); sel.classList.toggle('fout', !ok);
-          fb.className = 'koppel-fb ' + (ok ? 'goed' : 'fout');
-          fb.textContent = '';
-          fb.appendChild(h('span', { text: (ok ? 'Goed. ' : (sel.value ? 'Niet deze. ' : 'Nog niet gekozen. ')) + OPLOSSING[c.id] + ' ' }));
-          if (!ok) fb.appendChild(h('a', { href: '#' + c.id, text: 'Lees hoofdstuk ' + c.nr + ' terug' }));
-        });
-        uitslag.textContent = goed + ' van de 5 goed.' + (goed === 5 ? ' Je ziet de rode draad.' : ' Kies een nieuwe ronde voor andere problemen.');
-      });
-      nieuw.addEventListener('click', () => { ronde(); const s = $('select', box); if (s) s.focus(); });
-      box.appendChild(lijst);
-      box.appendChild(h('div', { class: 'row' }, [check, nieuw]));
-      box.appendChild(uitslag);
-    }
-    ronde();
+  /* aan het eind van elk hoofdstuk: is het afgerond, of kun je het zelf afvinken? */
+  const afBlok = {}, geprobeerd = {}, gezien = {};
+  function toonAf(v) {
+    const el = afBlok[v];
+    if (!el) return;
+    el.textContent = '';
+    if (klaar(v)) { el.appendChild(h('p', { class: 'klaar', html: teken('vink') + ' Dit hoofdstuk is afgerond.' })); return; }
+    const b = h('button', { type: 'button', class: 'btn', text: 'Zet dit hoofdstuk op afgerond' });
+    b.addEventListener('click', () => rondAf(v));
+    el.appendChild(b);
   }
+  function rondAf(v) {
+    if (klaar(v)) return;
+    state.gedaan = state.gedaan || {}; state.gedaan[v] = true;
+    save(); bouwNav(); toonAf(v);
+    window.TONEEL.feest(afBlok[v]);
+  }
+  function afronden() {
+    const kijk = window.IntersectionObserver ? new IntersectionObserver(lijst => lijst.forEach(e => {
+      const v = e.target.dataset.af;
+      gezien[v] = e.isIntersecting;
+      if (e.isIntersecting && geprobeerd[v]) rondAf(v);
+    })) : null;
+    hoofdstukken.forEach(c => {
+      const el = afBlok[c.id] = h('div', { class: 'af', 'data-af': c.id, 'aria-live': 'polite' });
+      c.el.insertBefore(el, $('.vooruit', c.el) || $('.pager', c.el));
+      const raak = e => {
+        if (!e.isTrusted || !e.target.closest('figure button, figure input, figure svg, figure canvas, .opt, .mythe, .herhaal button')) return;
+        geprobeerd[c.id] = true;
+        if (gezien[c.id]) rondAf(c.id);
+      };
+      // vangen op de heenweg: een proefje kan de knop bij de klik zelf al vervangen
+      c.el.addEventListener('click', raak, true); c.el.addEventListener('input', raak, true);
+      toonAf(c.id);
+      if (kijk) kijk.observe(el);
+    });
+  }
+
   function keten() {
     const ol = $('#keten');
     if (!ol) return;
@@ -470,7 +428,7 @@
     const plat = t => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
     const blokken = [];
     hoofdstukken.forEach(c => $$('p, li, dd, dt, h1, h2, figcaption', c.el).forEach(el => {
-      if (el.closest('.lab-body, .quiz, .pager, .vooruit, .herhaal, .koppel, .spiek, .eigen, .tussenstop')) return;
+      if (el.closest('.lab-body, .quiz, .pager, .vooruit, .herhaal, .spiek, .tussenstop, .af')) return;
       const t = el.textContent.replace(/\s+/g, ' ').trim();
       if (t) blokken.push({ c, el, t, p: plat(t) });
     }));
@@ -757,14 +715,14 @@
       titel: s.getAttribute('data-title'), vraag: s.getAttribute('data-vraag'), el: s
     }));
     hoofdstukken.forEach((c, i) => {
-      // tijd: lopende tekst bij 180 woorden per minuut, drie minuten per opdracht, één per toetsvraag
+      // tijd: lopende tekst bij 180 woorden per minuut, drie minuten per proef
       // woorden tellen zonder het hoofdstuk te kopiëren: labs, toetsen, uitklapblokken en tekeningen overslaan
       let aantal = 0;
       const loper = document.createTreeWalker(c.el, NodeFilter.SHOW_TEXT, {
         acceptNode: n => n.parentElement.closest('.lab-body, .quiz, details, svg') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
       });
       while (loper.nextNode()) aantal += loper.currentNode.nodeValue.split(/\s+/).filter(Boolean).length;
-      const min = Math.max(5, Math.round(aantal / 180 + $$('.opdracht', c.el).length * 3 + ((window.QUIZ || {})[c.id] || []).length));
+      const min = Math.max(5, Math.round(aantal / 180 + $$('.lab-head', c.el).length * 3));
       c.min = min;
       const kicker = $('.kicker', c.el);
       kicker.textContent = 'Deel ' + c.deel + '\u00a0· ' + DELEN[c.deel][0] + '\u00a0· Hoofdstuk ' + c.nr + ' van ' + hoofdstukken.length + '\u00a0· ± ' + min + '\u00a0minuten';
@@ -777,7 +735,7 @@
       const vorige = hoofdstukken[i - 1], volgende = hoofdstukken[i + 1];
       if (volgende) c.el.appendChild(h('aside', { class: 'vooruit', 'data-toneel': volgende.id }, [
         h('div', { class: 'toneel-vak', 'aria-hidden': 'true' }),
-        h('span', { class: 'k-l', text: 'Het volgende probleem' }),
+        h('span', { class: 'k-l', text: c.el.getAttribute('data-brug') || '' }),
         h('p', { text: volgende.vraag }),
         h('a', { class: 'btn primair', href: '#' + volgende.id, text: 'Naar hoofdstuk ' + volgende.nr + ': ' + volgende.titel })]));
       c.el.appendChild(h('div', { class: 'pager' }, [
@@ -789,11 +747,10 @@
     $$('.quiz').forEach(bouwQuiz);
     spiekbriefje();
     termen();
-    eigenWoorden();
     herhaaltoets();
     keten();
     tussenstops();
-    koppel();
+    afronden();
     kopieerKnoppen();
     grootLab();
     railKnop();
@@ -823,7 +780,8 @@
       state = { quiz: {} }; save(); window.TONEEL.ververs();
       $$('.eigen textarea').forEach(t => { t.value = ''; });
       $$('.eigen-status').forEach(t => { t.textContent = ''; });
-      Object.keys(eigenInSpiek).forEach(vulEigenInSpiek);
+      Object.keys(geprobeerd).forEach(v => { geprobeerd[v] = false; });
+      Object.keys(afBlok).forEach(toonAf);
       $$('.quiz').forEach(bouwQuiz); bouwNav();
     });
     // bladeren met de pijltjestoetsen, behalve in invoervelden, schuiven en knoppengroepen
