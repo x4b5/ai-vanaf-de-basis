@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI vanaf de basis</title>
 <meta name="description" content="Leer hoe AI technisch werkt, vanaf nul: van één knop en één lijn tot taalmodellen, RAG en agents. Zestien hoofdstukken met interactieve labs en toetsvragen, in het Nederlands.">
-<meta name="theme-color" content="#f5eedf">
+<meta name="theme-color" content="#c3cdff">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -14,16 +14,17 @@
 <meta property="og:title" content="AI vanaf de basis">
 <meta property="og:description" content="Van één knop en één lijn tot taalmodellen, RAG en agents. Met labs waar je zelf aan de knoppen draait.">
 <meta property="og:url" content="https://x4b5.github.io/ai-vanaf-de-basis/">
-<meta property="og:image" content="https://x4b5.github.io/ai-vanaf-de-basis/og.png?v=2">
+<meta property="og:image" content="https://x4b5.github.io/ai-vanaf-de-basis/og.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Nederlandstalige leersite over de techniek achter AI, in zestien hoofdstukken van machine learning en neurale netwerken tot taalmodellen, RAG en agents. Elk hoofdstuk begint met het probleem dat de techniek oplost, geeft een vergelijking uit het dagelijks leven en heeft een interactieve visualisatie met schuifjes en een korte toets. Vormgegeven als een oude encyclopedie, met opengewerkte tekeningen en een leerpad in de kantlijn. Ook te vinden als AI-cursus, uitleg neurale netwerken, hoe werkt ChatGPT.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,700;1,400&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="plaat.css?v=1">
-<link rel="stylesheet" href="style.css?v=3">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,600;1,14..32,400&family=Spectral:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="plaat.css?v=2">
+<link rel="stylesheet" href="helder.css?v=1">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <a class="overslaan" href="#main" id="overslaan">Naar de inhoud</a>
@@ -205,7 +206,7 @@
 
   <aside class="block geschiedenis gs-portret" aria-labelledby="gs-regels-of-leren">
     <div class="gs-kop"><p class="gs-jaar">1959</p><p class="gs-tag">Hoe het zo gekomen is</p><h2 id="gs-regels-of-leren">Een damprogramma dat tegen zichzelf speelde</h2></div>
-    <figure class="gs-foto foto"><img src="foto/regels-of-leren.jpg" width="938" height="1100" alt="Het bedieningspaneel van een IBM 701, met rijen lampjes en schakelaars." loading="lazy"><figcaption>Het bedieningspaneel van een IBM 701 uit 1952, het soort computer waarop Samuel begon. Beeld: <a href="https://commons.wikimedia.org/wiki/File:IBM_701console.jpg">Dan</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.nl">CC BY 2.0</a>, bewerkt en in één kleur getoond.</figcaption></figure>
+    <figure class="gs-foto foto"><img src="foto/regels-of-leren.jpg" width="938" height="1100" alt="Het bedieningspaneel van een IBM 701, met rijen lampjes en schakelaars." loading="lazy"><figcaption>Het bedieningspaneel van een IBM 701 uit 1952, het soort computer waarop Samuel begon. Beeld: <a href="https://commons.wikimedia.org/wiki/File:IBM_701console.jpg">Dan</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.nl">CC BY 2.0</a>, bewerkt.</figcaption></figure>
     <p>In de jaren vijftig werkte Arthur Samuel bij IBM aan een programma dat kon dammen, op een bord van acht bij acht. Alle goede zetten uitschrijven was onbegonnen werk. Daarom liet hij het programma duizenden partijen tegen zichzelf spelen en bijhouden welke standen vaak tot winst leidden. Zo werd het steeds sterker.</p>
     <p>In 1959 beschreef hij dat in een artikel met de woorden <i>machine learning</i> in de titel. Die term ging daarna de wereld rond. In 1962 won het programma een veelbesproken partij van Robert Nealey, die zichzelf een dammeester noemde. De revanche een jaar later verloor het.</p>
     <p class="gs-brug">Samuel deed wat dit hoofdstuk beschrijft: hij schreef niet de regels op, maar liet de computer ze uit voorbeelden halen. De voorbeelden waren de eigen partijen van het programma.</p>
@@ -367,8 +368,8 @@
         <path d="M128 55 H174" class="s-ink" stroke-width="1.8" marker-end="url(#pijl-mdl)"/>
         <rect x="178" y="4" width="250" height="102" rx="10" class="f-surface s-ink" stroke-width="2"/>
         <text x="188" y="22" class="lbl">model</text>
-        <circle cx="245" cy="49" r="17" class="s-ink" stroke-width="1.8" style="fill:var(--marker)"/><path d="M230.9 63.1 L228.7 65.3" class="s-ink" stroke-width="1"/><path d="M225.0 49.0 L222.0 49.0" class="s-ink" stroke-width="1"/><path d="M230.9 34.9 L228.7 32.7" class="s-ink" stroke-width="1"/><path d="M245.0 29.0 L245.0 26.0" class="s-ink" stroke-width="1"/><path d="M259.1 34.9 L261.3 32.7" class="s-ink" stroke-width="1"/><path d="M265.0 49.0 L268.0 49.0" class="s-ink" stroke-width="1"/><path d="M259.1 63.1 L261.3 65.3" class="s-ink" stroke-width="1"/><path d="M245 49 L245.0 35.0" class="s-ink" stroke-width="2.6" stroke-linecap="round"/><text x="245" y="84" text-anchor="middle">helling</text><text x="245" y="99" text-anchor="middle" class="lbl">2.500</text>
-        <circle cx="361" cy="49" r="17" class="s-ink" stroke-width="1.8" style="fill:var(--marker)"/><path d="M346.9 63.1 L344.7 65.3" class="s-ink" stroke-width="1"/><path d="M341.0 49.0 L338.0 49.0" class="s-ink" stroke-width="1"/><path d="M346.9 34.9 L344.7 32.7" class="s-ink" stroke-width="1"/><path d="M361.0 29.0 L361.0 26.0" class="s-ink" stroke-width="1"/><path d="M375.1 34.9 L377.3 32.7" class="s-ink" stroke-width="1"/><path d="M381.0 49.0 L384.0 49.0" class="s-ink" stroke-width="1"/><path d="M375.1 63.1 L377.3 65.3" class="s-ink" stroke-width="1"/><path d="M361 49 L361.0 35.0" class="s-ink" stroke-width="2.6" stroke-linecap="round"/><text x="361" y="84" text-anchor="middle">startpunt</text><text x="361" y="99" text-anchor="middle" class="lbl">50.000</text>
+        <circle cx="245" cy="49" r="17" class="s-ink" stroke-width="1.8" style="fill:var(--draaiknop)"/><path d="M230.9 63.1 L228.7 65.3" class="s-ink" stroke-width="1"/><path d="M225.0 49.0 L222.0 49.0" class="s-ink" stroke-width="1"/><path d="M230.9 34.9 L228.7 32.7" class="s-ink" stroke-width="1"/><path d="M245.0 29.0 L245.0 26.0" class="s-ink" stroke-width="1"/><path d="M259.1 34.9 L261.3 32.7" class="s-ink" stroke-width="1"/><path d="M265.0 49.0 L268.0 49.0" class="s-ink" stroke-width="1"/><path d="M259.1 63.1 L261.3 65.3" class="s-ink" stroke-width="1"/><path d="M245 49 L245.0 35.0" class="s-ink" stroke-width="2.6" stroke-linecap="round"/><text x="245" y="84" text-anchor="middle">helling</text><text x="245" y="99" text-anchor="middle" class="lbl">2.500</text>
+        <circle cx="361" cy="49" r="17" class="s-ink" stroke-width="1.8" style="fill:var(--draaiknop)"/><path d="M346.9 63.1 L344.7 65.3" class="s-ink" stroke-width="1"/><path d="M341.0 49.0 L338.0 49.0" class="s-ink" stroke-width="1"/><path d="M346.9 34.9 L344.7 32.7" class="s-ink" stroke-width="1"/><path d="M361.0 29.0 L361.0 26.0" class="s-ink" stroke-width="1"/><path d="M375.1 34.9 L377.3 32.7" class="s-ink" stroke-width="1"/><path d="M381.0 49.0 L384.0 49.0" class="s-ink" stroke-width="1"/><path d="M375.1 63.1 L377.3 65.3" class="s-ink" stroke-width="1"/><path d="M361 49 L361.0 35.0" class="s-ink" stroke-width="2.6" stroke-linecap="round"/><text x="361" y="84" text-anchor="middle">startpunt</text><text x="361" y="99" text-anchor="middle" class="lbl">50.000</text>
         <path d="M432 55 H478" class="s-ink" stroke-width="1.8" marker-end="url(#pijl-mdl)"/>
         <rect x="482" y="33" width="150" height="44" rx="8" class="metwoord s-ink" stroke-width="1.5" style="fill:var(--accent-soft)"/>
         <text x="557" y="60" text-anchor="middle" class="opvlak big">€ 300.000</text>
@@ -377,8 +378,8 @@
         <path d="M128 175 H174" class="s-ink" stroke-width="1.8" marker-end="url(#pijl-mdl)"/>
         <rect x="178" y="124" width="250" height="102" rx="10" class="f-surface s-ink" stroke-width="2"/>
         <text x="188" y="142" class="lbl">model</text>
-        <circle cx="245" cy="169" r="17" class="s-ink" stroke-width="1.8" style="fill:var(--marker)"/><path d="M230.9 183.1 L228.7 185.3" class="s-ink" stroke-width="1"/><path d="M225.0 169.0 L222.0 169.0" class="s-ink" stroke-width="1"/><path d="M230.9 154.9 L228.7 152.7" class="s-ink" stroke-width="1"/><path d="M245.0 149.0 L245.0 146.0" class="s-ink" stroke-width="1"/><path d="M259.1 154.9 L261.3 152.7" class="s-ink" stroke-width="1"/><path d="M265.0 169.0 L268.0 169.0" class="s-ink" stroke-width="1"/><path d="M259.1 183.1 L261.3 185.3" class="s-ink" stroke-width="1"/><path d="M245 169 L258.8 166.8" class="s-ink" stroke-width="2.6" stroke-linecap="round"/><text x="245" y="204" text-anchor="middle">helling</text><text x="245" y="219" text-anchor="middle" class="lbl">4.000</text>
-        <circle cx="361" cy="169" r="17" class="s-ink" stroke-width="1.8" style="fill:var(--marker)"/><path d="M346.9 183.1 L344.7 185.3" class="s-ink" stroke-width="1"/><path d="M341.0 169.0 L338.0 169.0" class="s-ink" stroke-width="1"/><path d="M346.9 154.9 L344.7 152.7" class="s-ink" stroke-width="1"/><path d="M361.0 149.0 L361.0 146.0" class="s-ink" stroke-width="1"/><path d="M375.1 154.9 L377.3 152.7" class="s-ink" stroke-width="1"/><path d="M381.0 169.0 L384.0 169.0" class="s-ink" stroke-width="1"/><path d="M375.1 183.1 L377.3 185.3" class="s-ink" stroke-width="1"/><path d="M361 169 L347.2 166.8" class="s-ink" stroke-width="2.6" stroke-linecap="round"/><text x="361" y="204" text-anchor="middle">startpunt</text><text x="361" y="219" text-anchor="middle" class="lbl">20.000</text>
+        <circle cx="245" cy="169" r="17" class="s-ink" stroke-width="1.8" style="fill:var(--draaiknop)"/><path d="M230.9 183.1 L228.7 185.3" class="s-ink" stroke-width="1"/><path d="M225.0 169.0 L222.0 169.0" class="s-ink" stroke-width="1"/><path d="M230.9 154.9 L228.7 152.7" class="s-ink" stroke-width="1"/><path d="M245.0 149.0 L245.0 146.0" class="s-ink" stroke-width="1"/><path d="M259.1 154.9 L261.3 152.7" class="s-ink" stroke-width="1"/><path d="M265.0 169.0 L268.0 169.0" class="s-ink" stroke-width="1"/><path d="M259.1 183.1 L261.3 185.3" class="s-ink" stroke-width="1"/><path d="M245 169 L258.8 166.8" class="s-ink" stroke-width="2.6" stroke-linecap="round"/><text x="245" y="204" text-anchor="middle">helling</text><text x="245" y="219" text-anchor="middle" class="lbl">4.000</text>
+        <circle cx="361" cy="169" r="17" class="s-ink" stroke-width="1.8" style="fill:var(--draaiknop)"/><path d="M346.9 183.1 L344.7 185.3" class="s-ink" stroke-width="1"/><path d="M341.0 169.0 L338.0 169.0" class="s-ink" stroke-width="1"/><path d="M346.9 154.9 L344.7 152.7" class="s-ink" stroke-width="1"/><path d="M361.0 149.0 L361.0 146.0" class="s-ink" stroke-width="1"/><path d="M375.1 154.9 L377.3 152.7" class="s-ink" stroke-width="1"/><path d="M381.0 169.0 L384.0 169.0" class="s-ink" stroke-width="1"/><path d="M375.1 183.1 L377.3 185.3" class="s-ink" stroke-width="1"/><path d="M361 169 L347.2 166.8" class="s-ink" stroke-width="2.6" stroke-linecap="round"/><text x="361" y="204" text-anchor="middle">startpunt</text><text x="361" y="219" text-anchor="middle" class="lbl">20.000</text>
         <path d="M432 175 H478" class="s-ink" stroke-width="1.8" marker-end="url(#pijl-mdl)"/>
         <rect x="482" y="153" width="150" height="44" rx="8" class="metwoord s-ink" stroke-width="1.5" style="fill:var(--accent-soft)"/>
         <text x="557" y="180" text-anchor="middle" class="opvlak big">€ 420.000</text>
@@ -390,8 +391,8 @@
         <path d="M72 55 H78" class="s-ink" stroke-width="1.8" marker-end="url(#pijl-mdls)"/>
         <rect x="82" y="4" width="162" height="102" rx="10" class="f-surface s-ink" stroke-width="2"/>
         <text x="92" y="22" class="lbl">model</text>
-        <circle cx="125" cy="49" r="14" class="s-ink" stroke-width="1.8" style="fill:var(--marker)"/><path d="M113.0 61.0 L110.9 63.1" class="s-ink" stroke-width="1"/><path d="M108.0 49.0 L105.0 49.0" class="s-ink" stroke-width="1"/><path d="M113.0 37.0 L110.9 34.9" class="s-ink" stroke-width="1"/><path d="M125.0 32.0 L125.0 29.0" class="s-ink" stroke-width="1"/><path d="M137.0 37.0 L139.1 34.9" class="s-ink" stroke-width="1"/><path d="M142.0 49.0 L145.0 49.0" class="s-ink" stroke-width="1"/><path d="M137.0 61.0 L139.1 63.1" class="s-ink" stroke-width="1"/><path d="M125 49 L125.0 38.0" class="s-ink" stroke-width="2.6" stroke-linecap="round"/><text x="125" y="81" text-anchor="middle">helling</text><text x="125" y="96" text-anchor="middle" class="lbl">2.500</text>
-        <circle cx="201" cy="49" r="14" class="s-ink" stroke-width="1.8" style="fill:var(--marker)"/><path d="M189.0 61.0 L186.9 63.1" class="s-ink" stroke-width="1"/><path d="M184.0 49.0 L181.0 49.0" class="s-ink" stroke-width="1"/><path d="M189.0 37.0 L186.9 34.9" class="s-ink" stroke-width="1"/><path d="M201.0 32.0 L201.0 29.0" class="s-ink" stroke-width="1"/><path d="M213.0 37.0 L215.1 34.9" class="s-ink" stroke-width="1"/><path d="M218.0 49.0 L221.0 49.0" class="s-ink" stroke-width="1"/><path d="M213.0 61.0 L215.1 63.1" class="s-ink" stroke-width="1"/><path d="M201 49 L201.0 38.0" class="s-ink" stroke-width="2.6" stroke-linecap="round"/><text x="201" y="81" text-anchor="middle">startpunt</text><text x="201" y="96" text-anchor="middle" class="lbl">50.000</text>
+        <circle cx="125" cy="49" r="14" class="s-ink" stroke-width="1.8" style="fill:var(--draaiknop)"/><path d="M113.0 61.0 L110.9 63.1" class="s-ink" stroke-width="1"/><path d="M108.0 49.0 L105.0 49.0" class="s-ink" stroke-width="1"/><path d="M113.0 37.0 L110.9 34.9" class="s-ink" stroke-width="1"/><path d="M125.0 32.0 L125.0 29.0" class="s-ink" stroke-width="1"/><path d="M137.0 37.0 L139.1 34.9" class="s-ink" stroke-width="1"/><path d="M142.0 49.0 L145.0 49.0" class="s-ink" stroke-width="1"/><path d="M137.0 61.0 L139.1 63.1" class="s-ink" stroke-width="1"/><path d="M125 49 L125.0 38.0" class="s-ink" stroke-width="2.6" stroke-linecap="round"/><text x="125" y="81" text-anchor="middle">helling</text><text x="125" y="96" text-anchor="middle" class="lbl">2.500</text>
+        <circle cx="201" cy="49" r="14" class="s-ink" stroke-width="1.8" style="fill:var(--draaiknop)"/><path d="M189.0 61.0 L186.9 63.1" class="s-ink" stroke-width="1"/><path d="M184.0 49.0 L181.0 49.0" class="s-ink" stroke-width="1"/><path d="M189.0 37.0 L186.9 34.9" class="s-ink" stroke-width="1"/><path d="M201.0 32.0 L201.0 29.0" class="s-ink" stroke-width="1"/><path d="M213.0 37.0 L215.1 34.9" class="s-ink" stroke-width="1"/><path d="M218.0 49.0 L221.0 49.0" class="s-ink" stroke-width="1"/><path d="M213.0 61.0 L215.1 63.1" class="s-ink" stroke-width="1"/><path d="M201 49 L201.0 38.0" class="s-ink" stroke-width="2.6" stroke-linecap="round"/><text x="201" y="81" text-anchor="middle">startpunt</text><text x="201" y="96" text-anchor="middle" class="lbl">50.000</text>
         <path d="M248 55 H254" class="s-ink" stroke-width="1.8" marker-end="url(#pijl-mdls)"/>
         <rect x="258" y="33" width="74" height="44" rx="8" class="metwoord s-ink" stroke-width="1.5" style="fill:var(--accent-soft)"/>
         <text x="295" y="60" text-anchor="middle" class="opvlak lbl">€ 300.000</text>
@@ -400,8 +401,8 @@
         <path d="M72 175 H78" class="s-ink" stroke-width="1.8" marker-end="url(#pijl-mdls)"/>
         <rect x="82" y="124" width="162" height="102" rx="10" class="f-surface s-ink" stroke-width="2"/>
         <text x="92" y="142" class="lbl">model</text>
-        <circle cx="125" cy="169" r="14" class="s-ink" stroke-width="1.8" style="fill:var(--marker)"/><path d="M113.0 181.0 L110.9 183.1" class="s-ink" stroke-width="1"/><path d="M108.0 169.0 L105.0 169.0" class="s-ink" stroke-width="1"/><path d="M113.0 157.0 L110.9 154.9" class="s-ink" stroke-width="1"/><path d="M125.0 152.0 L125.0 149.0" class="s-ink" stroke-width="1"/><path d="M137.0 157.0 L139.1 154.9" class="s-ink" stroke-width="1"/><path d="M142.0 169.0 L145.0 169.0" class="s-ink" stroke-width="1"/><path d="M137.0 181.0 L139.1 183.1" class="s-ink" stroke-width="1"/><path d="M125 169 L135.9 167.3" class="s-ink" stroke-width="2.6" stroke-linecap="round"/><text x="125" y="201" text-anchor="middle">helling</text><text x="125" y="216" text-anchor="middle" class="lbl">4.000</text>
-        <circle cx="201" cy="169" r="14" class="s-ink" stroke-width="1.8" style="fill:var(--marker)"/><path d="M189.0 181.0 L186.9 183.1" class="s-ink" stroke-width="1"/><path d="M184.0 169.0 L181.0 169.0" class="s-ink" stroke-width="1"/><path d="M189.0 157.0 L186.9 154.9" class="s-ink" stroke-width="1"/><path d="M201.0 152.0 L201.0 149.0" class="s-ink" stroke-width="1"/><path d="M213.0 157.0 L215.1 154.9" class="s-ink" stroke-width="1"/><path d="M218.0 169.0 L221.0 169.0" class="s-ink" stroke-width="1"/><path d="M213.0 181.0 L215.1 183.1" class="s-ink" stroke-width="1"/><path d="M201 169 L190.1 167.3" class="s-ink" stroke-width="2.6" stroke-linecap="round"/><text x="201" y="201" text-anchor="middle">startpunt</text><text x="201" y="216" text-anchor="middle" class="lbl">20.000</text>
+        <circle cx="125" cy="169" r="14" class="s-ink" stroke-width="1.8" style="fill:var(--draaiknop)"/><path d="M113.0 181.0 L110.9 183.1" class="s-ink" stroke-width="1"/><path d="M108.0 169.0 L105.0 169.0" class="s-ink" stroke-width="1"/><path d="M113.0 157.0 L110.9 154.9" class="s-ink" stroke-width="1"/><path d="M125.0 152.0 L125.0 149.0" class="s-ink" stroke-width="1"/><path d="M137.0 157.0 L139.1 154.9" class="s-ink" stroke-width="1"/><path d="M142.0 169.0 L145.0 169.0" class="s-ink" stroke-width="1"/><path d="M137.0 181.0 L139.1 183.1" class="s-ink" stroke-width="1"/><path d="M125 169 L135.9 167.3" class="s-ink" stroke-width="2.6" stroke-linecap="round"/><text x="125" y="201" text-anchor="middle">helling</text><text x="125" y="216" text-anchor="middle" class="lbl">4.000</text>
+        <circle cx="201" cy="169" r="14" class="s-ink" stroke-width="1.8" style="fill:var(--draaiknop)"/><path d="M189.0 181.0 L186.9 183.1" class="s-ink" stroke-width="1"/><path d="M184.0 169.0 L181.0 169.0" class="s-ink" stroke-width="1"/><path d="M189.0 157.0 L186.9 154.9" class="s-ink" stroke-width="1"/><path d="M201.0 152.0 L201.0 149.0" class="s-ink" stroke-width="1"/><path d="M213.0 157.0 L215.1 154.9" class="s-ink" stroke-width="1"/><path d="M218.0 169.0 L221.0 169.0" class="s-ink" stroke-width="1"/><path d="M213.0 181.0 L215.1 183.1" class="s-ink" stroke-width="1"/><path d="M201 169 L190.1 167.3" class="s-ink" stroke-width="2.6" stroke-linecap="round"/><text x="201" y="201" text-anchor="middle">startpunt</text><text x="201" y="216" text-anchor="middle" class="lbl">20.000</text>
         <path d="M248 175 H254" class="s-ink" stroke-width="1.8" marker-end="url(#pijl-mdls)"/>
         <rect x="258" y="153" width="74" height="44" rx="8" class="metwoord s-ink" stroke-width="1.5" style="fill:var(--accent-soft)"/>
         <text x="295" y="180" text-anchor="middle" class="opvlak lbl">€ 420.000</text>
@@ -413,7 +414,7 @@
 
   <aside class="block geschiedenis gs-portret" aria-labelledby="gs-model">
     <div class="gs-kop"><p class="gs-jaar">1801</p><p class="gs-tag">Hoe het zo gekomen is</p><h2 id="gs-model">De planeet die achter de zon verdween</h2></div>
-    <figure class="gs-foto foto"><img src="foto/model.jpg" width="801" height="1100" alt="Geschilderd portret van een jonge man met donker haar." loading="lazy"><figcaption>Gauss in 1803, twee jaar na zijn voorspelling. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Carl_Friedrich_Gau%C3%9F,_Pastellgem%C3%A4lde_von_Johann_Christian_August_Schwartz,_1803,_ohne_Rahmen.jpg">J.C.A. Schwartz</a>, publiek domein, bewerkt en in één kleur getoond.</figcaption></figure>
+    <figure class="gs-foto foto"><img src="foto/model.jpg" width="801" height="1100" alt="Geschilderd portret van een jonge man met donker haar." loading="lazy"><figcaption>Gauss in 1803, twee jaar na zijn voorspelling. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Carl_Friedrich_Gau%C3%9F,_Pastellgem%C3%A4lde_von_Johann_Christian_August_Schwartz,_1803,_ohne_Rahmen.jpg">J.C.A. Schwartz</a>, publiek domein, bewerkt.</figcaption></figure>
     <p>Op 1 januari 1801 ontdekte de Italiaanse sterrenkundige Giuseppe Piazzi een nieuw hemellichaam: Ceres, nu een dwergplaneet. Hij kon het een paar weken volgen. Toen verdween het in de gloed van de zon. Waar zou het weer opduiken? Er waren maar een handvol metingen, en elke meting had kleine fouten.</p>
     <p>De 24-jarige Duitse wiskundige Carl Friedrich Gauss zocht de baan die zo goed mogelijk bij álle metingen tegelijk paste: de baan waarbij de missers, in het kwadraat en opgeteld, zo klein mogelijk waren. Rond de jaarwisseling van 1801 op 1802 vonden sterrenkundigen Ceres terug, vrijwel op de plek die Gauss had berekend. De methode, <b>kleinste kwadraten</b>, werd in 1805 als eerste gepubliceerd door de Fransman Adrien-Marie Legendre. Gauss zei later dat hij hem al sinds 1795 gebruikte.</p>
     <p class="gs-brug">Het is de foutscore uit dit hoofdstuk: missers in het kwadraat, gemiddeld. Gauss draaide aan de knoppen van een baan om de zon, jij aan die van een lijn door huizenprijzen.</p>
@@ -454,9 +455,9 @@
       <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Het model: een kast met twee knoppen. Knop startpunt staat op 4,20 euro, knop helling op 2,50 euro per kilometer. Daaronder het recept: prijs is 4,20 plus 2,50 maal het aantal kilometers.">
         <rect x="20" y="14" width="280" height="118" rx="10" class="f-surface s-ink" stroke-width="2"/>
         <text x="32" y="34" class="lbl">model</text>
-        <circle cx="104" cy="70" r="20" class="s-ink" stroke-width="1.8" style="fill:var(--marker)"/><path d="M104 70 L92 56" class="s-ink" stroke-width="2.8" stroke-linecap="round"/>
+        <circle cx="104" cy="70" r="20" class="s-ink" stroke-width="1.8" style="fill:var(--draaiknop)"/><path d="M104 70 L92 56" class="s-ink" stroke-width="2.8" stroke-linecap="round"/>
         <text x="104" y="106" text-anchor="middle">startpunt</text><text x="104" y="123" text-anchor="middle" class="lbl">€ 4,20</text>
-        <circle cx="216" cy="70" r="20" class="s-ink" stroke-width="1.8" style="fill:var(--marker)"/><path d="M216 70 L230 56" class="s-ink" stroke-width="2.8" stroke-linecap="round"/>
+        <circle cx="216" cy="70" r="20" class="s-ink" stroke-width="1.8" style="fill:var(--draaiknop)"/><path d="M216 70 L230 56" class="s-ink" stroke-width="2.8" stroke-linecap="round"/>
         <text x="216" y="106" text-anchor="middle">helling</text><text x="216" y="123" text-anchor="middle" class="lbl">€ 2,50 per km</text>
         <text x="160" y="168" text-anchor="middle" class="big">prijs = 4,20 + 2,50 × km</text>
       </svg><p>Die lijn is het model. Twee knoppen beschrijven hem: het starttarief en de prijs per kilometer.</p></li>
@@ -466,7 +467,7 @@
         <text x="50" y="71" text-anchor="middle" class="big">20 km</text>
         <path d="M94 66 H118" class="s-ink" stroke-width="1.8" marker-end="url(#pijl-pr-model)"/>
         <rect x="122" y="40" width="76" height="52" rx="8" class="f-surface s-ink" stroke-width="2"/>
-        <circle cx="146" cy="66" r="9" class="s-ink" stroke-width="1.4" style="fill:var(--marker)"/><circle cx="174" cy="66" r="9" class="s-ink" stroke-width="1.4" style="fill:var(--marker)"/>
+        <circle cx="146" cy="66" r="9" class="s-ink" stroke-width="1.4" style="fill:var(--draaiknop)"/><circle cx="174" cy="66" r="9" class="s-ink" stroke-width="1.4" style="fill:var(--draaiknop)"/>
         <path d="M202 66 H226" class="s-ink" stroke-width="1.8" marker-end="url(#pijl-pr-model)"/>
         <rect x="230" y="44" width="82" height="44" rx="8" class="metwoord s-ink" stroke-width="1.5" style="fill:var(--accent-soft)"/>
         <text x="271" y="71" text-anchor="middle" class="opvlak big">€ 54,20</text>
@@ -496,8 +497,8 @@
         </div>
       </div>
     </div>
-    <p class="opdracht"><b>Opdracht.</b> Draai aan beide knoppen tot de lijn er gemiddeld minder dan € 20.000 naast zit. Let op wat de gestippelde streepjes doen.</p>
-    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>De gestippelde streepjes zijn de missers per huis. Draai je aan één knop, dan worden sommige korter en andere langer. Je zit goed als de lijn midden door de wolk punten loopt, met ongeveer evenveel punten erboven als eronder. Dat zoeken met de hand is precies wat hoofdstuk 3 automatiseert.</p></details>
+    <p class="opdracht"><b>Opdracht.</b> Draai aan beide knoppen tot de lijn er gemiddeld minder dan € 20.000 naast zit. Let op wat de rode streepjes doen.</p>
+    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>De rode streepjes zijn de missers per huis. Draai je aan één knop, dan worden sommige korter en andere langer. Je zit goed als de lijn midden door de wolk punten loopt, met ongeveer evenveel punten erboven als eronder. Dat zoeken met de hand is precies wat hoofdstuk 3 automatiseert.</p></details>
     <figcaption>Twaalf verzonnen huizen. De lijn is het model; de twee schuiven zijn de parameters.</figcaption>
   </figure>
 
@@ -545,7 +546,7 @@
 
   <aside class="block geschiedenis gs-portret" aria-labelledby="gs-leren">
     <div class="gs-kop"><p class="gs-jaar">1847</p><p class="gs-tag">Hoe het zo gekomen is</p><h2 id="gs-leren">Een artikel van drie bladzijden</h2></div>
-    <figure class="gs-foto foto"><img src="foto/leren.jpg" width="626" height="711" alt="Geschilderd portret van een man in een zwarte jas met een witte halsdoek." loading="lazy"><figcaption>Augustin-Louis Cauchy, rond 1840. Beeld: <a href="https://commons.wikimedia.org/wiki/File:French_School_-_Portrait_of_Augustin-Louis_Cauchy_(1789-1857).jpg">Jean Roller</a>, publiek domein, bewerkt en in één kleur getoond.</figcaption></figure>
+    <figure class="gs-foto foto"><img src="foto/leren.jpg" width="626" height="711" alt="Geschilderd portret van een man in een zwarte jas met een witte halsdoek." loading="lazy"><figcaption>Augustin-Louis Cauchy, rond 1840. Beeld: <a href="https://commons.wikimedia.org/wiki/File:French_School_-_Portrait_of_Augustin-Louis_Cauchy_(1789-1857).jpg">Jean Roller</a>, publiek domein, bewerkt.</figcaption></figure>
     <p>In 1847 wilde de Franse wiskundige Augustin-Louis Cauchy de baan van een hemellichaam uitrekenen. Daarvoor moest hij stelsels van vergelijkingen oplossen die te ingewikkeld waren om in één keer op te lossen. In een kort artikel van drie bladzijden stelde hij een andere aanpak voor: begin ergens, kijk welke kant de fout het snelst kleiner wordt, en zet een stap die kant op. Daarna doe je het opnieuw.</p>
     <p>Dat is gradient descent. De methode is bijna 180 jaar oud, en nog steeds draait het trainen van elk taalmodel erom.</p>
     <p class="gs-brug">Cauchy stond met zijn sterrenbanen op dezelfde mistige berg als jij in de vergelijking hieronder: voel de helling, zet een stap omlaag.</p>
@@ -563,7 +564,7 @@
         <path d="M22 10 V26 Q22 34 30 34 H62" class="s-ink f-none" stroke-width="4" stroke-linecap="round"/>
         <path d="M56 34 H90 L100 50 H46 Z" class="f-surface s-ink" stroke-width="1.5" stroke-linejoin="round"/>
         <path d="M54 60 L51 72 M73 60 L73 72 M92 60 L95 72 M52 84 L49 96 M73 84 L73 96 M94 84 L97 96 M50 108 L47 120 M73 108 L73 120 M96 108 L99 120" class="s-a" stroke-width="2" stroke-linecap="round"/>
-        <circle cx="40" cy="152" r="15" class="s-ink" stroke-width="1.8" style="fill:var(--marker)"/><path d="M40 152 L31 142" class="s-ink" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="40" cy="152" r="15" class="s-ink" stroke-width="1.8" style="fill:var(--draaiknop)"/><path d="M40 152 L31 142" class="s-ink" stroke-width="2.6" stroke-linecap="round"/>
         <path d="M18 142 A23 23 0 0 1 60 138" class="s-ink f-none" stroke-width="1.5" marker-end="url(#pijl-pr-leren)"/>
         <text x="68" y="158">kraan</text>
         <rect x="150" y="20" width="16" height="140" rx="8" class="f-surface s-ink" stroke-width="1.5"/>
@@ -687,7 +688,7 @@
       <div class="row"><button class="btn primair" type="button" id="batch-start">Start de race</button></div>
       <div class="melding" id="batch-msg" aria-live="polite"></div>
     </div>
-    <p class="opdracht"><b>Opdracht.</b> Start de race en kijk naar de doorgetrokken lijn zonder kleur: waarom zet die training maar twee stappen? Vergelijk daarna de streepjeslijn en de blauwe lijn aan het eind. Welke zou je kiezen, en waarom niet de kleinste batch?</p>
+    <p class="opdracht"><b>Opdracht.</b> Start de race en kijk naar de rode, doorgetrokken lijn: waarom zet die training maar twee stappen? Vergelijk daarna de oranje streepjeslijn en de blauwe lijn aan het eind. Welke zou je kiezen, en waarom niet de kleinste batch?</p>
     <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Wie per stap alle 240 huizen bekijkt, heeft na 480 keer kijken maar twee stappen gezet. Die stappen zijn nauwkeurig, maar het zijn er te weinig. Met één huis per stap zet je 480 stappen, maar elke stap is op één voorbeeld gebaseerd en dus grillig: de lijn blijft rond de beste helling heen en weer springen. Een batch van 8 is het compromis: genoeg stappen, en elke stap redelijk betrouwbaar. In het lab telt alleen het rekenwerk. Op een echte rekenchip kost een groepje van honderden voorbeelden nauwelijks meer tijd dan één, omdat de chip ze tegelijk verwerkt. Daarom kiezen trainers batches van honderden tot duizenden voorbeelden.</p></details>
     <figcaption>Verzonnen huizen. Het leertempo is voor alle drie gelijk (0,1) en het startpunt van de lijn staat vast, zodat alleen de helling leert. Bij «Nog een keer» kiest het toeval andere batches.</figcaption>
   </figure>
@@ -806,7 +807,7 @@
       <text x="10" y="186" class="big">2 · Optellen</text>
       <rect x="10" y="198" width="320" height="40" rx="8" class="f-ink"/>
       <text x="170" y="223" text-anchor="middle" class="lbl" style="fill:var(--paper)">1,6 − 1,0 + 1,5 <tspan style="fill:var(--b);font-weight:600">− 1</tspan> = <tspan style="font-weight:600">1,1</tspan></text>
-      <text x="330" y="254" text-anchor="end">de losse −1 is de bias</text>
+      <text x="330" y="254" text-anchor="end">de oranje −1 is de bias</text>
       <text x="10" y="282" class="big">3 · Knijpen</text>
       <rect x="10" y="292" width="150" height="80" rx="6" class="f-paper s-ink" stroke-width="1.2"/>
       <path d="M18 358 H152" class="s-muted f-none" stroke-width="1"/>
@@ -821,14 +822,14 @@
       <text x="276" y="372" text-anchor="middle">zin om te gaan</text>
       </svg>
     </div>
-    <figcaption>Eén keer helemaal doorgerekend, met verzonnen getallen. Blauw telt voor, een lijn zonder kleur telt tegen; hoe dikker de lijn, hoe zwaarder het gewicht. Zet in het lab hieronder de regen op 0,4 en je komt op dezelfde uitkomst.</figcaption>
+    <figcaption>Eén keer helemaal doorgerekend, met verzonnen getallen. Blauw telt voor, oranje telt tegen; hoe dikker de lijn, hoe zwaarder het gewicht. Zet in het lab hieronder de regen op 0,4 en je komt op dezelfde uitkomst.</figcaption>
   </figure>
 
   <p>De naam komt van de zenuwcellen in je brein, die ook signalen ontvangen en bij genoeg prikkeling zelf een signaal afgeven. De gelijkenis is losjes. Een kunstmatig neuron is een rekensom, geen cel.</p>
 
   <aside class="block geschiedenis" aria-labelledby="gs-neuron">
     <div class="gs-kop"><p class="gs-jaar">1958</p><p class="gs-tag">Hoe het zo gekomen is</p><h2 id="gs-neuron">Van schakelaar naar draaiknop</h2></div>
-    <figure class="gs-foto foto"><img src="foto/neuron.jpg" width="1000" height="783" alt="Een man werkt aan een machine met lampen en een camera die op een grote letter C gericht is." loading="lazy"><figcaption>De Mark I Perceptron leest een letter C. De lampen verlichten het bord, de camera kijkt. Beeld: <a href="https://commons.wikimedia.org/wiki/File:330-PSA-80-60_(USN_710739)_(20897323365).jpg">National Museum of the U.S. Navy</a>, publiek domein, bewerkt en in één kleur getoond.</figcaption></figure>
+    <figure class="gs-foto foto"><img src="foto/neuron.jpg" width="1000" height="783" alt="Een man werkt aan een machine met lampen en een camera die op een grote letter C gericht is." loading="lazy"><figcaption>De Mark I Perceptron leest een letter C. De lampen verlichten het bord, de camera kijkt. Beeld: <a href="https://commons.wikimedia.org/wiki/File:330-PSA-80-60_(USN_710739)_(20897323365).jpg">National Museum of the U.S. Navy</a>, publiek domein, bewerkt.</figcaption></figure>
     <p>Het eerste kunstmatige neuron bestond alleen op papier. In 1943 beschreven de hersenonderzoeker Warren McCulloch en de twintigjarige wiskundige Walter Pitts een zenuwcel als een schakelaar: komen er genoeg signalen tegelijk binnen, dan gaat hij aan. Met zulke schakelaars kon je in principe elke rekensom bouwen. Maar hoe je ze moest verbinden, moest je zelf uitdenken. Leren kon het neuron niet.</p>
     <p>Vijftien jaar later, in juli 1958, liet de psycholoog Frank Rosenblatt in Washington zijn <b>perceptron</b> zien, betaald door de Amerikaanse marine. Dat was een neuron dat na elke fout zelf zijn gewichten bijstelde. Op een IBM 704, een computer zo groot als een kamer, leerde het kaarten met een streepje links te onderscheiden van kaarten met een streepje rechts. Na een stuk of vijftig pogingen ging het goed. Niemand had het de regel verteld.</p>
     <p>Daarna bouwde Rosenblatt de Mark I Perceptron, met een camera van 20 bij 20 lichtcellen. De gewichten waren draaiknoppen die door kleine elektromotoren werden bijgedraaid. De knoppen uit hoofdstuk 2 waren dus letterlijk knoppen.</p>
@@ -933,7 +934,7 @@
     </div>
     <p class="opdracht"><b>Opdracht.</b> Stel de gewichten zo in dat dit neuron bij harde regen altijd thuisblijft, hoe warm het ook is en wie er ook meegaat. Zet daarna alle drie de gewichten op 0. Wat bepaalt de uitkomst nu nog?</p>
     <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Geef regen een groot negatief gewicht, sterker dan warmte en vrienden samen kunnen goedmaken. Zet je alle gewichten op 0, dan telt de situatie niet meer mee. Alleen de bias bepaalt dan nog de uitkomst, en het neuron zegt altijd hetzelfde.</p></details>
-    <figcaption>Dikke lijn: zwaar gewicht. Blauw telt voor, een lijn zonder kleur telt tegen. Het kleine grafiekje rechts is de activatiefunctie; de stip laat zien waar de som uitkomt.</figcaption>
+    <figcaption>Dikke lijn: zwaar gewicht. Blauw telt voor, oranje telt tegen. Het kleine grafiekje rechts is de activatiefunctie; de stip laat zien waar de som uitkomt.</figcaption>
   </figure>
 
   <details class="formule"><summary>De formule erachter</summary><div class="f-body">
@@ -1018,7 +1019,7 @@
 
   <aside class="block geschiedenis gs-portret" aria-labelledby="gs-netwerk">
     <div class="gs-kop"><p class="gs-jaar">1969</p><p class="gs-tag">Hoe het zo gekomen is</p><h2 id="gs-netwerk">Het boek dat neurale netwerken in de kou zette</h2></div>
-    <figure class="gs-foto foto"><img src="foto/netwerk.jpg" width="1000" height="1001" alt="Een lachende oudere man met een bril in een rommelig kantoor." loading="lazy"><figcaption>Marvin Minsky in 2008. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Marvin_Minsky_at_OLPCb.jpg">Sethwoodworth</a>, <a href="https://creativecommons.org/licenses/by/3.0/deed.nl">CC BY 3.0</a>, bewerkt en in één kleur getoond.</figcaption></figure>
+    <figure class="gs-foto foto"><img src="foto/netwerk.jpg" width="1000" height="1001" alt="Een lachende oudere man met een bril in een rommelig kantoor." loading="lazy"><figcaption>Marvin Minsky in 2008. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Marvin_Minsky_at_OLPCb.jpg">Sethwoodworth</a>, <a href="https://creativecommons.org/licenses/by/3.0/deed.nl">CC BY 3.0</a>, bewerkt.</figcaption></figure>
     <p>In 1969 publiceerden Marvin Minsky en Seymour Papert van het Amerikaanse MIT het boek <i>Perceptrons</i>. Ze bewezen daarin wiskundig wat één laag neuronen níét kan. Een bekend voorbeeld: ja zeggen als precies één van twee schakelaars aanstaat, maar nee als ze allebei aan of allebei uit staan. Daarvoor heb je, net als bij de cirkel in dit hoofdstuk, meer dan één rechte lijn nodig.</p>
     <p>Ze wisten dat meerdere lagen het wél konden, maar niemand wist hoe je zo’n netwerk moest trainen. Het boek droeg bij aan een lange periode waarin geld en belangstelling voor neurale netwerken opdroogden. Frank Rosenblatt, de bedenker van de perceptron uit hoofdstuk 4, maakte de ommekeer niet meer mee: hij kwam in 1971, op zijn 43e verjaardag, om bij een bootongeluk.</p>
     <p class="gs-brug">Een netwerk met verborgen lagen lost het op, zoals je hieronder ziet. Hoe je zo’n netwerk traint, kwam pas zeventien jaar later: dat is hoofdstuk 6.</p>
@@ -1096,8 +1097,8 @@
     <div class="lab-body">
       <div class="cols">
         <div class="stack">
-          <canvas class="veld" id="net-canvas" width="720" height="720" role="img" aria-label="Vlak met rondjes en vierkantjes; de achtergrondkleur toont wat het netwerk op elke plek voorspelt"></canvas>
-          <div class="legenda"><span><i class="stip"></i>groep rondjes</span><span><i class="stip b"></i>groep vierkantjes</span><span>achtergrond: wat het netwerk daar voorspelt</span></div>
+          <canvas class="veld" id="net-canvas" width="720" height="720" role="img" aria-label="Vlak met blauwe rondjes en oranje vierkantjes; de achtergrondkleur toont wat het netwerk op elke plek voorspelt"></canvas>
+          <div class="legenda"><span><i class="stip"></i>blauwe rondjes</span><span><i class="stip b"></i>oranje vierkantjes</span><span>achtergrond: wat het netwerk daar voorspelt</span></div>
           <label class="row schakel" for="net-strepen"><input type="checkbox" id="net-strepen" checked> Toon de streep van elk neuron</label>
           <label class="row schakel" for="net-knik"><input type="checkbox" id="net-knik" checked> Activatiefunctie in de verborgen laag (de bocht)</label>
           <p class="melding" id="net-uitleg" aria-live="polite"></p>
@@ -1167,7 +1168,7 @@
   
   <aside class="block geschiedenis gs-portret" aria-labelledby="gs-backpropagation">
     <div class="gs-kop"><p class="gs-jaar">1986</p><p class="gs-tag">Hoe het zo gekomen is</p><h2 id="gs-backpropagation">Drie keer uitgevonden</h2></div>
-    <figure class="gs-foto foto"><img src="foto/backpropagation.jpg" width="827" height="1100" alt="Een man met grijs haar aan een tafel met een microfoon." loading="lazy"><figcaption>Geoffrey Hinton in 2024, toen hij de Nobelprijs voor natuurkunde kreeg. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Geoffrey_E._Hinton,_2024_Nobel_Prize_Laureate_in_Physics_(cropped).jpg">Arthur Petron</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, bewerkt en in één kleur getoond.</figcaption></figure>
+    <figure class="gs-foto foto"><img src="foto/backpropagation.jpg" width="827" height="1100" alt="Een man met grijs haar aan een tafel met een microfoon." loading="lazy"><figcaption>Geoffrey Hinton in 2024, toen hij de Nobelprijs voor natuurkunde kreeg. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Geoffrey_E._Hinton,_2024_Nobel_Prize_Laureate_in_Physics_(cropped).jpg">Arthur Petron</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, bewerkt.</figcaption></figure>
     <p>Backpropagation werd meer dan eens bedacht. In 1970 beschreef de Finse student Seppo Linnainmaa in zijn scriptie hoe een computer efficiënt kan uitrekenen hoe elke stap in een lange berekening de uitkomst beïnvloedt, van achteren naar voren. Over neurale netwerken ging het daar nog niet. In 1974 schreef de Amerikaan Paul Werbos in zijn proefschrift dat je het daarvoor kon gebruiken. Het viel nauwelijks op.</p>
     <p>In 1986 publiceerden David Rumelhart, Geoffrey Hinton en Ronald Williams een kort artikel in het tijdschrift <i>Nature</i>. Ze lieten zien dat netwerken met verborgen lagen er nuttige dingen mee leerden. Pas toen werd backpropagation algemeen bekend, en kwam het werk aan neurale netwerken weer op gang.</p>
     <p class="gs-brug">Het antwoord op het probleem uit hoofdstuk 5: meerdere lagen konden al, maar nu kon je ze ook trainen.</p>
@@ -1293,9 +1294,9 @@
         <text x="160" y="184" text-anchor="middle">de schuld reist verder naar links</text>
       </svg><p>Die kenmerken geven hun schuld weer door aan de laag daarvoor, die randen en vormen herkent. Ook daar telt hoeveel elk neuron bijdroeg: de 0,6 van «puntoren» wordt 0,4 plus 0,2.</p></li>
       <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Drie gewichten als knoppen, elk een tikje bijgedraaid. Dezelfde foto geeft nu kat 62 procent en hond 38 procent; gestippeld de oude waarden kat 80 en hond 20 procent. Na duizenden foto’s zegt het netwerk hond 97 procent.">
-        <circle cx="30" cy="46" r="14" class="s-ink" stroke-width="1.6" style="fill:var(--marker)"/><path d="M30 46 L21 34" stroke-width="1.5" stroke-dasharray="2 2" style="stroke:var(--on-marker);opacity:.45"/><path d="M30 46 L25 32" stroke-width="2.6" stroke-linecap="round" style="stroke:var(--on-marker)"/>
-        <circle cx="70" cy="46" r="14" class="s-ink" stroke-width="1.6" style="fill:var(--marker)"/><path d="M70 46 L80 35" stroke-width="1.5" stroke-dasharray="2 2" style="stroke:var(--on-marker);opacity:.45"/><path d="M70 46 L76 32" stroke-width="2.6" stroke-linecap="round" style="stroke:var(--on-marker)"/>
-        <circle cx="110" cy="46" r="14" class="s-ink" stroke-width="1.6" style="fill:var(--marker)"/><path d="M110 46 L104 32" stroke-width="1.5" stroke-dasharray="2 2" style="stroke:var(--on-marker);opacity:.45"/><path d="M110 46 L108 31" stroke-width="2.6" stroke-linecap="round" style="stroke:var(--on-marker)"/>
+        <circle cx="30" cy="46" r="14" class="s-ink" stroke-width="1.6" style="fill:var(--draaiknop)"/><path d="M30 46 L21 34" stroke-width="1.5" stroke-dasharray="2 2" style="stroke:var(--ti);opacity:.45"/><path d="M30 46 L25 32" stroke-width="2.6" stroke-linecap="round" style="stroke:var(--ti)"/>
+        <circle cx="70" cy="46" r="14" class="s-ink" stroke-width="1.6" style="fill:var(--draaiknop)"/><path d="M70 46 L80 35" stroke-width="1.5" stroke-dasharray="2 2" style="stroke:var(--ti);opacity:.45"/><path d="M70 46 L76 32" stroke-width="2.6" stroke-linecap="round" style="stroke:var(--ti)"/>
+        <circle cx="110" cy="46" r="14" class="s-ink" stroke-width="1.6" style="fill:var(--draaiknop)"/><path d="M110 46 L104 32" stroke-width="1.5" stroke-dasharray="2 2" style="stroke:var(--ti);opacity:.45"/><path d="M110 46 L108 31" stroke-width="2.6" stroke-linecap="round" style="stroke:var(--ti)"/>
         <text x="70" y="82" text-anchor="middle">een tikje gedraaid</text>
         <text x="160" y="22">dezelfde foto</text>
         <text x="160" y="48" class="lbl">kat</text>
@@ -1499,7 +1500,7 @@
 
   <aside class="block geschiedenis" aria-labelledby="gs-generaliseren">
     <div class="gs-kop"><p class="gs-jaar">1907</p><p class="gs-tag">Hoe het zo gekomen is</p><h2 id="gs-generaliseren">Het paard dat kon rekenen</h2></div>
-    <figure class="gs-foto foto"><img src="foto/generaliseren.jpg" width="804" height="481" alt="Een man met een lange baard staat naast een paard, met links een schoolbord vol sommen." loading="lazy"><figcaption>Wilhelm von Osten met Hans. Links het schoolbord met de sommen. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Osten_und_Hans.jpg">maker onbekend</a>, publiek domein, bewerkt en in één kleur getoond.</figcaption></figure>
+    <figure class="gs-foto foto"><img src="foto/generaliseren.jpg" width="804" height="481" alt="Een man met een lange baard staat naast een paard, met links een schoolbord vol sommen." loading="lazy"><figcaption>Wilhelm von Osten met Hans. Links het schoolbord met de sommen. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Osten_und_Hans.jpg">maker onbekend</a>, publiek domein, bewerkt.</figcaption></figure>
     <p>Rond 1900 trok in Berlijn een paard veel bekijks: Kluge Hans, de slimme Hans. Zijn eigenaar, Wilhelm von Osten, stelde hem rekensommen, en Hans tikte het antwoord met zijn hoef. Hij had het bijna altijd goed, ook als iemand anders de vraag stelde. Een commissie van deskundigen vond geen bedrog.</p>
     <p>In 1907 deed de psycholoog Oskar Pfungst proeven. Wist de vraagsteller het antwoord niet, of kon Hans hem niet zien, dan zat Hans er bijna altijd naast. Hans had geen rekenen geleerd, maar het lezen van mensen. Zodra hij bij het goede aantal tikken was, ontspanden de toeschouwers onbewust een beetje, en dan stopte hij. Von Osten heeft dat nooit willen geloven.</p>
     <p class="gs-brug">Hans scoorde perfect op zijn oefenmateriaal en leerde toch het verkeerde. Het is hetzelfde als met het model dat wolven herkende aan de sneeuw, verderop in dit hoofdstuk.</p>
@@ -1732,7 +1733,7 @@
 
   <aside class="block geschiedenis gs-portret" aria-labelledby="gs-tokens">
     <div class="gs-kop"><p class="gs-jaar">1994</p><p class="gs-tag">Hoe het zo gekomen is</p><h2 id="gs-tokens">Een trucje om bestanden kleiner te maken</h2></div>
-    <figure class="gs-foto foto"><img src="foto/tokens.jpg" width="825" height="1100" alt="Een opengemaakte diskette: twee helften van het hoesje en de zwarte ronde schijf." loading="lazy"><figcaption>Een diskette, opengemaakt. Er paste maar 1,4 megabyte op. Elk trucje om bestanden kleiner te maken was welkom. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Floppy_disk_interior.jpg">Patafisik</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, bewerkt en in één kleur getoond.</figcaption></figure>
+    <figure class="gs-foto foto"><img src="foto/tokens.jpg" width="825" height="1100" alt="Een opengemaakte diskette: twee helften van het hoesje en de zwarte ronde schijf." loading="lazy"><figcaption>Een diskette, opengemaakt. Er paste maar 1,4 megabyte op. Elk trucje om bestanden kleiner te maken was welkom. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Floppy_disk_interior.jpg">Patafisik</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, bewerkt.</figcaption></figure>
     <p>In 1994 schreef de Amerikaanse programmeur Philip Gage in een tijdschrift voor programmeurs over een nieuwe manier om bestanden kleiner te maken. Zoek het paar tekens dat het vaakst naast elkaar staat, vervang het door één nieuw teken dat nog niet voorkwam, en herhaal dat. Hij noemde het <b>byte pair encoding</b>.</p>
     <p>Twintig jaar lang was het vooral een handig trucje voor compressie. In 2015 gebruikten de onderzoekers Rico Sennrich, Barry Haddow en Alexandra Birch het om de woordenlijst voor een vertaalmodel te maken. Zo kon het model ook woorden aan die het nooit eerder had gezien. Sindsdien gebruiken bijna alle taalmodellen een variant van het idee.</p>
     <p class="gs-brug">Het recept uit dit hoofdstuk is dus van oorsprong een manier om ruimte te besparen: veelvoorkomende stukjes krijgen een eigen teken.</p>
@@ -2063,7 +2064,7 @@
 
   <aside class="block geschiedenis" aria-labelledby="gs-embeddings">
     <div class="gs-kop"><p class="gs-jaar">2013</p><p class="gs-tag">Hoe het zo gekomen is</p><h2 id="gs-embeddings">Je herkent een woord aan zijn gezelschap</h2></div>
-    <figure class="gs-foto foto"><img src="foto/embeddings.jpg" width="1000" height="669" alt="Een kast met tientallen houten laatjes, elk met een etiket." loading="lazy"><figcaption>Een kaartenbak in een bibliotheek. Ook hier vind je iets terug aan wat ernaast staat. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Card_catalogue_drawers.jpg">Carolina Prysyazhnyuk</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.nl">CC BY-SA 2.0</a>, bewerkt en in één kleur getoond.</figcaption></figure>
+    <figure class="gs-foto foto"><img src="foto/embeddings.jpg" width="1000" height="669" alt="Een kast met tientallen houten laatjes, elk met een etiket." loading="lazy"><figcaption>Een kaartenbak in een bibliotheek. Ook hier vind je iets terug aan wat ernaast staat. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Card_catalogue_drawers.jpg">Carolina Prysyazhnyuk</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.nl">CC BY-SA 2.0</a>, bewerkt.</figcaption></figure>
     <p>In 1957 schreef de Britse taalkundige John Firth een zin die taalonderzoekers nog vaak aanhalen: <i>you shall know a word by the company it keeps</i>, je herkent een woord aan het gezelschap waarin het verkeert. Woorden die in dezelfde zinnen opduiken, betekenen vaak iets vergelijkbaars.</p>
     <p>Meer dan vijftig jaar later werd dat idee een rekenmethode voor miljarden woorden. In 2013 publiceerde een team van Google rond de Tsjech Tomáš Mikolov <b>word2vec</b>. Het leerde voor elk woord een rijtje getallen door te voorspellen welke woorden er in de buurt staan. Het was snel genoeg om op enorme hoeveelheden tekst te trainen, en de woordkaarten die eruit kwamen, verrasten iedereen.</p>
     <p class="gs-brug">De woordkaart in dit hoofdstuk werkt volgens hetzelfde principe: betekenis uit buurwoorden.</p>
@@ -2303,7 +2304,7 @@
         <rect class="metwoord" x="269" y="150" width="55.5" height="28" rx="5" style="fill:var(--marker)" stroke="var(--ink)" stroke-width="2"/><text x="296.75" y="169" text-anchor="middle" class="opvlak lbl" style="--fs:12px;font-weight:600;fill:var(--on-marker)">Parijs?</text>
         </svg>
     </div>
-    <figcaption>Eén zin van zes woorden levert vijf oefenopgaven op. Het gearceerde woord moet het model raden; de woorden ervoor mag het zien, de woorden erna nog niet. Bij het trainen worden alle opgaven uit een tekst tegelijk gemaakt.</figcaption>
+    <figcaption>Eén zin van zes woorden levert vijf oefenopgaven op. Het gemarkeerde woord moet het model raden; de woorden ervoor mag het zien, de woorden erna nog niet. Bij het trainen worden alle opgaven uit een tekst tegelijk gemaakt.</figcaption>
   </figure>
   <p>Die oefening lijkt beperkt, maar ze dwingt tot veel. Om goed te raden wat volgt op «De hoofdstad van Frankrijk is», moet je een feit kennen. Voor «Ze liet het glas vallen en het» moet je iets van zwaartekracht snappen. Voor een goede volgende regel in een gedicht heb je gevoel voor rijm nodig. Wie deze ene taak heel goed leert, heeft onderweg grammatica, kennis en redeneerpatronen opgepikt.</p>
   <p>Het model geeft daarbij nooit één woord terug. Het geeft <b>een kans voor elk token</b> in de woordenlijst. Na «De hoofdstad van Frankrijk is» krijgt «Parijs» bijvoorbeeld 90 procent, «een» 3 procent, en de rest verdeelt zich over alle andere tokens. Daarna wordt er één gekozen. Dat token wordt achter de tekst geplakt en het geheel gaat opnieuw het model in. Zo schrijft het token voor token een antwoord.</p>
@@ -2312,7 +2313,7 @@
 
   <aside class="block geschiedenis gs-portret" aria-labelledby="gs-volgend-woord">
     <div class="gs-kop"><p class="gs-jaar">1913</p><p class="gs-tag">Hoe het zo gekomen is</p><h2 id="gs-volgend-woord">Klinkers tellen in een gedicht</h2></div>
-    <figure class="gs-foto foto"><img src="foto/volgend-woord.jpg" width="500" height="650" alt="Zwart-witfoto van een man met een volle baard en een rond brilletje." loading="lazy"><figcaption>Andrej Markov telde 20.000 letters met de hand. Beeld: <a href="https://commons.wikimedia.org/wiki/File:AAMarkov.jpg">maker onbekend</a>, publiek domein, bewerkt en in één kleur getoond.</figcaption></figure>
+    <figure class="gs-foto foto"><img src="foto/volgend-woord.jpg" width="500" height="650" alt="Zwart-witfoto van een man met een volle baard en een rond brilletje." loading="lazy"><figcaption>Andrej Markov telde 20.000 letters met de hand. Beeld: <a href="https://commons.wikimedia.org/wiki/File:AAMarkov.jpg">maker onbekend</a>, publiek domein, bewerkt.</figcaption></figure>
     <p>In 1913 nam de Russische wiskundige Andrej Markov de eerste 20.000 letters van <i>Jevgeni Onegin</i>, een beroemde roman in verzen van Poesjkin. Met de hand telde hij hoe vaak een klinker op een klinker volgde, en hoe vaak een medeklinker op een klinker. Na een klinker bleek een medeklinker veel waarschijnlijker dan gemiddeld, en andersom.</p>
     <p>Markov liet zo zien dat je de kans op het volgende teken kunt schatten uit het teken ervoor. Het was de eerste keer dat zijn rekenmethode, de markovketen, werd toegepast op taal.</p>
     <p class="gs-brug">Dat is het mini-taalmodel uit het lab, maar dan met letters en met de hand geteld: kijk terug, en schat wat er waarschijnlijk komt.</p>
@@ -2363,7 +2364,7 @@
         <text x="78" y="144" text-anchor="end">de rest</text>
         <rect x="84" y="132" width="33.8" height="16" rx="2" class="f-muted" opacity="0.55"/>
         <text x="123.8" y="145" class="lbl">13% samen</text>
-        <text x="160" y="176" text-anchor="middle">gearceerd: deze drie zie je als knop</text>
+        <text x="160" y="176" text-anchor="middle">blauw: deze drie zie je als knop</text>
       </svg><p>Achter de knoppen zitten kansen. Je toestel heeft er een voor elk woord dat het kent, en toont alleen de drie hoogste.</p></li>
       <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Je hebt op minuten getikt. Het invoerveld toont nu «Ik ben er over vijf minuten». Meteen staan er drie nieuwe suggesties: uitroepteken 18 procent, punt 41 procent in het midden, en hoor 9 procent. De rest samen is 32 procent.">
         <rect x="14" y="14" width="292" height="34" rx="17" class="f-surface s-muted" stroke-width="1.2"/>
@@ -2565,7 +2566,7 @@
 
   <aside class="block geschiedenis gs-portret" aria-labelledby="gs-attention">
     <div class="gs-kop"><p class="gs-jaar">2017</p><p class="gs-tag">Hoe het zo gekomen is</p><h2 id="gs-attention">Attention is alles wat je nodig hebt</h2></div>
-    <figure class="gs-foto foto"><img src="foto/attention.jpg" width="940" height="1100" alt="Een donkere steen met drie blokken tekst in verschillende schriften." loading="lazy"><figcaption>De steen van Rosetta: drie keer dezelfde tekst, in drie schriften. Ook wie die ontcijferde, zocht welk woord bij welk woord hoort. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Rosetta_Stone_-_front_face_-_corrected_image.jpg">Awikimate</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, bewerkt en in één kleur getoond.</figcaption></figure>
+    <figure class="gs-foto foto"><img src="foto/attention.jpg" width="940" height="1100" alt="Een donkere steen met drie blokken tekst in verschillende schriften." loading="lazy"><figcaption>De steen van Rosetta: drie keer dezelfde tekst, in drie schriften. Ook wie die ontcijferde, zocht welk woord bij welk woord hoort. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Rosetta_Stone_-_front_face_-_corrected_image.jpg">Awikimate</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, bewerkt.</figcaption></figure>
     <p>Rond 2014 vertaalden de nieuwste neurale systemen een zin door hem eerst helemaal samen te persen tot één rijtje getallen, en daaruit de vertaling op te bouwen. Bij lange zinnen ging dat mis. Dzmitry Bahdanau, Kyunghyun Cho en Yoshua Bengio gaven het model in 2014 een manier om bij elk woord van de vertaling terug te kijken naar de woorden die ertoe deden. Dat noemden ze attention.</p>
     <p>In 2017 gingen acht onderzoekers van Google een stap verder. In hun artikel <i>Attention Is All You Need</i> lieten ze alles weg behalve attention, en noemden het resultaat de <b>transformer</b>. Het vertaalde beter, en omdat alle woorden tegelijk konden worden verwerkt, kon het op veel meer tekst trainen. Bijna alle taalmodellen van nu zijn erop gebouwd.</p>
     <p class="gs-brug">De markeerstift uit de vergelijking verderop kwam dus eerst als hulpje bij het vertalen, en werd later het hele model.</p>
@@ -2850,7 +2851,7 @@
 
   <aside class="block geschiedenis gs-portret" aria-labelledby="gs-training">
     <div class="gs-kop"><p class="gs-jaar">2022</p><p class="gs-tag">Hoe het zo gekomen is</p><h2 id="gs-training">Een robot die leerde salto’s maken</h2></div>
-    <figure class="gs-foto foto"><img src="foto/training.jpg" width="960" height="959" alt="Een ronde schijf met getekende paarden die een achterwaartse salto maken." loading="lazy"><figcaption>Een salto achterover als beeldverhaal: een draaischijf van Eadweard Muybridge uit de negentiende eeuw. Beeld: <a href="https://commons.wikimedia.org/wiki/File:The_zoopraxiscope_-_a_horse_back_somersault_LOC_13624640103.jpg">Eadweard Muybridge, Library of Congress</a>, geen bekende rechten, bewerkt en in één kleur getoond.</figcaption></figure>
+    <figure class="gs-foto foto"><img src="foto/training.jpg" width="960" height="959" alt="Een ronde schijf met getekende paarden die een achterwaartse salto maken." loading="lazy"><figcaption>Een salto achterover als beeldverhaal: een draaischijf van Eadweard Muybridge uit de negentiende eeuw. Beeld: <a href="https://commons.wikimedia.org/wiki/File:The_zoopraxiscope_-_a_horse_back_somersault_LOC_13624640103.jpg">Eadweard Muybridge, Library of Congress</a>, geen bekende rechten, bewerkt.</figcaption></figure>
     <p>In 2017 wilden onderzoekers van OpenAI en DeepMind een gesimuleerde robot een achterwaartse salto leren. Een goede beloning in een formule vatten, bleek lastig. Dus lieten ze mensen telkens twee korte filmpjes zien en vroegen welke het meest op een salto leek. Uit die keuzes leerde een model wat mensen goed vonden, en daarmee leerde de robot de salto. Er was minder dan een uur menselijke tijd voor nodig.</p>
     <p>Begin 2022 paste OpenAI hetzelfde idee toe op een taalmodel: mensen kozen welk van twee antwoorden beter was. Op 30 november 2022 verscheen ChatGPT, gebouwd op die aanpak.</p>
     <p class="gs-brug">Het beloningsmodel uit dit hoofdstuk, en het lab waarin jij beoordeelt, komen uit dat salto-experiment.</p>
@@ -3089,7 +3090,7 @@
 
   <aside class="block geschiedenis gs-portret" aria-labelledby="gs-context">
     <div class="gs-kop"><p class="gs-jaar">2020</p><p class="gs-tag">Hoe het zo gekomen is</p><h2 id="gs-context">Van een paar bladzijden tot een stapel boeken</h2></div>
-    <figure class="gs-foto foto"><img src="foto/context.jpg" width="500" height="876" alt="Een kunstwerk buiten: een toren van gestapelde boeken." loading="lazy"><figcaption>Zoveel tekst past er nu ongeveer in. In 2020 was het nog een paar bladzijden. Beeld: <a href="https://commons.wikimedia.org/wiki/File:2014_B%C3%BCcherturm.jpg">Matthias Zágon Hohl-Stein</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/de/deed.nl">CC BY-SA 3.0 de</a>, bewerkt en in één kleur getoond.</figcaption></figure>
+    <figure class="gs-foto foto"><img src="foto/context.jpg" width="500" height="876" alt="Een kunstwerk buiten: een toren van gestapelde boeken." loading="lazy"><figcaption>Zoveel tekst past er nu ongeveer in. In 2020 was het nog een paar bladzijden. Beeld: <a href="https://commons.wikimedia.org/wiki/File:2014_B%C3%BCcherturm.jpg">Matthias Zágon Hohl-Stein</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/de/deed.nl">CC BY-SA 3.0 de</a>, bewerkt.</figcaption></figure>
     <p>GPT-3, een van de eerste grote taalmodellen, kon in 2020 maar 2048 tokens tegelijk overzien: een paar bladzijden tekst. Wat ervoor kwam, was weg. In maart 2023 kon GPT-4 er 8000 aan, en een speciale versie 32.000.</p>
     <p>Daarna ging het hard. In mei 2023 liet Anthropic een versie van Claude zien met een venster van 100.000 tokens, genoeg voor een flinke roman. In februari 2024 toonde Google een testversie van Gemini die een miljoen tokens aankon.</p>
     <p class="gs-brug">Het venster werd honderden keren groter, maar het principe uit dit hoofdstuk bleef: wat er niet in past, ziet het model niet.</p>
@@ -3262,7 +3263,7 @@
 
   <aside class="block geschiedenis" aria-labelledby="gs-rag">
     <div class="gs-kop"><p class="gs-jaar">2020</p><p class="gs-tag">Hoe het zo gekomen is</p><h2 id="gs-rag">Een naam met spijt</h2></div>
-    <figure class="gs-foto foto"><img src="foto/rag.jpg" width="1000" height="667" alt="Drie lessenaars van een televisiequiz met de computer Watson in het midden." loading="lazy"><figcaption>Watson aan de quiztafel van Jeopardy! Beeld: <a href="https://commons.wikimedia.org/wiki/File:IBM_Watson_w_Jeopardy.jpg">Atomic Taco</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.nl">CC BY-SA 2.0</a>, bewerkt en in één kleur getoond.</figcaption></figure>
+    <figure class="gs-foto foto"><img src="foto/rag.jpg" width="1000" height="667" alt="Drie lessenaars van een televisiequiz met de computer Watson in het midden." loading="lazy"><figcaption>Watson aan de quiztafel van Jeopardy! Beeld: <a href="https://commons.wikimedia.org/wiki/File:IBM_Watson_w_Jeopardy.jpg">Atomic Taco</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.nl">CC BY-SA 2.0</a>, bewerkt.</figcaption></figure>
     <p>In 2011 won de computer Watson van IBM de Amerikaanse televisiequiz Jeopardy! van twee van de beste spelers ooit. Watson had geen internet, maar wel een opgeslagen verzameling van zo’n 200 miljoen bladzijden, waarin hij bij elke vraag zocht. Opzoeken en dan antwoorden: het idee was er al.</p>
     <p>In 2020 beschreven Patrick Lewis en collega’s van Facebook AI en twee universiteiten hoe je een taalmodel en een zoekmachine aan elkaar koppelt, zodat het model eerst passende stukken tekst ophaalt en daarna pas antwoordt. Ze noemden het <b>retrieval-augmented generation</b>, kortweg RAG.</p>
     <p class="gs-brug">Het openboektentamen uit de vergelijking verderop: het model hoeft niet alles te weten, als het maar snel de goede bladzijde vindt.</p>
@@ -3502,7 +3503,7 @@
 
   <aside class="block geschiedenis gs-portret" aria-labelledby="gs-agents">
     <div class="gs-kop"><p class="gs-jaar">1966</p><p class="gs-tag">Hoe het zo gekomen is</p><h2 id="gs-agents">Shakey, de robot die nadacht</h2></div>
-    <figure class="gs-foto foto"><img src="foto/agents.jpg" width="600" height="954" alt="De robot Shakey met pijlen naar zijn onderdelen, zoals de camera, de antenne en de wielen." loading="lazy"><figcaption>Shakey met zijn onderdelen benoemd (in het Engels). Beeld: <a href="https://commons.wikimedia.org/wiki/File:SRI_Shakey_with_callouts.jpg">SRI International</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>, bewerkt en in één kleur getoond.</figcaption></figure>
+    <figure class="gs-foto foto"><img src="foto/agents.jpg" width="600" height="954" alt="De robot Shakey met pijlen naar zijn onderdelen, zoals de camera, de antenne en de wielen." loading="lazy"><figcaption>Shakey met zijn onderdelen benoemd (in het Engels). Beeld: <a href="https://commons.wikimedia.org/wiki/File:SRI_Shakey_with_callouts.jpg">SRI International</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>, bewerkt.</figcaption></figure>
     <p>Vanaf 1966 bouwden onderzoekers van het Stanford Research Institute in Californië aan Shakey: een kast op wielen met een camera en voelsprieten, aangestuurd door een computer die een hele kamer vulde. Shakey kreeg opdrachten als ‘duw het blok van het platform’. Hij moest zelf een plan maken: welke stappen, in welke volgorde, en wat als een deur dicht zit?</p>
     <p>Shakey keek waar hij was, deed een stap, keek opnieuw en paste zijn plan aan als iets anders liep dan verwacht. Hij was erg traag, maar hij geldt als de eerste mobiele robot die nadacht over zijn eigen handelingen. Uit het project kwam ook A*, een manier om de kortste route te zoeken die nog steeds in navigatie en computerspellen zit.</p>
     <p class="gs-brug">Denken, doen, kijken en bijsturen: dezelfde lus als de agent in dit hoofdstuk, maar dan met wielen in plaats van tools.</p>
@@ -3797,9 +3798,9 @@
         <rect x="144" y="14" width="166" height="22" rx="11" class="f-paper s-muted" stroke-width="1"/>
         <text x="227" y="29" text-anchor="middle" style="fill:var(--ink)">hfst 1 t/m 7 · 10 · 12</text>
         <rect x="10" y="44" width="114" height="62" rx="8" class="f-surface s-ink" stroke-width="2"/>
-        <circle cx="37" cy="66" r="9" class="s-ink" stroke-width="1.4" style="fill:var(--marker)"/><path d="M37 66 L31 59" class="s-ink" stroke-width="2" stroke-linecap="round"/>
-        <circle cx="67" cy="66" r="9" class="s-ink" stroke-width="1.4" style="fill:var(--marker)"/><path d="M67 66 L75 60" class="s-ink" stroke-width="2" stroke-linecap="round"/>
-        <circle cx="97" cy="66" r="9" class="s-ink" stroke-width="1.4" style="fill:var(--marker)"/><path d="M97 66 L97 57" class="s-ink" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="37" cy="66" r="9" class="s-ink" stroke-width="1.4" style="fill:var(--draaiknop)"/><path d="M37 66 L31 59" class="s-ink" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="67" cy="66" r="9" class="s-ink" stroke-width="1.4" style="fill:var(--draaiknop)"/><path d="M67 66 L75 60" class="s-ink" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="97" cy="66" r="9" class="s-ink" stroke-width="1.4" style="fill:var(--draaiknop)"/><path d="M97 66 L97 57" class="s-ink" stroke-width="2" stroke-linecap="round"/>
         <text x="67" y="96" text-anchor="middle">knoppen</text>
         <path d="M128 75 H142" class="s-ink" stroke-width="1.6" marker-end="url(#pijl-pr-overzicht-2)"/>
         <text x="148" y="52">volgende woord</text>
@@ -3953,13 +3954,13 @@
 
   </main>
 </div>
-<script src="plaat.js?v=1"></script>
-<script src="platen.js?v=1"></script>
+<script src="helder.js?v=1"></script>
+<script src="platen.js?v=2"></script>
 <script src="quiz.js"></script>
-<script src="core.js?v=2"></script>
+<script src="core.js?v=3"></script>
 <script src="toneel.js?v=2"></script>
-<script src="scenes.js?v=2"></script>
-<script src="viz-fundament.js?v=2"></script>
+<script src="scenes.js?v=3"></script>
+<script src="viz-fundament.js?v=3"></script>
 <script src="viz-taal.js?v=2"></script>
 <script src="viz-bouwen.js?v=2"></script>
 <script src="meester.js"></script>

@@ -276,7 +276,7 @@
     const SXX = X.reduce((t, x) => t + x * x, 0) / N, SX = mx, SXY = X.reduce((t, x, i) => t + x * Y[i], 0) / N, SY = my, SYY = Y.reduce((t, y) => t + y * y, 0) / N;
     const snel = (w, b) => w * w * SXX + b * b + 2 * w * b * SX - 2 * w * SXY - 2 * b * SY + SYY;
     function bouwKaart() {
-      const A = hex(cssv('--accent')), P = hex(cssv('--surface')), I = hex(cssv('--ink')), img = ctx.createImageData(CW, CH), BANDEN = 14;
+      const A = hex(cssv('--a')), P = hex(cssv('--surface')), I = hex(cssv('--ink')), img = ctx.createImageData(CW, CH), BANDEN = 14;
       const lmin = Math.log(LOPT), lmax = Math.log(Math.max(loss(W0, B0), loss(W0, B1), loss(W1, B0), loss(W1, B1))), band = new Int16Array(CW * CH).fill(-1);
       for (let y = M.t; y < CH - M.b; y++) for (let x = M.l; x < CW - M.r; x++) {
         const t = Math.min(1, Math.max(0, (Math.log(snel(vw(x), vb(y))) - lmin) / (lmax - lmin)));
@@ -541,7 +541,9 @@
     }
     return uit;
   }
-  const hex = c => { c = c.replace('#', ''); if (c.length === 3) c = c.split('').map(x => x + x).join(''); return [0, 2, 4].map(i => parseInt(c.substr(i, 2), 16)); };
+  // van elke css-kleur, ook een color-mix(), naar [r, g, b]: laat een canvas van één punt het uitrekenen
+  const proef = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true }), bekend = {};
+  const hex = c => bekend[c] || (proef.fillStyle = c, proef.fillRect(0, 0, 1, 1), bekend[c] = [...proef.getImageData(0, 0, 1, 1).data].slice(0, 3));
 
   lab('netwerk', () => {
     const cv = $('#net-canvas'), ctx = cv.getContext('2d'), S = cv.width;
@@ -651,8 +653,8 @@
       if (!H && !zichtbaar) { u.textContent = 'De streep van het ene neuron ligt nu buiten het vierkant, dus het neuron zegt overal hetzelfde.' + (n && soort !== 'groepen' ? ' Een rechte streep die deze punten scheidt bestaat niet; daarom komt de training niet verder.' : ''); return; }
       if (H && net.lin) { u.textContent = 'Zonder activatiefunctie is elk verborgen neuron gewoon een gewogen som. Sommen van sommen blijven een som, dus alle strepen tellen samen op tot één rechte grens' + (zichtbaar ? ': de zwarte gestreepte lijn.' : '. Die ligt nu zelfs buiten het vierkant, dus het netwerk zegt overal hetzelfde.') + ' Hoeveel neuronen je ook neemt: dit netwerk kan niet meer dan één neuron.'; return; }
       u.textContent = H
-        ? 'Elke gestreepte lijn is de grens van één verborgen neuron, genummerd zoals in het schema. Aan de ene kant van zijn streep is het neuron actief, aan de andere kant niet. De uitvoer weegt die ' + H + ' ja/nee-signalen tegen elkaar af. Blauwe strepen duwen richting de rondjes, strepen zonder kleur richting de vierkantjes; dikker betekent zwaarder.'
-        : 'De gestreepte lijn is de grens van het ene neuron: aan de ene kant zegt het rondje, aan de andere vierkantje. Meer dan één rechte streep heeft dit model niet.';
+        ? 'Elke gestreepte lijn is de grens van één verborgen neuron, genummerd zoals in het schema. Aan de ene kant van zijn streep is het neuron actief, aan de andere kant niet. De uitvoer weegt die ' + H + ' ja/nee-signalen tegen elkaar af. Blauwe strepen duwen richting de rondjes, oranje strepen richting de vierkantjes; dikker betekent zwaarder.'
+        : 'De gestreepte lijn is de grens van het ene neuron: aan de ene kant zegt het blauw, aan de andere oranje. Meer dan één rechte streep heeft dit model niet.';
     }
     function stop() { if (raf) { cancelAnimationFrame(raf); raf = null; } run.textContent = n ? 'Train verder' : 'Start training'; }
     function reset(nieuw) {
@@ -720,7 +722,7 @@
       'Het netwerk begint met willekeurige gewichten. We stoppen er één voorbeeld in: invoer 1 en 0,5. Het gewenste antwoord is 1.',
       'Vooruit: elk neuron weegt zijn invoeren, telt op en geeft een waarde door. De waarden stromen van links naar rechts tot er een uitvoer is.',
       'Fout meten: de uitvoer wordt vergeleken met het gewenste antwoord. Het verschil is de fout die verdeeld moet worden.',
-      'Terug: de fout reist van rechts naar links. Elke verbinding krijgt schuld naar rato van haar bijdrage. Dikke lijnen dragen de meeste schuld. De twee verbindingen naar de uitvoer krijgen het meest; die werken er rechtstreeks op.',
+      'Terug: de fout reist van rechts naar links. Elke verbinding krijgt schuld naar rato van haar bijdrage. Dikke rode lijnen dragen de meeste schuld. De twee verbindingen naar de uitvoer krijgen het meest; die werken er rechtstreeks op.',
       'Bijstellen: elk gewicht schuift een stukje in de richting die de fout verkleint. Gewichten met veel schuld veranderen het meest. De waarden in de bolletjes zijn opnieuw uitgerekend: de uitvoer is al iets naar 1 opgeschoven.'
     ];
     const KNOP = ['Stap 1: vooruit rekenen', 'Stap 2: fout meten', 'Stap 3: schuld terugsturen', 'Stap 4: gewichten bijstellen', 'Volgende ronde: weer vooruit'];

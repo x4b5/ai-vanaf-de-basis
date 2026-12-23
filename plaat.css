@@ -13,7 +13,7 @@
 /* Accentkleur per onderwerp: --al op licht papier, --ad op donker papier. Zet data-onderwerp op <html> of op één blok. */
 :root { --al: #0f5257; --ad: #6fbcb8; }
 [data-onderwerp=thuisbatterij] { --al: #0f5257; --ad: #6fbcb8; }
-[data-onderwerp=saldering] { --al: #7a5200; --ad: #d9ab4e; }
+[data-onderwerp=energie], [data-onderwerp=saldering] { --al: #7a5200; --ad: #d9ab4e; }
 [data-onderwerp=mcp] { --al: #4d3a78; --ad: #b3a0e0; }
 [data-onderwerp=kortste-dag] { --al: #213f78; --ad: #8eb0ea; }
 [data-onderwerp=ontwikkelingen] { --al: #7a2558; --ad: #dd8fbc; }
