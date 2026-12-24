@@ -107,25 +107,25 @@
     },
 
     leren: {
-      b: 640, h: 400, kleur: { 1: 'in', 2: 'knop', 3: 'machine', 4: 'fout', 5: 'uit', 6: 'wit' }, alt: 'Doorsnede van een berglandschap in de mist. Een wandelaar staat op een helling, zet een stap omlaag en kan het dal niet zien.',
+      b: 640, h: 400, kleur: { 1: 'in', 2: 'knop', 3: 'machine', 4: 'fout', 5: 'uit', 6: 'wit' }, alt: 'Doorsnede van een berglandschap in de mist. Een punt ligt op een helling en zet een stap omlaag. Het dal is vanaf daar niet te zien.',
       delen: [
         ['Waar je nu staat', 'De stand van de knoppen op dit moment. De hoogte is de loss: hoe hoger, hoe groter de fout.', [140, 130], [78, 76]],
-        ['Helling onder je voeten', 'De gradiënt. Je hoeft het landschap niet te zien: voelen welke kant het omlaag gaat is genoeg.', [166, 176], [96, 236]],
+        ['Helling ter plaatse', 'De gradiënt. Je hoeft het landschap niet te overzien: weten welke kant het omlaag gaat is genoeg.', [166, 176], [96, 236]],
         ['Eén stap', 'Het leertempo bepaalt hoe groot. Een te kleine stap duurt eindeloos, met een te grote spring je over het dal heen.', [222, 208], [262, 142]],
-        ['Ondiepe kuil', 'Ook hier voelt het alsof je beneden bent, maar er is een dieper punt. Bij modellen met miljoenen knoppen lukt het meestal toch om verder te dalen.', [330, 274], [330, 200]],
+        ['Ondiepe kuil', 'Ook hier is de helling nul, maar er is een dieper punt. Bij modellen met miljoenen knoppen lukt het meestal toch om verder te dalen.', [330, 274], [330, 200]],
         ['Het dal', 'De laagste loss. Hier staan de knoppen op hun beste stand voor deze voorbeelden.', [482, 340], [482, 262]],
         ['Mist', 'Je kunt het landschap niet overzien. Alle standen uitrekenen kost te veel tijd, dus je weet niet van tevoren waar het dal ligt.', [556, 116], [596, 52]]
       ],
       teken() {
         const lijn = 'M0 62C50 70 96 118 140 156C190 200 226 236 270 262C300 282 340 286 366 268C392 250 412 262 428 296C444 330 462 342 486 342C526 342 552 288 580 236C602 198 622 176 640 166';
-        const mens = '<g transform="translate(140 154)">' + pad('M0 -34q-13 2 -11 18l3 16l7 1l2 -11l5 11l7 -1l-3 -18q0 -14 -10 -16Z', V, 1.5) + pad('M3 -33q8 6 7 32l3 0l-3 -18q0 -12 -7 -14Z', FRAME, 0.6) + rond(0, -43, 8, V, 1.5) + pad('M-11 -46q11 -12 22 0Z', FRAME, 1.2) + pad('M7 -26L20 -14V14', 'none', 2) + '</g>';
+        const punt = rond(140, 154, 15, V, 2.4);
         return deel(6, reeks(7, i => pad(`M${330 + (i % 3) * 34} ${40 + i * 22}q20 -12 40 0t40 0t40 0t40 0t40 0${i % 2 ? '' : 't40 0'}`, 'none', 1.1)) + `<rect x="330" y="26" width="300" height="160" fill="transparent"/>`) +
           pad(lijn + 'V400H0Z', GROND, 0.1) + pad('M0 150C60 170 110 214 160 250C220 294 280 336 360 340C400 344 420 372 486 378C560 380 600 300 640 262V400H0Z', GROND, 1) + pad('M0 250C80 276 150 330 230 366C280 388 330 396 380 400H0Z', GROND, 1) + pad('M640 340C610 356 590 380 570 400H640Z', GROND, 1) +
           reeks(16, i => { const x = [18, 40, 62, 84, 232, 250, 292, 342, 398, 540, 560, 574, 596, 612, 622, 634][i], y = [64, 70, 82, 100, 238, 250, 276, 282, 258, 312, 274, 246, 206, 184, 176, 168][i]; return pad(`M${x} ${y}l-3 -9M${x + 3} ${y}l1 -11M${x + 6} ${y + 1}l5 -8`, 'none', 0.9); }) +
           deel(4, `<path d="M292 272q30 22 76 -6" fill="none" stroke="${V}" stroke-width="10"/>` + pad('M292 275q36 20 74 -8', 'none', 3)) +
           deel(5, `<path d="M440 324q40 34 90 0" fill="none" stroke="${V}" stroke-width="10"/>` + pad('M486 342V306', 'none', 2.4) + pad('M486 306h30l-8 8l8 8h-30Z', F, 1.4)) +
           pad(lijn, 'none', 3) + deel(2, `<path d="M108 128L204 212" stroke="${KOBALT}" stroke-width="6" stroke-linecap="round"/>`) +
-          deel(3, pijl('M150 152Q196 138 222 202', 224, 208, 74, 2.6)) + deel(1, mens);
+          deel(3, pijl('M150 152Q196 138 222 202', 224, 208, 74, 2.6)) + deel(1, punt);
       }
     },
 

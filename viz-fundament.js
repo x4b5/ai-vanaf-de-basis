@@ -354,7 +354,7 @@
     return { stop, redraw() { kaart = null; render(); } };
   });
 
-  /* ---------- 3c: lepel of hele pan (batches bij gelijk rekenwerk) ---------- */
+  /* ---------- 3c: batches (drie groottes bij gelijk rekenwerk) ---------- */
   lab('leren', () => {
     const root = $('#batch-plot');
     if (!root) return null;
@@ -770,7 +770,7 @@
     const weinig = [], test = [];
     for (let i = 0; i < 10; i++) { const x = -0.92 + i * 1.84 / 9 + (r() - 0.5) * 0.08; weinig.push([x, f(x) + 0.13 * gauss()]); }
     for (let i = 0; i < 10; i++) { const x = -0.86 + r() * 1.72; test.push([x, f(x) + 0.13 * gauss()]); }
-    // dezelfde tien plus dertig extra oefenpunten uit dezelfde bron, met dezelfde ruis
+    // dezelfde tien plus dertig extra trainingspunten uit dezelfde bron, met dezelfde ruis
     const veel = weinig.slice();
     for (let i = 0; i < 30; i++) { const x = -0.95 + r() * 1.9; veel.push([x, f(x) + 0.13 * gauss()]); }
     let train = weinig;
@@ -795,7 +795,7 @@
     }
     bereken();
 
-    const p = plot($('#gen-plot'), { W: smal() ? 400 : 560, H: smal() ? 340 : 320, xmin: -1.05, xmax: 1.05, ymin: -1.3, ymax: 1.3, xt: [-1, -0.5, 0, 0.5, 1], yt: [-1, -0.5, 0, 0.5, 1], fx: t => nl(t, 1), fy: t => nl(t, 1), xl: 'invoer', yl: 'uitkomst', label: 'Oefenpunten, tien tentamenpunten en de kromme van het model.', m: { l: 50 } });
+    const p = plot($('#gen-plot'), { W: smal() ? 400 : 560, H: smal() ? 340 : 320, xmin: -1.05, xmax: 1.05, ymin: -1.3, ymax: 1.3, xt: [-1, -0.5, 0, 0.5, 1], yt: [-1, -0.5, 0, 0.5, 1], fx: t => nl(t, 1), fy: t => nl(t, 1), xl: 'invoer', yl: 'uitkomst', label: 'Trainingspunten, tien testpunten en de kromme van het model.', m: { l: 50 } });
     const cp = svg('clipPath', { id: 'clip-gen' }, p.s);
     svg('rect', { x: p.sx(-1.05), y: p.sy(1.3), width: p.sx(1.05) - p.sx(-1.05), height: p.sy(-1.3) - p.sy(1.3) }, cp);
     const kromme = svg('path', { class: 's-ink f-none', 'stroke-width': 2.5, 'clip-path': 'url(#clip-gen)' }, p.s);
@@ -815,13 +815,13 @@
       $('#gen-tr').textContent = nl(a.tr, 2); $('#gen-tr-m span').style.transform = 'scaleX(' + Math.min(1, a.tr / 0.5) + ')';
       $('#gen-te').textContent = cb.checked ? nl(a.te, 2) : 'verborgen'; $('#gen-te-m span').style.transform = 'scaleX(' + (cb.checked ? Math.min(1, a.te / 0.5) : 0) + ')';
       const msg = $('#gen-msg'); let t, soort = '';
-      if (!cb.checked) t = 'Zonder tentamen zie je alleen de oefenfout. Die daalt bij elke stap, dus het lijkt alsof buigzamer altijd beter is.';
-      else if (d === best) { t = 'Hier is de fout op het tentamen het kleinst. Het model volgt het patroon en negeert de toevallige afwijkingen.'; soort = ' goed'; }
-      else if (a.te <= alle[best].te * 1.2) t = 'De tentamenfout ligt hier vrijwel even laag als bij de beste stand. Het model volgt het patroon.';
-      else if (d < best) t = 'Underfitting: het model is te stijf en mist de golf in de data. Het scoort matig op oefenvragen én tentamen.';
-      else if (a.te > alle[best].te * 1.4) { t = 'Overfitting: de kromme raakt bijna elk oefenpunt, maar slingert ertussen alle kanten op. Op het tentamen gaat het mis.'; soort = ' fout'; }
-      else t = 'De oefenfout daalt nog, maar de tentamenfout begint op te lopen. Het model gaat toevalligheden volgen.';
-      if (cb.checked && train.length > 10 && d >= 7) t += ' Met veertig oefenpunten kan zelfs dit buigzame model ze niet meer allemaal raken. Het wordt gedwongen het patroon te volgen, en de tentamenfout blijft laag.';
+      if (!cb.checked) t = 'Zonder testpunten zie je alleen de trainingsfout. Die daalt bij elke stap, dus het lijkt alsof buigzamer altijd beter is.';
+      else if (d === best) { t = 'Hier is de testfout het kleinst. Het model volgt het patroon en negeert de toevallige afwijkingen.'; soort = ' goed'; }
+      else if (a.te <= alle[best].te * 1.2) t = 'De testfout ligt hier vrijwel even laag als bij de beste stand. Het model volgt het patroon.';
+      else if (d < best) t = 'Underfitting: het model is te stijf en mist de golf in de data. Het scoort matig op trainings- én testdata.';
+      else if (a.te > alle[best].te * 1.4) { t = 'Overfitting: de kromme raakt bijna elk trainingspunt, maar slingert ertussen alle kanten op. Op de testpunten gaat het mis.'; soort = ' fout'; }
+      else t = 'De trainingsfout daalt nog, maar de testfout begint op te lopen. Het model gaat toevalligheden volgen.';
+      if (cb.checked && train.length > 10 && d >= 7) t += ' Met veertig trainingspunten kan zelfs dit buigzame model ze niet meer allemaal raken. Het wordt gedwongen het patroon te volgen, en de testfout blijft laag.';
       msg.className = 'melding' + soort; msg.textContent = t;
     }
     sd.addEventListener('input', render); cb.addEventListener('change', render);

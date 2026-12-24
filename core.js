@@ -282,19 +282,19 @@
   const BEELD = {
     'regels-of-leren': 'een kind dat leert wat een hond is door er veel te zien',
     'model': 'een mengpaneel: dezelfde techniek, het gaat om de stand van de schuiven',
-    'leren': 'in dichte mist de berg af, voelend met je voeten',
-    'neuron': 'twijfelen over het terras: je weegt warmte, regen en vrienden af tegen je drempel',
-    'netwerk': 'een lopende band: elke werkplek bouwt voort op de vorige',
-    'backpropagation': 'soep die terugkomt: de klacht reist terug, en wie het meest aan de fout bijdroeg, past het meest aan',
-    'generaliseren': 'twee studenten: de een stampt antwoorden, de ander snapt de methode',
-    'tokens': 'LEGO: met een vaste doos stenen bouw je alles',
+    'leren': 'dalen in dichte mist: zonder overzicht, met alleen de helling ter plaatse',
+    'neuron': 'een beslissing met weegfactoren: elk signaal telt mee naar gewicht, en een drempel bepaalt de uitkomst',
+    'netwerk': 'vier rechte grenzen die samen een gebied insluiten: samen kunnen neuronen wat er één niet kan',
+    'backpropagation': 'een rij tandwielen: vermenigvuldig de overbrengingen en je weet wat een draai vooraan achteraan doet',
+    'generaliseren': 'twee studenten: de een kent de antwoorden, de ander de methode',
+    'tokens': 'een vaste set woorddelen waaruit elke tekst is samen te stellen',
     'embeddings': 'een supermarkt: de plek vertelt waar iets bij hoort',
     'volgend-woord': 'de woordsuggesties op je telefoon, maar dan heel groot',
-    'attention': 'een markeerstift: je blik springt terug naar wat ertoe doet',
-    'training': 'een loopbaan: brede opleiding, vakopleiding, briefje op de eerste werkdag',
-    'context': 'een collega zonder geheugen die elke ochtend het hele dossier leest',
+    'attention': 'zoeken in een catalogus: een vraag, trefwoorden en inhoud, met een gewogen gemiddelde als resultaat',
+    'training': 'een loopbaan: brede opleiding, vakopleiding, instructie op de werkplek',
+    'context': 'een medewerker zonder geheugen die voor elk antwoord het hele dossier opnieuw leest',
     'rag': 'een openboektentamen: de goede bladzijde vinden is het halve werk',
-    'agents': 'een opgesloten collega die een telefoon krijgt: nu kan hij ook iets doen'
+    'agents': 'het model schrijft een verzoek, de software voert het uit en meldt het resultaat'
   };
 
   /* spiekbriefje: de kern van elk hoofdstuk, uit de lijsten in #spiek, met ruimte voor je eigen woorden */
@@ -330,7 +330,7 @@
   function eigenWoorden(c) {
     state.eigen = state.eigen || {};
     const id = 'eigen-' + c.id;
-    const ta = h('textarea', { id, rows: '2', placeholder: 'Leg het uit alsof je het aan een vriend vertelt.' });
+    const ta = h('textarea', { id, rows: '2', placeholder: 'Vat de kern samen zonder terug te kijken.' });
     ta.value = state.eigen[c.id] || '';
     const status = h('span', { class: 'eigen-status', 'aria-live': 'polite' });
     let timer = null;
@@ -589,7 +589,7 @@
       $$('p, li', c.el).forEach(blok => {
         if (blok.closest('.lab, .quiz, .ch-head, .pager, .vooruit, dl, table, figcaption, .route')) return;
         const loper = document.createTreeWalker(blok, NodeFilter.SHOW_TEXT, {
-          acceptNode: n => n.parentElement.closest('a, b, strong, button, code, .term, svg') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
+          acceptNode: n => n.parentElement.closest('a, b, strong, button, code, .term, svg, math') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
         });
         const knopen = []; while (loper.nextNode()) knopen.push(loper.currentNode);
         knopen.forEach(node => {
@@ -803,9 +803,9 @@
       if (e.key === 'ArrowRight') location.hash = i < 0 ? hoofdstukken[0].id : (hoofdstukken[i + 1] ? hoofdstukken[i + 1].id : 'start');
       else if (i >= 0) location.hash = i > 0 ? hoofdstukken[i - 1].id : 'start';
     });
-    // bij printen: formuleblokken openklappen
-    window.addEventListener('beforeprint', () => $$('details.formule, details.spiek-hfst').forEach(d => { d.dataset.wasOpen = d.open ? '1' : ''; d.open = true; }));
-    window.addEventListener('afterprint', () => $$('details.formule, details.spiek-hfst').forEach(d => { d.open = d.dataset.wasOpen === '1'; }));
+    // bij printen: verdieping openklappen
+    window.addEventListener('beforeprint', () => $$('details.diep, details.spiek-hfst').forEach(d => { d.dataset.wasOpen = d.open ? '1' : ''; d.open = true; }));
+    window.addEventListener('afterprint', () => $$('details.diep, details.spiek-hfst').forEach(d => { d.open = d.dataset.wasOpen === '1'; }));
     const herteken = () => { const a = actief[huidige()]; if (a) a.forEach(l => l && l.redraw && l.redraw()); };
     if (window.matchMedia) {
       const mq = window.matchMedia('(prefers-color-scheme: dark)');
