@@ -3,19 +3,19 @@
 (function () {
   'use strict';
   const { $, svg, h, rng, nl, lab, smal } = AI;
-  const SPROOK = ['de koning woont in een groot kasteel', 'de koning zoekt een nieuwe kok', 'de prinses woont in een hoge toren', 'de prinses zoekt de weg naar het kasteel',
-    'de draak slaapt in de donkere grot', 'de draak bewaakt de schat van de koning', 'de ridder rijdt door het donkere bos', 'de ridder zoekt de draak in het bos',
-    'de heks woont in een klein huis', 'de heks kookt soep in een grote ketel', 'de wolf loopt door het bos', 'de wolf klopt op de deur van het huis',
-    'het meisje loopt naar het huis van de heks', 'het meisje vindt een gouden sleutel', 'de jongen vindt de schat in de grot', 'de jongen loopt naar de hoge toren',
-    'de kikker zit op een steen in de vijver', 'de kikker wacht op de prinses', 'de koningin kijkt in de oude spiegel', 'de koningin wacht op de ridder',
-    'de reus slaapt op een zachte berg', 'de reus loopt naar het kasteel', 'het paard wacht op de ridder', 'de kok kookt soep voor de koning'];
+  const HAVEN = ['het schip ligt aan de nieuwe kade', 'het schip wacht op de loods', 'de loods stapt aan boord van het schip', 'de loods vaart mee naar de haven',
+    'de kraan lost de lading van het schip', 'de kraan staat op de nieuwe kade', 'de sleepboot trekt het schip naar de kade', 'de sleepboot wacht bij de ingang van de haven',
+    'de kapitein belt met de loods', 'de kapitein wacht op de sleepboot', 'de sluis gaat open voor het schip', 'de sluis blijft dicht tot het water zakt',
+    'het water stijgt in de oude haven', 'het water zakt aan het eind van de middag', 'de vrachtwagen rijdt naar de kade', 'de vrachtwagen brengt de lading naar het pakhuis',
+    'het pakhuis staat in de oude haven', 'het pakhuis ligt vol met koffie', 'de douane controleert de lading in het pakhuis', 'de douane wacht op de kapitein',
+    'de brug gaat open voor de sleepboot', 'de brug blijft dicht in de middag', 'de matroos gooit een touw naar de kade', 'de matroos brengt koffie naar de kapitein'];
   const WEER = ['de zon schijnt in het hele land', 'de zon schijnt in het zuiden', 'de wind waait uit het westen', 'de wind waait over de zee',
     'de regen trekt over het hele land', 'de regen valt in het noorden', 'het regent in het oosten van het land', 'het regent in de middag',
     'het waait hard op de wadden', 'het waait hard aan de kust', 'in de ochtend is er mist in het oosten', 'in de ochtend schijnt de zon',
     'in de middag valt er regen', 'in de middag waait het hard aan de kust', 'in de avond is het droog', 'in de avond trekt de regen weg',
     'in de nacht vriest het in het noorden', 'in de nacht is het helder', 'aan de kust waait de wind uit het westen', 'aan zee is het morgen droog',
     'morgen is het droog en helder', 'morgen valt er sneeuw in het oosten', 'de sneeuw blijft liggen in het noorden', 'de mist blijft hangen in het zuiden'];
-  const DATA = [SPROOK, WEER, SPROOK.concat(WEER)], TEMP = [0.4, 1, 1.8], AANTAL = 200, EIND = '.', MIN = 0.0005;
+  const DATA = [HAVEN, WEER, HAVEN.concat(WEER)], TEMP = [0.4, 1, 1.8], AANTAL = 200, EIND = '.', MIN = 0.0005;
 
   function bouw(d, orde) {
     const tel = new Map(), drie = new Set(), woorden = new Set([EIND]);
@@ -28,7 +28,7 @@
     });
     return { tel, drie, woorden: [...woorden], orde, zinnen: new Set(DATA[d]) };
   }
-  // kans op elk volgend woord; ook een nooit gezien woord houdt een piepkleine kans, net als bij een echt model
+  // kans op elk volgend woord; ook een nooit gezien woord houdt een heel kleine kans, net als bij een echt model
   function kansen(M, vorig, T) {
     const m = M.tel.get(vorig.slice(-M.orde).join(' ')) || new Map(), g = M.woorden.map(w => Math.pow((m.get(w) || 0) + MIN, 1 / T)), s = g.reduce((a, b) => a + b, 0);
     return g.map(x => x / s);
@@ -48,8 +48,8 @@
 
   const SOORT = ['overgeschreven', 'nieuw', 'wankel'];
   const RONDE = [
-    { t: 'Waar leert je model van?', kort: 'Tekst', o: [['24 zinnen uit sprookjes', 'Sprookjes'], ['24 zinnen uit het weerbericht', 'Weer'], ['Allebei door elkaar', 'Allebei']], les: 'Een model kan alleen praten over wat in zijn tekst stond.', hfst: ['training', 12] },
-    { t: 'Hoeveel woorden mag het model terugkijken om het volgende te kiezen?', kort: 'Terugkijken', o: [['Eén woord', '1 woord'], ['Twee woorden', '2 woorden'], ['Drie woorden', '3 woorden']], les: 'Eén woord terug is te weinig om de draad vast te houden. Bij drie woorden is er in zo weinig tekst nog maar één vervolg, en stampt het model de zinnen uit het hoofd.', hfst: ['generaliseren', 7] },
+    { t: 'Waar leert je model van?', kort: 'Tekst', o: [['24 zinnen over een haven', 'Haven'], ['24 zinnen uit het weerbericht', 'Weer'], ['Allebei door elkaar', 'Allebei']], les: 'Een model kan alleen praten over wat in zijn tekst stond.', hfst: ['training', 12] },
+    { t: 'Hoeveel woorden mag het model terugkijken om het volgende te kiezen?', kort: 'Terugkijken', o: [['Eén woord', '1 woord'], ['Twee woorden', '2 woorden'], ['Drie woorden', '3 woorden']], les: 'Eén woord terug is te weinig om de draad vast te houden. Bij drie woorden is er in zo weinig tekst nog maar één vervolg, en herhaalt het model vooral de zinnen die het kent.', hfst: ['generaliseren', 7] },
     { t: 'Hoe gewaagd mag het kiezen?', kort: 'Temperatuur', o: [['Voorzichtig: temperatuur 0,4', '0,4'], ['Gewoon: temperatuur 1', '1'], ['Wild: temperatuur 1,8', '1,8']], les: 'Hoe hoger de temperatuur, hoe vaker een woord gekozen wordt dat er bijna nooit past.', hfst: ['volgend-woord', 10] }
   ];
   const FOLDER = ['Het zwembad gaat elke dag om 7 uur open.', 'Een kaartje voor een kind kost 4 euro.', 'Op zondag is het golfslagbad dicht.', 'Honden mogen niet mee naar binnen.'];
@@ -69,7 +69,7 @@
         // voorproefje: met wat er al gekozen is, en verder één woord terug en een gewone temperatuur
         const L = maak([k[0], n > 1 ? k[1] : 0, 1]);
         doos.append(h('p', { text: n === 1 ? 'Je model heeft gelezen en kijkt nu één woord terug. Dit komt eruit:' : 'Met ' + RONDE[1].o[k[1]][1] + ' terugkijken zegt het:' }), h('ul', { class: 'mp-zinnen' }, L.slice(0, 4).map(regel)));
-      } else doos.append(h('p', { text: 'Je bouwt in drie stappen een taalmodel. Het is piepklein, maar het werkt echt: het telt welke woorden op elkaar volgen en voorspelt zo het volgende woord.' }));
+      } else doos.append(h('p', { text: 'Je bouwt in drie stappen een taalmodel. Het is klein, maar elke kans wordt echt berekend: het telt welke woorden op elkaar volgen en voorspelt zo het volgende woord.' }));
       doos.append(kop, h('div', { class: 'mp-keuzes' }, R.o.map(([t], i) => { const b = h('button', { type: 'button', class: 'keus-knop', text: t }); b.addEventListener('click', () => { k = k.concat(i); (k.length < 3 ? speel() : slot()).focus({ preventScroll: true }); }); return b; })));
       return kop;
     }
@@ -80,7 +80,7 @@
       ander.addEventListener('click', () => { op = (op + 37) % AANTAL; teken(); });
       opnieuw.addEventListener('click', () => { k = []; speel().focus({ preventScroll: true }); });
       const vr = h('div', { class: 'mp-rijen' });
-      doos.append(kop, h('p', { text: 'Elke knop is één zin. Klik op een knop om de zin te lezen.' }), veld, een, tekst, h('div', { class: 'row' }, [ander, opnieuw]), doel, h('h3', { text: 'Stel je model bij' }), rijen, h('h3', { text: 'En nu een echte vraag' }), h('p', { text: 'Een bezoeker van zwembad De Plons stelt je model een vraag. De folder van het zwembad zat niet in de tekst waarvan het leerde.' }), vr);
+      doos.append(kop, h('p', { text: 'Elke knop is één zin. Klik op een knop om de zin te lezen.' }), veld, een, tekst, h('div', { class: 'row' }, [ander, opnieuw]), doel, h('h3', { text: 'Stel je model bij' }), rijen, h('h3', { text: 'Stel het model een vraag' }), h('p', { text: 'Een bezoeker van zwembad De Plons stelt je model een vraag. De folder van het zwembad zat niet in de tekst waarvan het leerde.' }), vr);
       const seg = (naam, o, aan, doe) => h('div', { class: 'seg', role: 'group', 'aria-label': naam }, o.map((t, c) => { const b = h('button', { type: 'button', 'aria-pressed': String(aan === c) }, [].concat(t).map((x, i) => h(i ? 'small' : 'span', { text: x }))); b.addEventListener('click', () => doe(c)); return b; }));
       const pct = x => Math.round(x * 100) + '%', aantal = x => Math.round(x * AANTAL);
       function teken() {
@@ -97,7 +97,7 @@
         tekst.textContent = 'Letterlijk overgeschreven: ' + aantal(d[0]) + '. Nieuw: ' + aantal(d[1]) + ', die zinnen stonden nergens, maar elke drie woorden achter elkaar wel. Wankel: ' + aantal(d[2]) + ', met een wending die het model nooit gezien heeft.';
         const raak = d[1] >= 0.4 && d[2] <= 0.1;
         doel.classList.toggle('af', raak); doel.textContent = '';
-        doel.append(h('strong', { text: raak ? 'Gelukt. ' : 'Opdracht: ' }), raak ? 'Je model zegt nieuwe dingen en blijft overeind. Precies daar zoeken makers van echte modellen ook naar: genoeg geleerd om te variëren, niet zo strak dat het alleen herhaalt.' : 'maak een model met minstens 40% nieuwe zinnen en hooguit 10% wankele.');
+        doel.append(h('strong', { text: raak ? 'Gehaald. ' : 'Opdracht: ' }), raak ? 'Je model varieert zonder te ontsporen. Makers van echte modellen zoeken dezelfde balans: genoeg geleerd om te variëren, niet zo strak dat het alleen herhaalt.' : 'maak een model met minstens 40% nieuwe zinnen en hooguit 10% wankele.');
         rijen.textContent = '';
         RONDE.forEach((R, i) => rijen.append(h('div', { class: 'mp-rij' }, [h('b', { text: R.kort }), seg(R.kort, R.o.map(([, t], c) => [t, pct(deel(maak(k.map((x, q) => q === i ? c : x)))[1]) + ' nieuw']), k[i], c => { k = k.map((x, q) => q === i ? c : x); teken(); rijen.children[i].querySelectorAll('button')[c].focus({ preventScroll: true }); }), h('p', { html: R.les + ' <a href="#' + R.hfst[0] + '">Hoofdstuk ' + R.hfst[1] + '</a>' })])));
         antwoord();

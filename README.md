@@ -3,23 +3,31 @@
 **Bekijk de site: https://x4b5.github.io/ai-vanaf-de-basis/**
 
 Nederlandstalige leersite over de techniek achter AI, in zestien interactieve hoofdstukken:
-van één knop en één lijn tot taalmodellen, RAG en agents. Geen wiskunde- of programmeerkennis nodig.
+van één knop en één lijn tot taalmodellen, RAG en agents.
+
+Elk hoofdstuk heeft twee lagen:
+
+- **De hoofdlijn** staat open en leest zonder voorkennis, zonder formules en met een volwassen toon. Wie alleen die leest, heeft een compleet verhaal.
+- **De verdieping** staat ingeklapt (`<details class="diep">`) en gaat tot universitair niveau: formules in MathML met een gewone zin eronder die elke letter benoemt, rekenmodellen, meetgegevens, open vragen en vakliteratuur.
+
+Bovenaan elk hoofdstuk opent of sluit één knop alle verdieping. Die keuze geldt overal en wordt bewaard onder `ai-vanaf-de-basis-diep`.
+Formules staan onder elkaar als ze samen te breed zijn: op een scherm van 360 pixels hoeft niemand opzij te schuiven.
 
 Elk hoofdstuk heeft een eigen route, die volgt uit het onderwerp. Er is geen vaste reeks koppen. Meestal probeer je eerst iets,
 en loopt het verhaal verder vanaf wat er toen gebeurde:
 
 | Hoofdstuk | Hoe het begint |
 |---|---|
-| 1 · Regels schrijven of laten leren | je bent drie dagen lang het spamfilter |
+| 1 · Regels schrijven of laten leren | je test drie dagen lang een lijst met verboden woorden |
 | 2 · Een model | je schat een taxirit zonder tarieven te kennen |
-| 3 · Leren | je zoekt het dal van een berg in de mist |
+| 3 · Leren | je zoekt het laagste punt van een kromme die je niet kunt overzien |
 | 4 · Het neuron | je stelt de knoppen van één neuron af |
-| 5 · Van neuron naar netwerk | je probeert veertig punten met één streep te scheiden |
-| 6 · Backpropagation | de soep is te zout: welke kok was het? |
+| 5 · Van neuron naar netwerk | je probeert veertig punten met één rechte grens te scheiden |
+| 6 · Backpropagation | je meet per gewicht wat het met de fout doet, en daarna alles in één keer |
 | 7 · Begrijpen of uit het hoofd leren | je onderzoekt Kluge Hans, het paard dat kon rekenen |
 | 8 · Tokens | je typt een zin en ziet hem in stukjes vallen |
 | 9 · Embeddings | je leert een verzonnen woord uit drie zinnen |
-| 10 · Het volgende woord | je raadt zelf hoe een sprookje verdergaat |
+| 10 · Het volgende woord | je vult zelf een tekst over kokend water aan, woord voor woord |
 | 11 · Attention | je kijkt naar welke woorden een woord luistert |
 | 12 · Van ruis tot assistent | je volgt één model door zijn training heen |
 | 13 · Het contextvenster | je zoekt uit waarom een chatbot een notenallergie vergeet |
@@ -83,6 +91,17 @@ Elk lab kan op het hele scherm, met de opdracht ernaast. Het leerpad kun je op e
 
 Een scène aanpassen of toevoegen doe je in `scenes.js`: geef de deeltjes een plek in een vlak van 100 bij 100.
 
+## De rekenmodellen in de verdieping
+
+Elk model rekent met de formule die erboven staat, en is waar het kan aan een gepubliceerd getal getoetst:
+
+- schaalwetten: bij het rekenwerk van Chinchilla komen 70 miljard parameters en 1,4 biljoen tokens uit de vuistregel, de echte maten van dat model;
+- diep of breed: de ondergrens van Montúfar e.a. (2014) tegen het exacte maximum van één laag;
+- KV-cache: de maten van Llama 2 7B geven een half megabyte per token;
+- bias en variantie: 200 gesimuleerde trainingssets uit dezelfde kromme als in het lab van hoofdstuk 7.
+
+Snel verouderend: de tijdshorizon van METR in hoofdstuk 15 (stand november 2026).
+
 ## Lokaal bekijken
 
 Het is een statische site zonder bouwstap. Open `index.html` in een browser, of start een lokale server:
@@ -109,6 +128,7 @@ GitHub de bestanden ongewijzigd serveert.
 | `scenes.js` | De scènes zelf, één per hoofdstuk |
 | `quiz.js` | De vragen van de toets in hoofdstuk 7 en van de herhaaltoets |
 | `proeven.js` | De proefjes waarmee acht hoofdstukken beginnen |
+| `verdieping.js` | De twaalf rekenmodellen in de verdieping, en de knop die alle verdieping opent of sluit |
 | `viz-fundament.js` | Labs van deel 1 |
 | `viz-taal.js` | Labs van deel 2 |
 | `viz-bouwen.js` | Labs van deel 3 |

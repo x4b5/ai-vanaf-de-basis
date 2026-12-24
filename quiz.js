@@ -43,7 +43,7 @@ window.QUIZ = {
       why: 'Klopt. Het aantal combinaties groeit explosief met elke extra knop. Gradient descent hoeft alleen lokaal de helling te kennen.' },
     { q: 'Waarom bepaalt een trainer de richting omlaag op een batch in plaats van op alle voorbeelden?',
       a: ['Omdat een klein groepje veel sneller door te rekenen is, en toch goed genoeg.', 'Omdat de helling over alle voorbeelden samen altijd verkeerd uitkomt.', 'Omdat het model maar een paar voorbeelden tegelijk in zijn geheugen houdt.'], c: 0,
-      why: 'Precies. Zoals één lepel soep proeven: niet perfect, maar genoeg om te weten welke kant je op moet.' },
+      why: 'Een steekproef geeft een schatting van de richting. Die is niet exact, maar goed genoeg voor een stap.' },
   ],
   'neuron': [
     { q: 'Een neuron heeft voor het signaal regen een gewicht van −3. Wat betekent dat?',

@@ -98,10 +98,26 @@ main { min-width: 0; padding: 44px clamp(16px, 5vw, 64px) 80px; }
 .echt .kopieer:hover { background: var(--marker); color: var(--on-marker); }
 .mark { background: var(--marker); color: var(--on-marker); padding: 0 .2em; border-radius: 2px; }
 
-details.formule { border: 1.5px solid var(--line); border-radius: 6px; background: var(--surface); }
-details.formule summary { cursor: pointer; padding: 12px 16px; font-weight: 600; font-family: var(--display); }
-details.formule .f-body { padding: 0 16px 16px; display: flex; flex-direction: column; gap: 12px; font-size: 1rem; }
-.f { font-family: var(--mono); background: var(--paper); border: 1px solid var(--line); border-radius: 4px; padding: 12px 12px; overflow-x: auto; white-space: nowrap; font-size: 0.9375rem; }
+/* ---------- verdieping: formules, rekenmodellen en literatuur ---------- */
+.leeswijzer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; max-width: 680px; padding: 12px 16px; border-radius: 14px; background: var(--accent-soft); }
+.leeswijzer p { flex: 1 1 16em; margin: 0; font-size: 0.9375rem; line-height: 1.5; }
+details.diep { border-radius: 14px; background: var(--paper); }
+details.diep summary { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 10px 16px; cursor: pointer; font-family: var(--display); font-weight: 600; font-size: 1.0625rem; line-height: 1.35; list-style: none; }
+details.diep summary::-webkit-details-marker { display: none; }
+details.diep summary::before { content: "+"; flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--knop); color: var(--op-knop); font: 600 1.125rem/1 var(--body); }
+details.diep[open] summary::before { content: "−"; }
+.diep-in { display: flex; flex-direction: column; gap: 14px; padding: 4px 16px 20px; font-size: 1rem; line-height: 1.6; }
+.diep-in p { margin: 0; }
+math { font-family: "STIX Two Math", "Cambria Math", math; font-size: 1.08em; }
+.formule-vak { padding: 14px 18px; border-radius: 12px; background: var(--surface); overflow-x: auto; }
+.formule-vak > math { display: block; margin: 2px 0 10px; font-size: 1.22rem; }
+.formule-vak p { font-size: 0.9375rem; line-height: 1.55; }
+.model { display: flex; flex-direction: column; gap: 14px; margin: 0; padding: 16px; border-radius: 12px; border: 2px solid var(--ink); background: var(--surface); }
+.model h3 { margin: 0; font-size: 1.0625rem; }
+.model > div { display: flex; flex-direction: column; gap: 12px; }
+.model figcaption { color: var(--muted); font-size: 0.875rem; line-height: 1.5; }
+@media (max-width: 520px) { .formule-vak { padding: 12px; } .formule-vak > math { font-size: 1.05rem; } .diep-in { padding-inline: 12px; } .model { padding: 12px; } }
+.literatuur { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: 10px; }
 
 /* ---------- lab ---------- */
 .lab { margin: 8px 0; background: var(--surface); border: 2px solid var(--ink); border-radius: 8px; box-shadow: 5px 6px 0 var(--accent); display: flex; flex-direction: column; }
@@ -642,7 +658,7 @@ details.antwoord[open] summary { border-bottom-style: solid; }
 .melding.goed { background: var(--good-soft); }
 .vooruit { border-left: 0; }
 .keten .k-prob, .keten .k-opl { border-left: 0; }
-details.formule { border-width: 1px; }
+details.diep { border: 1px solid; }
 
 /* geen verschoven schaduwen meer */
 .quiz { border: 1px solid var(--line); border-radius: 6px; }
@@ -958,7 +974,7 @@ main .lab-head { min-height: 62px; justify-content: center; padding-block: 12px;
 /* de openingsproefjes (proeven.js) */
 .px-dag { margin: 0; font-family: var(--titel); font-weight: 600; font-size: 1.25rem; }
 .lab-body > p, .lab-body .stack > p { margin: 0; }
-.px-mails, .px-koks, .px-bonnen, .px-hans { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.px-mails, .px-gewicht, .px-bonnen, .px-hans { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .px-mails li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 12px; padding: 6px 12px; border-radius: 12px; background: var(--papier-diep); }
 .px-mails li.weg { background: none; outline: 2px dashed var(--lijn); outline-offset: -2px; }
 .px-mails p { margin: 0; display: flex; flex-wrap: wrap; gap: 4px; }
@@ -969,8 +985,9 @@ main .lab-head { min-height: 62px; justify-content: center; padding-block: 12px;
 .px-bonnen { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .px-bonnen li { display: grid; gap: 2px; padding: 14px 12px 18px; background: #fffdf2; color: var(--ti); border: 2px solid var(--inkt); border-bottom-style: dashed; border-radius: 8px 8px 0 0; text-align: center; } .px-bonnen b { font-size: 1.25rem; }
 .px-berg, .px-vlak { display: block; width: 100%; height: auto; border: 2px solid var(--inkt); border-radius: 14px; }
-.px-koks li { display: grid; grid-template-columns: 9.5em minmax(60px, 1fr) 7.5em auto; align-items: center; gap: 8px 14px; padding: 8px 12px; border-radius: 12px; background: var(--papier-diep); } .px-koks .btn { min-width: 9.5em; justify-content: center; }
-.px-zout { height: 16px; border-radius: 8px; background: var(--papier); overflow: hidden; } .px-zout i { display: block; height: 100%; background: var(--b); transition: width .4s var(--ease); }
+.px-gewicht li { display: grid; grid-template-columns: minmax(0, 13em) minmax(50px, 1fr) 9.5em auto; align-items: center; gap: 8px 14px; padding: 8px 12px; border-radius: 12px; background: var(--papier-diep); }
+.px-gewicht small { display: block; color: var(--zacht); font-size: 0.875rem; } .px-gewicht .num span { display: block; } .px-terug { color: var(--good); }
+.px-balk { height: 16px; border-radius: 8px; background: var(--papier); overflow: hidden; } .px-balk i { display: block; height: 100%; } .px-balk .min { background: var(--a); } .px-balk .plus { background: repeating-linear-gradient(45deg, var(--b) 0 6px, transparent 6px 10px); }
 .px-hans li { display: grid; grid-template-columns: minmax(0, 1fr) auto 5em; align-items: center; gap: 4px 14px; padding: 8px 12px; border-radius: 12px; background: var(--papier-diep); }
 .px-tikken { display: flex; gap: 3px; } .px-tikken i { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font-style: normal; font-size: 0.8125rem; font-weight: 600; background: var(--good-soft); color: var(--good); } .px-tikken i.fout { background: var(--loss-soft); color: var(--loss); border-radius: 5px; }
 .px-zinnen { margin: 0; padding-left: 1.4em; font-family: var(--titel); font-size: 1.25rem; line-height: 1.6; }
@@ -978,9 +995,8 @@ main .lab-head { min-height: 62px; justify-content: center; padding-block: 12px;
 .px-tabel td.ja { font-weight: 600; color: var(--good); } .px-tabel tr.kan th { background: var(--fel); color: var(--ti); }
 .px-verhaal { font-family: var(--titel); font-size: 1.5rem; line-height: 1.5; min-height: 4.5em; } .px-gat { display: inline-block; min-width: 3em; text-align: center; border-bottom: 3px solid var(--draaiknop); }
 @media (max-width: 640px) {
-  .px-koks li { grid-template-columns: minmax(0, 1fr) auto; } .px-zout { grid-column: 1 / -1; order: -1; } .px-koks .btn { grid-column: 1 / -1; }
+  .px-gewicht li { grid-template-columns: minmax(0, 1fr) auto; } .px-balk { grid-column: 1 / -1; order: -1; } .px-gewicht .btn { grid-column: 1 / -1; }
   .px-hans li { grid-template-columns: minmax(0, 1fr) auto; } .px-tikken { grid-column: 1 / -1; order: 1; }
   .px-verhaal { font-size: 1.25rem; min-height: 6em; }
 }
-@media (prefers-reduced-motion: reduce) { .px-zout i { transition: none; } }
 @media print { .af, .strip > li { break-inside: avoid; } .af .btn { display: none; } }
