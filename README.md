@@ -38,6 +38,8 @@ en loopt het verhaal verder vanaf wat er toen gebeurde:
 Een toets staat alleen in hoofdstuk 7, want dat gaat over het verschil tussen begrijpen en uit het hoofd leren.
 Schrijf je een hoofdstuk bij, kies dan eerst wat de lezer moet meemaken en bouw daar de koppen omheen.
 
+Onder elk hoofdstuk staan twee links naar verwante onderwerpen op [Vanaf de basis](https://x4b5.github.io/vanaf-de-basis/) (`aside.raakt`). Citaten bij de verhalen zijn `blockquote.citaat`, met de Engelse tekst en de bron eronder.
+
 ## Wat je zelf kunt proberen
 
 | Deel | Labs |
