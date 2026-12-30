@@ -124,3 +124,6 @@ button { font-size: 1rem; font-weight: 600; }
 .bordje .lijntje { stroke: var(--ti); stroke-width: 2; stroke-linecap: round; } .bordje .stip { fill: var(--ti); }
 .cijferlijst b { border: 0; background: var(--inkt); color: var(--papier); font-family: var(--tekst); font-size: 1rem; }
 .cijferlijst [aria-pressed=true] { text-decoration-color: var(--inkt); } .cijferlijst [aria-pressed=true] b { background: var(--fel); color: var(--ti); }
+
+/* Links naar een andere site openen in een nieuw venster. Het pijltje laat dat zien; de tekst achter de schuine streep is voor schermlezers. */
+a[target=_blank]::after { content: "\2060\2197"; content: "\2060\2197" / " (opent in een nieuw venster)"; font-size: .78em; font-weight: 400; font-style: normal; }
