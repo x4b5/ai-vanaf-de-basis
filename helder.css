@@ -5,16 +5,79 @@
    --fel: wat gekozen is                   --al: links en knoppen, leesbaar op wit */
 :root { --kleur: #dfe5ea; --ti: #14181f; --fel: #ffd23f; --al: #2c4a63; }
 [data-onderwerp=ai] { --kleur: #c3cdff; --ti: #14133d; --fel: #ffd84a; --al: #1d2bd8; --titel: "Spectral", Georgia, serif; }
+[data-onderwerp=hoe-ai-leert] { --kleur: #f6eb61; --ti: #18245c; --fel: #ff9a5c; --al: #2a45c2; --titel: "Playwrite NL", "Segoe Print", cursive; }
 [data-onderwerp=economie] { --kleur: #7ccaf2; --ti: #10223a; --fel: #ffb938; --al: #0a5a94; --titel: "Outfit", "Segoe UI", sans-serif; }
 [data-onderwerp=energie], [data-onderwerp=saldering] { --kleur: #ffcb45; --ti: #1d2a1f; --fel: #ff9a5c; --al: #1f6b40; --titel: "Bricolage Grotesque", "Segoe UI", sans-serif; }
 [data-onderwerp=thuisbatterij] { --kleur: #a5ebe1; --ti: #0b3b43; --fel: #ffce2e; --al: #0b7566; --titel: "Red Hat Display", "Segoe UI", sans-serif; }
+[data-onderwerp=kernenergie] { --kleur: #ffa550; --ti: #10213f; --fel: #6fd0ff; --al: #0f56b3; --titel: "Barlow Semi Condensed", "Arial Narrow", sans-serif; }
 [data-onderwerp=mcp] { --kleur: #62d9a7; --ti: #04261a; --fel: #ffd84a; --al: #00704a; --titel: "Schibsted Grotesk", "Segoe UI", sans-serif; }
 [data-onderwerp=kortste-dag] { --kleur: #a4b8ff; --ti: #1a1d52; --fel: #ffb066; --al: #3a43b8; --titel: "Familjen Grotesk", "Segoe UI", sans-serif; }
+[data-onderwerp=vaccins] { --kleur: #ffb4b4; --ti: #3d1230; --fel: #ffe04d; --al: #8f2560; --titel: "Baloo 2", "Segoe UI", sans-serif; }
 [data-onderwerp=ontwikkelingen] { --kleur: #ff9b80; --ti: #3a160b; --fel: #ffe27a; --al: #b03315; --titel: "Gabarito", "Segoe UI", sans-serif; }
 [data-onderwerp=ai-toepassen] { --kleur: #ccb3ff; --ti: #28164a; --fel: #ffd34d; --al: #6a35c9; --titel: "Funnel Display", "Segoe UI", sans-serif; }
 [data-onderwerp=computerscience] { --kleur: #fba6c9; --ti: #3a0a21; --fel: #8df0cf; --al: #b01f62; --titel: "Handjet", "Segoe UI", sans-serif; }
 [data-onderwerp=git] { --kleur: #c5e85f; --ti: #2b3010; --fel: #ffd23f; --al: #3f7208; --titel: "Lexend", "Segoe UI", sans-serif; }
 [data-onderwerp=digitale-veiligheid] { --kleur: #6ad5e1; --ti: #062f38; --fel: #ffc23d; --al: #0b6573; --titel: "Zilla Slab", Rockwell, serif; }
+[data-onderwerp=quantumcomputer] { --kleur: #ffc08f; --ti: #2b1252; --fel: #ffe14d; --al: #5f22d6; --titel: "Syne", "Segoe UI", sans-serif; }
+[data-onderwerp=ai-en-werk] { --kleur: #f6c98d; --ti: #3b2412; --fel: #ffe14d; --al: #9a4708; --titel: "Fredoka", "Segoe UI", sans-serif; }
+[data-onderwerp=dna] { --kleur: #ffa640; --ti: #35122b; --fel: #8be3c9; --al: #8f1d5e; --titel: "Fredoka", "Segoe UI", sans-serif; }
+[data-onderwerp=filosofie] { --kleur: #ffab4a; --ti: #341346; --fel: #ffe45c; --al: #7a2a9c; --titel: "Young Serif", Georgia, serif; }
+[data-onderwerp=kernfusie] { --kleur: #ff8ddb; --ti: #2f0b3d; --fel: #ffe45c; --al: #9c1a8e; --titel: "Tilt Neon", "Segoe UI", sans-serif; }
+[data-onderwerp=multiple-sclerose] { --kleur: #eda6f3; --ti: #2e1a47; --fel: #ffe14d; --al: #8a1f9e; --titel: "DM Serif Text", Georgia, serif; }
+[data-onderwerp=software-engineering] { --kleur: #dcff45; --ti: #171b2b; --fel: #ff9a4d; --al: #5a35e0; --titel: "JetBrains Mono", Consolas, monospace; }
+[data-onderwerp=muziekproductie] { --kleur: #7fe58a; --ti: #1c1a3a; --fel: #ffcf33; --al: #c4205f; --titel: "Unbounded", "Segoe UI", sans-serif; }
+[data-onderwerp=ai-en-milieu] { --kleur: #dd9273; --ti: #10312a; --fel: #ffe066; --al: #1f4fc4; --titel: "Besley", Rockwell, Georgia, serif; }
+[data-onderwerp=notenleer] { --kleur: #f4707c; --ti: #2c0b1e; --fel: #ffd84a; --al: #a01549; --titel: "Bodoni Moda", "Bodoni 72", Didot, Georgia, serif; }
+[data-onderwerp=synthesizers] { --kleur: #cfd3da; --ti: #1b1b22; --fel: #ffe100; --al: #b0260d; --titel: "Righteous", "Segoe UI", sans-serif; }
+[data-onderwerp=morphine] { --kleur: #cda849; --ti: #12183a; --fel: #ff8a73; --al: #7c2036; --titel: "Dela Gothic One", "Arial Black", sans-serif; }
+[data-onderwerp=metal] { --kleur: #8fb0da; --ti: #141b33; --fel: #ffc93c; --al: #b32a17; --titel: "Grenze Gotisch", "Old English Text MT", Georgia, serif; }
+[data-onderwerp=elektronische-muziek] { --kleur: #ff6a3d; --ti: #0d1440; --fel: #4df0ff; --al: #b0330a; --titel: "Big Shoulders", "Arial Narrow", sans-serif; }
+[data-onderwerp=zwarte-gaten] { --kleur: #7f9bff; --ti: #0d1036; --fel: #ffc53d; --al: #2b37b8; --titel: "Anybody", "Arial Narrow", sans-serif; }
+[data-onderwerp=klimaat] { --kleur: #bfe3ee; --ti: #0d2b45; --fel: #ffd23f; --al: #b5261e; --titel: "Epilogue", "Segoe UI", sans-serif; }
+[data-onderwerp=slaap] { --kleur: #9fb0e0; --ti: #171a3a; --fel: #ffd36e; --al: #3a3fa8; --titel: "Fraunces", Georgia, serif; }
+[data-onderwerp=kansen] { --kleur: #a9da82; --ti: #17321f; --fel: #ffc928; --al: #b3141f; --titel: "Alfa Slab One", Rockwell, Georgia, serif; }
+[data-onderwerp=muziek-in-je-brein] { --kleur: #b3cf8f; --ti: #2f1430; --fel: #ff9d7a; --al: #8a2c63; --titel: "Yeseva One", Georgia, serif; }
+[data-onderwerp=jazz] { --kleur: #dcc64b; --ti: #16244a; --fel: #ff8a5c; --al: #1d3fae; --titel: "Anton", Impact, "Arial Narrow", sans-serif; }
+[data-onderwerp=hiphop] { --kleur: #ff6b35; --ti: #14143c; --fel: #ffe23d; --al: #2a3fd0; --titel: "Dela Gothic One", "Arial Black", sans-serif; }
+[data-onderwerp=radiohead] { --kleur: #b4dfea; --ti: #1c1f3b; --fel: #ff9a68; --al: #b32a1a; --titel: "Anton", Impact, "Arial Narrow", sans-serif; }
+[data-onderwerp=evolutie] { --kleur: #8cc0ad; --ti: #2b1a12; --fel: #ffcf4a; --al: #a33c0c; --titel: "Caprasimo", "Cooper Black", Georgia, serif; }
+[data-onderwerp=oerknal] { --kleur: #ffe3a3; --ti: #2b0f3f; --fel: #7ce0d3; --al: #a3195b; --titel: "Krona One", "Arial Black", sans-serif; }
+[data-onderwerp=diepzee] { --kleur: #58a6e0; --ti: #0a1c38; --fel: #ff8f72; --al: #b0281f; --titel: "Paytone One", "Arial Rounded MT Bold", "Arial Black", sans-serif; }
+[data-onderwerp=water] { --kleur: #4fa8ec; --ti: #0a1f3a; --fel: #ff9a3d; --al: #b5430a; --titel: "Saira Stencil One", "Arial Narrow", sans-serif; }
+[data-onderwerp=geheugen] { --kleur: #7fcdbb; --ti: #1b2240; --fel: #ffcf4a; --al: #b3203c; --titel: "Sansita Swashed", Georgia, serif; }
+[data-onderwerp=kleur] { --kleur: #f06ac6; --ti: #241432; --fel: #ffe23d; --al: #a80f78; --titel: "Caprasimo", Georgia, serif; }
+[data-onderwerp=fotografie] { --kleur: #cfcac1; --ti: #1d1f26; --fel: #ffcf2e; --al: #5b3fd6; --titel: "Michroma", "Eurostile", "Segoe UI", sans-serif; }
+[data-onderwerp=bestuur] { --kleur: #7fd0c2; --ti: #1c2340; --fel: #ffd54a; --al: #b5202c; --titel: "Bitter", Rockwell, Georgia, serif; }
+[data-onderwerp=reggae] { --kleur: #42bd66; --ti: #0c2a1c; --fel: #ffd21f; --al: #a8201a; --titel: "Lilita One", "Arial Black", sans-serif; }
+[data-onderwerp=soul-en-funk] { --kleur: #a66cf0; --ti: #241038; --fel: #ffc83d; --al: #7a1fa8; --titel: "Shrikhand", "Cooper Black", Georgia, serif; }
+[data-onderwerp=blues] { --kleur: #4f9cf0; --ti: #20182b; --fel: #ffc94d; --al: #b23a12; --titel: "Londrina Solid", Impact, "Arial Narrow", sans-serif; }
+[data-onderwerp=oorlog] { --kleur: #dccf9a; --ti: #1f2b33; --fel: #ffd23f; --al: #a12a20; --titel: "Rokkitt", Rockwell, Georgia, serif; }
+[data-onderwerp=psychologie] { --kleur: #dbe38b; --ti: #16303a; --fel: #ff9fb2; --al: #8a2a5b; --titel: "Gloock", "DM Serif Display", Georgia, serif; }
+[data-onderwerp=gezond-leven] { --kleur: #ffdf8e; --ti: #1d2b45; --fel: #8fd3ff; --al: #b3241a; --titel: "Jost", Futura, "Century Gothic", sans-serif; }
+[data-onderwerp=bosnetwerk] { --kleur: #b592ea; --ti: #142c22; --fel: #ffd02e; --al: #5a27a6; --titel: "Bagel Fat One", "Arial Rounded MT Bold", "Arial Black", sans-serif; }
+[data-onderwerp=tijd] { --kleur: #dfe7f3; --ti: #101a2e; --fel: #ffd02e; --al: #c4161c; --titel: "Archivo", "Arial Black", "Segoe UI", sans-serif; }
+[data-onderwerp=zingen] { --kleur: #ffa3b5; --ti: #35101f; --fel: #ffd84d; --al: #0b6470; --titel: "Bagel Fat One", "Arial Rounded MT Bold", "Arial Black", sans-serif; }
+[data-onderwerp=china] { --kleur: #ea6a5b; --ti: #1b1524; --fel: #9fe6c4; --al: #1f3f9e; --titel: "Gloock", "Playfair Display", Georgia, serif; }
+[data-onderwerp=gamification] { --kleur: #a78bfa; --ti: #170f3d; --fel: #ffcf2e; --al: #4b1fb8; --titel: "Bowlby One", "Arial Black", sans-serif; }
+[data-onderwerp=antropologie] { --kleur: #dba4ae; --ti: #1f2344; --fel: #ffd84a; --al: #0b5f69; --titel: "Bree Serif", Rockwell, Georgia, serif; }
+[data-onderwerp=bewustzijn] { --kleur: #ffefc2; --ti: #20204a; --fel: #ffd23f; --al: #b8321a; --titel: "Gloock", Georgia, serif; }
+[data-onderwerp=aphex-twin] { --kleur: #e3c7ae; --ti: #261038; --fel: #ffb02e; --al: #b3125b; --titel: "Chakra Petch", "Segoe UI", sans-serif; }
+[data-onderwerp=triphop] { --kleur: #f7b59b; --ti: #0f3038; --fel: #ffd447; --al: #0b6470; --titel: "Saira Stencil One", "Arial Black", sans-serif; }
+[data-onderwerp=humor] { --kleur: #ffe600; --ti: #1b1464; --fel: #ff9c8a; --al: #c4123a; --titel: "Chango", "Cooper Black", "Arial Black", sans-serif; }
+[data-onderwerp=octopus] { --kleur: #2bc9b4; --ti: #34102b; --fel: #ffd23f; --al: #a82a1c; --titel: "Sour Gummy", "Arial Rounded MT Bold", "Trebuchet MS", sans-serif; }
+[data-onderwerp=zwermen] { --kleur: #ffc9b0; --ti: #1b2145; --fel: #ffe03d; --al: #a02a55; --titel: "Oleo Script", "Segoe Script", Georgia, serif; }
+[data-onderwerp=slijmzwam] { --kleur: #f9d000; --ti: #241a3a; --fel: #8fe3c4; --al: #5f2a9c; --titel: "Modak", "Cooper Black", "Arial Rounded MT Bold", sans-serif; }
+[data-onderwerp=aandacht] { --kleur: #84f86a; --ti: #1f1446; --fel: #ffc4e6; --al: #a3126a; --titel: "Calistoga", "Cooper Black", Georgia, serif; }
+[data-onderwerp=simone-weil] { --kleur: #bdb2cf; --ti: #231d3a; --fel: #ffdc3e; --al: #a8321c; --titel: "Marcellus", "Trajan Pro", Georgia, serif; }
+[data-onderwerp=oneindigheid] { --kleur: #9fe0dc; --ti: #3b0d24; --fel: #f8b62d; --al: #a3123f; --titel: "Limelight", "Broadway", Georgia, serif; }
+[data-onderwerp=geheimschrift] { --kleur: #c3c46c; --ti: #1b2333; --fel: #ffd23a; --al: #a83a0c; --titel: "Kode Mono", "Courier New", monospace; }
+[data-onderwerp=buitenaards-leven] { --kleur: #bfe9c0; --ti: #24124f; --fel: #ffb347; --al: #6a1fc2; --titel: "Tilt Warp", "Arial Rounded MT Bold", "Segoe UI", sans-serif; }
+[data-onderwerp=dromen] { --kleur: #bdf1ea; --ti: #35123f; --fel: #ffd23f; --al: #96206f; --titel: "Limelight", "Playfair Display", Georgia, serif; }
+[data-onderwerp=taal] { --kleur: #e0a96d; --ti: #1a1f4d; --fel: #5fd3e6; --al: #1f3f9e; --titel: "Calistoga", "Cooper Black", Georgia, serif; }
+[data-onderwerp=vaclav-smil] { --kleur: #8fb9cc; --ti: #14262f; --fel: #ffb52e; --al: #a63a12; --titel: "Oswald", "Arial Narrow", sans-serif; }
+[data-onderwerp=gedragseconomie] { --kleur: #ffb84a; --ti: #12303a; --fel: #8fe3f0; --al: #0a5f7a; --titel: "Changa One", "Arial Black", sans-serif; }
+[data-onderwerp=sociale-dilemmas] { --kleur: #9ad35c; --ti: #2b1233; --fel: #ffd23f; --al: #1a5cb0; --titel: "Rowdies", "Arial Rounded MT Bold", "Arial Black", sans-serif; }
+[data-onderwerp=bruce-lee] { --kleur: #fcc41a; --ti: #1a1512; --fel: #8fd0f7; --al: #b3221a; --titel: "Passion One", Impact, "Arial Black", sans-serif; }
 
 /* alles hieronder volgt vanzelf uit die vier kleuren */
 :root, :root [data-onderwerp], :root[data-theme=light] {
@@ -40,6 +103,14 @@ h1 { font-size: clamp(2.2rem, 5.4vw, 4.25rem); line-height: 1.05; } h2 { font-si
 button { font-size: 1rem; font-weight: 600; }
 .kop { --zacht: var(--inkt); background: var(--band); padding-bottom: 32px; }
 .foto img { filter: none; }
+
+/* de kijkwijzer: korte uitleg boven een tekening of proef. Wat zie je, hoe lees je het, wat kun je doen */
+.kijkwijzer { max-width: 44rem; margin: 18px 0 12px; padding-left: 14px; border-left: 4px solid var(--accent, var(--al)); font-size: 1rem; line-height: 1.5; color: inherit; }
+/* staan de vakken op een smal scherm onder elkaar, terwijl de tekst links en rechts zegt: class="kijkwijzer stapelt",
+   of stapelt vroeg als dat op een tablet al gebeurt */
+@media (max-width: 700px) { .kijkwijzer.stapelt::after { content: ' Op dit smalle scherm staat links boven en rechts eronder.'; } }
+@media (max-width: 860px) { .kijkwijzer.stapelt.vroeg::after { content: ' Op dit smalle scherm staat links boven en rechts eronder.'; } }
+.opening > .kijkwijzer { grid-column: -2 / -1; } .proef > .kijkwijzer { grid-column: 1 / -1; }
 
 /* tekeningen liggen altijd op een licht vlak, ook op een donker scherm; tekst erin is dus altijd donker */
 .plaat { border: 0; outline: 0; margin: 0; } .plaat figcaption { padding: 8px 0 0; border: 0; }

@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,600;1,14..32,400&family=Spectral:ital,wght@0,500;0,600;1,500&family=STIX+Two+Math&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="plaat.css?v=2">
-<link rel="stylesheet" href="helder.css?v=1">
+<link rel="stylesheet" href="helder.css?v=2">
 <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
@@ -110,6 +110,7 @@
   <header class="ch-head"><p class="kicker"></p><h1>Regels schrijven of laten leren</h1>
     <p class="lede">Een lijst met verboden woorden houdt spam tegen tot de afzender zijn tekst aanpast. Stel zelf zo’n lijst samen en meet drie dagen lang hoe goed hij blijft werken.</p></header>
 
+  <p class="kijkwijzer">Elke regel is een mail, met rechts waar hij terechtkomt. Tik op woorden om ze te verbieden. Zorg dat de spam wegblijft en de gewone mail doorkomt, drie dagen achter elkaar.</p>
   <figure class="lab">
     <div class="lab-head"><h2>Een woordenlijst, drie dagen getest</h2></div>
     <div class="lab-body" id="px-spam"></div>
@@ -123,12 +124,14 @@
 
   <h2>Draai het om: geef voorbeelden in plaats van regels</h2>
   <p>Geef de computer <span class="mark">voorbeelden met het goede antwoord erbij</span>: duizend mails waarvan je weet of ze spam zijn. Laat de computer vervolgens zelf een regel zoeken die bij die voorbeelden past. Dat zoeken noemen we <b>leren</b>, en het vakgebied heet <b>machine learning</b>.</p>
+  <p class="kijkwijzer">Een machine die mails sorteert, opengewerkt. Oranje gaat erin, roze is de knop die verandert, en in de bakken onderaan komt alles uit. Klik op een cijfer voor uitleg.</p>
   <figure data-plaat="regels-of-leren"></figure>
   <p>Zo werkt het ook in je eigen mailbox. Jouw klik op «Dit is spam» is een voorbeeld met het goede antwoord erbij. Met genoeg van die klikken vindt het model ook een variant als «Gr@tis», waar niemand een regel voor schreef. Echte filters letten op veel meer dan woorden, en combineren geleerde modellen vaak met vaste regels.</p>
   <p>Een kind leert het woord hond ook uit voorbeelden, zonder definitie. De vergelijking houdt op bij het aantal: een kind heeft aan enkele honden genoeg, een beeldmodel dat bij nul begint heeft er vaak duizenden nodig.</p>
 
   <h2>Laat de computer nu zelf een regel zoeken</h2>
   <p>Hier zijn twintig mails waarvan je al weet of ze spam zijn. Het filter kijkt naar één ding: het aantal uitroeptekens. Er is dus één knop, de grens waarboven een mail spam heet. Eerst jij, dan de computer.</p>
+  <p class="kijkwijzer">Elk teken is een mail: blauwe rondjes zijn gewoon, oranje blokjes spam. Naar rechts staan er meer uitroeptekens in. Alles in het gekleurde vlak noemt het filter spam. Verschuif de grens.</p>
   <figure class="lab">
     <div class="lab-head"><h2>Een spamfilter met één knop</h2></div>
     <div class="lab-body">
@@ -147,6 +150,7 @@
   </figure>
   <p>Zeventien is het plafond, ook voor de computer. Meer rekenen helpt niet; het filter moet meer <i>zien</i>. Spam bevat vaak veel links, een enthousiaste mail van een vriend meestal niet. Zet daarom elke mail als punt in een vlak: uitroeptekens naar rechts, links naar boven.</p>
   <p>De regel telt nu beide getallen op. Neem de grens 7. Een mail met 7 uitroeptekens en 0 links, met 4 en 3, of met 0 en 7: ze komen allemaal op 7 uit en liggen op één schuine lijn. Alles rechtsboven die lijn geldt als spam.</p>
+  <p class="kijkwijzer">Dezelfde mails, nu met twee getallen: uitroeptekens naar rechts, links naar boven. Alles boven de schuine lijn noemt het filter spam. Een kring om een mail betekent fout ingedeeld.</p>
   <figure class="lab">
     <div class="lab-head"><h2>Een tweede kenmerk erbij</h2></div>
     <div class="lab-body">
@@ -168,6 +172,7 @@
   <details class="diep"><summary>Wanneer mag je een geleerde regel vertrouwen?</summary><div class="diep-in">
     <p>Het filter koos uit elf drempels de beste op twintig mails. Hoe goed doet die drempel het op alle andere mails? De leertheorie geeft daar een grens voor, mits de voorbeelden onafhankelijk uit dezelfde bron komen als de latere mails.</p>
     <div class="formule-vak"><math display="block"><mrow><mrow><mo stretchy="true" fence="true" form="prefix">&#x0007C;</mo><mi>R</mi><mo stretchy="false">&#x00028;</mo><mi>h</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mover accent="true"><mrow><mi>R</mi></mrow><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00028;</mo><mi>h</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="true" fence="true" form="postfix">&#x0007C;</mo></mrow><mo>&#x02264;</mo><msqrt><mrow><mfrac><mrow><mi>ln</mi><mo stretchy="false">&#x00028;</mo><mn>2</mn><mo stretchy="false">&#x0007C;</mo><mi>H</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x0002F;</mo><mi>&#x003B4;</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mn>2</mn><mi>n</mi></mrow></mfrac></mrow></msqrt></mrow></math><p><math display="inline"><mrow><mi>R</mi><mo stretchy="false">&#x00028;</mo><mi>h</mi><mo stretchy="false">&#x00029;</mo></mrow></math> is de foutkans van regel <math display="inline"><mrow><mi>h</mi></mrow></math> op nieuwe mails, <math display="inline"><mrow><mover accent="true"><mrow><mi>R</mi></mrow><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00028;</mo><mi>h</mi><mo stretchy="false">&#x00029;</mo></mrow></math> het foutpercentage op de voorbeelden, <math display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><mi>H</mi><mo stretchy="false">&#x0007C;</mo></mrow></math> het aantal regels waaruit je kiest en <math display="inline"><mrow><mi>n</mi></mrow></math> het aantal voorbeelden. De grens geldt met kans <math display="inline"><mrow><mn>1</mn><mo>&#x02212;</mo><mi>&#x003B4;</mi></mrow></math> voor alle regels tegelijk.</p></div>
+    <p class="kijkwijzer">Naar rechts heb je meer voorbeelden, naar boven kan het filter er in het echt verder naast zitten dan je dacht. Schuif en kijk hoeveel voorbeelden je nodig hebt.</p>
     <figure class="model"><h3>Hoeveel voorbeelden zijn genoeg?</h3><div id="vd-hoeffding"></div><figcaption>Berekend met <math display="inline"><mrow><mi>&#x003B4;</mi><mo>&#x0003D;</mo><mn>0</mn><mrow><mo>&#x0002C;</mo></mrow><mn>05</mn></mrow></math>. Het is een bovengrens: in de praktijk is het verschil meestal veel kleiner.</figcaption></figure>
     <p>De grens volgt uit de ongelijkheid van Hoeffding, toegepast op elke regel en daarna opgeteld. Twee dingen vallen op. Het aantal regels telt alleen mee via zijn logaritme, en vier keer zo veel voorbeelden halveert de onzekerheid.</p><p>Bij spam is de aanname zelf het zwakke punt. De afzender past zich aan, dus nieuwe mails komen niet uit dezelfde verdeling als de oude. Dat heet <b>distribution shift</b>, en daar biedt deze stelling geen bescherming tegen.</p>
   </div></details>
@@ -189,6 +194,7 @@
     <li><b>Neurale netwerken</b> zijn één soort lerend model, en veruit het succesvolste (hoofdstuk 4 tot en met 6).</li>
     <li><b>Taalmodellen</b> zoals ChatGPT en Claude zijn zeer grote neurale netwerken die op tekst zijn getraind (deel 2).</li>
   </ul>
+  <p class="kijkwijzer">Vier vlakken in elkaar, van ruim naar smal. Lees van buiten naar binnen: elk vlak is een soort van het vlak eromheen.</p>
   <figure class="lab">
     <div class="lab-body">
       <svg class="diagram breed alleen-breed" viewBox="0 0 640 204" role="img" aria-label="Vier rechthoeken in elkaar: AI is de buitenste. Daarin zit machine learning, daarin neurale netwerken, en daarin taalmodellen zoals ChatGPT en Claude.">
@@ -222,6 +228,7 @@
   <header class="ch-head"><p class="kicker"></p><h1>Een model is een machine met knoppen</h1>
     <p class="lede">Met drie taxibonnen kun je de prijs van een vierde rit voorspellen, zonder het tarief te kennen. Er zit een verband in de bonnen, en dat verband is op te schrijven.</p></header>
 
+  <p class="kijkwijzer">Drie bonnen met de afstand en de prijs van een rit. Zoek het verband en schuif naar jouw schatting voor de vierde rit.</p>
   <figure class="lab">
     <div class="lab-head"><h2>Voorspel de ritprijs uit drie bonnen</h2></div>
     <div class="lab-body" id="px-taxi"></div>
@@ -229,6 +236,7 @@
   </figure>
 
   <h2>De bonnen liggen op één lijn, en die lijn is het model</h2>
+  <p class="kijkwijzer">Vier tekeningen, op volgorde te lezen: van drie taxibonnen naar een voorspelling. Let op de lijn die in de tweede tekening ontstaat.</p>
   <ol class="strip">
       <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Drie bonnetjes. Rit van 3 kilometer: 11,70 euro. Rit van 8 kilometer: 24,20 euro. Rit van 12 kilometer: 34,20 euro.">
         <g><path d="M14 30 H102 V150 L95 157 L88 150 L81 157 L74 150 L67 157 L60 150 L53 157 L46 150 L39 157 L32 150 L25 157 L18 150 L14 154 Z" class="f-surface s-ink" stroke-width="1.5"/>
@@ -280,10 +288,12 @@
     </ol>
   <p>Je hoefde de rit nooit gemaakt te hebben om de prijs te kennen. Dat is waar een <b>model</b> voor dient: het legt een <i>verband</i> vast, zodat je ook iets kunt zeggen over gevallen die nog niet op je lijst staan.</p>
   <p>Een model is dus een machine waar je iets in stopt (de invoer) en waar een voorspelling uit komt (de uitvoer). Binnenin <span class="mark">zitten knoppen</span>. In de vaktaal heten ze <b>parameters</b> of <b>gewichten</b>. Een lijn heeft er twee: de <b>helling</b> (hier de prijs per kilometer) en het <b>startpunt</b> (het starttarief).</p>
+  <p class="kijkwijzer">Een model als machine. Links gaat een getal erin, rechts komt de voorspelling eruit. De twee roze knoppen bepalen wat er onderweg mee gebeurt. Verdraai ze en kijk naar de uitkomst.</p>
   <figure data-plaat="model"></figure>
 
   <h2>Huizen houden zich niet aan een tarief</h2>
   <p>Een taxi rekent met een vast recept, dus daar past de lijn precies. Neem nu verkochte huizen: oppervlakte en prijs. Er komt een huis van 100 m² te koop dat niet op je lijst staat. De punten liggen verspreid en geen enkele lijn raakt ze allemaal. Welke lijn is dan de beste?</p>
+  <p class="kijkwijzer">Elk blauw punt is een verkocht huis: naar rechts groter, naar boven duurder. De zwarte lijn is jouw voorspelling. Een rood streepje is hoe ver die er bij dat huis naast zit.</p>
   <figure class="lab">
     <div class="lab-head"><h2>Leg zelf de lijn</h2></div>
     <div class="lab-body">
@@ -323,6 +333,7 @@
 
   <h2>Dezelfde machine, een andere stand, een ander antwoord</h2>
   <p>De techniek van een model blijft gelijk; alles zit in de stand van de knoppen. Een mengpaneel in een geluidsstudio werkt net zo. De schuiven zijn altijd dezelfde, hun stand maakt het geluid goed of slecht. Een taalmodel is zo’n paneel met miljarden schuiven.</p>
+  <p class="kijkwijzer">Twee keer hetzelfde model met dezelfde invoer, van links naar rechts. Kijk naar de stand van de knoppen en vergelijk dan de twee uitkomsten.</p>
   <figure class="lab">
     <div class="lab-body">
       <svg class="diagram breed alleen-breed" viewBox="0 0 640 244" role="img" aria-label="Twee keer hetzelfde model met dezelfde invoer, 100 vierkante meter. Bovenaan staan de knoppen op helling 2.500 en startpunt 50.000: de voorspelling is 300.000 euro. Onderaan staan ze op helling 4.000 en startpunt 20.000: de voorspelling is 420.000 euro.">
@@ -390,6 +401,7 @@
   <header class="ch-head"><p class="kicker"></p><h1>Leren is de fout kleiner maken</h1>
     <p class="lede">Een model met een miljard knoppen kun je niet met de hand afstellen, en alle standen uitproberen kan ook niet. Het blijkt genoeg om te weten welke kant de fout daalt.</p></header>
 
+  <p class="kijkwijzer">Je staat ergens op een helling in de mist. Je ziet alleen het stukje grond onder je voeten. Zet stappen naar links of rechts en zeg wanneer je denkt dat je beneden bent.</p>
   <figure class="lab">
     <div class="lab-head"><h2>Zoek het laagste punt zonder overzicht</h2></div>
     <div class="lab-body" id="px-mist"></div>
@@ -400,10 +412,12 @@
   <p>Reken voor elke stand van een knop de loss uit en teken die als hoogte. Je krijgt een landschap met hellingen en een dal. Het laagste punt is de beste stand. Je daalde af zoals iemand in dichte mist: zonder overzicht, met alleen de helling ter plaatse.</p>
   <p>Waarom niet gewoon het hele landschap uitrekenen? In hoofdstuk 1 probeerde de computer alle elf standen van één knop. Met twee knoppen van elk honderd standen zijn er al tienduizend combinaties. Met tien knoppen is het een 1 met twintig nullen, en met een miljoen knoppen zijn het er meer dan er atomen in het heelal zijn.</p>
   <p>De helling ter plaatse is genoeg. <span class="mark">De wiskunde rekent voor elke knop uit welke kant de loss daalt, en hoe steil.</span> Dat getal heet de <b>gradiënt</b>. Zet een kleine stap die kant op, reken opnieuw, en herhaal dat duizenden tot miljoenen keren. Zo leert vrijwel alle AI. De methode heet <b>gradient descent</b>: afdalen langs de helling.</p>
+  <p class="kijkwijzer">Hoogte is hier hoe fout het model zit. De bal is de stand van nu, en die moet naar het laagste punt. Klik op een cijfer voor uitleg.</p>
   <figure data-plaat="leren"></figure>
 
   <h2>Een te grote stap brengt je hoger dan je begon</h2>
   <p>Hoe ver je per keer gaat, is het <b>leertempo</b> (<i>learning rate</i>). Je kent het van de douche. Je wilt 38 °C en draait de kraan bij naar hoe ver je ernaast zit.</p>
+  <p class="kijkwijzer">Vier tekeningen over een douche die te koud is. Vergelijk de tweede en de derde: dezelfde kraan, maar met kleine en met grote stappen.</p>
   <ol class="strip">
       <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Links een douchekop met water en een kraanknop eronder. Rechts een thermometer die 26 graden aanwijst. Een stippellijn markeert het doel van 38 graden. Een pijl van 26 naar 38 zegt: 12 graden te koud, de richting is warmer.">
         <defs><marker id="pijl-pr-leren" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-ink"/></marker></defs>
@@ -467,6 +481,7 @@
       </svg><p>Zo vertaal je de douche naar een model. Het recept is hetzelfde: voel de richting, draai een stuk die kant op, en herhaal.</p></li>
     </ol>
   <p>De getallen zijn verzonnen, en deze douche reageert meteen, wat een echte niet doet. Doe nu hetzelfde met de huizen uit hoofdstuk 2. Dit landschap is echt uitgerekend.</p>
+  <p class="kijkwijzer stapelt">Links het landschap: hoe lager de bal, hoe kleiner de fout. Rechts zie je de lijn die bij die stand hoort. Druk op Laat leren en kijk hoe de twee samen veranderen.</p>
   <figure class="lab">
     <div class="lab-head"><h2>Laat het model zelf afdalen</h2></div>
     <div class="lab-body">
@@ -498,6 +513,7 @@
 
   <h2>Met twee knoppen wordt het een wandelkaart</h2>
   <p>Laat je ook het startpunt vrij, dan heeft het model twee knoppen. Het landschap is dan geen kromme meer maar een gebied met heuvels en een dal, zoals op een wandelkaart. Elke plek op de kaart is één stand van beide knoppen; hoe blauwer, hoe lager de loss. Gradient descent kijkt nu in twee richtingen tegelijk welke kant het omlaag gaat.</p>
+  <p class="kijkwijzer stapelt">Links een kaart van bovenaf: hoe donkerder blauw, hoe kleiner de fout, en bij het kruisje is hij het kleinst. De bal is de stand van nu. Rechts zie je de lijn die daarbij hoort.</p>
   <figure class="lab">
     <div class="lab-head"><h2>Afdalen op de hoogtekaart</h2></div>
     <div class="lab-body">
@@ -523,6 +539,7 @@
   <details class="diep"><summary>Hoe smal is het dal? Conditiegetal en momentum</summary><div class="diep-in">
     <p>Met meer knoppen heeft het landschap in elke richting een eigen kromming: de eigenwaarden van de matrix van tweede afgeleiden, de <b>Hessiaan</b>. De steilste richting begrenst het leertempo, de vlakste bepaalt hoe lang het duurt. Hun verhouding is het conditiegetal <math display="inline"><mrow><mi>&#x003BA;</mi><mo>&#x0003D;</mo><msub><mi>&#x003BB;</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub><mo>&#x0002F;</mo><msub><mi>&#x003BB;</mi><mrow><mi>m</mi><mi>i</mi><mi>n</mi></mrow></msub></mrow></math>.</p>
     <div class="formule-vak"><math display="block"><mrow><msub><mi>&#x003C1;</mi><mrow><mrow><mi mathvariant="normal">g</mi><mi mathvariant="normal">d</mi></mrow></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x003BA;</mi><mo>&#x02212;</mo><mn>1</mn></mrow><mrow><mi>&#x003BA;</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></mfrac></mrow></math><math display="block"><mrow><msub><mi>&#x003C1;</mi><mrow><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">m</mi></mrow></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><msqrt><mrow><mi>&#x003BA;</mi></mrow></msqrt><mo>&#x02212;</mo><mn>1</mn></mrow><mrow><msqrt><mrow><mi>&#x003BA;</mi></mrow></msqrt><mo>&#x0002B;</mo><mn>1</mn></mrow></mfrac></mrow></math><p><math display="inline"><mrow><mi>&#x003C1;</mi></mrow></math> is de factor waarmee de afstand tot het minimum per stap krimpt, bij het best mogelijke leertempo op een kwadratisch dal.</p></div>
+    <p class="kijkwijzer">Naar rechts is het dal smaller en langer, naar boven kost het afdalen meer stappen. Elke streep is tien keer zoveel. Vergelijk de oranje lijn, zonder momentum, met de blauwe.</p>
     <figure class="model"><h3>Stappen om de afstand duizend keer kleiner te maken</h3><div id="vd-kappa"></div><figcaption>Berekend uit de formules hierboven. De huizen in het proefje hebben <math display="inline"><mrow><mi>&#x003BA;</mi></mrow></math> = 38; daar ontspoort gradient descent boven <math display="inline"><mrow><mi>&#x003B7;</mi></mrow></math> = 0,53, en daarom ging 0,60 mis.</figcaption></figure>
     <p><b>Momentum</b> onthoudt een lopend gemiddelde van eerdere gradiënten. In de smalle richting heffen die elkaar op, in de lengterichting tellen ze op. <b>Adam</b> voegt daar een schaling per knop aan toe:</p>
     <div class="formule-vak"><math display="block"><mrow><msub><mi>m</mi><mi>t</mi></msub><mo>&#x0003D;</mo><msub><mi>&#x003B2;</mi><mn>1</mn></msub><msub><mi>m</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mi>&#x003B2;</mi><mn>1</mn></msub><mo stretchy="false">&#x00029;</mo><msub><mi>g</mi><mi>t</mi></msub></mrow></math><math display="block"><mrow><msub><mi>v</mi><mi>t</mi></msub><mo>&#x0003D;</mo><msub><mi>&#x003B2;</mi><mn>2</mn></msub><msub><mi>v</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mi>&#x003B2;</mi><mn>2</mn></msub><mo stretchy="false">&#x00029;</mo><msubsup><mi>g</mi><mi>t</mi><mn>2</mn></msubsup></mrow></math><p><math display="inline"><mrow><msub><mi>g</mi><mi>t</mi></msub></mrow></math> is de gradiënt, <math display="inline"><mrow><msub><mi>m</mi><mi>t</mi></msub></mrow></math> zijn lopend gemiddelde en <math display="inline"><mrow><msub><mi>v</mi><mi>t</mi></msub></mrow></math> dat van zijn kwadraat.</p></div>
@@ -536,6 +553,7 @@
   <h2>Een steekproef is genoeg om de richting te schatten</h2>
   <p>Om precies te weten welke kant het omlaag gaat, zou je de loss over álle voorbeelden moeten uitrekenen. Bij miljoenen voorbeelden duurt dat veel te lang voor één stapje. Daarom kijkt een trainer telkens naar een klein, willekeurig groepje voorbeelden: een <b>batch</b>. Dat geeft een schatting van de richting, zoals een peiling onder duizend kiezers iets zegt over het hele land. Niet exact, maar goed genoeg om een stap te zetten.</p>
   <p>In 1951 lieten de wiskundigen Herbert Robbins en Sutton Monro al zien dat je ook met zulke ruizige metingen bij het goede antwoord uitkomt, als je je stappen langzaam kleiner maakt.</p>
+  <p class="kijkwijzer">Drie trainingen zoeken dezelfde waarde, de groene stippellijn. Naar rechts hebben ze meer huizen bekeken. Kijk welke lijn er het eerst in de buurt komt en welke het rustigst loopt.</p>
   <figure class="lab">
     <div class="lab-head"><h2>Drie batchgroottes, hetzelfde rekenwerk</h2></div>
     <div class="lab-body">
@@ -574,6 +592,7 @@
   <header class="ch-head"><p class="kicker"></p><h1>Het neuron, de kleinste bouwsteen</h1>
     <p class="lede">Bij de meeste beslissingen wegen meerdere signalen tegen elkaar op. Een neuron doet dat met vermenigvuldigen, optellen en één kromme. Het voorbeeld is alledaags: wel of niet naar een terras.</p></header>
 
+  <p class="kijkwijzer">Lees van links naar rechts: drie signalen, de som, de kromme en het antwoord. Hoe dikker een lijn, hoe zwaarder dat signaal telt. Blauw telt voor, oranje tegen. Verander de gewichten.</p>
   <figure class="lab">
     <div class="lab-head"><h2>Eén neuron met drie signalen</h2></div>
     <div class="lab-body">
@@ -606,6 +625,7 @@
     <li><b>Beslissen.</b> De som gaat door een <b>activatiefunctie</b>, die hem hier in een bereik van 0 tot 1 knijpt: van zeker niet tot zeker wel.</li>
   </ol>
   <p>Eén keer helemaal uitgeschreven ziet dat er zo uit. Zet in het lab hierboven de regen op 0,4 en je komt op dezelfde uitkomst.</p>
+  <p class="kijkwijzer">Dezelfde som, uitgeschreven in drie stappen: wegen, optellen en samenknijpen tot een percentage. Volg eerst één regel helemaal.</p>
   <figure class="lab">
     <div class="lab-body">
       <svg class="diagram breed alleen-breed" viewBox="0 0 640 250" role="img" aria-label="Rekenvoorbeeld van één neuron in drie stappen. Stap 1, wegen: warmte 0,8 maal gewicht 2 is 1,6; regen 0,4 maal gewicht min 2,5 is min 1,0; vrienden 1 maal gewicht 1,5 is 1,5. Stap 2, optellen: 1,6 min 1,0 plus 1,5, en daarbij de bias van min 1, geeft een som van 1,1. Stap 3, knijpen: de activatiefunctie maakt van de som 1,1 een uitkomst van 75 procent zin om te gaan.">
@@ -704,10 +724,12 @@
     <figcaption>Eén keer helemaal doorgerekend, met verzonnen getallen. Blauw telt voor, oranje telt tegen; hoe dikker de lijn, hoe zwaarder het gewicht. </figcaption>
   </figure>
   <p>Het spamfilter uit hoofdstuk 1 was al bijna een neuron: het telde uitroeptekens en links op en keek of de som boven een grens kwam. Het verschil is dat een neuron elk kenmerk zijn eigen gewicht geeft. <span class="mark">De gewichten en de bias zijn de knoppen</span> waar het leren uit hoofdstuk 3 aan draait.</p>
+  <p class="kijkwijzer">Een neuron als waterleiding. Oranje water komt binnen, de roze kranen bepalen hoeveel er doorgaat, en de meter rechts is het antwoord. Draai aan de kraan voor warm weer.</p>
   <figure data-plaat="neuron"></figure>
 
   <h2>Met dezelfde berekening beoordeelt een bank een betaling</h2>
   <p>Zo zou één neuron een betaling kunnen controleren. Het is sterk vereenvoudigd en de gewichten zijn verzonnen.</p>
+  <p class="kijkwijzer">Vier tekeningen, op volgorde te lezen: van een betaling midden in de nacht naar het besluit van de bank. In de derde wordt de som gemaakt.</p>
   <ol class="strip">
       <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Een pinautomaat met op het scherm 1.850 euro. Ernaast vier kenmerken van de betaling: het bedrag is 1.850 euro, dus hoog; de betaling is in het buitenland; het is 03:12 ’s nachts; en het is een winkel waar je nooit eerder kocht.">
         <rect x="14" y="16" width="96" height="160" rx="12" class="f-surface s-ink" stroke-width="1.8"/>
@@ -812,6 +834,7 @@
   <header class="ch-head"><p class="kicker"></p><h1>Van neuron naar netwerk</h1>
     <p class="lede">De blauwe punten liggen in het midden, de oranje eromheen. Eén neuron kan alleen een rechte grens trekken. Ga na hoe ver je daarmee komt.</p></header>
 
+  <p class="kijkwijzer">Blauw en oranje moeten elk aan een eigen kant van de lijn komen. Een rode ring betekent dat een punt fout ligt. Draai en verschuif de grens, en kijk hoeveel je er goed krijgt.</p>
   <figure class="lab">
     <div class="lab-head"><h2>Eén rechte grens, veertig punten</h2></div>
     <div class="lab-body" id="px-streep"></div>
@@ -832,6 +855,7 @@
 
   <h2>Vier grenzen sluiten samen een gebied in</h2>
   <p>Eén streep is te weinig, maar niemand zegt dat je er maar één mag gebruiken. Zet vier neuronen naast elkaar, elk met een eigen streep. Zet daar een neuron achter dat <span class="mark">niet naar de punten kijkt, maar naar wat die vier ervan vonden</span>. Dat zegt alleen ja als je binnen alle vier de strepen ligt. Laat het gebeuren:</p>
+  <p class="kijkwijzer">De kleur van de achtergrond is wat het netwerk op die plek voorspelt. Kies hoeveel neuronen er meedoen, druk op Start training en kijk of de kleur om de blauwe punten heen gaat liggen.</p>
   <figure class="lab">
     <div class="lab-head"><h2>Laat neuronen samenwerken</h2></div>
     <div class="lab-body">
@@ -862,6 +886,7 @@
   <p>Zet nu het vinkje bij de activatiefunctie uit en train de cirkel met 8 neuronen. Alle strepen vallen samen tot één rechte lijn: acht neuronen zijn dan niet sterker dan één. Dit is de bocht uit hoofdstuk 4.</p>
 
   <h2>Dit is het hele bouwwerk</h2>
+  <p class="kijkwijzer">Een netwerk uit elkaar geschoven. Links gaan de losse beeldpunten van een foto erin, rechts komt het antwoord eruit. Kijk hoe elke laag iets groters herkent dan de vorige.</p>
   <figure data-plaat="netwerk"></figure>
   <p>De <b>invoerlaag</b> bevat de getallen die je erin stopt, de <b>uitvoerlaag</b> geeft het antwoord. Wat ertussen zit, heet <b>verborgen lagen</b>, omdat je hun uitkomsten normaal niet te zien krijgt. Zijn het er veel, dan heet het netwerk <b>diep</b>. Vandaar <i>deep learning</i>.</p>
   <p>Het netwerk in het lab had met 4 verborgen neuronen 17 parameters, met 8 al 33. Een taalmodel is hetzelfde soort ding, met miljarden. In 1989 bewezen onderzoekers dat één verborgen laag in principe elk vloeiend verband kan nabootsen, als er maar genoeg neuronen in zitten. Hoeveel dat er zijn, en hoe je de goede gewichten vindt, zegt het bewijs niet.</p>
@@ -873,6 +898,7 @@
     <p>Cybenko en, los van hem, Hornik, Stinchcombe en White bewezen in 1989 dat een netwerk met één verborgen laag elke continue functie op een begrensd gebied willekeurig dicht kan benaderen. De stelling zegt dat zulke gewichten bestaan. Ze zegt niet hoeveel neuronen dat vraagt, en ook niet dat gradient descent ze vindt.</p><p>Diepte helpt bij dat eerste. Een netwerk met ReLU verdeelt het vlak in stukken waarop het precies lineair is. Eén laag met <math display="inline"><mrow><mi>n</mi></mrow></math> neuronen haalt in twee dimensies hoogstens</p>
     <div class="formule-vak"><math display="block"><mrow><mn>1</mn><mo>&#x0002B;</mo><mi>n</mi><mo>&#x0002B;</mo><mfrac><mrow><mi>n</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math><p>stukken: het aantal gebieden waarin <math display="inline"><mrow><mi>n</mi></mrow></math> rechte lijnen een vlak verdelen.</p></div>
     <p>Bij meer lagen kan het vlak telkens worden dubbelgevouwen, en groeit het haalbare aantal exponentieel met de diepte.</p>
+    <p class="kijkwijzer">Naar rechts krijgt het netwerk meer lagen, naar boven kan het een ingewikkelder vorm maken. Elke streep is honderd keer zoveel. Beide lijnen gebruiken evenveel knoppen: blauw is diep, oranje is breed.</p>
     <figure class="model"><h3>Evenveel parameters, breed of diep</h3><div id="vd-diepte"></div><figcaption>Diep: lagen van 8 neuronen, met de ondergrens op het maximum van Montúfar e.a. (2014). Breed: één laag met evenveel parameters. De grafiek toont wat haalbaar is; een getraind netwerk gebruikt meestal veel minder stukken.</figcaption></figure>
   </div></details>
 
@@ -880,6 +906,7 @@
   <p>Lagen kunnen meer dan een gebied afbakenen. Eind jaren tachtig trainden neurale netwerken op handgeschreven postcodes. Ieder mens schrijft een 2 net anders, en toch lukt het: een laag reageert op streepjes en bochten, en de laag erna op combinaties daarvan.</p>
   <p>Hoe dat in zijn werk gaat, kun je op een andere pagina meemaken. Op <a href="https://x4b5.github.io/vanaf-de-basis/hoe-ai-leert/">Leer een machine jouw handschrift</a> traint een echt netwerk met 4.150 parameters op handgeschreven cijfers. Je leest er één neuron van binnen en test het met je eigen handschrift.</p>
   <p>Bij foto’s gaat het verder. De eerste lagen reageren op randen, de middelste op vormen als ogen en wielen, de laatste op hele dingen. Niemand programmeert dat; het ontstaat tijdens het trainen.</p>
+  <p class="kijkwijzer">Lees op volgorde wat de lagen van een netwerk in een foto zien: eerst punten, dan lijntjes, dan vormen, dan het hele dier.</p>
   <figure class="lab">
     <div class="lab-body">
       <svg class="diagram breed alleen-breed" viewBox="0 0 645 176" role="img" aria-label="Vier stappen van links naar rechts: de invoer is een raster losse pixels, de eerste lagen herkennen randen, de middelste lagen vormen zoals een oog of een oor, de laatste lagen een hele kat.">
@@ -930,6 +957,7 @@
   <header class="ch-head"><p class="kicker"></p><h1>Backpropagation: de schuld terugsturen</h1>
     <p class="lede">Een netwerk geeft een fout antwoord. Het heeft duizenden tot miljarden gewichten, en elk ervan droeg een beetje bij. Welk gewicht moet hoeveel veranderen?</p></header>
 
+  <p class="kijkwijzer">Elke regel is één verbinding in het netwerk. Druk op Meet: het gewicht gaat een klein beetje omhoog, en de balk laat zien hoeveel de fout daardoor verandert. Zoek de verbinding met het meeste effect.</p>
   <figure class="lab">
     <div class="lab-head"><h2>Meet per gewicht het effect op de fout</h2></div>
     <div class="lab-body" id="px-tik"></div>
@@ -943,6 +971,7 @@
 
   <h2>Een netwerk dat een hond voor een kat aanziet</h2>
   <p>Je fotoapp zet je hond bij de katten. Zo loopt de schuld terug, met een sterk vereenvoudigd netwerk en verzonnen getallen.</p>
+  <p class="kijkwijzer">Vier tekeningen, op volgorde te lezen. De eerste laat de fout zien, daarna loopt de schuld door het netwerk terug, en in de laatste is het antwoord iets beter.</p>
   <ol class="strip">
       <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Een foto van een hond met hangende oren gaat het netwerk in. Het netwerk zegt: kat 80 procent, hond 20 procent. Het goede antwoord is hond, dus de fout is groot.">
         <defs><marker id="pijl-pr-backpropagation" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-ink"/></marker></defs>
@@ -1044,6 +1073,7 @@
 
   <h2>Invloed plant zich voort als in een rij tandwielen</h2>
   <p>Hoe reken je de schuld uit van een gewicht dat vijf lagen diep zit? Denk aan een rij tandwielen. Draai je aan het eerste wiel, dan draait het volgende bijvoorbeeld drie keer zo ver mee, het wiel daarna half zo ver. Hoeveel het laatste wiel beweegt, vind je door die verhoudingen te vermenigvuldigen. Je hoeft het apparaat er niet voor te laten draaien.</p>
+  <p class="kijkwijzer">Elk tandwiel is een getal in het netwerk en draait het volgende mee. Rechts wijst de meter de fout aan. Draai aan w en kijk hoeveel de meter daarvan beweegt.</p>
   <figure data-plaat="backpropagation"></figure>
   <p>Daar zit ook de winst. Het stuk van <i>h</i> naar de fout is voor elk gewicht dat op <i>h</i> uitkomt hetzelfde. Wie van achter naar voren rekent, rekent dat stuk één keer uit en gebruikt het voor alle gewichten ervoor. In een netwerk met miljarden gewichten scheelt dat miljarden keren doorrekenen.</p>
   <details class="diep"><summary>De kettingregel, en waarom achteruit rekenen goedkoop is</summary><div class="diep-in">
@@ -1055,6 +1085,7 @@
 
   <h2>Vooruit, meten, terug, bijstellen</h2>
   <p>Dat is één trainingsronde. Loop hem na in een netwerk dat klein genoeg is om alle getallen te zien.</p>
+  <p class="kijkwijzer">Rondjes zijn getallen, lijnen zijn gewichten: blauw telt voor, oranje tegen. Het antwoord rechts hoort 1 te zijn. Druk stap voor stap en kijk wat er heen gaat en wat er teruggaat.</p>
   <figure class="lab">
     <div class="lab-head"><h2>Eén trainingsronde, stap voor stap</h2></div>
     <div class="lab-body">
@@ -1072,6 +1103,7 @@
   </figure>
   <details class="diep"><summary>Waarom diepe netwerken lang niet wilden leren</summary><div class="diep-in">
     <p>De schuld van een vroege laag is een product van evenveel factoren als er lagen na komen. Zijn die factoren gemiddeld iets kleiner dan 1, dan blijft er vooraan bijna niets over. Zijn ze iets groter, dan loopt het product uit de hand.</p>
+    <p class="kijkwijzer">Naar rechts ga je verder terug in het netwerk, naar boven is het leersignaal sterker. Op de groene lijn blijft het gelijk. Verander de factor een klein beetje en kijk wat er na vijftig lagen over is.</p>
     <figure class="model"><h3>Wat blijft er over van de gradiënt?</h3><div id="vd-ketting"></div><figcaption>Een vereenvoudiging: elke laag vermenigvuldigt met dezelfde factor. Bij sigmoïden is de afgeleide zelf al hoogstens 0,25.</figcaption></figure>
     <p>Drie oplossingen worden nu bijna altijd samen gebruikt. ReLU-achtige activaties hebben aan de actieve kant afgeleide 1. Startwaarden worden zo geschaald dat de spreiding per laag gelijk blijft. En een <b>restverbinding</b> telt de invoer van een laag op bij de uitvoer:</p>
     <div class="formule-vak"><math display="block"><mrow><msub><mi>&#x1D421;</mi><mrow><mi>l</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo>&#x0003D;</mo><msub><mi>&#x1D421;</mi><mi>l</mi></msub><mo>&#x0002B;</mo><mi>f</mi><mo stretchy="false">&#x00028;</mo><msub><mi>&#x1D421;</mi><mi>l</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math><math display="block"><mrow><mfrac><mrow><mo>&#x02202;</mo><msub><mi>&#x1D421;</mi><mrow><mi>l</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub></mrow><mrow><mo>&#x02202;</mo><msub><mi>&#x1D421;</mi><mi>l</mi></msub></mrow></mfrac><mo>&#x0003D;</mo><mi>I</mi><mo>&#x0002B;</mo><mfrac><mrow><mo>&#x02202;</mo><mi>f</mi></mrow><mrow><mo>&#x02202;</mo><msub><mi>&#x1D421;</mi><mi>l</mi></msub></mrow></mfrac></mrow></math><p>De eenheidsmatrix <math display="inline"><mrow><mi>I</mi></mrow></math> zorgt dat er altijd een pad is waarlangs de gradiënt ongehinderd terugloopt. Ook elke transformer in hoofdstuk 11 werkt zo.</p></div>
@@ -1090,6 +1122,7 @@
   <header class="ch-head"><p class="kicker"></p><h1>Begrijpen of uit het hoofd leren</h1>
     <p class="lede">Berlijn, rond 1900. Het paard Kluge Hans tikt met zijn hoef de uitkomst van rekensommen en heeft het bijna altijd goed. Met welke proef stel je vast of het echt rekent?</p></header>
 
+  <p class="kijkwijzer">Jij bent de onderzoeker. Verander met de vinkjes wat het paard kan zien of wat de vraagsteller weet, stel tien sommen en vergelijk hoeveel er goed zijn.</p>
   <figure class="lab">
     <div class="lab-head"><h2>Onderzoek waar het antwoord vandaan komt</h2></div>
     <div class="lab-body" id="px-hans"></div>
@@ -1102,6 +1135,7 @@
   <p>Op zijn oefenmateriaal scoorde Hans bijna perfect, en toch had hij iets anders geleerd dan iedereen dacht. Een model kan dat ook overkomen.</p>
 
   <h2>Een model kan 100 procent halen om de verkeerde reden</h2>
+  <p class="kijkwijzer">Vier tekeningen, op volgorde te lezen. Kijk in de eerste niet alleen naar de dieren, maar ook naar de achtergrond.</p>
   <ol class="strip">
       <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Zes oefenfoto’s. Bovenaan drie wolven, alle drie in de sneeuw. Onderaan drie husky’s, alle drie op gras.">
         <text x="12" y="52" class="lbl">wolf</text>
@@ -1266,10 +1300,12 @@
   <h2>Daarom houd je een deel van de voorbeelden achter</h2>
   <p>Twee studenten krijgen dezelfde oefenopgaven. De een leert de antwoorden uit het hoofd, de ander probeert de methode te snappen. Op de oefenopgaven wint de eerste. Op het tentamen haalt alleen de tweede een voldoende. Zonder tentamen had je dat nooit geweten.</p>
   <p>Een model krijgt daarom ook een tentamen. Heb je 100 huizen, laat het dan leren van 80, de <b>trainingsdata</b>, en houd er 20 apart: de <b>testdata</b>. <span class="mark">Alleen het cijfer op voorbeelden die het nooit zag, zegt iets over de echte wereld.</span> Goed zijn in nieuwe gevallen heet <b>generaliseren</b>.</p>
+  <p class="kijkwijzer">De blauwe spijkers zijn de voorbeelden, de buigzame lat is het model. In de la liggen de testspijkers, die het model niet mag zien. Zet er meer klemmen op en kijk of de lat ook bij de testspijkers past.</p>
   <figure data-plaat="generaliseren"></figure>
 
   <h2>Te stijf mist het patroon, te soepel volgt de ruis</h2>
   <p>Een model met weinig knoppen kan alleen een rechte lijn trekken. Met veel knoppen mag de lijn alle bochten maken, tot hij precies door elk punt gaat. Zoek zelf de beste stand.</p>
+  <p class="kijkwijzer">De lijn is het model. Van de blauwe punten leert het, de oranje heeft het nooit gezien. Hoe korter de twee balken, hoe kleiner de fout. Maak de lijn buigzamer en houd vooral de testfout in de gaten.</p>
   <figure class="lab">
     <div class="lab-head"><h2>Hoe buigzaam mag het model zijn?</h2></div>
     <div class="lab-body">
@@ -1295,6 +1331,7 @@
     <figcaption>Het model is een kromme die steeds meer bochten mag maken (een polynoom van graad 1 tot 9). De rondjes gebruikt het om te leren; de vierkantjes krijgt het niet te zien. Strikt genomen gebruik je de testpunten hier als validatiedata: je kiest er de beste stand mee.</figcaption>
   </figure>
   <p>Links van het beste punt heet het <b>underfitting</b>: te simpel, slecht op trainings- én testdata. Rechts ervan heet het <b>overfitting</b>: het model heeft de voorbeelden onthouden, met toevalligheden en meetfouten erbij.</p>
+  <p class="kijkwijzer">Drie keer dezelfde punten, met drie modellen: het eerste te stijf, het laatste te buigzaam. Vergelijk hoe dicht de lijn bij de blauwe en bij de oranje punten komt.</p>
   <figure class="lab">
     <div class="lab-body">
       <svg class="diagram breed alleen-breed" viewBox="0 0 645 238" role="img" aria-label="Drie keer dezelfde punten met een ander model. Te simpel: een rechte lijn die het patroon mist, fout hoog op trainings- en testpunten. Precies goed: een gladde boog, beide fouten laag. Uit het hoofd: een wilde kromme door elk trainingspunt, trainingsfout nul maar testfout hoog.">
@@ -1427,6 +1464,7 @@
   <details class="diep"><summary>Bias en variantie: twee soorten fout uit elkaar gehaald</summary><div class="diep-in">
     <p>Stel je voor dat je het experiment heel vaak overdoet, telkens met nieuwe voorbeelden uit dezelfde bron. De verwachte kwadratische fout op een nieuw punt valt dan uiteen in drie delen:</p>
     <div class="formule-vak"><math display="block"><mrow><mi>&#x1D53C;</mi><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><mo stretchy="false">&#x00028;</mo><mover accent="true"><mrow><mi>f</mi></mrow><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>y</mi><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo stretchy="true" fence="true" form="postfix">]</mo></mrow><mo>&#x0003D;</mo></mrow></math><math display="block"><mrow><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mi>&#x1D53C;</mi><mo stretchy="false">[</mo><mover accent="true"><mrow><mi>f</mi></mrow><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">]</mo><mo>&#x02212;</mo><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mn>2</mn></msup></mrow></math><math display="block"><mrow><mrow /><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false">&#x00028;</mo><mover accent="true"><mrow><mi>f</mi></mrow><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><msup><mi>&#x003C3;</mi><mn>2</mn></msup></mrow></math><p>Achtereenvolgens: <b>bias</b> in het kwadraat (het gemiddelde model zit er structureel naast), <b>variantie</b> (het model hangt af van welke voorbeelden je toevallig had) en ruis die geen enkel model kan wegnemen.</p></div>
+    <p class="kijkwijzer">Naar rechts is het model buigzamer, naar boven is de fout groter. Blauw is de fout doordat het te stijf is, oranje doordat het te veel op toeval reageert. Zwart is alles samen. Zoek het laagste punt.</p>
     <figure class="model"><h3>Tweehonderd keer opnieuw trainen</h3><div id="vd-bias"></div><figcaption>Echt gesimuleerd: 200 trainingssets uit dezelfde kromme als in het proefje, met ruis <math display="inline"><mrow><mi>&#x003C3;</mi></mrow></math> = 0,13. De verticale as is logaritmisch.</figcaption></figure>
     <p>Het woord bias betekent hier iets anders dan de bias van een neuron, en iets anders dan vooringenomenheid.</p>
   </div></details>
@@ -1455,6 +1493,7 @@
   <header class="ch-head"><p class="kicker"></p><h1>Tokens: tekst in stukjes</h1>
     <p class="lede">Typ een zin en kijk wat er van overblijft voordat een taalmodel ermee aan de slag gaat.</p></header>
 
+  <p class="kijkwijzer">Elk gekleurd blokje is een stukje tekst zoals het model het ziet, met het nummer eronder. Typ een zin en kijk waar er wordt geknipt.</p>
   <figure class="lab">
     <div class="lab-head"><h2>Van zin naar tokens</h2></div>
     <div class="lab-body">
@@ -1475,10 +1514,12 @@
   <h2>Woorden zijn er te veel, letters zeggen te weinig</h2>
   <p>Een neuraal netwerk rekent met getallen, dus je zin moet getallen worden. Elk woord een nummer geven loopt vast: er zijn miljoenen woorden, er komen dagelijks nieuwe bij, en het Nederlands plakt ze ook nog aan elkaar. Letter voor letter kan altijd, maar dan wordt elke tekst heel lang en moet het model betekenis uit losse letters opbouwen.</p>
   <p>De middenweg is werken met woorddelen. Wat vaak voorkomt, krijgt een eigen nummer. Al het andere wordt samengesteld uit <span class="mark">kleinere stukken waarmee je elke tekst kunt maken</span>. Zo’n stuk heet een <b>token</b>.</p>
+  <p class="kijkwijzer">Bovenaan komt een strook tekst binnen. Messen knippen hem in stukken, en elk stuk krijgt een nummer uit de ladekast. Alleen de groene nummers onderaan gaan naar het model.</p>
   <figure data-plaat="tokens"></figure>
 
   <h2>De woordenlijst schrijft zichzelf, door te tellen</h2>
   <p>Niemand kiest die stukjes met de hand. Een algoritme begint met losse letters en telt in een berg tekst welke twee stukjes het vaakst naast elkaar staan. Dat paar wordt één nieuw stukje. Dan telt het opnieuw. Druk op de knop en zie woorddelen ontstaan.</p>
+  <p class="kijkwijzer stapelt">Links staan de woorden, geknipt in letters. Rechts staat welk tweetal het vaakst naast elkaar voorkomt: hoe langer de balk, hoe vaker. Voeg het bovenste paar samen en kijk hoe de stukjes groeien.</p>
   <figure class="lab">
     <div class="lab-head"><h2>Bouw zelf een woordenlijst</h2></div>
     <div class="lab-body">
@@ -1509,6 +1550,7 @@
   </div></details>
 
   <h2>Een chatbot ziet geen letters</h2>
+  <p class="kijkwijzer">Vier tekeningen, op volgorde te lezen: wat er met je zin gebeurt voordat een chatbot er iets mee kan.</p>
   <ol class="strip">
       <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Een chatvenster. De chatbot vraagt: waarmee kan ik helpen? Jij typt: hoe laat gaat de trein naar Utrecht?">
         <rect x="10" y="10" width="300" height="170" rx="10" class="f-surface s-ink" stroke-width="1.8"/>
@@ -1611,6 +1653,7 @@
 
   <h2>Een foto gaat door dezelfde machine</h2>
   <p>Veel chatbots kunnen ook foto’s lezen. Ook dat begint met knippen. Een plaatje wordt verdeeld in een raster van kleine vierkantjes, bijvoorbeeld van 16 bij 16 pixels. Elk vierkantje wordt een token met een eigen lijst getallen, net als een woorddeel. Daarna verwerkt het model beeldtokens en teksttokens samen, als één rij. Zo kan het een vraag over een foto beantwoorden.</p>
+  <p class="kijkwijzer">Een foto, in vierkantjes geknipt. Volg de pijl: de vierkantjes komen op een rij, met de woorden van je vraag erachter.</p>
   <figure class="lab">
     <div class="lab-body">
       <svg class="diagram breed alleen-breed" viewBox="0 0 640 126" role="img" aria-label="Een foto van een landschap met lucht, zon en gras wordt in een raster van 4 bij 4 vierkantjes geknipt. De vierkantjes gaan rij voor rij als beeldtokens achter elkaar, gevolgd door de teksttokens van de vraag: wat zie je?">
@@ -1700,6 +1743,7 @@
   <header class="ch-head"><p class="kicker"></p><h1>Embeddings: betekenis als plek op een kaart</h1>
     <p class="lede">Je kunt de betekenis van een woord afleiden zonder definitie. Hieronder staat een verzonnen woord, tazel, in drie zinnen. Ga na hoeveel kandidaten er na elke zin overblijven.</p></header>
 
+  <p class="kijkwijzer">Lees de zin met het verzonnen woord. In de tabel zie je welke woorden er zouden passen. Vraag een volgende zin en kijk welke er afvallen.</p>
   <figure class="lab">
     <div class="lab-head"><h2>Betekenis uit context</h2></div>
     <div class="lab-body" id="px-tazel"></div>
@@ -1708,6 +1752,7 @@
 
   <h2>Je herkent een woord aan zijn gezelschap</h2>
   <p>De tabel die je net vulde, is belangrijker dan hij lijkt. Elk woord kreeg een rijtje: past wel, past niet, past wel. Woorden met hetzelfde rijtje betekenen ongeveer hetzelfde. Een computer kan dat ook, op grotere schaal, door te tellen welke woorden bij elkaar in de buurt staan.</p>
+  <p class="kijkwijzer">Kies bovenaan een woord. De kleine blokjes zijn de woorden die ernaast staan. De balken laten zien welke andere woorden dezelfde buren hebben: hoe langer, hoe meer ze op elkaar lijken.</p>
   <figure class="lab">
     <div class="lab-head"><h2>Buurwoorden tellen</h2></div>
     <div class="lab-body">
@@ -1723,6 +1768,7 @@
 
   <h2>Van een huisnummer naar een plek op de kaart</h2>
   <p>Hier lost dat rijtje een probleem op. Een tokennummer is niet meer dan een volgnummer, zoals een huisnummer. Voor het model liggen kat en poes daarmee even ver uit elkaar als kat en belasting, en alles wat het over katten leert, zou het voor poezen opnieuw moeten leren.</p>
+  <p class="kijkwijzer stapelt">Links krijgt elk woord een los nummer, rechts een plek. Kijk in beide tekeningen hoe ver kat en poes uit elkaar liggen.</p>
   <figure class="lab">
     <div class="lab-body">
       <svg class="diagram breed alleen-breed" viewBox="0 0 640 192" role="img" aria-label="Links: als volgnummer op één lijn staat kat op 4.107, belasting op 18.000 en poes op 31.850, zodat kat dichter bij belasting ligt dan bij poes. Rechts: als embedding met twee coördinaten liggen kat en poes vlak naast elkaar, hond iets verder, en belasting ver weg in een andere hoek.">
@@ -1800,11 +1846,13 @@
     <figcaption>Het probleem en de oplossing naast elkaar. Met één volgnummer is de afstand tussen woorden toeval. Met coördinaten kan het model verwante woorden dicht bij elkaar zetten. De getallen zijn verzonnen om het idee te laten zien.</figcaption>
   </figure>
   <p>Geef elk woord daarom <span class="mark">een lijstje getallen dat werkt als coördinaten</span>. Zo’n lijstje heet een <b>embedding</b> of <b>vector</b>. De plek is de betekenis. In een supermarkt werkt dat net zo: je hoeft de winkel niet te kennen om te raden dat de yoghurt bij de melk staat en de spijkers niet.</p>
+  <p class="kijkwijzer">Een doos waarin woorden aan draden hangen. Woorden die op elkaar lijken, hangen dicht bij elkaar. Volg ook de twee pijlen: ze wijzen dezelfde kant op.</p>
   <figure data-plaat="embeddings"></figure>
   <p>Een echte embedding heeft geen twee getallen maar honderden tot duizenden. Niemand vult ze in. Het zijn zelf ook knoppen, en ze worden tijdens het trainen geleerd, met backpropagation.</p>
 
   <h2>Op deze kaart kun je rekenen</h2>
   <p>Er gebeurt iets verrassends: niet alleen de plekken, ook de richtingen gaan iets betekenen. De stap van man naar vrouw is ongeveer dezelfde als die van koning naar koningin.</p>
+  <p class="kijkwijzer">Elk punt is een woord, en wat dichtbij ligt, lijkt in betekenis op elkaar. Klik op een woord om de naaste buren te zien.</p>
   <figure class="lab">
     <div class="lab-head"><h2>De kaart van betekenis</h2></div>
     <div class="lab-body">
@@ -1823,6 +1871,7 @@
   <details class="diep"><summary>Hoe meet je dichtbij, en waarom hoeken?</summary><div class="diep-in">
     <div class="formule-vak"><math display="block"><mrow><mi>cos</mi><mo stretchy="false">&#x00028;</mo><mi>&#x1D41A;</mi><mo>&#x0002C;</mo><mi>&#x1D41B;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x1D41A;</mi><mo>&#x000B7;</mo><mi>&#x1D41B;</mi></mrow><mrow><mo stretchy="false">&#x02016;</mo><mi>&#x1D41A;</mi><mo stretchy="false">&#x02016;</mo><mspace width="0.167em" /><mo stretchy="false">&#x02016;</mo><mi>&#x1D41B;</mi><mo stretchy="false">&#x02016;</mo></mrow></mfrac></mrow></math><p>Het inproduct (vermenigvuldig per positie en tel op) gedeeld door beide lengtes. Wijzen de pijlen dezelfde kant op, dan is de uitkomst 1, haaks is 0, tegengesteld −1.</p></div>
     <p>De lengte van een woordvector hangt samen met hoe vaak het woord voorkomt. Door erdoor te delen vergelijk je alleen de richting.</p><p>Honderden dimensies gedragen zich anders dan de twee op papier. Twee willekeurige pijlen staan er bijna altijd vrijwel haaks op elkaar:</p>
+    <p class="kijkwijzer">Elke staaf telt paren van willekeurige pijlen. Links wijzen ze tegen elkaar in, rechts dezelfde kant op, en in het midden staan ze haaks. Voeg dimensies toe en kijk waar de staven heen schuiven.</p>
     <figure class="model"><h3>Gelijkenis van willekeurige vectoren</h3><div id="vd-haaks"></div><figcaption>Echt getrokken: 600 paren met normaal verdeelde getallen. De spreiding is ongeveer <math display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><msqrt><mrow><mi>d</mi></mrow></msqrt></mrow></math>.</figcaption></figure>
     <p>Daardoor is er ruimte voor heel veel begrippen die elkaar nauwelijks storen, en valt een gelijkenis van 0,5 bij honderden dimensies al sterk op.</p>
   </div></details>
@@ -1839,6 +1888,7 @@
 
   <h2>De webwinkel vindt je winterjas, ook als geen woord klopt</h2>
   <p>Hier kom je de kaart zelf tegen. De producten en percentages zijn verzonnen.</p>
+  <p class="kijkwijzer">Vier tekeningen van één zoekopdracht. Vergelijk de tweede, zoeken op letters, met de derde, zoeken op betekenis.</p>
   <ol class="strip">
       <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Een webwinkel met een zoekbalk. Je typt: warme jas.">
         <rect x="10" y="10" width="300" height="170" rx="10" class="f-surface s-ink" stroke-width="1.8"/>
@@ -1940,6 +1990,7 @@
   <header class="ch-head"><p class="kicker"></p><h1>Het volgende woord voorspellen</h1>
     <p class="lede">Vul een tekst aan, woord voor woord. Een taalmodel wordt op deze ene taak getraind, en schrijft er later ook elk antwoord mee.</p></header>
 
+  <p class="kijkwijzer">Er ontbreekt telkens één woord. Kies het woord dat volgens jou het best past.</p>
   <figure class="lab">
     <div class="lab-head"><h2>Voorspel het volgende woord</h2></div>
     <div class="lab-body" id="px-raad"></div>
@@ -1951,6 +2002,7 @@
 
   <h2>Elke zin die ooit geschreven is, is een oefenopgave</h2>
   <p>Voor het spamfilter moest iemand elke mail beoordelen. Voor taal zou dat onbetaalbaar zijn. Bij deze taak hoeft het niet: <span class="mark">dek het volgende woord af, laat het model raden, en kijk wat er stond</span>. De tekst is zijn eigen antwoordenboek.</p>
+  <p class="kijkwijzer">Elke regel is een oefening uit dezelfde zin. Wit mag het model lezen, geel moet het raden. Lees van boven naar beneden: het krijgt er steeds een woord bij.</p>
   <figure class="lab">
     <div class="lab-body">
       <svg class="diagram breed alleen-breed" viewBox="0 0 640 190" role="img" aria-label="Eén zin, vijf oefenopgaven. Na De raadt het model hoofdstad, na De hoofdstad raadt het van, enzovoort, tot het na De hoofdstad van Frankrijk is het woord Parijs raadt.">
@@ -2028,8 +2080,10 @@
 
   <h2>Het model kiest geen woord, het geeft kansen</h2>
   <p>Het model geeft daarbij nooit één woord terug. Het geeft <b>een kans voor elk token</b> in de woordenlijst. Na «De hoofdstad van Frankrijk is» krijgt «Parijs» bijvoorbeeld 90 procent, «een» 3 procent, en de rest verdeelt zich over alle andere tokens. Daarna wordt er één gekozen. Dat token wordt achter de tekst geplakt en het geheel gaat opnieuw het model in. Zo schrijft het token voor token een antwoord.</p>
+  <p class="kijkwijzer">Een loterijmolen vol woorden. Hoe waarschijnlijker een woord, hoe meer ballen het heeft. Het getrokken woord komt achter de zin te staan. Verander de temperatuur en kijk naar de ballen.</p>
   <figure data-plaat="volgend-woord"></figure>
   <p>Je telefoon doet het in het klein, met jou als degene die kiest:</p>
+  <p class="kijkwijzer">Vier tekeningen, op volgorde te lezen: wat er achter de drie woorden boven je toetsenbord zit. In de staafjes is langer een grotere kans.</p>
   <ol class="strip">
       <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Een telefoon. Bovenaan een binnengekomen bericht: «Waar blijf je?». In het invoerveld staat het berichtje in wording: «Ik ben er over vijf». Boven het toetsenbord staan drie suggesties: min, minuten en uur. Minuten staat in het midden en is vetgedrukt.">
         <path d="M46 190 V28 Q46 8 66 8 H254 Q274 8 274 28 V190" class="f-surface s-ink" stroke-width="2"/>
@@ -2119,6 +2173,7 @@
   <p>Hoe er gekozen wordt, regel je met de <b>temperatuur</b>. Laag: bijna altijd het waarschijnlijkste token, dus voorspelbaar en saai. Hoog: ook onwaarschijnlijke tokens maken kans, dus verrassender en rommeliger. In het voorbeeld kiest een lage temperatuur bijna altijd «Parijs»; bij een hoge komt af en toe «een» erdoor, en loopt de zin anders. Daarom krijg je op dezelfde vraag niet steeds hetzelfde antwoord.</p>
   <details class="diep"><summary>Van score naar kans, met temperatuur</summary><div class="diep-in">
     <div class="formule-vak"><math display="block"><mrow><msub><mi>p</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msup><mi>e</mi><mrow><msub><mi>z</mi><mi>i</mi></msub><mo>&#x0002F;</mo><mi>T</mi></mrow></msup></mrow><mrow><msub><mo>&#x02211;</mo><mi>j</mi></msub><msup><mi>e</mi><mrow><msub><mi>z</mi><mi>j</mi></msub><mo>&#x0002F;</mo><mi>T</mi></mrow></msup></mrow></mfrac></mrow></math><p><math display="inline"><mrow><msub><mi>z</mi><mi>i</mi></msub></mrow></math> is de score van token <math display="inline"><mrow><mi>i</mi></mrow></math>, ook logit genoemd, en <math display="inline"><mrow><mi>T</mi></mrow></math> de temperatuur. Deze functie heet <b>softmax</b>.</p></div>
+    <p class="kijkwijzer">Elke balk is de kans op een volgend woord. Zet de temperatuur laag en daarna hoog, en kijk of de kansen dichter bij elkaar komen of juist verder uit elkaar.</p>
     <figure class="model"><h3>Wat de temperatuur met de kansen doet</h3><div id="vd-temp"></div><figcaption>De zes scores zijn verzonnen en blijven gelijk. Entropie is het gemiddelde aantal bits verrassing per keuze.</figcaption></figure>
     <p>Voor <math display="inline"><mrow><mi>T</mi><mo>&#x02192;</mo><mn>0</mn></mrow></math> wint altijd de hoogste score, voor <math display="inline"><mrow><mi>T</mi><mo>&#x02192;</mo><mo>&#x0221E;</mo></mrow></math> wordt alles even waarschijnlijk. In de praktijk wordt de staart vaak ook afgekapt. Bij <b>top-p</b> kiest het systeem alleen uit de kleinste groep tokens die samen bijvoorbeeld 95% van de kans heeft.</p>
   </div></details>
@@ -2128,6 +2183,7 @@
   </div></details>
 
   <h2>Een taalmodel getraind op veertig zinnen</h2>
+  <p class="kijkwijzer">Bovenaan staat de zin tot nu toe. De balken eronder zijn de kansen op het volgende woord. Laat het model kiezen, of klik zelf op een balk.</p>
   <figure class="lab">
     <div class="lab-head"><h2>Veertig zinnen over een kat, een hond en een tuin</h2></div>
     <div class="lab-body">
@@ -2164,6 +2220,7 @@
 
   <h2>Wat waarschijnlijk klinkt, hoeft niet waar te zijn</h2>
   <p>Kijk nog eens naar wat het model <i>niet</i> doet. Het zoekt niets op en controleert niets. Meestal valt waarschijnlijk samen met waar, omdat ware zinnen vaker geschreven zijn. Soms niet. Dan krijg je een vlot geformuleerde, zelfverzekerde onwaarheid: een <b>hallucinatie</b>. Dat is geen storing, maar een gevolg van hoe het werkt.</p>
+  <p class="kijkwijzer">Twee vragen, met de kansen op het antwoord. Bij de eerste steekt één balk ver uit, bij de tweede zijn ze allemaal kort. Lees daaronder wat het model dan toch zegt.</p>
   <figure class="lab">
     <div class="lab-body">
       <svg class="diagram breed alleen-breed" viewBox="0 0 640 229" role="img" aria-label="Links: na «De hoofdstad van Frankrijk is» krijgt Parijs 90 procent, de rest bijna niets. Het model kiest Parijs en dat klopt. Rechts: na «De burgemeester van Kleindorp heette» zijn alle kansen laag: Jansen 7, De Vries 6, Bakker 6, Visser 5, Smit 5 procent, de rest verspreid over honderden namen. Het model kiest toch één naam en schrijft die even vlot op. Dat is gegokt.">
@@ -2258,6 +2315,7 @@
   <header class="ch-head"><p class="kicker"></p><h1>Attention en de transformer</h1>
     <p class="lede">«Het paard sprong niet over het hek omdat het te moe was.» Wie was er moe? Jij weet het meteen. Kijk hoe een model erachter komt.</p></header>
 
+  <p class="kijkwijzer">Klik op een woord. Hoe geler een ander woord wordt, hoe meer het gekozen woord daarnaar kijkt. Een gestreept woord komt later in de zin en is nog niet te zien.</p>
   <figure class="lab">
     <div class="lab-head"><h2>Waar kijkt een woord naar?</h2></div>
     <div class="lab-body">
@@ -2280,6 +2338,7 @@
   <p>Terug, en niet vooruit: op het moment dat het model «het» verwerkt, bestaat «moe» nog niet. Het antwoord op de vraag wie er moe was, komt dus bij «moe» zelf terecht. Elk woord dat daarna komt, kan het daar vinden. In vaktaal heet dit <b>causale</b> attention.</p>
 
   <h2>Zo kiest een vertaalapp tussen een zitbank en een geldbank</h2>
+  <p class="kijkwijzer">Twee zinnen met hetzelfde woord: bank. De eerste twee tekeningen gaan over zin A, de laatste twee over zin B. Kijk telkens naar welke woorden de meeste aandacht gaat.</p>
   <ol class="strip">
       <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Zin A: «We kijken samen tv op de bank». Vanaf het woord bank lopen lijnen terug naar de eerdere woorden. De dikte toont de aandacht: We 6 procent, kijken 24 procent, samen 5 procent, tv 45 procent, op 12 procent, de 8 procent. Samen 100 procent. De dikste lijnen gaan naar tv en kijken.">
         <text x="10" y="20" class="lbl" style="font-weight:600">zin A</text>
@@ -2391,6 +2450,7 @@
   <h2>Vraag, sleutel en waarde</h2>
   <p>Hoe bepaalt een token wat relevant is? Vergelijk het met zoeken in een catalogus. Je <b>vraag</b> wordt vergeleken met de trefwoorden van elk boek, de <b>sleutels</b>, en bij een goede match haal je de inhoud op, de <b>waarde</b>. Elk token maakt ze alle drie, met geleerde gewichten.</p>
   <p>De vergelijking houdt op bij het resultaat. Een catalogus geeft een paar treffers. Attention geeft een gewogen gemiddelde van álle waarden, waarin de beste matches het zwaarst tellen.</p>
+  <p class="kijkwijzer">Lees op volgorde: het woord ‘moe’ stelt een vraag, vergelijkt die met drie andere woorden en neemt daar iets van mee. Hoe dikker de lijn, hoe meer.</p>
   <figure class="lab">
     <div class="lab-body">
       <svg class="diagram breed alleen-breed" viewBox="0 0 640 214" role="img" aria-label="Het woord moe stelt een vraag: wie of wat is moe, ik zoek iets levends. Drie eerdere woorden tonen hun sleutel. Paard: een dier, kan moe zijn, past goed, 75 procent. Sprong: een beweging, 15 procent. Hek: een ding, 10 procent. Daarna stroomt vooral de waarde van paard naar moe: moe weet nu dat het over het paard gaat.">
@@ -2436,6 +2496,7 @@
     <figcaption>Een geschetst voorbeeld: in een echt model zijn vraag, sleutel en waarde lijsten getallen, en kijkt «moe» naar alle eerdere woorden tegelijk. Alleen drie van de eerdere woorden staan erin, en de percentages zijn verzonnen om het idee te laten zien.</figcaption>
   </figure>
   <p>Eén verdeling per token is te weinig, want er zijn meerdere verbanden tegelijk. Een model voert attention daarom een aantal keer naast elkaar uit. Zo’n parallelle ronde heet een <b>attention-kop</b> (<i>head</i>). De ene zoekt waar «het» naar verwijst, een andere wie wat doet, een derde let op het woord ervoor. Die taken zijn niet toegewezen; ze ontstaan tijdens het trainen. Daarna worden de uitkomsten samengevoegd. Grote modellen hebben tientallen koppen per laag.</p>
+  <p class="kijkwijzer">Eén zin, twee soorten aandacht. De blauwe pijl boven zoekt waar een woord naar verwijst, de oranje pijlen onder wie iets doet of is.</p>
   <figure class="lab">
     <div class="lab-body">
       <svg class="diagram breed alleen-breed" viewBox="0 0 640 190" role="img" aria-label="De zin: het paard stopte, want het was moe. Twee attention-koppen kijken naar dezelfde zin en letten op iets anders. Kop 1, boven, zoekt waar woorden naar verwijzen: het tweede «het» kijkt naar «paard». Kop 2, onder, zoekt wie wat doet of is: «stopte» kijkt naar «paard» en «moe» kijkt naar «het».">
@@ -2494,11 +2555,13 @@
   </div></details>
   <details class="diep"><summary>Waarom delen door de wortel van d?</summary><div class="diep-in">
     <p>Neem een vraag en een sleutel met <math display="inline"><mrow><msub><mi>d</mi><mi>k</mi></msub></mrow></math> onafhankelijke getallen, elk met gemiddelde 0 en variantie 1. Het inproduct is een som van <math display="inline"><mrow><msub><mi>d</mi><mi>k</mi></msub></mrow></math> producten en heeft dus variantie <math display="inline"><mrow><msub><mi>d</mi><mi>k</mi></msub></mrow></math>. Bij grote <math display="inline"><mrow><msub><mi>d</mi><mi>k</mi></msub></mrow></math> liggen de scores ver uit elkaar, en geeft de softmax bijna alles aan één token. De gradiënt is daar vrijwel nul, zodat er niets meer te leren valt.</p>
+    <p class="kijkwijzer">Naar rechts worden vraag en sleutel langer, naar boven gaat er meer aandacht naar één woord. Oranje is zonder deling, blauw met. Kijk wat er met de oranje lijn gebeurt.</p>
     <figure class="model"><h3>De grootste aandacht onder acht sleutels</h3><div id="vd-wortel"></div><figcaption>Echt getrokken: gemiddelde van 150 willekeurige vragen met elk acht sleutels. Verdeel je de aandacht gelijk, dan is het grootste gewicht 12,5%.</figcaption></figure>
   </div></details>
 
   <h2>Stapel dit tientallen keren en je hebt een transformer</h2>
   <p>Volg de tekst van onder naar boven. Elke verdieping doet twee dingen: eerst attention, zodat tokens informatie uitwisselen, dan een gewoon stukje neuraal netwerk dat elk token apart verwerkt. Boven komen er kansen voor het volgende token uit. Alles behalve attention ken je al.</p>
+  <p class="kijkwijzer">Een transformer als gebouw. Begin onderaan bij de woorden en ga omhoog: elke verdieping bewerkt ze verder, en onder het dak staan de kansen op het volgende woord.</p>
   <figure data-plaat="attention"></figure>
   <p>Attention ziet één ding niet vanzelf: de volgorde. «Hond bijt man» en «man bijt hond» zijn dezelfde woorden. Daarom krijgt elk token onderaan ook zijn <b>positie</b> mee.</p>
   <details class="diep"><summary>Eén blok van een transformer, volledig</summary><div class="diep-in">
@@ -2526,6 +2589,7 @@
   <p class="merk">Het begin</p>
   <h2>Miljarden knoppen in een willekeurige stand</h2>
   <p>Hieronder staat hetzelfde model op drie momenten. Begin links. Er is nog niets getraind, dus elk token is even waarschijnlijk.</p>
+  <p class="kijkwijzer">Drie keer hetzelfde model, op drie momenten. Steeds krijgt het dezelfde vraag. Klik van links naar rechts en lees wat het ervan maakt.</p>
   <figure class="lab">
     <div class="lab-head"><h2>Hetzelfde model in drie stadia</h2></div>
     <div class="lab-body">
@@ -2539,6 +2603,7 @@
     <figcaption>Nagespeelde voorbeelden van het typische gedrag per stadium, geen uitvoer van een echt model.</figcaption>
   </figure>
   <p>Hoeveel knoppen zijn dat? Het netwerk uit hoofdstuk 5 had er 17.</p>
+  <p class="kijkwijzer">Elke balk is een model, en de lengte is het aantal knoppen. Pas op met vergelijken: elke streep naar rechts is honderd keer zoveel.</p>
   <figure class="lab">
     <div class="lab-body">
       <svg class="diagram breed alleen-breed" viewBox="0 0 640 190" role="img" aria-label="Staafdiagram op logaritmische schaal: het netwerk uit hoofdstuk 5 heeft 17 parameters, GPT-2 uit 2019 anderhalf miljard, GPT-3 uit 2020 honderdvijfenzeventig miljard.">
@@ -2577,12 +2642,14 @@
     <p>Een parameter wordt per token ongeveer zes keer gebruikt: twee bewerkingen op de heenweg en vier op de terugweg. Het totale rekenwerk is dus bij benadering</p>
     <div class="formule-vak"><math display="block"><mrow><mi>C</mi><mo>&#x02248;</mo><mn>6</mn><mspace width="0.167em" /><mi>N</mi><mspace width="0.167em" /><mi>D</mi></mrow></math><p><math display="inline"><mrow><mi>C</mi></mrow></math> is het aantal bewerkingen, <math display="inline"><mrow><mi>N</mi></mrow></math> het aantal parameters en <math display="inline"><mrow><mi>D</mi></mrow></math> het aantal trainingstokens.</p></div>
     <p>Kaplan en collega's vonden in 2020 dat de loss over vele ordes van grootte daalt als een machtswet van <math display="inline"><mrow><mi>N</mi></mrow></math>, <math display="inline"><mrow><mi>D</mi></mrow></math> en <math display="inline"><mrow><mi>C</mi></mrow></math>. Hoffmann en collega's trainden in 2022 ruim 400 modellen en concludeerden dat parameters en tekst gelijk op moeten groeien. Vuistregel: ongeveer twintig tokens per parameter.</p>
+    <p class="kijkwijzer">Naar rechts krijgt het model meer knoppen, naar boven leest het meer tekst. Op de blauwe lijn kost alles evenveel rekenwerk. Waar hij de groene kruist, is de verdeling het best. Vergroot het budget.</p>
     <figure class="model"><h3>De beste verdeling bij een vast budget</h3><div id="vd-schaal"></div><figcaption>Berekend met <math display="inline"><mrow><mi>C</mi><mo>&#x0003D;</mo><mn>6</mn><mi>N</mi><mi>D</mi></mrow></math> en <math display="inline"><mrow><mi>D</mi><mo>&#x0003D;</mo><mn>20</mn><mi>N</mi></mrow></math>. Controle: bij het rekenwerk van Chinchilla, <math display="inline"><mrow><mn>5</mn><mrow><mo>&#x0002C;</mo></mrow><mn>9</mn><mo>&#x000B7;</mo><msup><mn>10</mn><mrow><mn>23</mn></mrow></msup></mrow></math>, komt er 70 miljard parameters en 1,4 biljoen tokens uit. Dat zijn de echte getallen van dat model.</figcaption></figure>
     <p>Deze regel minimaliseert alleen de trainingskosten. Wordt een model daarna miljarden keren gebruikt, dan is het goedkoper om een kleiner model op veel meer tekst te trainen. Veel nieuwere modellen zitten daarom ver boven de twintig tokens per parameter.</p>
   </div></details>
   <p class="merk">De grens van de data</p>
   <h2>Wat hierna gebeurt, weet het model niet</h2>
   <p><b>Een kennisgrens.</b> De trainingsdata worden op een bepaald moment verzameld. Wat daarna gebeurde, staat er niet in. Vraag je naar iets van na die datum, dan weet het model het niet, en zonder hulp merkt het dat niet eens. Het antwoordt dan met wat vóór die datum waarschijnlijk was. Dat is een van de redenen voor RAG en voor tools zoals een zoekfunctie (hoofdstuk 14 en 15).</p>
+  <p class="kijkwijzer">Een tijdlijn van links naar rechts. Bij de rode streep houdt de tekst op die het model heeft gelezen. Het rode vlak is wat er daarna gebeurde en wat het dus niet weet.</p>
   <figure class="lab">
     <div class="lab-body">
       <svg class="diagram breed alleen-breed" viewBox="0 0 640 156" role="img" aria-label="Een tijdlijn. Eerst wordt tekst verzameld tot de kennisgrens. Daarna volgen maanden van trainen en afstemmen. Dan is het model een jaar of langer in gebruik. Vanaf de kennisgrens groeit elke dag wat het model niet weet.">
@@ -2627,11 +2694,13 @@
   <h2>Het weet nu veel, maar geeft geen antwoord</h2>
   <p>Kijk nog eens naar het middelste stadium in het lab. Je stelt een quizvraag en krijgt er nóg een paar terug, omdat vragen op internet vaak in lijstjes staan. De kennis zit erin, het gedrag van een assistent niet.</p>
   <p>Daarom traint het verder op een veel kleinere, zorgvuldig gekozen verzameling voorbeelden: <b>fine-tuning</b>. <span class="mark">De gewichten zijn dezelfde; ze worden bijgeschaafd.</span></p>
+  <p class="kijkwijzer">Een fabriek met drie ruimtes, van links naar rechts. Eerst wordt er een berg tekst in het model geperst, dan wordt het bijgeschaafd, en in de laatste ruimte zitten de knoppen op slot.</p>
   <figure data-plaat="training"></figure>
 
   <p class="merk">Fase 3 · Voorkeuren</p>
   <h2>Jij kiest welk antwoord beter is</h2>
   <p>Goede antwoorden uitschrijven is duur. Kiezen is makkelijker: lees er twee en wijs het betere aan. Uit tienduizenden keuzes leert een apart model, het <b>beloningsmodel</b>, een score te geven. Daarna oefent het taalmodel tegen die score. Dat heet <b>RLHF</b>: <i>reinforcement learning from human feedback</i>. Doe zelf zes beoordelingen:</p>
+  <p class="kijkwijzer">Je krijgt steeds twee antwoorden op dezelfde vraag. Kies het beste. De balken eronder laten zien wat het model van jouw keuzes leert: naar rechts is beloond, naar links afgestraft.</p>
   <figure class="lab">
     <div class="lab-head"><h2>Jij bent de beoordelaar</h2></div>
     <div class="lab-body">
@@ -2670,6 +2739,7 @@
   <h2>Vanaf nu leert het niets meer</h2>
   <p>De gewichten staan vast, ook tijdens jouw gesprek. Wat een aanbieder nog kan doen, is een vaste instructie vóór jouw vraag zetten: de <b>systeemprompt</b>. Dat verandert niet wat het model weet, alleen wat het er vandaag mee doet.</p>
   <p>Alles bij elkaar kreeg het vier soorten lesmateriaal. De teksten in deze tekeningen zijn verzonnen, de soorten niet.</p>
+  <p class="kijkwijzer">Vier tekeningen van de momenten waarop een model wél leert, op volgorde. Let op wat de mens er elke keer aan bijdraagt.</p>
   <ol class="strip">
       <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Een flard van een forum over moestuinen. Kop: «Re: tomaten blijven groen». Tekst: «Bij mij hielp het om de onderste bladeren weg te …». Het volgende woord, halen, is gemarkeerd met een vraagteken; de woorden daarna zijn nog verborgen. Het model raadt het verborgen woord, en daarna het volgende, miljarden keren.">
         <rect x="10" y="10" width="300" height="118" rx="8" class="f-surface s-ink" stroke-width="1.5"/>
@@ -2754,6 +2824,7 @@
   <header class="ch-head"><p class="kicker"></p><h1>Het contextvenster</h1>
     <p class="lede">Een gebruiker meldt een chatbot een notenallergie. Een paar berichten later raadt de chatbot een notentaart aan. De oorzaak zit niet in het model, maar in wat het te lezen kreeg.</p></header>
 
+  <p class="kijkwijzer stapelt">Links staat het gesprek, rechts hoe vol het venster is. Wat doorgestreept is, leest het model niet meer. Stuur steeds een volgend bericht en houd het eerste in de gaten.</p>
   <figure class="lab">
     <div class="lab-head"><h2>Wat ziet het model nog?</h2></div>
     <div class="lab-body">
@@ -2776,11 +2847,13 @@
   <h2>Het geheugen zit niet in het model</h2>
   <p>De gewichten liggen vast na de training, dus het model kan niets over Sam opslaan. Het gesprek werkt door een omweg: <span class="mark">bij elk nieuw bericht stuurt de app het hele gesprek opnieuw mee</span>. Het model leest alles van voor af aan en heeft geen idee dat het al eerder met Sam sprak.</p>
   <p>Zie het als een collega zonder geheugen die razendsnel leest. Elke ochtend leg je het complete dossier op zijn bureau en werkt hij verder alsof hij er altijd bij was. Maar het bureau heeft een vaste maat. Wat er niet op past, bestaat voor hem niet.</p>
+  <p class="kijkwijzer">Het venster is een kast met een vaste hoogte. Alles wat het model leest, moet erin passen, ook jouw vraag en het antwoord. Voeg berichten toe en kijk wat eruit valt.</p>
   <figure data-plaat="context"></figure>
   <p>Dat bureau heet het <b>contextvenster</b>, en wat erop ligt de <b>context</b>. Bovenaan ligt de systeemprompt uit hoofdstuk 12. Daarin zet de aanbieder bijvoorbeeld: je bent een behulpzame assistent, geef geen medisch advies. Jij ziet die tekst meestal niet.</p>
 
   <h2>Wat eruit valt, mist het model niet eens</h2>
   <p>Zo raakt een webwinkel je bestelnummer kwijt. Ook hier is het venster sterk verkleind.</p>
+  <p class="kijkwijzer">Vier tekeningen van één gesprek. De strook is alles wat het model kan zien. Volg wat er met het eerste bericht gebeurt.</p>
   <ol class="strip">
       <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Een chatvenster van de klantenservice. Jouw eerste bericht: mijn bestelnummer is 48213, het pakket is beschadigd. Het bestelnummer is gemarkeerd. De chatbot antwoordt: wat vervelend, stuur je een foto?">
         <rect x="40" y="10" width="240" height="170" rx="10" class="f-surface s-ink" stroke-width="1.5"/>
@@ -2868,6 +2941,7 @@
   <details class="diep"><summary>Wat een lang venster kost</summary><div class="diep-in">
     <p>Bij elk nieuw token kijkt het model terug naar alle eerdere. Om die niet steeds opnieuw uit te rekenen, bewaart de server van elk token de sleutels en waarden in elke laag. Dat heet de <b>KV-cache</b>:</p>
     <div class="formule-vak"><math display="block"><mrow><mrow><mi mathvariant="normal">g</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi></mrow><mo>&#x0003D;</mo><mn>2</mn><mo>&#x000B7;</mo><mi>L</mi><mo>&#x000B7;</mo><mi>h</mi><mo>&#x000B7;</mo><msub><mi>d</mi><mi>h</mi></msub><mo>&#x000B7;</mo><mi>n</mi><mo>&#x000B7;</mo><mi>b</mi></mrow></math><p>Twee vectoren, in <math display="inline"><mrow><mi>L</mi></mrow></math> lagen, met <math display="inline"><mrow><mi>h</mi></mrow></math> koppen van breedte <math display="inline"><mrow><msub><mi>d</mi><mi>h</mi></msub></mrow></math>, voor <math display="inline"><mrow><mi>n</mi></mrow></math> tokens van <math display="inline"><mrow><mi>b</mi></mrow></math> bytes per getal.</p></div>
+    <p class="kijkwijzer">Naar rechts wordt het gesprek langer, naar boven kost het meer geheugen. De oranje stippellijn is het model zelf. Kijk vanaf welke lengte het gesprek meer ruimte vraagt dan het model.</p>
     <figure class="model"><h3>Geheugen per gesprek</h3><div id="vd-kv"></div><figcaption>Voor een model met de maten van Llama 2 7B: 32 lagen, 32 koppen van breedte 128, 2 bytes per getal. Dat is een half megabyte per token. De lengtes boven de 4.096 tokens die dat model echt aankan, zijn doorgetrokken.</figcaption></figure>
     <p>Daarom laten nieuwere modellen meerdere vraagkoppen één stel sleutels en waarden delen. Met 8 in plaats van 32 stellen kost het gesprek een kwart van het geheugen.</p><p>Stuurt een app het hele gesprek steeds opnieuw mee, dan groeit het totaal aantal gelezen tokens met het kwadraat van het aantal beurten. Na <math display="inline"><mrow><mi>m</mi></mrow></math> beurten van <math display="inline"><mrow><mi>t</mi></mrow></math> tokens is dat <math display="inline"><mrow><mi>t</mi><mspace width="0.167em" /><mi>m</mi><mo stretchy="false">&#x00028;</mo><mi>m</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mn>2</mn></mrow></math>. Aanbieders bewaren daarom de cache van een vast begin tussen de verzoeken door.</p>
   </div></details>
@@ -2877,6 +2951,7 @@
 
   <h2>Jij bepaalt wat er in de context staat</h2>
   <p>Omdat het model alleen de context heeft, is een prompt meer dan een vraag. Een goede prompt bestaat vaak uit drie lagen. Een <b>rol</b>: wie ben je, voor wie schrijf je, in welke toon? <b>Context</b>: de feiten die het model niet kan weten. En de gewenste <b>vorm</b>: hoe lang, welke opbouw, hoe af te sluiten. Elke laag die ontbreekt, vult het model in met wat gemiddeld het waarschijnlijkst is.</p>
+  <p class="kijkwijzer stapelt">Links staat wat het model te lezen krijgt, rechts wat het terugschrijft. Rood onderstreept is verzonnen. Vink links lagen aan en lees wat er rechts verandert.</p>
   <figure class="lab">
     <div class="lab-head"><h2>Bouw een prompt</h2></div>
     <div class="lab-body">
@@ -2912,6 +2987,7 @@
   <header class="ch-head"><p class="kicker"></p><h1>RAG: eerst opzoeken, dan antwoorden</h1>
     <p class="lede">Een taalmodel kent geen documenten die niet in zijn trainingsdata zaten, zoals het personeelshandboek van een bakkerij. Toch kan het er vragen over beantwoorden, als iets anders eerst de goede bladzijde opzoekt.</p></header>
 
+  <p class="kijkwijzer">Lees van boven naar beneden: de vraag, het zoeken, en wat er naar het model gaat. Elk vak is een stuk uit het handboek, met een balk voor hoe goed het past. Kies een vraag en kijk welk stuk wint.</p>
   <figure class="lab">
     <div class="lab-head"><h2>Vraag het aan het handboek</h2></div>
     <div class="lab-body">
@@ -2940,10 +3016,12 @@
   <h2>Het model wist het niet, het las het voor</h2>
   <p>Zonder hulp had het model iets waarschijnlijks verzonnen, zoals je in hoofdstuk 10 zag. Opnieuw trainen op het handboek is duur en morgen alweer verouderd. Het hele handboek in de context plakken gaat bij een kleine bakkerij nog, maar bij een groot archief niet, en elk token kost geld.</p>
   <p>Dus werkt het als een openboektentamen: <span class="mark">zoek de paar bladzijden die bij de vraag horen, en leg alleen die op het bureau</span>. Dat heet <b>RAG</b>, <i>retrieval-augmented generation</i>. Vind je de verkeerde bladzijde, dan wordt je antwoord ook verkeerd, hoe goed je ook formuleert.</p>
+  <p class="kijkwijzer">Boven gebeurt één keer vooraf, onder bij elke vraag. Volg eerst de bovenste rij van links naar rechts, en daarna hoe de arm bij een vraag de goede stukken pakt.</p>
   <figure data-plaat="rag"></figure>
   <p>Het meeste werk gebeurt vooraf. Alle documenten worden in fragmenten geknipt, en elk fragment krijgt een plek op de betekeniskaart uit hoofdstuk 9. Daardoor vindt een vraag over «vrije dagen» ook een stuk over «vakantie». Aan de gewichten van het model verandert niets.</p>
   <details class="diep"><summary>Zoeken op woorden: BM25</summary><div class="diep-in">
     <div class="formule-vak"><math display="block"><mrow><mi>s</mi><mo stretchy="false">&#x00028;</mo><mi>q</mi><mo>&#x0002C;</mo><mi>d</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mrow><mi>t</mi><mo>&#x02208;</mo><mi>q</mi></mrow></munder><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">f</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x000B7;</mo><mfrac><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo>&#x0002C;</mo><mi>d</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mo stretchy="false">&#x00028;</mo><msub><mi>k</mi><mn>1</mn></msub><mo>&#x0002B;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo>&#x0002C;</mo><mi>d</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><msub><mi>K</mi><mi>d</mi></msub></mrow></mfrac></mrow></math><math display="block"><mrow><msub><mi>K</mi><mi>d</mi></msub><mo>&#x0003D;</mo><msub><mi>k</mi><mn>1</mn></msub><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>b</mi><mo>&#x0002B;</mo><mi>b</mi><mspace width="0.167em" /><mfrac><mrow><mo stretchy="false">&#x0007C;</mo><mi>d</mi><mo stretchy="false">&#x0007C;</mo></mrow><mrow><mover><mrow><mo stretchy="false">&#x0007C;</mo><mi>d</mi><mo stretchy="false">&#x0007C;</mo></mrow><mo accent="true">&#x02015;</mo></mover></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math><p><math display="inline"><mrow><mi>s</mi><mo stretchy="false">&#x00028;</mo><mi>q</mi><mo>&#x0002C;</mo><mi>d</mi><mo stretchy="false">&#x00029;</mo></mrow></math> is de score van fragment <math display="inline"><mrow><mi>d</mi></mrow></math> bij vraag <math display="inline"><mrow><mi>q</mi></mrow></math>, <math display="inline"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo>&#x0002C;</mo><mi>d</mi><mo stretchy="false">&#x00029;</mo></mrow></math> is hoe vaak woord <math display="inline"><mrow><mi>t</mi></mrow></math> in fragment <math display="inline"><mrow><mi>d</mi></mrow></math> staat, <math display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><mi>d</mi><mo stretchy="false">&#x0007C;</mo></mrow></math> de lengte van het fragment en de streep het gemiddelde. <math display="inline"><mrow><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">f</mi></mrow></mrow></math> weegt zeldzame woorden zwaarder.</p></div>
+    <p class="kijkwijzer">Naar rechts staat het woord vaker in de tekst, naar boven telt het zwaarder mee. De groene lijn is het maximum. Kijk hoeveel het tweede en het tiende woord nog toevoegen.</p>
     <figure class="model"><h3>Tien keer hetzelfde woord is niet tien keer zo goed</h3><div id="vd-bm25"></div><figcaption>Alleen de breuk, zonder <math display="inline"><mrow><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">f</mi></mrow></mrow></math>, met de gebruikelijke waarden <math display="inline"><mrow><msub><mi>k</mi><mn>1</mn></msub></mrow></math> = 1,2 en <math display="inline"><mrow><mi>b</mi></mrow></math> = 0,75.</figcaption></figure>
     <p>BM25 komt uit de jaren negentig en is nog steeds een sterke vergelijkingsmaat, vooral bij namen, codes en vaktermen die een embeddingmodel weinig zag.</p>
   </div></details>
@@ -2955,6 +3033,7 @@
   </div></details>
   <h2>De grootte van een fragment bepaalt het antwoord</h2>
   <p>In het handboek staat een uitzondering voor december. Of het model die te zien krijgt, hangt af van iets wat bijzaak lijkt: hoe groot je de stukken maakt.</p>
+  <p class="kijkwijzer">Je ziet het handboek, geknipt waar de streepjes staan. De twee stukken met het hoogste percentage gaan naar het model. Bij Antwoord van het model lees je wat dat oplevert.</p>
   <figure class="lab">
     <div class="lab-head"><h2>Hoe groot knip je?</h2></div>
     <div class="lab-body">
@@ -2975,6 +3054,7 @@
 
   <h2>Een klant is tien dagen te laat</h2>
   <p>Zo ziet het eruit bij een schoenenwinkel, met verzonnen teksten en scores.</p>
+  <p class="kijkwijzer">Vier tekeningen, op volgorde te lezen: een vraag, het zoeken, het aanvullen en het antwoord. Let op waar het getal in het antwoord vandaan komt.</p>
   <ol class="strip">
       <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Een klant vraagt in de chat: kan ik schoenen na 40 dagen nog terugsturen? Daaronder een kalenderblad met 40 dagen en een schoenendoos.">
         <rect x="14" y="12" width="292" height="52" rx="8" class="metwoord s-ink" stroke-width="1.2" style="fill:var(--accent-soft)"/>
@@ -3071,6 +3151,7 @@
   <header class="ch-head"><p class="kicker"></p><h1>Tools en agents</h1>
     <p class="lede">Een agent krijgt een klus en gaat aan het werk. Jij leest mee in zijn logboek. Let op wie er iets doet: het model of de software?</p></header>
 
+  <p class="kijkwijzer">De kring heeft drie stappen: denken, doen en kijken. Daaronder groeit het logboek. Druk steeds op Volgende stap en let op of het model iets doet, of de software.</p>
   <figure class="lab">
     <div class="lab-head"><h2>Kijk mee in de lus van een agent</h2></div>
     <div class="lab-body">
@@ -3095,6 +3176,7 @@
   <h2>Het model schrijft een verzoek, de software voert het uit</h2>
   <p>Een taalmodel voorspelt tekst, meer niet. Het kan geen bestand openen en geen mail versturen. Ook een rekensom is voor het model een voorspelling, geen berekening.</p>
   <p>De oplossing zit in de software eromheen. In de prompt staat welk gereedschap er is, elk een <b>tool</b>. <span class="mark">Het model schrijft op welke tool het wil gebruiken, de software voert dat echt uit</span> en zet het resultaat terug in de context. Schrijft het «rekenmachine: 1.249 × 37», dan rekent de software en komt er «46.213» in de context te staan.</p>
+<p class="kijkwijzer">Boven is het model, onder de software. Volg de vier stappen: de vraag gaat naar beneden, de uitkomst komt weer omhoog.</p>
 <figure class="lab">
 <div class="lab-body">
       <svg class="diagram breed alleen-breed" viewBox="0 0 640 250" role="img" aria-label="Twee banen. Boven het model, onder de software. Stap 1: het model schrijft een toolverzoek: rekenmachine: 1.249 maal 37. Stap 2: de software herkent dat verzoek. Stap 3: de software rekent het echt uit en zet 46.213 terug in de context. Stap 4: het model leest dat resultaat en schrijft het antwoord.">
@@ -3158,10 +3240,12 @@
 <figcaption>Het model drukt nooit zelf op de knoppen van de rekenmachine. Het schrijft een verzoek; de software doet het echte werk en legt het resultaat terug in de context.</figcaption>
 </figure>
   <p>Laat dat rondgaan tot de klus af is, en je hebt een <b>agent</b>: denken, doen, kijken, en weer denken.</p>
+  <p class="kijkwijzer">Links het model, rechts de gereedschappen, met een luik ertussen. Het model schuift alleen briefjes door het luik. Volg een briefje heen en het antwoord terug.</p>
   <figure data-plaat="agents"></figure>
 
   <h2>Een foutmelding is ook maar tekst</h2>
   <p>Daarom kan een agent bijsturen. Hier verzet hij een overleg, en onderweg gaat er iets mis. Namen, tijden en de zaal zijn verzonnen.</p>
+  <p class="kijkwijzer">Vier tekeningen van één opdracht, op volgorde te lezen. In de derde gaat het mis: kijk wat de agent daarna doet.</p>
   <ol class="strip">
       <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Jouw opdracht: verzet het overleg van dinsdag naar een moment waarop Sanne en Ahmed allebei kunnen. Daaronder de lus van de agent: denken, doen, kijken, en weer terug naar denken. Beschikbare tools: agenda_bekijken en uitnodiging_sturen.">
         <defs><marker id="pijl-pr-agents" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-ink"/></marker></defs>
@@ -3259,6 +3343,7 @@
     <div class="formule-vak"><math display="block"><mrow><mi>P</mi><mo>&#x0003D;</mo><msup><mi>p</mi><mrow><mspace width="0.167em" /><mi>n</mi></mrow></msup></mrow></math><p>Bij 95% per stap en twintig stappen blijft er 36% over.</p></div>
     <p>Kan de agent fouten opmerken en de stap één keer overdoen, dan verandert <math display="inline"><mrow><mi>p</mi></mrow></math>. Met <math display="inline"><mrow><mi>c</mi></mrow></math> de kans dat een fout wordt opgemerkt:</p>
     <div class="formule-vak"><math display="block"><mrow><msup><mi>p</mi><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><mi>p</mi><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>c</mi><mspace width="0.167em" /><mi>p</mi></mrow></math><p>Goed in één keer, of fout, opgemerkt en daarna goed.</p></div>
+    <p class="kijkwijzer">Naar rechts heeft een taak meer stappen, naar boven is de kans groter dat alles lukt. Op de oranje lijn controleert niemand, op de blauwe worden fouten opgemerkt. Zet de kans per stap iets lager en kijk wat er over een lange taak gebeurt.</p>
     <figure class="model"><h3>Kans dat de hele taak lukt</h3><div id="vd-stappen"></div><figcaption>Een vereenvoudiging. In werkelijkheid hangen fouten samen: een verkeerd begrepen opdracht werkt in alle stappen door.</figcaption></figure>
     <p>Het rekenmodel laat zien waarom controleerbare taken voorlopen. Bij programmeren vertelt een test of het klopt, dus is <math display="inline"><mrow><mi>c</mi></mrow></math> hoog. Bij een advies of een onderhandeling ontbreekt dat signaal.</p>
   </div></details>
@@ -3274,6 +3359,7 @@
 
   <h2>Tekst van buiten kan een opdracht bevatten</h2>
   <p>Een agent leest ook tekst die anderen schreven. Voor het model is dat allemaal één lange rij tokens. Het ziet niet vanzelf welk stuk van jou komt en welk stuk van een onbekende. Kijk mee hoe dat misgaat.</p>
+  <p class="kijkwijzer">Dit is het logboek van een agent die je mail leest. Lees elke regel en zoek waar er ineens iemand anders de opdracht geeft. Zet daarna de voorzorg aan.</p>
   <figure class="lab">
     <div class="lab-head"><h2>Wie geeft hier de opdracht?</h2></div>
     <div class="lab-body">
@@ -3310,6 +3396,7 @@
 
   <h2>Alle onderdelen in één klein model</h2>
   <p>Kies de tekst, het geheugen en de temperatuur, en kijk wat voor model je krijgt.</p>
+  <p class="kijkwijzer">Kies een tekst, hoever het model terugkijkt en hoe wild het kiest. Laat het daarna schrijven en lees wat elke keuze met de zinnen doet.</p>
   <figure class="lab" id="meesterproef">
     <div class="lab-head"><h2>Bouw je eigen taalmodel</h2></div>
     <div class="lab-body"><div class="mp" id="mp"></div></div>
@@ -3318,6 +3405,7 @@
 
   <h2>Mag ik een kat houden?</h2>
   <p>Je verhuurder heeft een chatbot die je huurcontract kan doorzoeken. In de paar seconden tot het antwoord komt bijna alles van deze site voorbij. Het contract, de tokennummers en de kansen zijn verzonnen.</p>
+  <p class="kijkwijzer">Vier tekeningen van wat er gebeurt tussen je vraag en het antwoord, op volgorde. Bij elke stap staat het hoofdstuk waar je hem eerder zag.</p>
   <ol class="strip">
       <li><svg class="diagram" viewBox="0 0 320 190" role="img" aria-label="Hoofdstuk 9 en 14. Je vraag: mag ik een kat houden? Een vergrootglas zoekt in je huurcontract met artikel 6 onderhoud, artikel 7 huisdieren en artikel 8 opzegging. Artikel 7, huisdieren zijn toegestaan, mits, is gemarkeerd als best passend.">
         <defs><marker id="pijl-pr-overzicht" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-ink"/></marker></defs>
@@ -3410,6 +3498,7 @@
     </ol>
 
   <h2>Elke laag rust op de laag eronder</h2>
+  <p class="kijkwijzer">Lees van onder naar boven. Elke laag heeft de laag eronder nodig.</p>
   <figure class="lab">
     <div class="lab-body">
       <svg class="diagram breed alleen-breed" viewBox="0 0 640 420" role="img" aria-label="Gestapeld overzicht in drie lagen. Onderaan het fundament: parameters, loss, gradient descent, neuronen, netwerken, backpropagation. Daarboven het taalmodel: tokens, embeddings, attention, voorspellen van het volgende token, voortraining en fine-tuning. Bovenaan wat eromheen gebouwd wordt: context en prompt, RAG, tools en agents.">
@@ -3451,6 +3540,7 @@
 
   <h2>Welke techniek past bij welk probleem?</h2>
   <p>In het echt begint het niet bij de techniek, maar bij iets wat niet werkt. Oefen op negen situaties, en begin altijd met de eenvoudigste oplossing.</p>
+  <p class="kijkwijzer">Lees een situatie, bedenk wat er precies misgaat en kies dan de techniek die dat het eenvoudigst oplost.</p>
   <figure class="lab">
     <div class="lab-head"><h2>Negen situaties</h2></div>
     <div class="lab-body"><div class="kz" id="kz"></div></div>
