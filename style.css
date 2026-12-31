@@ -1000,3 +1000,11 @@ main .lab-head { min-height: 62px; justify-content: center; padding-block: 12px;
   .px-verhaal { font-size: 1.25rem; min-height: 6em; }
 }
 @media print { .af, .strip > li { break-inside: avoid; } .af .btn { display: none; } }
+
+/* citaten bij de verhalen, en links naar verwante onderwerpen op Vanaf de basis */
+.citaat { margin: 18px 0; padding: 2px 0 2px 18px; border-left: 6px solid var(--fel); max-width: 680px; }
+.citaat p { margin: 0; font: 600 1.3125rem/1.35 var(--titel); } .citaat footer { display: block; margin: 8px 0 0; padding: 0; border: 0; font-size: .875rem; line-height: 1.5; color: var(--zacht); }
+.raakt { margin-top: 40px; } .raakt-kop { font: 600 1.25rem/1.3 var(--titel); margin: 0; }
+.raakt ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; }
+.raakt li { margin: 0; } .raakt a { display: grid; gap: 4px; height: 100%; padding: 16px 18px; border: 2px solid var(--lijn); border-radius: 14px; color: inherit; text-decoration: none; } .raakt a:hover { border-color: currentColor; } .raakt b { font: 600 1.125rem/1.3 var(--titel); } .raakt span { font-size: 1rem; line-height: 1.45; }
+@media (min-width: 640px) { .naast > .citaat { grid-column: 1; margin: 14px 0 0; } .naast > .citaat + p { margin-top: 14px; } }
