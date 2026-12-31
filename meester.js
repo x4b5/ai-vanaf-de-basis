@@ -49,7 +49,7 @@
   const SOORT = ['overgeschreven', 'nieuw', 'wankel'];
   const RONDE = [
     { t: 'Waar leert je model van?', kort: 'Tekst', o: [['24 zinnen over een haven', 'Haven'], ['24 zinnen uit het weerbericht', 'Weer'], ['Allebei door elkaar', 'Allebei']], les: 'Een model kan alleen praten over wat in zijn tekst stond.', hfst: ['training', 12] },
-    { t: 'Hoeveel woorden mag het model terugkijken om het volgende te kiezen?', kort: 'Terugkijken', o: [['Eén woord', '1 woord'], ['Twee woorden', '2 woorden'], ['Drie woorden', '3 woorden']], les: 'Eén woord terug is te weinig om de draad vast te houden. Bij drie woorden is er in zo weinig tekst nog maar één vervolg, en herhaalt het model vooral de zinnen die het kent.', hfst: ['generaliseren', 7] },
+    { t: 'Hoeveel woorden mag het model terugkijken om het volgende te kiezen?', kort: 'Terugkijken', o: [['Eén woord', '1 woord'], ['Twee woorden', '2 woorden'], ['Drie woorden', '3 woorden']], les: 'Met één woord terug weet het model te weinig om een lopende zin te maken. Bij drie woorden is er in zo weinig tekst meestal nog maar één vervolg, en herhaalt het model vooral de zinnen die het kent.', hfst: ['generaliseren', 7] },
     { t: 'Hoe gewaagd mag het kiezen?', kort: 'Temperatuur', o: [['Voorzichtig: temperatuur 0,4', '0,4'], ['Gewoon: temperatuur 1', '1'], ['Wild: temperatuur 1,8', '1,8']], les: 'Hoe hoger de temperatuur, hoe vaker een woord gekozen wordt dat er bijna nooit past.', hfst: ['volgend-woord', 10] }
   ];
   const FOLDER = ['Het zwembad gaat elke dag om 7 uur open.', 'Een kaartje voor een kind kost 4 euro.', 'Op zondag is het golfslagbad dicht.', 'Honden mogen niet mee naar binnen.'];
@@ -68,7 +68,7 @@
       if (n) {
         // voorproefje: met wat er al gekozen is, en verder één woord terug en een gewone temperatuur
         const L = maak([k[0], n > 1 ? k[1] : 0, 1]);
-        doos.append(h('p', { text: n === 1 ? 'Je model heeft gelezen en kijkt nu één woord terug. Dit komt eruit:' : 'Met ' + RONDE[1].o[k[1]][1] + ' terugkijken zegt het:' }), h('ul', { class: 'mp-zinnen' }, L.slice(0, 4).map(regel)));
+        doos.append(h('p', { text: n === 1 ? 'Je model heeft de tekst gelezen en kijkt nu één woord terug. Hieronder staan vier zinnen die het schrijft. Een zin heet wankel als er drie woorden achter elkaar staan die zo nooit in de tekst stonden, als hij begint of eindigt zoals geen enkele zin uit de tekst, of als hij niet wordt afgemaakt.' : 'Met ' + RONDE[1].o[k[1]][1] + ' terugkijken zegt het:' }), h('ul', { class: 'mp-zinnen' }, L.slice(0, 4).map(regel)));
       } else doos.append(h('p', { text: 'Je bouwt in drie stappen een taalmodel. Het is klein, maar elke kans wordt echt berekend: het telt welke woorden op elkaar volgen en voorspelt zo het volgende woord.' }));
       doos.append(kop, h('div', { class: 'mp-keuzes' }, R.o.map(([t], i) => { const b = h('button', { type: 'button', class: 'keus-knop', text: t }); b.addEventListener('click', () => { k = k.concat(i); (k.length < 3 ? speel() : slot()).focus({ preventScroll: true }); }); return b; })));
       return kop;
@@ -94,10 +94,10 @@
           g.addEventListener('click', () => { op = i; teken(); });
         });
         een.textContent = ''; een.append(regel(L[op]));
-        tekst.textContent = 'Letterlijk overgeschreven: ' + aantal(d[0]) + '. Nieuw: ' + aantal(d[1]) + ', die zinnen stonden nergens, maar elke drie woorden achter elkaar wel. Wankel: ' + aantal(d[2]) + ', met een wending die het model nooit gezien heeft.';
+        tekst.textContent = 'Letterlijk overgeschreven: ' + aantal(d[0]) + '. Nieuw: ' + aantal(d[1]) + '. Die zinnen stonden niet in de tekst, maar elke drie woorden achter elkaar wel. Wankel: ' + aantal(d[2]) + '. Daarin staan drie woorden achter elkaar die zo nooit in de tekst stonden, of het begin of het eind klopt niet.';
         const raak = d[1] >= 0.4 && d[2] <= 0.1;
         doel.classList.toggle('af', raak); doel.textContent = '';
-        doel.append(h('strong', { text: raak ? 'Gehaald. ' : 'Opdracht: ' }), raak ? 'Je model varieert zonder te ontsporen. Makers van echte modellen zoeken dezelfde balans: genoeg geleerd om te variëren, niet zo strak dat het alleen herhaalt.' : 'maak een model met minstens 40% nieuwe zinnen en hooguit 10% wankele.');
+        doel.append(h('strong', { text: raak ? 'Gehaald. ' : 'Opdracht: ' }), raak ? 'Je model maakt veel nieuwe zinnen, en bijna allemaal lopen ze goed. Makers van echte modellen zoeken dezelfde balans: het model moet meer doen dan herhalen, maar geen onzin schrijven.' : 'maak een model met minstens 40% nieuwe zinnen en hooguit 10% wankele.');
         rijen.textContent = '';
         RONDE.forEach((R, i) => rijen.append(h('div', { class: 'mp-rij' }, [h('b', { text: R.kort }), seg(R.kort, R.o.map(([, t], c) => [t, pct(deel(maak(k.map((x, q) => q === i ? c : x)))[1]) + ' nieuw']), k[i], c => { k = k.map((x, q) => q === i ? c : x); teken(); rijen.children[i].querySelectorAll('button')[c].focus({ preventScroll: true }); }), h('p', { html: R.les + ' <a href="#' + R.hfst[0] + '">Hoofdstuk ' + R.hfst[1] + '</a>' })])));
         antwoord();
@@ -108,7 +108,7 @@
         vr.append(h('div', { class: 'mp-rij' }, [h('b', { text: 'De vraag' }), seg('De vraag', VRAAG, vraag, c => { vraag = c; antwoord([0, c]); })]),
           h('div', { class: 'mp-rij' }, [h('b', { text: 'Eerst opzoeken in de folder' }), seg('Eerst opzoeken', ['Nee', 'Ja'], +rag, c => { rag = !!c; antwoord([1, c]); })]),
           h('div', { class: 'mp-antwoord', role: 'status' }, [h('span', { class: 'sub', text: 'Antwoord' }), h('p', { text: uit })]),
-          h('p', { html: (rag ? (f ? 'Het antwoord komt nu uit de folder, niet uit wat het model geleerd heeft. Aan het model zelf is niets veranderd.' : 'Er is niets gevonden, en dat zeggen is hier het goede antwoord.') : 'Het model zegt iets, want iets zeggen is alles wat het kan. Met de vraag heeft het niets te maken.') + ' <a href="#rag">Hoofdstuk 14</a>' }));
+          h('p', { html: (rag ? (f ? 'Het antwoord komt nu uit de folder, niet uit wat het model geleerd heeft. Aan het model zelf is niets veranderd.' : 'Er is niets gevonden, en dat zeggen is hier het goede antwoord.') : 'Dit kleine model schrijft gewoon een zin die lijkt op de tekst waarvan het leerde. Het kent de folder niet en doet niets met de vraag.') + ' <a href="#rag">Hoofdstuk 14</a>' }));
         if (fok) vr.children[fok[0]].querySelectorAll('button')[fok[1]].focus({ preventScroll: true });
       }
       teken(); return kop;

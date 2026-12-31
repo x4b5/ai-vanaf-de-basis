@@ -12,7 +12,7 @@ window.QUIZ = {
       why: 'De programmeur levert voorbeelden en een manier om te meten hoe goed het gaat. De regel zelf wordt gevonden.',
       w: ['Een snelle computer helpt, maar het verschil is wie de regel bedenkt.', null, 'Er is nog steeds code nodig. Die code beschrijft alleen hoe er geleerd wordt, niet wat de regel is.'] },
     { q: 'Een spamfilter dat alleen uitroeptekens telt, haalt nooit een foutloze score, hoe lang de computer ook zoekt. Waar ligt dat aan?', naar: 'Een spamfilter met één knop',
-      a: ['De computer had nog langer moeten zoeken', 'Gewone mail kan enthousiast zijn en spam kalm, dus dit kenmerk zegt te weinig', 'De voorbeelden waren verkeerd ingedeeld, dus de computer leerde fouten'], c: 1,
+      a: ['De computer had nog langer moeten zoeken', 'Sommige gewone mails hebben veel uitroeptekens en sommige spam weinig, dus dit kenmerk zegt te weinig', 'De voorbeelden waren verkeerd ingedeeld, dus de computer leerde fouten'], c: 1,
       why: 'De twee soorten mail lopen op dit kenmerk door elkaar. Waar je de grens ook legt, er vallen altijd mails aan de verkeerde kant.',
       w: ['Alle grenzen zijn al geprobeerd. Meer rekentijd verandert niets aan de mails.', null, 'De voorbeelden klopten. Het kenmerk is te zwak om ze te scheiden.'] },
     { q: 'Hoe verhouden AI, machine learning en neurale netwerken zich tot elkaar?', naar: 'AI, machine learning en taalmodellen zijn niet hetzelfde',
@@ -39,7 +39,7 @@ window.QUIZ = {
       w: ['Dat kan met de lijst alleen.', 'Sorteren kan zonder iets te voorspellen.', null] }
   ],
   'leren': [
-    { q: 'Een model leert door zijn fout steeds kleiner te maken. Daarbij gebruikt het de gradiënt. Wat zegt die?', naar: 'Je had de kaart niet nodig',
+    { q: 'Een model leert door zijn fout steeds kleiner te maken. Daarbij gebruikt het de gradiënt. Wat zegt die?', naar: 'Om af te dalen heb je geen overzicht nodig',
       a: ['Hoeveel voorbeelden het model nog moet zien', 'Welke kant je een knop op moet draaien, en hoe sterk de fout daarop reageert', 'Wat de beste stand van elke knop is'], c: 1,
       why: 'De gradiënt is de helling op de plek waar je nu staat. Je weet dus de richting, maar niet hoe ver het nog is. Daarom zijn er veel stappen nodig.',
       w: ['De gradiënt gaat over de knoppen van het model, niet over het aantal voorbeelden.', null, 'Dan zou één stap genoeg zijn. Je ziet alleen de helling onder je voeten, niet het dal.'] },
@@ -51,7 +51,7 @@ window.QUIZ = {
       a: ['De computer zet het leertempo onderweg vanzelf lager', 'Elke stap hangt af van de helling, en die wordt onderin kleiner', 'De computer moet steeds meer rekenen naarmate het model beter wordt'], c: 1,
       why: 'Een stap is het leertempo maal de helling. Op een bijna vlakke bodem zijn de stappen dus klein.',
       w: ['Dat kan, maar het hoeft niet. Ook met een vast leertempo worden de stappen kleiner.', null, 'Elke stap kost evenveel rekenwerk.'] },
-    { q: 'Waarom probeert een computer niet gewoon alle mogelijke standen van de knoppen in een model?', naar: 'Laat het model zelf afdalen',
+    { q: 'Waarom probeert een computer niet gewoon alle mogelijke standen van de knoppen in een model?', naar: 'Om af te dalen heb je geen overzicht nodig',
       a: ['Dan leert het model de voorbeelden uit het hoofd', 'Met veel knoppen zijn er te veel combinaties om ooit te proberen', 'Knoppen mogen alleen in kleine stapjes bewegen, dus alles proberen is verboden'], c: 1,
       why: 'Bij elke extra knop wordt het aantal combinaties vele malen groter. Daarom volgt de computer de helling omlaag.',
       w: ['Dat is een ander probleem, dat ook bij stap voor stap leren kan voorkomen.', null, 'Dat is geen regel. Kleine stapjes zijn juist de oplossing, omdat alles proberen niet lukt.'] },
@@ -79,7 +79,7 @@ window.QUIZ = {
       w: ['Hier zijn de mintekens vergeten.', 'Hier is de bias vergeten. Die telt gewoon mee in de som.', null] }
   ],
   'netwerk': [
-    { q: 'In een vlak liggen rode stippen in een cirkel, met blauwe stippen eromheen. Waarom kan één neuron die niet scheiden?', naar: 'Het kan niet, en in 1969 werd dat bewezen',
+    { q: 'In een vlak liggen rode stippen in een cirkel, met blauwe stippen eromheen. Waarom kan één neuron die niet scheiden?', naar: 'Eén laag neuronen kan niet alles, en dat werd in 1969 bewezen',
       a: ['Het heeft te kort geoefend', 'Eén neuron trekt altijd één rechte grens', 'Het neemt te grote stappen en springt over de goede grens heen'], c: 1,
       why: 'Met één rechte lijn krijg je een cirkel nooit los van wat eromheen ligt. Daar heb je meer neuronen voor nodig.',
       w: ['Langer oefenen helpt niet, want de goede grens past niet in dit model.', null, 'Ook met kleine stappen lukt het niet. Het neuron kan geen kromme grens maken.'] },
@@ -87,7 +87,7 @@ window.QUIZ = {
       a: ['Naar de gegevens die het netwerk binnenkomen', 'Naar wat de neuronen in de eerste laag hebben uitgerekend', 'Naar het goede antwoord, om de eerste laag te controleren'], c: 1,
       why: 'Zo bouwt elke laag voort op de vorige. Bij een foto kan de eerste laag randjes vinden, en de volgende daar vormen van maken.',
       w: ['Dat doet de eerste laag. De tweede krijgt alleen de uitkomsten daarvan.', null, 'Het goede antwoord speelt pas een rol als het netwerk klaar is en de fout wordt gemeten.'] },
-    { q: 'Wat is het grootste verschil tussen een klein oefennetwerk en een groot taalmodel?', naar: 'Dit is het hele bouwwerk',
+    { q: 'Wat is het grootste verschil tussen een klein oefennetwerk en een groot taalmodel?', naar: 'Zo zit een netwerk in elkaar',
       a: ['Een taalmodel werkt met grammaticaregels van taalkundigen', 'De schaal: miljarden parameters in plaats van een paar tientallen', 'Een taalmodel heeft geen gewichten, maar zoekt antwoorden op in een database'], c: 1,
       why: 'De bouwstenen en de manier van leren zijn hetzelfde. Een taalmodel is daarnaast slim opgebouwd, maar het blijft een netwerk van gewichten.',
       w: ['Niemand schrijft die regels erin. Het model leert ze uit voorbeelden.', null, 'Een taalmodel bestaat juist uit gewichten, en er zit geen database in.'] },
@@ -259,7 +259,7 @@ window.QUIZ = {
       a: ['Het heeft de status van het pakket online opgezocht', 'Zo’n zin staat vaak in dit soort berichten en klinkt dus waarschijnlijk', 'Het wil de klant geruststellen, ook als het niet klopt'], c: 1,
       why: 'Ontbrekende feiten vult het model aan. Geef je de bezorgdatum mee, dan hoeft het niet te gokken.',
       w: ['Dat kan alleen als het een zoekhulp heeft gekregen.', null, 'Het model heeft geen bedoeling met de klant. Het schrijft wat in zo’n bericht past.'] },
-    { q: 'Je vertelt een chatbot je lievelingskleur. Een week later, in een nieuw gesprek, weet hij die nog. Hoe kan dat?', naar: 'Het geheugen zit niet in het model',
+    { q: 'Je vertelt een chatbot je lievelingskleur. Een week later, in een nieuw gesprek, weet hij die nog. Hoe kan dat?', naar: 'Test het geheugen van je eigen chatbot',
       a: ['De app heeft het opgeslagen en zet het ongemerkt in het nieuwe gesprek', 'Het model heeft van je geleerd en is een klein beetje veranderd', 'Het model herkent je aan je schrijfstijl'], c: 0,
       why: 'Zo’n geheugen is een notitie van de app. Vaak kun je die notities in de instellingen bekijken en wissen.',
       w: [null, 'Tijdens gebruik verandert het model niet.', 'Het model kan geen personen herkennen. Het krijgt de notitie als tekst.'] },

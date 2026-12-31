@@ -227,7 +227,7 @@
         try { localStorage.setItem(KEY, open ? '1' : '0'); } catch (e) { /* idem */ }
       });
       regels.push(b);
-      $('.ch-head', v).insertAdjacentElement('afterend', h('div', { class: 'leeswijzer' }, [h('p', { text: 'De hoofdlijn leest zonder voorkennis. De wiskunde en de vakliteratuur staan ingeklapt.' }), b]));
+      $('.ch-head', v).insertAdjacentElement('afterend', h('div', { class: 'leeswijzer' }, [h('p', { text: 'De gewone tekst kun je volgen zonder voorkennis. De wiskunde en de vakliteratuur staan ingeklapt.' }), b]));
     });
     if (open) alle.forEach(d => { d.open = true; });
     toon();

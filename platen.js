@@ -60,10 +60,10 @@
       delen: [
         ['Voorbeelden', 'De trechter zit vol mails waarvan je het goede antwoord al weet: spam of gewoon. Zonder voorbeelden heeft de machine niets om van te leren.', [204, 74], [140, 40]],
         ['Meetwiel', 'Telt per mail een kenmerk, zoals het aantal uitroeptekens. De machine leest dus geen mail zoals jij, maar een getal.', [318, 176], [400, 92]],
-        ['Klep', 'Dit is de regel. Komt het getal boven de drempel, dan klapt de klep open naar spam. Bij gewone software zet een mens de klep vast.', [470, 238], [566, 176]],
+        ['Klep', 'Dit is de regel. Komt het getal boven een bepaalde waarde, de drempel, dan klapt de klep open naar spam. Bij gewone software kiest een mens die drempel, hier zoekt de machine hem zelf.', [470, 238], [566, 176]],
         ['Bak met spam', 'De voorspelling van de machine. Na het sorteren kijk je of elke mail hier terecht ligt.', [556, 350], [604, 268], 0],
         ['Bak met gewone mail', 'Alles onder de drempel. Ligt hier een spammail tussen, dan stond de klep verkeerd.', [366, 356], [300, 300]],
-        ['Terugkoppeling', 'Hier zit het leren. Fouten in de bakken trekken aan de stang, en de stang verzet de klep. Zo zoekt de machine zelf de beste drempel.', [120, 330], [48, 262]]
+        ['Terugkoppeling', 'Hier leert de machine. Ligt er een mail in de verkeerde bak, dan verandert dat de drempel een beetje. In de tekening doet de stang dat, die van de bakken naar de klep loopt. Zo zoekt de machine zelf de beste drempel.', [120, 330], [48, 262]]
       ],
       teken() {
         const kist = (x, y, b, h, vul) => pad(`M${x} ${y}V${y + h}H${x + b}V${y}h-9V${y + h - 9}H${x + 9}V${y}Z`, vul, 1.5);
@@ -136,7 +136,7 @@
         ['Kraan: het gewicht', 'Bepaalt hoe zwaar een signaal telt. Ver open is belangrijk, dicht telt niet mee. Het leren draait aan deze kranen.', [196, 62], [150, 24], 0],
         ['Kraan die tegenwerkt', 'Een negatief gewicht: regen haalt juist water uit het vat. Dat telt tegen.', [200, 206], [92, 246]],
         ['Optelvat', 'Hier komt alles samen tot één som. Zit het vat vol, dan is er veel reden om ja te zeggen.', [420, 180], [478, 62]],
-        ['Bias', 'Een vast getal dat er altijd bij komt, los van de invoer. Hier is dat min 1: het neuron moet eerst over een drempel.', [326, 350], [226, 372]],
+        ['Bias', 'Een vast getal dat er altijd bij komt, los van de invoer. Hier is dat min 1. De signalen moeten samen dus meer dan 1 opleveren om boven de 50 procent te komen.', [326, 350], [226, 372]],
         ['Knijper', 'De activatiefunctie perst elke som in een bereik van 0 tot 1. Heel veel water geeft dus nooit meer dan 100 procent.', [470, 330], [470, 402]],
         ['Uitkomst', 'Lees het als een mate van ja. Boven de 50 procent ga je naar buiten.', [568, 250], [600, 162]]
       ],
@@ -156,14 +156,14 @@
     },
 
     netwerk: {
-      b: 640, h: 430, kleur: { 1: 'in', 2: 'machine', 3: 'machine', 4: 'machine', 5: 'uit', 6: 'knop' }, alt: 'Een netwerk uit elkaar getrokken als vijf glasplaten achter elkaar: pixels, randen, vormen, een hele kat en een plaat met de kansen. Draden verbinden elke plaat met de volgende.',
+      b: 640, h: 430, kleur: { 1: 'in', 2: 'machine', 3: 'machine', 4: 'machine', 5: 'uit', 6: 'knop' }, alt: 'Een netwerk uit elkaar getrokken als vijf glasplaten achter elkaar: pixels, randen, vormen, een hele kattenkop en een plaat met de kansen. Draden verbinden elke plaat met de volgende.',
       delen: [
         ['Invoerlaag', 'De losse pixels van de foto. Elk hokje is één getal: hoe donker is het hier?', [66, 150], [66, 62]],
         ['Eerste verborgen laag', 'Zoekt naar randen: een streep die schuin loopt, een streep die plat ligt.', [186, 144], [186, 50]],
         ['Tweede verborgen laag', 'Kijkt niet meer naar pixels maar naar de randen van de plaat ervoor. Samen vormen die een oog, een oor of een snuit.', [308, 138], [308, 42]],
         ['Derde verborgen laag', 'Combineert oren, ogen en snuit tot een hele kop.', [430, 132], [430, 34]],
         ['Uitvoerlaag', 'Eén getal per antwoord. Het hoogste wint, en dat is hier de kat.', [556, 150], [576, 40]],
-        ['Verbindingen', 'Elke draad heeft een eigen gewicht. Hier zitten de knoppen, en niet in de platen zelf. Echte netwerken hebben er miljarden.', [238, 262], [246, 398]]
+        ['Verbindingen', 'Elke draad heeft een eigen gewicht. Hier zitten bijna alle knoppen. Alleen de biassen, een vast getal per neuron, horen bij de platen zelf. Grote taalmodellen hebben miljarden gewichten.', [238, 262], [246, 398]]
       ],
       teken() {
         // vlak dat schuin naar rechts wegloopt; (u, v) van 0 tot 100
@@ -212,7 +212,7 @@
         ['De lat', 'Het model. Met weinig klemmen is hij stijf, met veel klemmen volgt hij elke bocht.', [320, 122], [390, 44]],
         ['Klemmen', 'De knoppen, ofwel parameters. Hoe meer klemmen, hoe meer bochten de lat kan maken.', [486, 150], [580, 110]],
         ['Testdata', 'De open, oranje spijkers. Die sla je pas in de plank als de lat vastzit. Zo merk je of hij het patroon volgt of alleen de spijkers.', [406, 168], [500, 84]],
-        ['Afgesloten la', 'Hier bewaar je de testspijkers. Gebruik je ze toch tijdens het buigen, dan meet je niets meer.', [560, 372], [604, 296], 0]
+        ['Afgesloten la', 'Hier bewaar je de testspijkers. Gebruik je ze toch tijdens het buigen, dan weet je niet meer hoe goed de lat past bij punten die hij niet kent.', [560, 372], [604, 296], 0]
       ],
       knoppen: [{ l: 'Aantal klemmen', v: 4, min: 2, max: 8, stap: 1, lees: v => v }],
       teken([n], zet) {
@@ -220,7 +220,7 @@
         const TR = [[-.9, -.62], [-.62, .1], [-.3, .42], [-.02, .98], [.28, .6], [.55, .52], [.75, -.12], [.95, -.6]], TE = [[-.75, -.12], [-.45, .44], [.12, .82], [.42, .66], [.66, .2], [.86, -.3]];
         const fit = k => { const A = Array.from({ length: k }, (_, i) => Array.from({ length: k + 1 }, (_, j) => TR.reduce((s, [x, y]) => s + x ** i * (j < k ? x ** j : y), 0))); for (let i = 0; i < k; i++) { let p = i; for (let r = i; r < k; r++) if (Math.abs(A[r][i]) > Math.abs(A[p][i])) p = r; [A[i], A[p]] = [A[p], A[i]]; for (let r = 0; r < k; r++) if (r !== i) { const f = A[r][i] / A[i][i]; for (let c = i; c <= k; c++) A[r][c] -= f * A[i][c]; } } return A.map((r, i) => r[k] / r[i]); };
         const c = fit(n), f = x => c.reduce((s, a, i) => s + a * x ** i, 0), X = x => 316 + x * 226, Y = y => 190 - Math.max(-1.25, Math.min(1.35, y)) * 84, fout = L => L.reduce((s, [x, y]) => s + Math.abs(f(x) - y), 0) / L.length;
-        zet(`Gemiddelde misser op de oefenspijkers: ${lees(fout(TR) * 100)}. Op de testspijkers: ${lees(fout(TE) * 100)}. ` + (n < 3 ? 'De lat is te stijf en mist het patroon.' : n > 6 ? 'De lat raakt bijna elke oefenspijker, maar mist de testspijkers. Dat is overfitting.' : 'De lat volgt het patroon.'));
+        zet(`Hoe lager de misser, hoe beter de lat past. Gemiddelde misser op de oefenspijkers: ${lees(fout(TR) * 100)}. Op de testspijkers: ${lees(fout(TE) * 100)}. ` + (n < 3 ? 'De lat is te stijf en mist het patroon.' : n > 7 ? 'De lat raakt nu elke oefenspijker, maar mist de testspijkers. Dat is overfitting: het model kent de voorbeelden uit het hoofd.' : 'De lat volgt het patroon.'));
         const X0 = X(TR[0][0]), kx = X(.96); this.delen[0][2] = [X0 - 6, Y(TR[0][1])]; this.delen[2][2] = [kx, Y(f(.96)) - 14]; this.delen[3][2] = [X(.42) + 4, Y(.66) - 6];
         const baan = d => 'M' + Array.from({ length: 121 }, (_, i) => { const x = -1 + i / 60; return `${X(x).toFixed(1)} ${(Y(f(x)) + d).toFixed(1)}`; }).join('L'), spijker = (x, y, vul) => rond(X(x), Y(y), 8.5, vul, 1.6);
         return pad('M26 60H606L624 48V312L606 326H26Z', S, 1.6) + vak(26, 60, 580, 266, ACHTER, 1.8) + reeks(6, i => pad(`M26 ${98 + i * 38}q150 ${i % 2 ? 9 : -7} 290 0t290 0`, 'none', 0.5)) +
@@ -242,7 +242,7 @@
         ['Nummers', 'Dit is alles wat het model krijgt. Het ziet geen letters, en daarom kan letters tellen misgaan.', [34, 390], [52, 326], 0]
       ],
       teken() {
-        const STUK = [['verkeers', 154, 92, 15502], ['veilig', 254, 70, 8861], ['heids', 332, 66, 1207], ['beleid', 406, 74, 23940]];
+        const STUK = [['verkeers', 154, 92, 15518], ['veilig', 254, 70, 8861], ['heids', 332, 66, 1207], ['beleid', 406, 74, 23940]];
         return deel(1, vak(20, 78, 590, 38, V, 1.6) + STUK.map(([w, x, b]) => T(x + b / 2, 105, w, { t: 1, m: 21, dik: 0 })).join('') + pad('M20 78l8 9l-8 10l8 10l-8 9', P, 1.4)) +
           pad('M112 118H520', 'none', 4) + reeks(8, i => rond(124 + i * 55, 128, 8, S, 1.2)) +
           deel(2, vak(210, 24, 220, 18, FRAME, 1.6) + [250, 328, 402].map(x => vak(x - 7, 42, 14, 22, S, 1.3) + pad(`M${x - 11} 64H${x + 11}V74L${x} 122L${x - 11} 74Z`, V, 1.6) + pad(`M${x} 122L${x + 11} 74V64H${x + 2}Z`, S, 0.8)).join('')) +
@@ -363,7 +363,7 @@
         ['Eerdere berichten', 'Alles wat jij en het model eerder schreven. Wordt het te veel, dan vallen hier de oudste bladen af.', [190, 158], [70, 150]],
         ['Opgezochte stukken', 'Fragmenten uit documenten. Daarover gaat hoofdstuk 14.', [190, 296], [70, 262], 0],
         ['Toolresultaten', 'Wat tools teruggaven, zoals de uitkomst van een rekenmachine. Zie hoofdstuk 15.', [190, 332], [70, 336]],
-        ['Jouw nieuwe vraag', 'Het bericht dat je net stuurde. Het staat vlak bij het antwoord, en dat helpt.', [190, 370], [70, 400], 0],
+        ['Jouw nieuwe vraag', 'Het bericht dat je net stuurde. Het staat vlak voor het antwoord. Wat daar staat, mist het model minder snel dan iets in het midden.', [190, 370], [70, 400], 0],
         ['Ruimte voor het antwoord', 'Hier schrijft het model, token voor token. Ook het antwoord moet in de bak passen.', [170, 430], [70, 452], 0],
         ['Het contextvenster', 'De bak zelf: een vaste grootte, gemeten in tokens. Wat er niet in past, bestaat voor het model niet.', [482, 200], [592, 160], 0],
         ['Uit het venster', 'Deze berichten zijn het model kwijt. De app bewaart ze misschien nog, maar stuurt ze niet meer mee.', [560, 60], [592, 40]]
@@ -371,7 +371,7 @@
       knoppen: [{ l: 'Berichten in het gesprek', v: 6, min: 1, max: 12, stap: 1, lees: v => v }],
       teken([n], zet) {
         const PAST = 6, uit = Math.max(0, n - PAST), blijft = Math.min(n, PAST), rij = (y, h, t, vul) => pad(`M150 ${y}H462v${h}H150Z`, vul, 1.4) + T(306, y + h / 2 + 7, t, { m: 21 });
-        zet(uit ? `De oudste ${uit === 1 ? 'is' : uit + ' zijn'} uit het venster gevallen. Stond daar iets belangrijks in, dan weet het model het niet meer.` : 'Alles past nog. Voeg berichten toe tot er iets uitvalt.');
+        zet(uit ? `${uit === 1 ? 'Het oudste bericht is' : 'De oudste ' + uit + ' berichten zijn'} uit het venster gevallen. Stond daar iets belangrijks in, dan weet het model het niet meer.` : 'Alles past nog. Voeg berichten toe tot er iets uitvalt.');
         return deel(7, pad('M128 34V464H484V34H470V450H142V34Z', FRAME, 1.6) + `<rect x="142" y="34" width="328" height="416" fill="${V}"/>` + reeks(20, i => pad(`M470 ${48 + i * 20}h${i % 5 ? -7 : -13}`, 'none', 1)) + pad('M484 34l20 -12V450l-20 14Z', S, 1.4)) +
           deel(1, rij(54, 38, 'systeemprompt', V)) +
           deel(2, `<rect x="150" y="100" width="312" height="168" fill="${V}"/>` + reeks(blijft, i => { const y = 100 + i * 28, wie = (uit + i) % 2; return pad(`M${wie ? 176 : 150} ${y}H${wie ? 462 : 436}v24H${wie ? 176 : 150}Z`, wie ? S : P, 1.2) + T(306, y + 18, `bericht ${uit + i + 1}`, { m: 19 }); })) +
