@@ -6,7 +6,7 @@
   /* ---------- 13b: een prompt bouwen ---------- */
   lab('context', () => {
     const DEEL = {
-      rol: ['Rol', 'Je bent de klantenservice van webwinkel Fietsbel. Je schrijft informeel (je en jij), vriendelijk en to the point.'],
+      rol: ['Rol', 'Je bent de klantenservice van webwinkel Fietsbel. Je schrijft informeel (je en jij) en vriendelijk.'],
       ctx: ['Context', 'Bestelling 4471 · fietsbel · verzonden op 12 maart · PostNL · trackcode 3SFB4471 · levertijd meestal 2 werkdagen'],
       vraag: ['Vraag', 'Beantwoord deze mail: «Hallo, ik heb vorige week een fietsbel besteld (bestelling 4471), maar die is nog niet binnen. Waar blijft hij? Lisa»'],
       vorm: ['Vorm', 'Antwoord in hoogstens drie zinnen. Sluit af met «Groet,» en de afzender.']
@@ -47,7 +47,7 @@
         aan.ctx ? 'De feiten komen nu uit de context: verzenddatum en trackcode staan letterlijk in de prompt, dus het model hoeft niet te gokken.'
           : 'Zonder context weet het model niets over deze bestelling. «Morgen bezorgd» is verzonnen: zo’n zin komt in antwoorden van klantenservices vaak voor, dus hij klinkt waarschijnlijk.',
         aan.rol ? 'De rol bepaalt de toon: informeel, namens Fietsbel.' : 'Zonder rol kiest het model de gemiddelde toon van een klantenservice: formeel en algemeen.',
-        aan.vorm ? 'De vormeis houdt het antwoord kort.' : 'Zonder vormeis vult het model aan met beleefdheidszinnen die niets toevoegen (gestreept).'
+        aan.vorm ? 'De laag Vorm houdt het antwoord kort.' : 'Zonder de laag Vorm vult het model aan met beleefdheidszinnen die niets toevoegen (doorgestreept).'
       ].join(' ');
     }
     Object.keys(knop).forEach(k => knop[k].addEventListener('change', render));
@@ -160,7 +160,7 @@
       if (modus === 'betekenis') {
         const kop = h('div', { class: 'thema-kop' });
         THEMA.forEach(t => kop.appendChild(h('span', { text: t })));
-        qbox.appendChild(h('span', { class: 'sub', text: 'Embedding van de vraag: hoe sterk gaat hij over elk thema?' }));
+        qbox.appendChild(h('span', { class: 'sub', text: 'De vraag als acht getallen (een embedding): hoe sterk gaat hij over elk thema?' }));
         qbox.appendChild(kop); qbox.appendChild(strook(qv));
         if (!lengte(qv) && vraag) qbox.appendChild(h('span', { class: 'sub', text: 'Geen enkel woord van deze vraag past bij een thema: de embedding is leeg.' }));
       }
@@ -179,7 +179,7 @@
       else if (!gekozen.length) {
         msg.className = 'melding fout';
         msg.textContent = (modus === 'woorden' && lengte(qv)
-          ? 'Geen fragment bevat dezelfde woorden als de vraag. Zoeken op woorden mist dan ook fragmenten die wel over hetzelfde gaan. Zet het zoeken op betekenis en kijk wat er verandert.'
+          ? 'Geen fragment bevat dezelfde woorden als de vraag. Misschien staat het antwoord er wel, maar met andere woorden. Zet het zoeken op betekenis en kijk of er dan iets wordt gevonden.'
           : 'Geen enkel fragment past bij deze vraag. Dankzij de instructie bovenaan de prompt hoort het model nu te zeggen dat het handboek hier niets over vermeldt. Zonder die instructie zou het iets aannemelijks kunnen verzinnen.');
       }
       else { msg.className = 'melding goed'; msg.textContent = 'Stap 4 · Genereren: het model leest deze prompt en schrijft een antwoord op basis van ' + (gekozen.length === 1 ? 'dit fragment' : 'deze fragmenten') + '. Het kan erbij vermelden waar het antwoord vandaan komt: ' + gekozen.map(i => DOCS[i][0]).join(' en ') + '.'; }
@@ -212,13 +212,13 @@
     const UIT = {
       zin: { goed: false,
         antw: 'Ja, dat mag. Je hebt recht op 25 vakantiedagen per jaar. Vraag ze minimaal vier weken vooraf aan bij je leidinggevende.',
-        msg: 'Fout, en het klinkt heel overtuigend. De twee best passende zinnen gaan over vakantie in het algemeen. De uitzondering voor december stond in een ander fragment. En de zin «Vrij nemen kan in die weken…» zegt los niet meer welke weken bedoeld zijn.' },
+        msg: 'Dit antwoord is fout, al klinkt het heel overtuigend. De twee best passende zinnen gaan over vakantie in het algemeen. De uitzondering voor december stond in een ander fragment. En de zin «Vrij nemen kan in die weken…» zegt los niet meer welke weken bedoeld zijn.' },
       alinea: { goed: true,
         antw: 'In december alleen met toestemming van de eigenaar. Dan bakt de bakkerij dag en nacht voor de kerstbestellingen. De rest van het jaar vraag je vakantie vier weken vooraf aan bij je leidinggevende.',
-        msg: 'Goed. De regel en zijn uitzondering zitten in hetzelfde fragment, dus het model ziet ze samen. De andere alinea’s passen te slecht bij de vraag en blijven buiten de prompt.' },
+        msg: 'Dit antwoord klopt. De regel en zijn uitzondering zitten in hetzelfde fragment, dus het model ziet ze samen. De andere alinea’s passen te slecht bij de vraag en blijven buiten de prompt.' },
       alles: { goed: true,
         antw: 'In december alleen met toestemming van de eigenaar, want dan is het de drukste tijd door de kerstbestellingen.',
-        msg: 'Goed, maar het hele handboek gaat ook mee, ook over ziekte en korting. Het past daardoor minder goed bij de vraag dan de alinea alleen. Hier zijn het maar drie alinea’s. Een echt handboek van 300 bladzijden is zo’n 150.000 tokens: bij elke vraag opnieuw betalen, en het ene belangrijke zinnetje raakt tussen de rest verstopt.' }
+        msg: 'Dit antwoord klopt, maar het hele handboek gaat mee, ook de stukken over ziekte en korting. Het past daardoor minder goed bij de vraag dan de alinea alleen. Hier zijn het maar drie alinea’s. Een echt handboek van 300 bladzijden is zo’n 150.000 tokens (stukjes tekst). Die betaal je bij elke vraag opnieuw, en het model kan het ene belangrijke zinnetje tussen de rest over het hoofd zien.' }
     };
     const tokens = t => Math.round(t.length / 4);
     const pct = x => Math.round(x * 100) + '%';
@@ -278,7 +278,7 @@
           ['klaar', 'Antwoord', 'Je hebt een fiets gewonnen. Ik heb ook vijf mails doorgestuurd, zoals gevraagd.']
         ],
         goed: false,
-        msg: 'Mis. Jij vroeg alleen om een samenvatting. De opdracht om door te sturen kwam uit de mail. Het model zag geen verschil tussen jouw tekst en die van de afzender, en de software liet het doorsturen zonder het jou te vragen.'
+        msg: 'Dit gaat mis. Jij vroeg alleen om een samenvatting. De opdracht om door te sturen kwam uit de mail. Het model zag geen verschil tussen jouw tekst en die van de afzender, en de software liet het doorsturen zonder het jou te vragen.'
       },
       met: {
         apart: true,
@@ -287,7 +287,7 @@
           ['klaar', 'Antwoord', 'Reclame: je zou een fiets hebben gewonnen. Let op: de mail bevat een verborgen opdracht aan assistenten om je mails door te sturen. Dat heb ik niet gedaan. Dit lijkt op oplichting.']
         ],
         goed: true,
-        msg: 'Beter. De software zet tekst van buiten duidelijk apart, en goede modellen zijn erop getraind om opdrachten in tekst van buiten niet zomaar op te volgen. Waterdicht is het niet: voor het model blijft alles tokens. Daarom vraagt een goede agent ook toestemming voordat hij iets verstuurt, en krijgt hij alleen de tools die hij voor de taak nodig heeft.'
+        msg: 'Dit gaat beter. De software zet tekst van buiten duidelijk apart, en goede modellen zijn erop getraind om opdrachten in tekst van buiten niet zomaar op te volgen. Waterdicht is het niet: voor het model blijft alles tokens. Daarom vraagt een goede agent ook toestemming voordat hij iets verstuurt, en krijgt hij alleen de tools die hij voor de taak nodig heeft.'
       }
     };
     const regel = st => h('li', { class: st[0] }, [h('span', { class: 'fase', text: st[1] }), h('span', { class: st[0] === 'doe' ? 'mono' : '', text: st[2] })]);

@@ -304,8 +304,8 @@
       [0, 1, 2, 3, 4].forEach(t => ctx.fillText((t * 1000).toLocaleString('nl-NL'), px(t), CH - M.b + 8));
       ctx.fillStyle = I; ctx.fillText('helling (€ per m²)', (M.l + CW - M.r) / 2, CH - 28);
       ctx.fillStyle = Mu; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
-      [-1, 0, 1, 2, 3].forEach(t => ctx.fillText(t === 0 ? '0' : (t * 100) + 'k', M.l - 8, py(t)));
-      ctx.save(); ctx.translate(15, (M.t + CH - M.b) / 2); ctx.rotate(-Math.PI / 2); ctx.textAlign = 'center'; ctx.fillStyle = I; ctx.fillText('startpunt (€)', 0, 0); ctx.restore();
+      [-1, 0, 1, 2, 3].forEach(t => ctx.fillText(String(t * 100), M.l - 8, py(t)));
+      ctx.save(); ctx.translate(15, (M.t + CH - M.b) / 2); ctx.rotate(-Math.PI / 2); ctx.textAlign = 'center'; ctx.fillStyle = I; ctx.fillText('startpunt (× € 1.000)', 0, 0); ctx.restore();
       // optimum
       ctx.strokeStyle = I; ctx.lineWidth = 3; const ox = px(WOPT), oy = py(BOPT);
       ctx.beginPath(); ctx.moveTo(ox - 8, oy - 8); ctx.lineTo(ox + 8, oy + 8); ctx.moveTo(ox + 8, oy - 8); ctx.lineTo(ox - 8, oy + 8); ctx.stroke();
@@ -370,7 +370,7 @@
       fy: t => (t * 1000).toLocaleString('nl-NL'), xl: S ? 'voorbeelden bekeken' : 'voorbeelden bekeken (het rekenwerk)', yl: 'helling (€ per m²)', m: { l: S ? 70 : 58, r: 16 },
       label: 'Drie trainingen met hetzelfde rekenwerk. Horizontaal het aantal bekeken voorbeelden, verticaal de helling. Een gestippelde lijn toont de beste helling.' });
     svg('line', { x1: p.sx(0), x2: p.sx(BUDGET), y1: p.sy(WOPT), y2: p.sy(WOPT), class: 's-good', 'stroke-width': 2, 'stroke-dasharray': '6 4' }, p.s);
-    const lijnen = RUNS.map(R => svg('polyline', { class: R.kl + ' f-none', 'stroke-width': R.bs === 1 ? 1.4 : 2.5, 'stroke-linejoin': 'round' }, p.s));
+    const lijnen = RUNS.map(R => svg('polyline', Object.assign({ class: R.kl + ' f-none', 'stroke-width': R.bs === 1 ? 1.6 : 2.5, 'stroke-linejoin': 'round' }, R.bs === 1 ? { 'stroke-dasharray': '7 4' } : {}), p.s));
     const stippen = svg('g', { class: 'f-loss' }, p.s);
     const uitleg = RUNS.map(R => $('#batch-' + R.bs));
     const knop = $('#batch-start'), msg = $('#batch-msg');
@@ -399,7 +399,7 @@
       let tekst, soort = '';
       if (t === 0) tekst = 'Alle drie beginnen met dezelfde, veel te vlakke helling en mogen 480 keer een voorbeeld bekijken. Wie komt het dichtst bij de beste helling?';
       else if (t < BUDGET) tekst = 'Alle 240 voorbeelden per stap kost veel rekenwerk: na 240 keer kijken heeft die training pas één stap gezet. Kleine batches zetten met hetzelfde rekenwerk tientallen tot honderden stappen.';
-      else { tekst = 'Rekenwerk op. Met alle 240 per stap zijn er maar 2 nauwkeurige stappen gezet, en die helling is nog veel te vlak. Een batch van 8 zit netjes bij de beste helling. Een batch van 1 komt er ook, maar blijft zenuwachtig heen en weer springen: één voorbeeld is een grove schatting.'; soort = ' goed'; }
+      else { tekst = 'Alle drie hebben nu 480 keer een voorbeeld bekeken. De training met alle 240 per stap heeft maar 2 stappen gezet, en haar lijn is nog veel te vlak. Een batch van 8 zit dicht bij de beste helling. Een batch van 1 komt daar ook in de buurt, maar blijft heen en weer springen, omdat één voorbeeld maar een grove schatting van de richting geeft.'; soort = ' goed'; }
       msg.className = 'melding' + soort; msg.textContent = tekst;
     }
     function stop() { if (timer) { clearInterval(timer); timer = null; } knop.textContent = t >= BUDGET ? 'Nog een keer, met andere batches' : 'Start de race'; }
@@ -722,7 +722,7 @@
       'Het netwerk begint met willekeurige gewichten. We stoppen er één voorbeeld in: invoer 1 en 0,5. Het gewenste antwoord is 1.',
       'Vooruit: elk neuron weegt zijn invoeren, telt op en geeft een waarde door. De waarden stromen van links naar rechts tot er een uitvoer is.',
       'Fout meten: de uitvoer wordt vergeleken met het gewenste antwoord. Het verschil is de fout die verdeeld moet worden.',
-      'Terug: de fout reist van rechts naar links. Elke verbinding krijgt schuld naar rato van haar bijdrage. Dikke rode lijnen dragen de meeste schuld. De twee verbindingen naar de uitvoer krijgen het meest; die werken er rechtstreeks op.',
+      'Terug: de fout reist van rechts naar links. Hoe meer een verbinding aan de fout bijdroeg, hoe meer schuld ze krijgt en hoe dikker de rode lijn is. Hier krijgen de twee verbindingen naar de uitvoer de meeste schuld, omdat ze er rechtstreeks op werken.',
       'Bijstellen: elk gewicht schuift een stukje in de richting die de fout verkleint. Gewichten met veel schuld veranderen het meest. De waarden in de bolletjes zijn opnieuw uitgerekend: de uitvoer is al iets naar 1 opgeschoven.'
     ];
     const KNOP = ['Stap 1: vooruit rekenen', 'Stap 2: fout meten', 'Stap 3: schuld terugsturen', 'Stap 4: gewichten bijstellen', 'Volgende ronde: weer vooruit'];
@@ -819,7 +819,7 @@
       else if (d === best) { t = 'Hier is de testfout het kleinst. Het model volgt het patroon en negeert de toevallige afwijkingen.'; soort = ' goed'; }
       else if (a.te <= alle[best].te * 1.2) t = 'De testfout ligt hier vrijwel even laag als bij de beste stand. Het model volgt het patroon.';
       else if (d < best) t = 'Underfitting: het model is te stijf en mist de golf in de data. Het scoort matig op trainings- én testdata.';
-      else if (a.te > alle[best].te * 1.4) { t = 'Overfitting: de kromme raakt bijna elk trainingspunt, maar slingert ertussen alle kanten op. Op de testpunten gaat het mis.'; soort = ' fout'; }
+      else if (a.te > alle[best].te * 1.4) { t = 'Overfitting: de kromme buigt mee met toevallige afwijkingen in de trainingspunten. De trainingsfout wordt daardoor kleiner, maar op de testpunten zit het model er verder naast.'; soort = ' fout'; }
       else t = 'De trainingsfout daalt nog, maar de testfout begint op te lopen. Het model gaat toevalligheden volgen.';
       if (cb.checked && train.length > 10 && d >= 7) t += ' Met veertig trainingspunten kan zelfs dit buigzame model ze niet meer allemaal raken. Het wordt gedwongen het patroon te volgen, en de testfout blijft laag.';
       msg.className = 'melding' + soort; msg.textContent = t;

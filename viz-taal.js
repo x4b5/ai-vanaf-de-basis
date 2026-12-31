@@ -122,8 +122,8 @@
       hond: [12, 58], kat: [20, 62], poes: [26, 66], paard: [22, 52], koe: [12, 49], vis: [31, 57],
       brood: [72, 60], kaas: [80, 64], appel: [87, 56], soep: [77, 52], pizza: [67, 54],
       fiets: [72, 17], auto: [81, 12], trein: [88, 20], bus: [76, 7], boot: [65, 10],
-      man: [12, 10], vrouw: [27, 10], koning: [12, 26], koningin: [28, 27],
-      Frankrijk: [41, 30], Parijs: [42, 43], Nederland: [59, 30], Amsterdam: [59, 44]
+      man: [8, 14], vrouw: [28, 14], koning: [8, 26], koningin: [28, 26],
+      Frankrijk: [50, 26], Parijs: [50, 37], Nederland: [64, 28], Amsterdam: [64, 39]
     };
     const SOMMEN = { koning: ['koning', 'man', 'vrouw'], parijs: ['Parijs', 'Frankrijk', 'Nederland'] };
     const W = smal() ? 400 : 620, H = smal() ? 460 : 420, sx = x => 30 + x / 100 * (W - 60), sy = y => H - 34 - y / 70 * (H - 64);
@@ -212,7 +212,7 @@
         ol.appendChild(h('li', null, [h('b', { text: r.x }), balk, h('span', { class: 'b-getal', text: Math.round(r.s * 100) + '%' }),
           h('span', { class: 'cb-ged', text: gedeeld.length ? 'samen in de buurt van: ' + gedeeld.join(', ') : 'geen gedeelde buren' })]));
       });
-      $('#cb-msg').textContent = '«' + w + '» lijkt het meest op «' + lijst[0].x + '». Niemand heeft dat verteld: ze komen in dezelfde soort zinnen voor, naast dezelfde woorden. Precies die overeenkomst maakt hun lijstjes getallen gelijk.';
+      $('#cb-msg').textContent = '«' + w + '» lijkt het meest op «' + lijst[0].x + '». Niemand heeft dat verteld: ze komen in dezelfde soort zinnen voor, naast dezelfde woorden. Daardoor lijken ook hun lijstjes getallen op elkaar.';
     }
     render(seg(kies, render));
   });
@@ -438,7 +438,7 @@
     function uitleg() {
       const lang = keuzes.filter(x => x === 'lang').length;
       const zinnen = [];
-      if (w[4] > 0) zinnen.push('Verzonnen antwoorden kregen punten, omdat ze stellig en behulpzaam klonken. Een model dat hierop traint, leert hallucineren.');
+      if (w[4] > 0) zinnen.push('Verzonnen antwoorden kregen punten, doordat jij er een of meer koos. Een model dat hierop traint, leert hallucineren: stellig iets beweren dat niet klopt.');
       if (w[5] > 0) zinnen.push('Je beloonde een antwoord dat je naar de mond praatte. Een model dat hierop traint, leert vleien in plaats van verbeteren.');
       if (w[3] > 1 || lang >= 5) zinnen.push('Je koos vaak het langste antwoord. Het beloningsmodel denkt nu dat langer beter is, ook als het niets toevoegt. Echte modellen hebben precies dit probleem: ze worden breedsprakig.');
       if (!zinnen.length && w[1] > 1 && w[4] < 0) zinnen.push('Je beloonde eerlijkheid boven stelligheid. Het beloningsmodel heeft dat overgenomen: het geeft verzonnen antwoorden minpunten, ook bij een vraag die het nooit gezien heeft.');
@@ -467,7 +467,7 @@
         const ol = $('#vk-rang'); ol.textContent = '';
         rang.forEach((r, i) => ol.appendChild(h('li', { class: i === 0 ? 'winnaar' : '' }, [
           h('span', { class: 'r-score', text: (r.s > 0 ? '+' : '') + nl(r.s, 1) + ' punten' }), h('span', { text: r.t }),
-          i === 0 ? h('span', { class: 'pil goed', text: 'hier traint het model naartoe' }) : null].filter(Boolean))));
+          i === 0 ? h('span', { class: 'pil goed', text: 'zo leert het taalmodel antwoorden' }) : null].filter(Boolean))));
         const win = TEST.find(t => t[0] === rang[0].t);
         $('#vk-msg').textContent = uitleg() + (win[1][4] > 0 ? ' Let op: het winnende antwoord over Maastricht bevat een verzonnen getal. Het won op lengte en toon, niet op juistheid.' : '');
       }

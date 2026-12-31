@@ -104,7 +104,7 @@
     return {
       begin: 0, rust: 6,
       knop: { proef: ['Breng de fout bijna zo laag als hij kan.', /bijna/,
-        'Hoe vlakker de helling, hoe kleiner de stap. Zo schiet het model niet over het laagste punt heen.'],
+        'Hoe vlakker de helling, hoe kleiner de stap. Dicht bij het laagste punt worden de stappen dus vanzelf klein, zolang het leertempo niet te groot is.'],
         l: 'Aantal stappen', tijd: [0, 8.2], per: 11, lees: (v, t) => 'Stap ' + Math.floor(t / 0.75) + ': de fout is ' + (v < 0.12 ? 'nog groot' : v < 0.7 ? 'al kleiner' : 'bijna zo klein als hij kan') },
       p, mv(d, q, t) {
         const T = (t % 11) / 0.75, i = Math.min(13, Math.floor(T));
@@ -174,7 +174,7 @@
     return {
       knop: { proef: ['Laat het model het patroon volgen in plaats van de ruis.', /volgt/,
         'Het model raakt nu niet elk punt, en juist daardoor werkt het beter op punten die het nog nooit zag.'],
-        l: 'Hoe ingewikkeld mag het model zijn?', v: 0.95, lees: v => v < 0.2 ? 'De stippellijn volgt het patroon' : v < 0.65 ? 'Hij begint ruis mee te nemen' : 'Hij stampt elk punt uit het hoofd' },
+        l: 'Hoe ingewikkeld mag het model zijn?', v: 0.95, lees: v => v < 0.2 ? 'De stippellijn volgt het patroon' : v < 0.65 ? 'De lijn buigt al mee met toevallige afwijkingen' : 'De lijn volgt elk punt: uit het hoofd geleerd' },
       p: pt.map(([x, y]) => ({ x, y, s: 2.5, c: 1 }))
         .concat(K.langs(215, wild).map(([x, y], i) => ({ x, y, s: 0.65, c: 0, i })))
         .concat(Array.from({ length: 130 }, (_, i) => ({ x: i / 129 * 100, y: goed(i / 129 * 100), s: 0.95, c: 2 }))),
@@ -257,7 +257,7 @@
     return {
       begin: 0, rust: 7,
       knop: { proef: ['Stop ergens halverwege de training.', /^(4[5-9]|5[0-5])%/,
-        'Er staan al flarden, maar nog geen antwoord. Elke ronde haalt een beetje ruis weg.'],
+        'Er staan al flarden, maar nog geen antwoord. In elke ronde worden de gewichten een beetje beter afgesteld.'],
         l: 'Training', tijd: [0, 6.2], per: 12, lees: v => v < 0.05 ? 'Alleen ruis' : v < 0.95 ? Math.round(v * 100) + '% van de training' : 'Klaar: uit ruis komt een antwoord' },
       p: doel.map(([[x, y], c]) => ({ x, y, s: 1.05, c, rx: r() * 100, ry: r() * 100, f: r() * 6 })),
       mv(d, q, t) {
@@ -273,7 +273,7 @@
     for (let j = 0; j < R; j++) { const n = 14 + Math.floor(r() * 9), geel = j % 5 === 0; for (let i = 0; i < n; i++) p.push({ x: 22 + i * 2.6, j, s: 1, c: geel ? 2 : 1 }); }
     return {
       knop: { proef: ['Maak het venster zo klein dat er hooguit drie regels in passen.', /past 1|passen [23] /,
-        'Wat boven het venster staat, bestaat voor het model niet meer. Het is niet vergeten, het is nooit meegestuurd.'],
+        'Wat boven het venster staat, krijgt het model niet meer te lezen. De app stuurt die regels niet meer mee.'],
         l: 'Grootte van het venster', v: 0.85, lees: v => { const n = Math.round((94 - rand(v)) / 7.6); return n === 1 ? 'Er past 1 regel in' : 'Er passen ' + n + ' regels in'; } },
       p, mv(d, q, t, v) { const R0 = rand(v); const y = 100 - ((q.j * 7.6 + t * 4) % (R * 7.6)); d.y = y; if (y < R0 - 1) { d.o = K.klem((y + 6) / 30, 0, 1) * 0.5; d.c = 0; } else if (y > 92) d.o = (100 - y) / 8; },
       lijn(pen, t, dek, v) { const R0 = rand(v); pen.lijn([[14, R0], [86, R0], [86, 94], [14, 94], [14, R0]], 1.1, null); }
@@ -288,8 +288,8 @@
       K.raster(-4, -5, 4, 5, 3, 5).forEach(([a, b], i) => { if (i !== 14) p.push({ x: x + a, y: y + b, s: 0.95, c: 0, w, a, b }); });
     }
     return {
-      knop: { proef: ['Stop als er precies twee fragmenten zijn opgehaald.', /^2 van/,
-        'Het model leest alleen deze stukjes, niet de hele kast. Mist het goede fragment, dan mist ook het goede antwoord.'],
+      knop: { proef: ['Schuif tot er precies twee fragmenten zijn opgehaald.', /^2 van/,
+        'Het model leest alleen de opgehaalde fragmenten, niet alle documenten. Zit het goede fragment er niet bij, dan kan het model de vraag niet goed beantwoorden.'],
         l: 'Zoek op', tijd: [0.4, 3.4], per: 9, lees: (v, t) => [0, 1, 2].filter(w => t > 1.8 + w * 0.5).length + ' van 3 fragmenten in de context' },
       p, mv(d, q, t) {
         if (q.w < 0) return;

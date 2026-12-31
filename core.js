@@ -287,7 +287,7 @@
   };
   // het beeld uit het hoofdstuk, kort, als geheugensteun in het spiekbriefje
   const BEELD = {
-    'regels-of-leren': 'een kind dat leert wat een hond is door er veel te zien',
+    'regels-of-leren': 'een kind dat het woord hond leert uit voorbeelden, zonder definitie',
     'model': 'een mengpaneel: dezelfde techniek, het gaat om de stand van de schuiven',
     'leren': 'dalen in dichte mist: zonder overzicht, met alleen de helling ter plaatse',
     'neuron': 'een beslissing met weegfactoren: elk signaal telt mee naar gewicht, en een drempel bepaalt de uitkomst',
@@ -298,7 +298,7 @@
     'embeddings': 'een supermarkt: de plek vertelt waar iets bij hoort',
     'volgend-woord': 'de woordsuggesties op je telefoon, maar dan heel groot',
     'attention': 'zoeken in een catalogus: een vraag, trefwoorden en inhoud, met een gewogen gemiddelde als resultaat',
-    'training': 'een loopbaan: brede opleiding, vakopleiding, instructie op de werkplek',
+    'training': 'een fabriek met drie ruimtes: eerst wordt er een berg tekst in het model geperst, dan wordt het bijgeschaafd, en daarna gaan de knoppen op slot',
     'context': 'een medewerker zonder geheugen die voor elk antwoord het hele dossier opnieuw leest',
     'rag': 'een openboektentamen: de goede bladzijde vinden is het halve werk',
     'agents': 'het model schrijft een verzoek, de software voert het uit en meldt het resultaat'

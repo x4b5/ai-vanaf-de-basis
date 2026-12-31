@@ -32,7 +32,7 @@
       leeg(box);
       const mails = DAGEN[dag], goed = mails.filter(([z, s]) => vangt(z) === !!s).length;
       box.appendChild(h('p', { class: 'px-dag', text: 'Dag ' + (dag + 1) + ' van 3' }));
-      box.appendChild(h('p', { text: dag === 0 ? 'Tik op een woord om het te verbieden. Elke mail met zo’n woord gaat de spambak in.' : dag === 1 ? 'De afzender heeft zijn tekst aangepast. Vul de lijst aan tot alle mails goed staan.' : 'Opnieuw aangepast. Vul de lijst nog één keer aan.' }));
+      box.appendChild(h('p', { text: dag === 0 ? 'Tik op een woord om het te verbieden. Elke mail met zo’n woord gaat de spambak in. Tik nog een keer om het woord weer toe te staan.' : dag === 1 ? 'De afzender heeft zijn tekst aangepast, en jouw lijst kan nu ook gewone mail tegenhouden. Voeg woorden toe of haal ze weg tot alle mails goed staan.' : 'De afzender heeft zijn tekst opnieuw aangepast. Werk de lijst nog één keer bij: voeg woorden toe of haal ze weg.' }));
       const ul = h('ul', { class: 'px-mails' });
       mails.forEach(([zin, spam]) => {
         const weg = vangt(zin), ok = weg === !!spam;
@@ -52,11 +52,11 @@
       box.appendChild(m);
       const rij = h('div', { class: 'row' });
       if (dag < 2) rij.appendChild(knop('Naar dag ' + (dag + 2), () => {
-        scores.push(lijst.length); dag++;
+        scores.push(lijst.slice()); dag++;
         teken(); $('.px-dag', box).setAttribute('tabindex', '-1'); $('.px-dag', box).focus({ preventScroll: true });
       }, true));
       else if (lijst.length) {
-        const oud = lijst.slice(); lijst = oud.slice(0, scores[1]);
+        const oud = lijst.slice(); lijst = scores[1];
         const zonder = mails.filter(([z, s]) => vangt(z) === !!s).length; lijst = oud;
         box.appendChild(h('p', { text: 'Je lijst van gisteren had vandaag ' + zonder + ' van de 6 goed. Nu staan er ' + lijst.length + ' woorden op, en morgen begint het opnieuw.' }));
       }
@@ -130,7 +130,7 @@
       [links, rechts, maat, hier].forEach(b => { b.disabled = klaar; });
       if (klaar) {
         const ver = Math.abs(x - dal);
-        zeg(m, ver < 2.5 ? 'Je bent bij het laagste punt, na ' + keer + '. Je gebruikte alleen de helling ter plaatse.' : 'Het laagste punt ligt nog iets verder naar ' + (x < dal ? 'rechts' : 'links') + '. Je zette ' + keer + '. Probeer het met kleinere stappen aan het eind.', ver < 2.5 ? 'goed' : 'fout');
+        zeg(m, ver < 2.5 ? 'Je bent bij het laagste punt, na ' + keer + '. Je gebruikte alleen de helling ter plaatse.' : 'Het laagste punt ligt verder naar ' + (x < dal ? 'rechts' : 'links') + '. Je zette ' + keer + '. Probeer het met kleinere stappen aan het eind.', ver < 2.5 ? 'goed' : 'fout');
       } else zeg(m, (a < 0.22 ? 'De helling is hier bijna nul' : 'De fout daalt ' + (a > 3.2 ? 'steil' : a > 1.3 ? 'duidelijk' : 'licht') + ' naar ' + (k < 0 ? 'rechts' : 'links')) + '. ' + (stappen ? 'Je zette ' + keer + '.' : 'Welke kant ga je op?'));
     }
     begin();
@@ -197,7 +197,7 @@
       box.appendChild(ul);
       const m = melding(), n = gemeten.length, rij = h('div', { class: 'row' }); box.appendChild(m); box.appendChild(rij);
       if (n < 6) zeg(m, n ? 'Het hele netwerk is nu ' + n + ' keer extra doorgerekend. Een min betekent dat de fout daalt als dit gewicht omhooggaat.' : 'Nog niets gemeten.');
-      else if (!terug) { zeg(m, 'Zes gewichten, zes keer het hele netwerk. Een model met een miljard gewichten zou zo een miljard berekeningen nodig hebben voor één stap.'); rij.appendChild(knop('Bereken alle zes in één terugweg', () => { terug = true; teken(true); }, true)); }
+      else if (!terug) { zeg(m, 'Zes gewichten, zes keer het hele netwerk. Een model met een miljard gewichten zou je op deze manier een miljard keer helemaal moeten doorrekenen, voor één stap.'); rij.appendChild(knop('Bereken alle zes in één terugweg', () => { terug = true; teken(true); }, true)); }
       else zeg(m, 'Dezelfde getallen, nu uit één berekening van achteren naar voren. Dat is backpropagation.', 'goed');
       if (n) rij.appendChild(knop('Opnieuw', () => { gemeten = []; terug = false; teken(true); }));
       if (focus) { const b = box.querySelector('button:not(:disabled)'); if (b && n < 6) b.focus({ preventScroll: true }); else if (rij.firstChild) rij.firstChild.focus({ preventScroll: true }); }
@@ -224,7 +224,7 @@
       while (uit.children.length > 4) uit.lastChild.remove();
       const s = new Set(log);
       if (s.size === 1 && weet && ziet) zeg(m, 'Negen van de tien goed. Dat past bij rekenen, maar ook bij andere verklaringen. Zet een vinkje uit om die te onderzoeken.');
-      else if (!(s.has('true|false') && s.has('false|true'))) zeg(m, weet && ziet ? 'Met beide omstandigheden terug is de score weer hoog.' : 'De score zakt in, terwijl de sommen even moeilijk zijn. Onderzoek ook het andere vinkje.', '');
+      else if (!(s.has('true|false') && s.has('false|true'))) zeg(m, weet && ziet ? 'Met beide omstandigheden terug is de score weer hoog.' : !weet && !ziet ? 'De score is laag, maar je veranderde twee dingen tegelijk. Zet één vinkje weer aan, dan zie je welke van de twee ertoe doet.' : 'De score zakt in, terwijl de sommen even moeilijk zijn. Zet dit vinkje weer aan en onderzoek ook het andere.', '');
       else zeg(m, 'Hans heeft beide nodig: een vraagsteller die het antwoord kent, en zicht op die persoon. Hij rekende niet, maar reageerde op kleine bewegingen.', 'goed');
     }, true)]));
     box.appendChild(m); box.appendChild(uit); zeg(m, 'Nog geen sommen gesteld.');
@@ -263,7 +263,7 @@
       if (i >= RONDE.length) {
         p.textContent = tekst + '.';
         const m = melding();
-        zeg(m, 'Je had ' + goed + ' van de 5 woorden goed. De eerste vier volgen uit taal en natuurkunde. Bij het laatste zijn alle drie de landen mogelijk' + (laatste ? ', en je gokte goed.' : '. In deze tekst was het Peru.') + ' Een taalmodel weet dat ook niet, en verdeelt daar zijn kansen.', 'goed');
+        zeg(m, 'Je had ' + goed + ' van de 5 woorden goed. De eerste vier volgen uit taal en natuurkunde. Bij het laatste zijn alle drie de landen mogelijk' + (laatste ? ', en je gokte goed.' : '. In deze tekst was het Peru.') + ' Een taalmodel kan dat ook niet weten. Het geeft elk van die landen dan een deel van de kans.', 'goed');
         box.appendChild(m); box.appendChild(h('div', { class: 'row' }, [knop('Opnieuw', begin)])); return;
       }
       const [stuk, woord, anders] = RONDE[i], vooraf = tekst + (tekst && !/^[,.]/.test(stuk) ? ' ' : '') + stuk + ' ';
