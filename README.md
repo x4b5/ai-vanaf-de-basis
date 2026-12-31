@@ -138,3 +138,8 @@ GitHub de bestanden ongewijzigd serveert.
 | `meester.js` | De meesterproef in het slothoofdstuk |
 | `foto/` | De foto's, van Wikimedia Commons. Maker en licentie staan in het onderschrift en moeten daar blijven staan |
 | `favicon.svg`, `og.png` | Pictogram en deelafbeelding |
+
+## Datums bij de hoofdstukken
+
+Boven elke titel staat wanneer het hoofdstuk gemaakt en gewijzigd is. `datum.js` leest dat uit `datums.json`. Vul de datums niet met de hand in:
+na elke samenvoeging op `main` zoekt GitHub ze zelf op in de geschiedenis (`.github/workflows/datums.yml` draait `datums.py`). Alleen de tekst van het hoofdstuk zelf telt mee.
