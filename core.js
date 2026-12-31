@@ -222,35 +222,42 @@
   }
   const huidige = () => { const v = location.hash.slice(1); return views[v] ? v : 'start'; };
 
-  function bouwQuiz(el) {
-    const v = el.getAttribute('data-quiz');
-    const qs = window.QUIZ[v] || [];
-    el.textContent = '';
-    qs.forEach((q, i) => {
-      const fb = h('p', { class: 'q-fb', 'aria-live': 'polite' });
-      const opts = h('div', { class: 'q-opts' });
-      // vaste, maar per vraag andere volgorde: de plek van het goede antwoord verraadt niets
-      let zaad = 7; for (const ch of v + ':' + i) zaad = (zaad * 31 + ch.charCodeAt(0)) % 2147483647;
-      const r = rng(zaad + 1), volgorde = q.a.map((t, j) => j);
-      for (let k = volgorde.length - 1; k > 0; k--) { const m = Math.floor(r() * (k + 1)); const t = volgorde[k]; volgorde[k] = volgorde[m]; volgorde[m] = t; }
-      const knoppen = [];
-      volgorde.forEach(j => {
-        const t = q.a[j];
-        const b = h('button', { class: 'opt', type: 'button', text: t });
-        b.dataset.j = j;
-        b.addEventListener('click', () => {
-          if (j === q.c) { goed(); const was = klaar(v); state.quiz[v + ':' + i] = true; save(); bouwNav(); toonAf(v); if (!was && klaar(v)) window.TONEEL.feest(b); }
-          else { state.zwak = state.zwak || {}; state.zwak[v + ':' + i] = Math.min(3, (state.zwak[v + ':' + i] || 0) + 1); save(); b.classList.add('fout'); b.disabled = true; fb.className = 'q-fb fout'; fb.textContent = 'Nog niet. Kijk nog eens naar de uitleg hierboven en probeer een ander antwoord.'; }
-        });
-        opts.appendChild(b); knoppen.push(b);
+  /* ------- de toets onder aan elk hoofdstuk, behalve het laatste: dat heeft de herhaaltoets ------- */
+  function eindtoetsen() {
+    hoofdstukken.forEach(c => {
+      const v = c.id, qs = (window.QUIZ || {})[v] || [], slot = $('.raakt', c.el);
+      if (v === 'overzicht' || !qs.length || !slot) return;
+      let vak = $('.eindtoets', c.el);
+      if (!vak) { vak = h('section', { class: 'eindtoets', 'aria-label': 'Toets bij dit hoofdstuk' }); c.el.insertBefore(h('h2', { text: 'Wat weet je nog?' }), slot); c.el.insertBefore(vak, slot); }
+      vak.textContent = '';
+      window.EINDTOETS(vak, {
+        pagina: 'ai/' + v,
+        vragen: qs.map(q => ({ vraag: q.q, naar: q.naar, goed: [q.a[q.c], q.why], fout: q.a.map((a, j) => [a, q.w[j]]).filter((a, j) => j !== q.c) })),
+        ga: naar => {
+          const kop = $$('h2', c.el).find(k => k.textContent.replace(/\u00a0/g, ' ') === naar);
+          if (!kop) return;
+          // de kop kan in een dichtgeklapt blok staan
+          for (let d = kop.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
+          kop.style.scrollMarginTop = '16px';
+          kop.scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' }); kop.setAttribute('tabindex', '-1'); kop.focus({ preventScroll: true });
+        },
+        // wat hier fout gaat, komt in de herhaaltoets vaker terug
+        na: (i, raak, eerste, knop) => {
+          const k = v + ':' + i, zwak = state.zwak = state.zwak || {};
+          if (!raak) zwak[k] = Math.min(3, (zwak[k] || 0) + 1);
+          else if (eerste && zwak[k]) { zwak[k]--; if (!zwak[k]) delete zwak[k]; }
+          if (raak) { const was = klaar(v); state.quiz[k] = true; save(); bouwNav(); toonAf(v); if (!was && klaar(v)) window.TONEEL.feest(knop); } else save();
+        }
       });
-      function goed() {
-        knoppen.forEach(b => { b.disabled = true; if (+b.dataset.j === q.c) b.classList.add('goed'); });
-        fb.className = 'q-fb goed'; fb.textContent = q.why;
-      }
-      el.appendChild(h('div', { class: 'q' }, [h('p', { class: 'q-t' }, [h('span', { class: 'q-n', text: (i + 1) + '.' }), h('span', { text: q.q })]), opts, fb]));
-      if (state.quiz[v + ':' + i]) goed();
     });
+  }
+  // de uitslagen van deze site wissen, die van de andere onderwerpen blijven staan
+  function wisToetsen() {
+    try {
+      const alles = Object.entries(JSON.parse(localStorage.getItem('toetsen-vanaf-de-basis-v1')) || {});
+      localStorage.setItem('toetsen-vanaf-de-basis-v1', JSON.stringify(Object.fromEntries(alles.filter(([k]) => !k.startsWith('ai/')))));
+    } catch (e) { /* geen opslag beschikbaar */ }
+    eindtoetsen();
   }
 
   /* ------- herhaaltoets: tien willekeurige vragen uit alle hoofdstukken ------- */
@@ -428,7 +435,7 @@
     const plat = t => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
     const blokken = [];
     hoofdstukken.forEach(c => $$('p, li, dd, dt, h1, h2, figcaption', c.el).forEach(el => {
-      if (el.closest('.lab-body, .quiz, .pager, .vooruit, .herhaal, .spiek, .tussenstop, .af')) return;
+      if (el.closest('.lab-body, .eindtoets, .pager, .vooruit, .herhaal, .spiek, .tussenstop, .af')) return;
       const t = el.textContent.replace(/\s+/g, ' ').trim();
       if (t) blokken.push({ c, el, t, p: plat(t) });
     }));
@@ -508,8 +515,8 @@
           if (j === q.c) { state.zwak[k] = Math.max(0, (state.zwak[k] || 0) - 1); if (!state.zwak[k]) delete state.zwak[k]; }
           else state.zwak[k] = Math.min(3, (state.zwak[k] || 0) + 1);
           save(); toonZwak();
-          if (j === q.c) { goed++; fb.className = 'q-fb goed'; fb.textContent = q.why; }
-          else { b.classList.add('fout'); fouten.push(c); fb.className = 'q-fb fout'; fb.textContent = 'Niet goed; het juiste antwoord is groen. ' + q.why.replace(/^(Ja|Precies|Klopt|Juist|Goed|Inderdaad|Exact|Correct|Mooi|Zeker)[.!,:]?\s+/, ''); }
+          if (j === q.c) { goed++; fb.className = 'q-fb goed'; fb.textContent = 'Goed. ' + q.why; }
+          else { b.classList.add('fout'); fouten.push(c); fb.className = 'q-fb fout'; fb.textContent = 'Dat klopt niet. ' + q.w[j] + ' Het goede antwoord is groen. ' + q.why; }
           verder.hidden = false; verder.focus();
         });
         opts.appendChild(b); return b;
@@ -587,7 +594,7 @@
       if (c.id === 'overzicht') return;
       const gehad = new Set();
       $$('p, li', c.el).forEach(blok => {
-        if (blok.closest('.lab, .quiz, .ch-head, .pager, .vooruit, dl, table, figcaption, .route')) return;
+        if (blok.closest('.lab, .eindtoets, .ch-head, .pager, .vooruit, dl, table, figcaption, .route')) return;
         const loper = document.createTreeWalker(blok, NodeFilter.SHOW_TEXT, {
           acceptNode: n => n.parentElement.closest('a, b, strong, button, code, .term, svg, math') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
         });
@@ -719,7 +726,7 @@
       // woorden tellen zonder het hoofdstuk te kopiëren: labs, toetsen, uitklapblokken en tekeningen overslaan
       let aantal = 0;
       const loper = document.createTreeWalker(c.el, NodeFilter.SHOW_TEXT, {
-        acceptNode: n => n.parentElement.closest('.lab-body, .quiz, details, svg') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
+        acceptNode: n => n.parentElement.closest('.lab-body, details, svg') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
       });
       while (loper.nextNode()) aantal += loper.currentNode.nodeValue.split(/\s+/).filter(Boolean).length;
       const min = Math.max(5, Math.round(aantal / 180 + $$('.lab-head', c.el).length * 3));
@@ -744,7 +751,7 @@
     });
     const totaal = hoofdstukken.reduce((t, c) => t + (c.min || 0), 0), sk = $('[data-view="start"] .kicker');
     if (sk) sk.textContent = hoofdstukken.length + ' hoofdstukken · samen ' + duur(totaal) + ' · geen voorkennis nodig';
-    $$('.quiz').forEach(bouwQuiz);
+    eindtoetsen();
     spiekbriefje();
     termen();
     herhaaltoets();
@@ -782,7 +789,7 @@
       $$('.eigen-status').forEach(t => { t.textContent = ''; });
       Object.keys(geprobeerd).forEach(v => { geprobeerd[v] = false; });
       Object.keys(afBlok).forEach(toonAf);
-      $$('.quiz').forEach(bouwQuiz); bouwNav();
+      wisToetsen(); bouwNav();
     });
     // bladeren met de pijltjestoetsen, behalve in invoervelden, schuiven en knoppengroepen
     // «/» springt naar het zoekveld, zoals op veel sites

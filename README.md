@@ -35,7 +35,7 @@ en loopt het verhaal verder vanaf wat er toen gebeurde:
 | 15 · Tools en agents | je kijkt mee terwijl een agent een klus doet |
 | 16 · De hele kaart | je bouwt een eigen taalmodel van alle onderdelen |
 
-Een toets staat alleen in hoofdstuk 7, want dat gaat over het verschil tussen begrijpen en uit het hoofd leren.
+Onder aan elk hoofdstuk, behalve het laatste, staat een korte toets. Wat daar fout gaat, komt in de herhaaltoets van het laatste hoofdstuk vaker terug.
 Schrijf je een hoofdstuk bij, kies dan eerst wat de lezer moet meemaken en bouw daar de koppen omheen.
 
 Onder elk hoofdstuk staan twee links naar verwante onderwerpen op [Vanaf de basis](https://x4b5.github.io/vanaf-de-basis/) (`aside.raakt`). Citaten bij de verhalen zijn `blockquote.citaat`, met de Engelse tekst en de bron eronder.
@@ -128,7 +128,8 @@ GitHub de bestanden ongewijzigd serveert.
 | `core.js` | Navigatie, voortgang, afronden, toetsen en de uitleg bij vaktermen |
 | `toneel.js` | Het bewegende beeld: één groep deeltjes die zich per hoofdstuk verbouwt, en het scrollverhaal op de startpagina |
 | `scenes.js` | De scènes zelf, één per hoofdstuk |
-| `quiz.js` | De vragen van de toets in hoofdstuk 7 en van de herhaaltoets |
+| `quiz.js` | De vragen van de toets onder elk hoofdstuk en van de herhaaltoets: `q` vraag, `naar` de kop waar het antwoord staat, `a` drie antwoorden, `c` het goede, `why` de uitleg, `w` per fout antwoord waarom het niet klopt |
+| `eindtoets.js`, `eindtoets.css` | Het onderdeel dat de toets toont, naar het voorbeeld van `stijl/eindtoets` in vanaf-de-basis |
 | `proeven.js` | De proefjes waarmee acht hoofdstukken beginnen |
 | `verdieping.js` | De twaalf rekenmodellen in de verdieping, en de knop die alle verdieping opent of sluit |
 | `viz-fundament.js` | Labs van deel 1 |
